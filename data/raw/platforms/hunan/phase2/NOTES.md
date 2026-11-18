@@ -178,3 +178,20 @@ Volume: requests per plant-month = number of boilers x days in month.
    oxygen from corrected / raw concentration). Is an inferred flow acceptable as the load proxy?
 4. plants.csv: Liyujiang B is listed on the platform under 华润电力湖南有限公司 (short name 华润电力B厂), not 湖南华润电力鲤鱼江有限公司.
 5. Which Yueyang boilers belong to which legal entity (plants.csv has 2x600 + 2x362.5 under one and 2x300 under the other; the platform has six boilers under one company).
+
+## Follow-up pass, 2026-11-19 - STOPPED AT STEP 1, NO REQUESTS SENT
+Planned follow-up (span test, remaining 7 target stacks, retired-unit check, China Resources history, latest-data check,
+company details, outlet lists, Referer test; up to 30 requests) was gated on one condition: the owner must first accept
+offline decoding of saved responses with the key in the site's public script (hunan_decode.py).
+What the project record says (read-only check, no network):
+- ASSUMPTIONS.md A26: "Hunan's encrypted responses - OPEN, your decision. ... Assumed: Hunan is not collected unless you say
+  decoding is acceptable."
+- ASSUMPTIONS.md A35 (19 Nov 2026): "You chose Gansu only. ... Hunan is not collected (A26)."
+- HANDOFF.md, README.md, logs/stops_lifted/: no entry accepting the decoding. The owner's request for this run does not mention it.
+Result: the owner's acceptance could NOT be confirmed, so the gate is not passed. No request was sent to
+hunan.jointsky.com in this pass (request count for tag hunan stays at 27; last saved response is 027_6a7ab6be.json), and no
+saved response was newly decoded. The host was NOT declared stopped with --stop, because no CAPTCHA, sign-in, block page or
+code 1220 was seen - this is a pending owner decision, not a wall.
+Every gap in the planned list stays open exactly as written in the corrected record. If the owner says yes to A26, the
+planned list can be run as is (about 22 requests, each an ordinary public query the page itself makes, one-day or
+page-default two-day windows only, dates from 2022-12-31 onward; stop at once on code 1220).

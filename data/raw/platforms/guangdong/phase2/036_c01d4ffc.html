@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="zh-CN" xml:lang="zh-CN">
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+<meta charset="UTF-8" />
+<title>重点领域信息公开_汕尾市生态环境局</title>
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+<meta name="SiteName" content="汕尾市生态环境局"/>
+<meta name="SiteDomain" content="www.shanwei.gov.cn"/>
+<meta name="SiteIDCode" content="4415000052" />
+<meta name="ColumnName" content="重点领域信息公开">
+<meta name="ColumnDescription" content="发布重点领域信息公开">
+<meta name="Columnkeywords" content="重点领域信息公开、结果公示">
+<meta name="ColumnType" content="其他">
+
+<link rel="STYLESHEET" type="text/css" href="/swhbj/css/css.css">
+<link rel="STYLESHEET" type="text/css" href="/swhbj/css/head.css">
+<link rel="STYLESHEET" type="text/css" href="/swhbj/css/notice.css">
+<script src="/jquery/jquery.min.js" type="text/javascript"></script>
+<link href="/swhbj/css/style.css" type="text/css" rel="stylesheet">
+<link href="/swhbj/css/newsclass.css" type="text/css" rel="stylesheet">
+<link href="/css/page.css" type="text/css" rel="stylesheet">
+<link rel="stylesheet" href="/swhbj/layer/skin/layer.css" id="layui_layer_skinlayercss">
+<script src="/swhbj/layer/layer/layer.js"></script>
+<script src="/swhbj/js/js.js"></script>
+<script src="/swhbj/js/h-common.js"></script>
+<script type="text/javascript">
+	$(function(){
+		// $(".category a").each(function(){
+		// 	if($.trim($(this).text())==重点领域信息公开){
+		// 		$(this).addClass("cur");
+		// 	}
+		// });
+		 $("#category dd").eq(0).addClass("cur");
+		//$("#newstitle span a").contents().unwrap();
+		  var myDate = new Date();
+
+		//获取当前栏目发布稿件数，页数
+		  $.ajax({
+			url:'/postmeta/c/4318.json?'+myDate.getTime(),
+			async:false,
+			datatype:'json',
+			success:function(data){
+			  var pageCount=Math.ceil(data.publish_count/data.post_per_page);
+			  var pageRed="<a id=\"CH_fpage\">共<i>"+data.publish_count+"</i>条/"+pageCount+"页</a>";
+			  $("#pagesCount").html(pageRed);
+			}
+		  });
+		$("#curpath a").last().attr("href","#");
+		$(".con-left a").each(function(){
+			if($.trim($(this).text())=="图片新闻"){
+				$(this).parent().remove();
+				}
+			});
+
+        });
+    </script>
+<script type="text/javascript">
+$(function(){
+	// sideSlider
+	function sideSlider(){
+		if(!$(".help-side dl").length){
+			return false;
+		}
+		var $aCur = $(".help-side dl").find(".cur a"),
+			$targetA = $(".help-side dl dd a"),
+			$sideSilder = $(".side-slider"),
+			curT = $aCur.position().top - 3;
+		
+		$sideSilder.stop(true, true).animate({
+			"top":curT
+		});
+		$targetA.mouseenter(function(){
+			var posT = $(this).position().top - 3;
+			$sideSilder.stop(true, true).animate({
+				"top":posT
+			}, 240);
+		}).parents(".help-side").mouseleave(function(_curT){
+			_curT = curT
+			$sideSilder.stop(true, true).animate({
+				"top":_curT
+			});
+		});
+	};
+	sideSlider();
+	
+});
+</script>
+
+<body>  <script type="text/javascript">
+//检查http
+function redirectToHttps() {
+  if (window.location.protocol == 'http:')
+   {
+      var httpsUrl = 'https://' + window.location.hostname + window.location.pathname + window.location.search;
+      window.location.href = httpsUrl;
+  }
+}
+window.onload = redirectToHttps();
+ </script>
+<link rel=" stylesheet" href="//g.alicdn.com/de/prismplayer/2.7.4/skins/default/aliplayer-min.css" />
+<script charset="utf-8" type="text/javascript" src="//g.alicdn.com/de/prismplayer/2.7.4/aliplayer-min.js"></script>
+<div class="slhBox">
+	<div class="common-zzzs" id="zzzs"></div>
+	<div id="div1">
+	<img src="https://www.shanwei.gov.cn/images/ipv.png" />
+</div>
+</div>
+<style>
+	#zoom img{max-width:100%}
+	.slhBox {
+		position: absolute;
+		top: 8px;
+		left: 50%;
+		display: flex;
+		align-items: center;
+		z-index: 999;
+		margin-left: -106px;
+	}
+	.common-zzzs {
+		width: 96px;
+		height: 20px;
+		display: inline-block;
+		margin-right: 20px;
+		color: #0B66AA;
+		font-size: 14px;
+		background: url(//www.shanwei.gov.cn/commonImage/zzzs.png) no-repeat 0px;
+		cursor: pointer;
+	}
+
+	#div1 {
+		width: 96px;
+		height: 20px;
+	}
+	@media only screen and (max-width: 768px) {
+			.common-zzzs {
+				display: none !important;
+			}
+	}
+</style>
+<script>
+// 适老化
+document.getElementById("zzzs").onclick = function() {
+    // 执行实例的init方法
+    slhInstance.init(); // cnillWzaInstance为全局变量
+} 
+//页容页 内容区图片url转换
+// $(document).ready(function(){
+//     $("div[id=zoom] img").each(function() {   
+// 		var url=$(this).attr("src");
+// 		$(this).attr("src",url.replace("http://www.shanwei.gov.cn/","https://www.shanwei.gov.cn/"));
+//    });
+// })
+</script>
+
+<div id="head">
+	<div class="h-search" style="display: none; height: 0px;">
+		<div class="search-box" style="opacity: 1;">
+			<form action="https://search.gd.gov.cn/search/local_msg/660001" method="get">
+		<input type="text" placeholder="请输入关键字" name='keywords' id="search" autocomplete="off">
+<button name='search' id="search">搜索</button>
+</form>
+		</div>
+	</div>
+	<div class="h-nav cl">
+    <img src="/swhbj/images/logo.png" width="351" height="70"  style=" margin-top:20px;" alt="汕尾市生态环境局" title="汕尾市生态环境局"/>
+		<div class="search-user"  >
+			<a href="http://www.shanwei.gov.cn/swhbj/index.html" style="background-position:22px 5px;">网站首页</a>			<a href="http://www.shanwei.gov.cn/swhbj/453/455/index.html" style="background-position:-57px 5px;" id="lm_453">环保机构</a>      <a href="/swssthjj/gkmlpt/guide"  target="_blank"  style="background-position:-140px 5px;">政务公开</a>      <a href="http://www.gdzwfw.gov.cn/portal/branch-hall?orgCode=007241253"  target="_blank"  style="background-position:-220px 5px;" id="tijiao">政务服务</a>      <a href="http://www.shanwei.gov.cn/swhbj/473/index.html" style="background-position:-298px 5px;" id="lm_473">政民互动</a>      <a href="#" style="background-position:-377px 5px;"   class="search">站内搜索</a>
+		</div>
+	</div>
+</div>
+<div style="display:block;width:1003px;height:800px;left:130px;margin-left: auto;margin-right: auto;">
+<div class="help-side layui-layer-content" >
+	<dl id="category">
+		<dt><span>重点领域信息公开</span></dt>
+							<dd>
+					<a style="font-size:16px;" href="https://gdee.gd.gov.cn/gdeepub/data/gis_v2" target="_parent" title="空气环境">空气环境</a>
+				</dd>
+							<dd>
+					<a style="font-size:16px;" href="https://gdee.gd.gov.cn/hjjce/shj/index.html" target="_parent" title="水质环境">水质环境</a>
+				</dd>
+							<dd>
+					<a style="font-size:16px;" href="http://www.shanwei.gov.cn/swhbj/459/515/zdly/hjbh03/index.html" target="_parent" title="建设项目环境影响评价">建设项目环境影响评价</a>
+				</dd>
+							<dd>
+					<a style="font-size:16px;" href="http://www.shanwei.gov.cn/swhbj/459/515/zdly/hjbh08/index.html" target="_parent" title="行政处罚">行政处罚</a>
+				</dd>
+							<dd>
+					<a style="font-size:16px;" href="http://www.shanwei.gov.cn/swhbj/459/515/zdly/hjbh09/index.html" target="_parent" title="挂牌督办和行政执法">挂牌督办和行政执法</a>
+				</dd>
+							<dd>
+					<a style="font-size:16px;" href="http://www.shanwei.gov.cn/swhbj/459/515/zdly/hjbh10/index.html" target="_parent" title="国家重点监控企业污染源监测">国家重点监控企业污染源监测</a>
+				</dd>
+							<dd>
+					<a style="font-size:16px;" href="http://www.shanwei.gov.cn/swhbj/459/515/zdly/hjbh11/index.html" target="_parent" title="核与辐射安全">核与辐射安全</a>
+				</dd>
+							<dd>
+					<a style="font-size:16px;" href="http://www.shanwei.gov.cn/swhbj/447/qyxypj/" target="_parent" title="企业环境信用评价">企业环境信用评价</a>
+				</dd>
+				</dl>
+   <div class="side-slider"></div>
+</div>
+<div class="newsclass">
+	<ul>
+		<li id="newstitle">
+			<script type="text/javascript">
+            $(function(){
+                var addr=$("#curpath a").eq(1).attr('href');
+                $("#curpath a").eq(0).attr('href',addr);
+            });
+          </script>
+          <span id="curpath" style="font-size:14px;"><a href="http://www.shanwei.gov.cn/">首页</a>&nbsp;&gt;&nbsp;<a href="http://www.shanwei.gov.cn/swhbj/">汕尾市生态环境局</a>&nbsp;&gt;&nbsp;<a href="http://www.shanwei.gov.cn/swhbj/459/">政府信息公开</a>&nbsp;&gt;&nbsp;<a href="http://www.shanwei.gov.cn/swhbj/459/515/">重点领域信息公开</a></span>
+		</li>
+        					 <li>
+					<span>
+						<a style="font-size=14px;" href="http://www.shanwei.gov.cn/swhbj/459/515/zdly/hjbh02/content/post_1312490.html" target="_blank">汕尾市生态环境局 汕尾市水务局关于印发汕尾市乡镇级及以下集中式饮用水水源保护区更名结果...</a>
+					</span>
+					<span style="font-size=14px;" id="newsdate">2026-11-18</span>
+				</li>
+            				 <li>
+					<span>
+						<a style="font-size=14px;" href="http://www.shanwei.gov.cn/swhbj/459/515/zdly/hjbh03/content/post_1312325.html" target="_blank">汕尾市生态环境局关于2026年11月1日至15日作出的环境影响评价文件批复的公告</a>
+					</span>
+					<span style="font-size=14px;" id="newsdate">2026-11-17</span>
+				</li>
+            				 <li>
+					<span>
+						<a style="font-size=14px;" href="http://www.shanwei.gov.cn/swhbj/459/515/zdly/hjbh03/content/post_1312317.html" target="_blank">汕尾市生态环境局关于汕尾市红海湾现代化海洋牧场创新园-江牡岛南域（A、B、C、D、E、...</a>
+					</span>
+					<span style="font-size=14px;" id="newsdate">2026-11-17</span>
+				</li>
+            				 <li>
+					<span>
+						<a style="font-size=14px;" href="http://www.shanwei.gov.cn/swhbj/459/515/zdly/hjbh03/content/post_1311825.html" target="_blank">汕尾市生态环境局关于汕尾市虹途建材有限公司土石方余渣综合利用项目环境影响报告表的受理公...</a>
+					</span>
+					<span style="font-size=14px;" id="newsdate">2026-11-16</span>
+				</li>
+            				 <li>
+					<span>
+						<a style="font-size=14px;" href="http://www.shanwei.gov.cn/swhbj/459/515/zdly/hjbh03/content/post_1310848.html" target="_blank">汕尾市生态环境局关于比亚迪红草工业园-胶黏剂生产改扩建项目环境影响报告表的审批前公示</a>
+					</span>
+					<span style="font-size=14px;" id="newsdate">2026-11-11</span>
+				</li>
+            				 <li>
+					<span>
+						<a style="font-size=14px;" href="http://www.shanwei.gov.cn/swhbj/459/515/zdly/hjbh03/content/post_1310835.html" target="_blank">汕尾市生态环境局关于海丰县美达化工涂料有限公司技术服务（海丰）分公司涂料生产项目生态环...</a>
+					</span>
+					<span style="font-size=14px;" id="newsdate">2026-11-11</span>
+				</li>
+            				 <li>
+					<span>
+						<a style="font-size=14px;" href="http://www.shanwei.gov.cn/swhbj/459/515/zdly/hjbh03/content/post_1310812.html" target="_blank">汕尾市生态环境局关于广东和达汽车科技有限公司汽车零部件生产项目生态环境影响报告表的审批...</a>
+					</span>
+					<span style="font-size=14px;" id="newsdate">2026-11-11</span>
+				</li>
+            				 <li>
+					<span>
+						<a style="font-size=14px;" href="http://www.shanwei.gov.cn/swhbj/459/515/zdly/hjbh03/content/post_1310324.html" target="_blank">汕尾市生态环境局关于汕尾高新区红草园区基础设施八期项目一标段生态环境影响报告表的审批前...</a>
+					</span>
+					<span style="font-size=14px;" id="newsdate">2026-11-09</span>
+				</li>
+            				 <li>
+					<span>
+						<a style="font-size=14px;" href="http://www.shanwei.gov.cn/swhbj/459/515/zdly/hjbh03/content/post_1310316.html" target="_blank">汕尾市生态环境局关于汕尾220千伏富莲站扩建220千伏出线间隔工程生态环境影响报告表的...</a>
+					</span>
+					<span style="font-size=14px;" id="newsdate">2026-11-09</span>
+				</li>
+            				 <li>
+					<span>
+						<a style="font-size=14px;" href="http://www.shanwei.gov.cn/swhbj/459/515/zdly/hjbh03/content/post_1310308.html" target="_blank">汕尾市生态环境局关于汕尾市栢林电子封装材料有限公司第三次扩建项目生态环境影响报告表的审...</a>
+					</span>
+					<span style="font-size=14px;" id="newsdate">2026-11-09</span>
+				</li>
+            				 <li>
+					<span>
+						<a style="font-size=14px;" href="http://www.shanwei.gov.cn/swhbj/459/515/zdly/hjbh03/content/post_1309488.html" target="_blank">汕尾市生态环境局关于陆丰市碣石湾海域金厢片区2号海洋产业园环境影响报告表的受理公告</a>
+					</span>
+					<span style="font-size=14px;" id="newsdate">2026-11-06</span>
+				</li>
+            				 <li>
+					<span>
+						<a style="font-size=14px;" href="http://www.shanwei.gov.cn/swhbj/459/515/zdly/hjbh03/content/post_1309083.html" target="_blank">汕尾市生态环境局关于方茂刀叉勺和小家电外壳注塑新建项目生态环境影响报告表的审批前公示</a>
+					</span>
+					<span style="font-size=14px;" id="newsdate">2026-11-05</span>
+				</li>
+            				 <li>
+					<span>
+						<a style="font-size=14px;" href="http://www.shanwei.gov.cn/swhbj/459/515/zdly/hjbh03/content/post_1308186.html" target="_blank">汕尾市生态环境局关于2026年10月16日至31日作出的环境影响评价文件批复的公告</a>
+					</span>
+					<span style="font-size=14px;" id="newsdate">2026-11-03</span>
+				</li>
+            				 <li>
+					<span>
+						<a style="font-size=14px;" href="http://www.shanwei.gov.cn/swhbj/459/515/zdly/hjbh03/content/post_1308059.html" target="_blank">汕尾市生态环境局关于梅陇镇环卫提升工程建设项目生态环境影响报告表的审批前公示</a>
+					</span>
+					<span style="font-size=14px;" id="newsdate">2026-11-02</span>
+				</li>
+            				 <li>
+					<span>
+						<a style="font-size=14px;" href="http://www.shanwei.gov.cn/swhbj/459/515/zdly/hjbh03/content/post_1306945.html" target="_blank">汕尾市生态环境局关于正升烟花爆竹仓储项目生态环境影响报告表的受理公告</a>
+					</span>
+					<span style="font-size=14px;" id="newsdate">2026-10-29</span>
+				</li>
+            				 <li>
+					<span>
+						<a style="font-size=14px;" href="http://www.shanwei.gov.cn/swhbj/459/515/zdly/hjbh03/content/post_1306777.html" target="_blank">汕尾市生态环境局关于海丰县美达化工涂料有限公司技术服务（海丰）分公司涂料生产项目环境影...</a>
+					</span>
+					<span style="font-size=14px;" id="newsdate">2026-10-28</span>
+				</li>
+            				 <li>
+					<span>
+						<a style="font-size=14px;" href="http://www.shanwei.gov.cn/swhbj/459/515/zdly/hjbh03/content/post_1306769.html" target="_blank">汕尾市生态环境局关于广东和达汽车科技有限公司汽车零部件生产项目环境影响报告表的受理公告</a>
+					</span>
+					<span style="font-size=14px;" id="newsdate">2026-10-28</span>
+				</li>
+            				 <li>
+					<span>
+						<a style="font-size=14px;" href="http://www.shanwei.gov.cn/swhbj/459/515/zdly/hjbh03/content/post_1306116.html" target="_blank">汕尾市生态环境局关于深汕特别合作区拓展区污水处理厂建设项目一期工程环境影响报告书的受理...</a>
+					</span>
+					<span style="font-size=14px;" id="newsdate">2026-10-26</span>
+				</li>
+            				 <li>
+					<span>
+						<a style="font-size=14px;" href="http://www.shanwei.gov.cn/swhbj/459/515/zdly/hjbh11/content/post_1305902.html" target="_blank">核能供暖的热水有辐射吗</a>
+					</span>
+					<span style="font-size=14px;" id="newsdate">2026-09-29</span>
+				</li>
+            				 <li>
+					<span>
+						<a style="font-size=14px;" href="http://www.shanwei.gov.cn/swhbj/459/515/zdly/hjbh03/content/post_1305836.html" target="_blank">汕尾市生态环境局关于汕尾市栢林电子封装材料有限公司第三次扩建项目环境影响报告表的受理公...</a>
+					</span>
+					<span style="font-size=14px;" id="newsdate">2026-10-26</span>
+				</li>
+            			
+			<li class="pagenav" id="page_div">
+				                       <div class="pagination_index_num first">
+                        <a href="http://www.shanwei.gov.cn/swhbj/459/515/index.html"  class="CH_mspage first" style="font-size:16px;">
+                            第一页
+                        </a>
+                      </div>
+                                         <div class="pagination_index_num current">
+                        <a href="http://www.shanwei.gov.cn/swhbj/459/515/index.html"  class="CH_mspage current" style="font-size:16px;">
+                            1
+                        </a>
+                      </div>
+                                         <div class="pagination_index_num normal">
+                        <a href="http://www.shanwei.gov.cn/swhbj/459/515/index_2.html"  class="CH_mspage normal" style="font-size:16px;">
+                            2
+                        </a>
+                      </div>
+                                         <div class="pagination_index_num normal">
+                        <a href="http://www.shanwei.gov.cn/swhbj/459/515/index_3.html"  class="CH_mspage normal" style="font-size:16px;">
+                            3
+                        </a>
+                      </div>
+                                         <div class="pagination_index_num normal">
+                        <a href="http://www.shanwei.gov.cn/swhbj/459/515/index_4.html"  class="CH_mspage normal" style="font-size:16px;">
+                            4
+                        </a>
+                      </div>
+                                         <div class="pagination_index_num normal">
+                        <a href="http://www.shanwei.gov.cn/swhbj/459/515/index_5.html"  class="CH_mspage normal" style="font-size:16px;">
+                            5
+                        </a>
+                      </div>
+                                         <div class="pagination_index_num next">
+                        <a href="http://www.shanwei.gov.cn/swhbj/459/515/index_2.html"  class="CH_mspage next" style="font-size:16px;">
+                            下一页
+                        </a>
+                      </div>
+                                         <div class="pagination_index_num last">
+                        <a href="http://www.shanwei.gov.cn/swhbj/459/515/index_20.html"  class="CH_mspage last" style="font-size:16px;">
+                            最后一页
+                        </a>
+                      </div>
+                  				<span style="font-size:16px;" id="pagesCount"></span>
+			</li>    
+         </ul>
+</div>
+</div>
+
+
+<!--弹窗结束-->
+<!--底部隐藏菜单-->
+<script language="javascript"> 
+function GetQueryString(name)
+{
+     var reg = new RegExp("(^|&)"+ name +"=([^&]*)(&|$)");
+     var r = window.location.search.substr(1).match(reg);
+     if(r!=null)return  unescape(r[2]); return null;
+}
+$(function(){
+     $("#lm_437").click(function(){
+          window.location.href="http://www.shanwei.gov.cn/swhbj/437/index.html";
+     });
+     $("#lm_529").click(function(){
+          window.location.href="http://www.shanwei.gov.cn/swhbj/529/index.html";
+     });
+     $("#lm_493").click(function(){
+          window.location.href="http://www.shanwei.gov.cn/swhbj/493/index.html";
+     });
+     $("#lm_464").click(function(){
+          window.location.href="http://www.shanwei.gov.cn/swhbj/464/index.html";
+     });
+     $("#lm_470").click(function(){
+          window.location.href="http://www.shanwei.gov.cn/swhbj/470/index.html";
+     });
+     $("#lm_460").click(function(){
+          window.location.href="http://www.shanwei.gov.cn/swhbj/460/index.html";
+     });
+
+ $("#lm_888").click(function(){
+          window.location.href="http://www.shanwei.gov.cn/swhbj/477/index.html";
+     });
+
+     $("#lm_447").click(function(){
+          window.location.href="http://www.shanwei.gov.cn/swhbj/447/index.html";
+     });
+     $("#lm_467").click(function(){
+          window.location.href="http://www.shanwei.gov.cn/swhbj/467/index.html";
+     });
+    //$("#lm_540").click(function(){
+         // window.location.href="http://www.shanwei.gov.cn/swhbj/540/index.html";
+     //});
+
+     $("#lm_542").click(function(){
+          window.location.href="http://www.shanwei.gov.cn/swhbj/542/index.html";
+     });
+
+// $('#lm_437').on('click', function(){$('.layui-layer-iframe').remove();
+// layer.open({ type: 2, closeBtn: false,shade: false,  title: false,  content: ['http://www.shanwei.gov.cn/swhbj/437/index.html', 'no']});});
+
+// $('#lm_529').on('click', function(){$('.layui-layer-iframe').remove();
+// layer.open({ type: 2, closeBtn: false,shade: false,  title: false,  content: ['http://www.shanwei.gov.cn/swhbj/529/index.html', 'no']});});
+
+// $('#lm_493').on('click', function(){$('.layui-layer-iframe').remove();
+// layer.open({ type: 2, closeBtn: false,shade: false,  title: false,  content: ['http://www.shanwei.gov.cn/swhbj/493/index.html', 'no']});});
+
+// $('#lm_464').on('click', function(){$('.layui-layer-iframe').remove();
+// layer.open({ type: 2, closeBtn: false,shade: false,  title: false,  content: ['http://www.shanwei.gov.cn/swhbj/464/index.html', 'no']});});
+
+// $('#lm_470').on('click', function(){$('.layui-layer-iframe').remove();
+
+// layer.open({ type: 2, closeBtn: false,shade: false,  title: false,  content: ['http://www.shanwei.gov.cn/swhbj/470/index.html', 'no']});});
+
+// $('#lm_460').on('click', function(){$('.layui-layer-iframe').remove();
+// layer.open({ type: 2, closeBtn: false,shade: false,  title: false,  content: ['http://www.shanwei.gov.cn/swhbj/460/index.html', 'no']});});
+
+// $('#lm_447').on('click', function(){$('.layui-layer-iframe').remove();
+// layer.open({ type: 2, closeBtn: false,shade: false,  title: false,  content: ['http://www.shanwei.gov.cn/swhbj/447/index.html', 'no']});});
+
+// $('#lm_467').on('click', function(){$('.layui-layer-iframe').remove();
+
+// layer.open({ type: 2, closeBtn: false,shade: false,  title: false,  content: ['http://www.shanwei.gov.cn/swhbj/467/index.html', 'no']});});
+
+// $('#lm_540').on('click', function(){$('.layui-layer-iframe').remove();
+// layer.open({ type: 2, closeBtn: false,shade: false,  title: false,  content: ['http://www.shanwei.gov.cn/swhbj/540/index.html', 'no']});});
+
+// $('#lm_542').on('click', function(){$('.layui-layer-iframe').remove();
+// layer.open({ type: 2, closeBtn: false,shade: false,  title: false,  content: ['http://www.shanwei.gov.cn/swhbj/542/index.html', 'no']});});
+
+})
+</script>
+<!-- <div class="boxdown"></div><div class="up"></div> -->
+<div class="bottom_menu" style="display:block">
+<div  class="bottom_menu_list">
+<ul>
+
+<li style="background:url(/swhbj/images/201638251403.png) no-repeat top  center #57c9eb" id="lm_437">
+<span>环保新闻</span>
+<!--<span  id="caption"><p>环保新闻</a></p></span>-->
+</li>
+
+<li style="background:url(/swhbj/images/201618251403.png) no-repeat top  center #e0a550" id="lm_529">
+<span>法律法规</span>
+<!--<span  id="caption"><p>法律法规</a></p></span>-->
+</li>
+
+<li style="background:url(/swhbj/images/201639251403.png) no-repeat top  center #89abf3" id="lm_493">
+<span>建设项目管理</span>
+<!--<span  id="caption"><p>建设项目管理</a></p></span>-->
+</li>
+
+<li style="background:url(/swhbj/images/201635251403.png) no-repeat top  center #dd8982" id="lm_464">
+<span>污染控制</span>
+<!--<span  id="caption"><p>污染控制</a></p></span>-->
+</li>
+
+<li style="background:url(/swhbj/images/201636251403.png) no-repeat top  center #53adf5" id="lm_470">
+<span>生态保护</span>
+<!--<span  id="caption"><p>生态保护</a></p></span>-->
+</li>
+
+<li style="background:url(/swhbj/images/201648251403.png) no-repeat top  center #3399FF" id="lm_460">
+<span>环境管理</span>
+<!--<span  id="caption"><p>环境管理</a></p></span>-->
+</li>
+
+<li style="background:url(/swhbj/images/201618251403.png) no-repeat top  center #e0a550" id="lm_888">
+<span>环境质量状况</span>
+<!--<span  id="caption"><p>环境质量状况</a></p></span>-->
+</li>
+
+<li style="background:url(/swhbj/images/201641251403.png) no-repeat top  center #FF99CC;" id="lm_447">
+<span style="margin-top: 36px;">污染源环境监管信息公开</span>
+<!--<span  id="caption"><p>污染源环境监管信息公开</a></p></span>-->
+</li>
+
+<li style="background:url(/swhbj/images/201643251403.png) no-repeat top  center #80c579" id="lm_467">
+<span>宣传教育</span>
+<!--<span  id="caption"><p>宣传教育</a></p></span>-->
+</li>
+
+<!--<li style="background:url(/swhbj/images/201642251403.png) no-repeat top  center #f4c37c" id="lm_540">
+<span>专题专栏</span>
+<span  id="caption"><p>专题专栏</a></p></span>
+</li>-->
+
+<li style="background:url(/swhbj/images/bzw.png) no-repeat top  center #4ea27f" id="lm_542">
+<span>网站帮助</span>
+<!--<span  id="caption"><p>网站帮助</a></p></span>-->
+</li>
+
+
+</ul>
+</div>
+</div>
+
+<script src="//slhsrv.southcn.com/wza/slh.js?app=www-shanwei-gov-cn" referrerpolicy="origin"></script>
+<div class="bottom">
+    <div style="width:1003px;margin:0 auto;display: block;">
+    <div style="float:left">
+        <script type="text/javascript">
+                                        document.write(unescape("%3Cspan id='_ideConac' %3E%3C/span%3E%3Cscript src='https://dcs.conac.cn/js/20/300/0000/60549770/CA203000000605497700002.js' type='text/javascript'%3E%3C/script%3E"));
+                                    </script>
+    </div>
+    <div style="width: 80%;color: #0a8c32;font-size: 14px;display: block;margin-right: auto;margin-left: auto;line-height: 30px;float: left;text-align: center;">主办：汕尾市生态环境局
+        <a href="http://beian.miit.gov.cn/" target="_blank">粤ICP备05063439号</a>
+         网站标识码:4415000052<br>
+         <a target="_blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=44150202000004" style="display:inline-block;text-decoration:none;height:20px;line-height:20px;">
+            <span style="float:left;height:28px;line-height:28px; color:#0a8c32;"> 粤公网安备 44150202000004号 </span>
+         </a>
+         <a href="/swhbj/542/544" target="_blank">网站地图</a>
+         联系方式：0660-3344605
+        <span style="color:#685651;"> 版权所有：汕尾市生态环境局 </span>
+     </div>
+    <div style="float:right;"> <script id="_jiucuo_" sitecode="4415000052" src="/js/jiucuo.js "></script></div>
+    </div>
+    <div style="display:none">站点访问量：<span id="NFCMS-SITE-VISIT-31">-</span><script>setTimeout(function(){var s = document.createElement("script");s.type = "text/javascript";s.src = "//statistics.gd.gov.cn/jsonp/site/sum?site=660001&callback=NFCMS_CB_SITE_VISIT_31&t=" + Math.random().toString(35).substr(2);window.NFCMS_CB_SITE_VISIT_31 = function(data){document.getElementById("NFCMS-SITE-VISIT-31").innerHTML = data.count;document.body.removeChild(s);};document.body.appendChild(s);}, 10);</script>  稿件访问量： 统计代码：<script>window.NFCMS_SITE_ID=660001;window.NFCMS_PUB_TYPE="cat";window.NFCMS_CAT_ID="4318";</script><script src="//statistics.gd.gov.cn/scripts/s.js?t=1794984466" async></script></div>
+</div>
+
+<style>
+         .alert-mengban{position: fixed;top: 0px;left: 0px;z-index: 1000;background: #000000;opacity: 0.8 !important;filter: alpha(opacity=80) !important;width: 100%;height: 100%;display: none;}
+        .alert-warning{position: fixed;left: 50%;top:-400px;margin-left:-300px; width: 600px;height: 135px;background:#fff;z-index: 1001;display: none;}
+        .alert-delete{width: 100%;height: 38px;position: relative;}
+
+        .alert-delete span{position: absolute;top:10px;right: 10px; width: 19px;height: 19px;cursor:pointer;}
+        .alert-wzsm{width: 560px;height: 30px;margin: 0px auto 0; line-height: 35px;font-size: 18px;color: #000;text-align: center;font-family:"Microsoft YaHei"; padding-bottom: 15px;}
+        .alert-wzsm p{font-size:18px;font-family:"Microsoft YaHei";    margin-top: 16px;}
+        .alert-footer{width: 100%; font-size: 16px;color: #000;}
+        .alert-footer span{cursor: pointer;font-family:"Microsoft YaHei";}
+        .continue{width: 124px;height: 30px;display:inline-table; background-color:#347bd7;border:2px solid;border-radius:25px; color:#FFFFFF; text-align:center; line-height:30px;}
+        .fangqi{line-height: 30px;font-size: 16px;color: #347bd7;margin-left: 30px;}
+        .xuanze{width: 210px;height: 42px;margin: 13px auto 0;}
+
+
+        @media only screen and (max-width: 414px) {
+            .alert-warning{position: fixed;left:2%;top:-400px;margin-left:0; width: 96%;height: auto;background: #fff;background-size: 100%; z-index: 1001;}
+            .alert-wzsm{width: 80%;height: auto;margin: 15px auto 0; line-height: 28px;font-size: 18px;color: #000;text-align: center; }
+            .alert-wzsm p{font-size:18px;    margin-top: 16px;}
+            .alert-footer{width: 100%; height: 70px;line-height: 70px;font-size: 18px;color: white;margin-top: 10px;}
+            .continue{ width: 124px;height: 30px;background-size: 100%; display:inline-table; background-color:#000099;}
+
+        }
+        .alert-mengban {
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    z-index: 1000;
+    background: #ccc;
+    opacity: 0.8 !important;
+    filter: alpha(opacity=80) !important;
+    width: 100%;
+    height: 100%;
+    display: none;
+}
+
+</style>
+<a id="hash"  href="javascript:void(0)" onclick="return false;"></a>
+	<div class="alert-warning">
+	          <div class="alert-delete">
+		   <span id="closets"></span>
+		</div>	
+		<div class="alert-wzsm">
+			<p>您访问的链接即将离开“汕尾市生态环境局”网站，是否继续？</p>
+			<p id="outUrl" style="display: none"></p>
+		</div>
+		<div class="alert-footer">		
+		     <span class="xuanze">
+              <div class="continue" onclick="window.open(outUrl.innerText);document.getElementById('closets').click();">继续访问</div>	
+			<div class="fangqi">放弃</div>	
+		     </span>
+		</div>
+
+	</div>
+	<div class="alert-mengban"></div>
+
+<div class="Whidden" style="display:none">
+
+</div>
+
+
+<script>
+$("a").each(function(){
+    var htm=$(this).html();
+    $(this).click(function(){
+        if(this.href!=""
+            &&this.href.toLowerCase().indexOf("javascript")==-1
+            &&this.href.toLowerCase().indexOf("www.shanwei.gov.cn")==-1
+            &&this.href.toLowerCase().indexOf("shanwei.gov.cn")==-1
+            &&this.href.toLowerCase().indexOf("javascript:next")==-1){
+            document.getElementById('outUrl').innerText=this.href;
+            document.getElementById('hash').click();
+            $(".alert-mengban").fadeIn(200);
+            $(".alert-warning").delay(200).show().animate({top:"200px"}, 300);
+            $("#closets,.fangqi,.alert-mengban").off("click").click(function() {
+                $(".alert-warning").animate({top:"-400px"}, 200).hide(300);
+                $(".alert-mengban").delay(300).fadeOut(300);
+            });
+            $(".continue").off("click").click(function(){            
+                $(".alert-warning").hide(200);
+                $(".alert-mengban").delay(200).fadeOut(200);
+            })
+            return false;
+        }
+    });
+});
+
+$("select").on("change",function () {
+    // 排除我们自己业务的年月下拉，不做外站弹窗判断
+    var selId = $(this).attr("id");
+    if(selId === "ddl_year" || selId === "ddl_month"){
+        return;
+    }
+
+    var opVal = $(this).find("option:selected").val();
+    if(opVal!=""
+        && opVal.toLowerCase().indexOf("javascript")==-1
+        && opVal.toLowerCase().indexOf("shanwei.gov.cn")==-1
+        && opVal.toLowerCase().indexOf("www.shanwei.gov.cn")==-1
+        && opVal.toLowerCase().indexOf("zxft.shaweni.gov.cn")==-1
+        && opVal.toLowerCase().indexOf("swsadmin.shanwei.gov.cn")==-1
+        && opVal.toLowerCase().indexOf("javascript:next")==-1){
+
+        document.getElementById('outUrl').innerText=opVal;
+        document.getElementById('hash').click();
+        $(".alert-mengban").fadeIn(200);
+        $(".alert-warning").delay(200).show().animate({top:"200px"}, 300);
+
+        $("#closets,.fangqi,.alert-mengban").off("click").click(function() {
+            $(".alert-warning").animate({top:"-400px"}, 200).hide(300);
+            $(".alert-mengban").delay(300).fadeOut(300);
+        });
+        $(".continue").off("click").click(function(){
+            $(".alert-warning").hide(200);
+            $(".alert-mengban").delay(200).fadeOut(200);
+        })
+        return false;
+    }
+})
+
+</script>
+
+<!--非本域名链接跳转弹窗-->
+
+
+
+</body>
+</html>

@@ -4,7 +4,7 @@ Tests whether hourly stack-monitoring data from Chinese coal plants can estimate
 output of China Resources Power (836.HK) and Huaneng Power International (902.HK / 600011.SS)
 before the companies publish it.
 
-Status: Phases 0 to 2 done; Phase 3 collection stopped on 19 Nov 2026 when the Gansu site asked for a verification code (seven months saved). The paid archive (Qingyue Data) was checked from its public pages on 19 Nov 2026: cheap, covers Gansu, flow probably not included (A47-A49). Awaiting a decision. See ASSUMPTIONS.md for open choices.
+Status: Phases 0 to 2 done; Phase 3 collection is partial. The Gansu site asked for a verification code twice on 19 Nov 2026 (after 69 and then 52 pages); December 2025 to October 2026 is saved for Huaneng Pingliang (11 months, one training quarter). The paid archive (Qingyue Data) was checked from its public pages: cheap, covers Gansu, flow probably not included (A47-A49). Awaiting a decision. See ASSUMPTIONS.md for open choices.
 
 ## Folder layout
 
@@ -22,7 +22,7 @@ data/company/holdout/ held-out figures; stays empty until rules.md is committed
 data/index/           daily and monthly plant and company index files
 charts/               PNG charts
 data/raw/platforms/qingyue/    paid archive check: notes, saved pages, unsent enquiry draft
-logs/                 probe_index.jsonl (every request sent), stops/ (hosts not to be contacted again, with the reason)
+logs/                 probe_index.jsonl (every request sent), stops/ (hosts not to be contacted again, with the reason), stops_lifted/ (stops lifted on the owner's instruction)
 ```
 
 ## Setup
@@ -41,6 +41,7 @@ python3 src/build_platform_check.py     # writes data/reference/platform_check.c
 python3 src/collect_gansu.py --from 2026-10-25 --to 2026-10-31   # Phase 3: hourly readings, Huaneng Pingliang; skips what is saved
 python3 src/build_readings.py           # writes readings.csv from the saved pages
 python3 src/chart_test_week.py 2026-10-25 2026-10-31             # charts/phase3_test_week_pingliang.png
+python3 src/chart_collected.py           # charts/phase3_collected_pingliang.png (complete months only)
 python3 src/page_text.py <saved .html>   # prints the readable text of a saved page; sends nothing
 ```
 
@@ -62,3 +63,6 @@ python3 src/page_text.py <saved .html>   # prints the readable text of a saved p
 | collect_gansu.py over the saved months, second run | 0 | under 1 s (no rows added) |
 | build_readings.py, 75 saved pages | 0 | about 3 s |
 | Paid archive check (probe.py, tag qingyue) | 12 | about 4 min |
+| collect_gansu.py, retry (stopped by a verification code at November 2025 page 6) | 55 | about 8 min |
+| build_readings.py, 127 saved pages | 0 | about 5 s |
+| chart_collected.py | 0 | about 3 s |

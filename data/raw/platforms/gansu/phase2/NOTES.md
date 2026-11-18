@@ -98,3 +98,16 @@ All requests made from the Singapore machine through src/probe.py. Date of test:
 17. History test, November 2023: year=2023&month=11&page=5&rows=1000 -> 200, 570 KB, 17.6 s, saved 017_a2641660.json: total 12456 rows;
    this page holds 56 hours 2023-11-19 10:00 .. 2023-11-21 17:00 for all six points. 2023-11-20 IS covered, with flow, oxygen, temperature,
    moisture, raw and corrected concentrations and limits. Published 2023-11-28 / 2023-12-05.
+18. (logged by the third session from the saved file) History test, January 2023: year=2023&month=1&page=1&rows=30 -> 200, saved 018_6d9ae0fd.json:
+   total 12312 rows; first rows are 2023-01-31 23:00 and 22:00, six points, with flow, oxygen, temperature, moisture, raw + corrected. Published 2023-02-21.
+19. History test, January 2019 (earliest year the page offers): year=2019&month=1&page=1&rows=30 -> 200, saved 019_651d477f.json: total 12816 rows;
+   hourly rows 2019-01-31 23:00 / 22:00 with flow 1127533.625, oxygen 5.77, temperature 44.5, moisture 10.66, raw 26.99, corrected 26.57, limit 200.
+   Published 2019-04-22. EARLIEST CONFIRMED HOURLY DATA: January 2019.
+20. `GET ...&type=20` (监测方案 monitoring plan tab) -> 200, saved 020_6eea1a01.html. Only a list page; its data call is publishJCFAlist.action?ID=<ID>
+   (columns 方案名称 FAMC plan name, 创建日期 CJSJ creation date; plan files download through publishDownFile.action?fileId=). List not yet queried.
+
+## Third session (2026-11-19)
+- Re-read every saved JSON response with a script and confirmed the figures in items 6-19 above (totals, time ranges, six points, three items).
+- WebSearch still NOT available ("this turn's web search budget is used up", twice). So there was again no search-engine discovery of a
+  separate kind-(b) platform (automatic monitoring data disclosure) for Gansu. A search of the whole data/raw/platforms tree for other
+  Gansu hosts found only sthj.gansu.gov.cn, www.gansu.gov.cn (both stopped) and the zwfw.sthj.gansu.gov.cn link. Not worked around.

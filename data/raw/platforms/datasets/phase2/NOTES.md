@@ -130,3 +130,32 @@ Web searches (WebSearch tool, US-based) are leads only, not results.
 ### 12. CEADs "Energy Infrastructure" files page - TESTED
 - 029_16afa3b9.html  GET https://www.ceads.net/data/carbon-inventory/energy-infrastructure/ -> 200. Three entries only: Global Refinery Facility CO2 inventory (2000-2018, annual),
     China Transmission Project inventories (2015, annual). CEAP is NOT hosted here; no CEMS product on CEADs. (Downloads on CEADs need an account - the "Account" menu - not tested.)
+
+## Session 3 (19 Nov 2026, early morning Singapore time). Requests 30-34 from session 2 had no notes yet; written up here from the saved files.
+NOTE: WebSearch was tried again at the start of session 3 (3 queries) and refused each time: "this turn's web search budget is used up (limit 200, shared by every agent)".
+So session 3 again relies on the search functions of the dataset repositories themselves (through probe.py) and on candidates already known. No general web search was possible.
+
+### 13. GitHub repository search for open-source archives of provincial platform data - TESTED, nothing found
+- 030_ca610f1c.json  GET api.github.com/search/repositories?q=污染源 自动监控 (pollution source automatic monitoring) -> 200, 2 repositories, both by siyuanliu086 (2018):
+    tools that simulate/check the HJ 212 data-transmission protocol between an analyser and a platform. No data archive.
+- 035_b2b533a8.json  GET api.github.com/search/repositories?q=自行监测 (self-monitoring) -> 200, "470" hits but GitHub splits the Chinese characters, so the hits are unrelated
+    (pedestrian detection, irrigation, etc.). None of the first 50 is about pollution-source monitoring. (The first attempt on 18 Nov was cut off mid-download; this is the repeat.)
+
+### 14. Carbon Monitor (Tsinghua / LSCE) - TESTED landing pages
+- 031_ea500d71.html  GET https://power.carbonmonitor.org/ -> 200. "Carbon Monitor-Power": daily power GENERATION by COUNTRY and source ("Electricity evolution PER YEAR PER COUNTRIES (GWh)"),
+    "Download full dataset" button, "fair use open data policy". Country level only; for China national (see paper, Zhu et al. 2023). Not plant level, not CEMS.
+- 034_ad9e92ba.html  GET https://cn.carbonmonitor.org/ -> 200. "Carbon Monitor China": PROVINCIAL daily CO2 emissions; news item says provincial daily emissions "updated to the end of 2023".
+    Province level, CO2 estimates from activity statistics, ends 2023. Not plant level, not CEMS.
+- Verdict: free and loads, but far too coarse (country / province). Not usable for telling one company's plants from the rest.
+
+### 15. Qingyue Data 青悦数据 self-monitoring product page - TESTED (reading only)
+- 032_2d7a7843.html  GET https://data.epmap.org/product/polem -> 200. "自行监测数据" (self-monitoring data): source = the provincial self-monitoring / automatic-monitoring disclosure
+    platforms. Record layout: company 公司名称, monitor 监测点位 (monitoring point), monitor_info 污染物名称 (pollutant name), monitor_value 监测值 (value), unit, zs_value 折算值
+    (oxygen-corrected value), threshold 超标限值 (limit), exceed_flag, data_status, remark, pubtime 监测时间 (time). API tool "监测数据（2024年及以后）" (monitoring data, 2024 onwards).
+    No flow field in the published layout. Paid per record, account + access key needed.
+- This source was then examined in depth under its own tag: see data/raw/platforms/qingyue/phase2/NOTES.md (price 0.0004 yuan per record for 2024-onward data, 20 provinces,
+    company-level coverage unknown without signing in; the host data.epmap.org is now recorded as STOPPED there - sign-in needed for lookup/quote). I make no further requests to it.
+
+### 16. DataCite search in Chinese - TESTED, nothing relevant
+- 033_f1ace9af.json  GET api.datacite.org/dois?query=(烟气 OR 自动监控 OR 在线监测 OR 自行监测) AND (电厂 OR 火电 OR 燃煤 OR 排污单位) -> 200, 227 DOIs, first 50 read: unrelated
+    (Zenodo essays, ScienceDB coal-combustion lab experiments, a 2019-2020 north-west China wind/solar monitoring dataset). No stack-monitoring archive.

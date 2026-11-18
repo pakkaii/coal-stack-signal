@@ -55,3 +55,9 @@ Date of test: 2026-11-18, from the project machine in Singapore. All requests vi
 - seq 23: same outlet, beginTime=2026-11-10:12:00:00 -> total 6, saved 023_c702f7d1.json: 标态风量 (standard-state flow) Cou 1200649.982; 热态风量 Avg 466.563 m3/s; 氧气含量 (oxygen) Avg 9.094 %; NO ZsAvg 14.571; 烟气流速 (gas velocity) Avg 14.066 m/s; 负荷率 (LOAD RATE) Avg 42.65 %.
 - seq 24: same as 23 with pageSize=10 -> identical 6 rows (024_e538ade1.json). So the set of items for a given hour is stable, but DIFFERENT hours carry different, incomplete sets of items (5-6 rows per hour instead of a full record). Each response only ever contains rows for exactly the hour asked.
 - seq 25/26/27: whole plant (no portid), beginTime 2025-11-10 12:00, 2024-11-10 12:00, 2023-11-20 12:00 -> all {"total":0,"rows":[]} (025_06eb8a39.json, 026_5f6086e7.json, 027_25370639.json). No data one, two, three years back.
+- seq 28/29/30 (written up by third session): whole plant, 2026-11-10 12:00 -> total 9 (028_94fd9349.json); 2026-10-18 12:00 -> total 10 incl. 烟气温度 (flue gas temperature) 66.1 C, 负荷率 (load rate) 53.11 % (029_df994a59.json); 2026-08-18 12:00 -> total 0 (030_bcc91804.json). So history exists one month back but not three months back.
+
+## Third agent session (2026-11-19, about 03:25 China time; budget 80, 30 used at start)
+- WebSearch unavailable (shared search limit used up), so no further off-site discovery was possible; all leads come from the agency's own pages.
+- seq 31: GET /qygkzxjc/jsp/view/jcsj/wasteAutoInfoMore.jsp?baseId=54 -> 200, saved 031_b3c23f3e.html (Huaneng Shidongkou No.1 plant)
+- seq 32: GET /qygkzxjc/jsp/view/jcsj/wasteAutoInfoMore.jsp?baseId=52 -> 200, saved 032_c44018b2.html (Huaneng Shanghai Shidongkou Power Generation Co)

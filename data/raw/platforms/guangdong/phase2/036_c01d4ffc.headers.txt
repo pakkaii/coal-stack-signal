@@ -1,0 +1,29 @@
+HTTP/1.1 301 Moved Permanently
+Date: Wed, 18 Nov 2026 19:27:33 GMT
+Content-Type: text/html
+Content-Length: 160
+Connection: keep-alive
+Location: https://www.shanwei.gov.cn:443/swhbj/459/515/index.html
+X-Request-Id: 8e3dbf0e5b690dd29c29150ec834e5aa
+Server: WAF
+
+HTTP/1.1 200 OK
+Date: Wed, 18 Nov 2026 19:27:33 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Vary: Accept-Encoding
+Vary: Accept-Encoding
+Content-Security-Policy: manifest-src 'self';
+X-Xss-Protection: 1;mode=block
+X-Content-Type-Options: nosniff
+Set-Cookie: Path=/; HttpOnly; Secure
+Referrer-Policy: origin
+X-Download-Options: noopen
+X-Permitted-Cross-Domain-Policies: none
+Content-Encoding: gzip
+Server: WAF
+Strict-Transport-Security: max-age=0; preload
+X-Request-Id: 123ee877e58beb93e4f013d50b4d7323
+X-Cache: BYPASS
+

@@ -1,0 +1,2 @@
+2026-11-19T01:08:35+08:00 | gansu_collect | data query answered HTTP 200 msg '验证码不能为空！'; saved data/raw/platforms/gansu/hourly/247112131330120/2026-03/page_005.json
+2026-11-19T03:18:46+08:00 | lifted on the owner's instruction ("Skip, lets retry Gansu") for a retry; cookies not cleared; the saved code-demand answer was renamed to 2026-03/page_005.code_demand_20261119T010835.json so the retry cannot overwrite it

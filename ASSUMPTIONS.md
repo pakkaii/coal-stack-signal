@@ -309,3 +309,25 @@ registration needs a mainland phone number was not looked at.
 page scripts, to see how the public product page loads its download list. One request (a company
 lookup the public page offers) was refused with a form-token error; I did not look for a way to
 obtain the token.
+
+## Gansu retry (19 Nov 2026, on your instruction)
+
+**A51. How the retry was made.** About two hours after the first stop you asked for a retry. The
+stop record was moved to logs/stops_lifted/ with a note (not deleted), the saved cookies were left
+as they were, and the saved code-demand answer was renamed to
+2026-03/page_005.code_demand_20261119T010835.json so the retry could not overwrite it (the request
+log still lists it under its old name). The first test query was answered with data.
+
+**A52. Second stop.** After 52 more pages (55 requests, about 8 minutes) the site again answered
+验证码不能为空！ ("verification code must not be empty"), at November 2025 page 6. The collector
+stopped, marked the site again (logs/stops/zwfw.sthj.gansu.gov.cn.txt) and it has not been
+contacted since. The demand came after 69 pages the first time and 52 the second; whether it is
+triggered by a count, a rate or something else is not known, and I have not tested it. Assumed:
+any further retry is a new decision of yours each time.
+
+**A53. What is saved now.** December 2025 to October 2026 complete (11 months); November 2025
+half (15 days); 41,069 stack-hours in readings.csv. That gives one complete training quarter for
+Huaneng (January to March 2026, 90% to 96% of possible stack-hours published) plus the two
+hold-out quarters and October. One training quarter cannot fix a rule and check it; the 36-month
+plan needs about 25 more months, roughly five or six more sittings at the pace seen. OPEN: carry
+on in sittings, shorten the window, or stop here.

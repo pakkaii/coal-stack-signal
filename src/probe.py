@@ -250,6 +250,9 @@ def main():
         wait = last_end + random.uniform(PAUSE_MIN, PAUSE_MAX) - time.time()
         if wait > 0:
             time.sleep(wait)
+        if os.path.exists(sp):   # the host was declared stopped while this request waited its turn
+            out({"refused": "this host was declared stopped; make no further requests to it",
+                 "reason": open(sp, encoding="utf-8").read().strip()}, 5)
         os.utime(LOCK, None)  # refresh the lock so a slow request is not taken for a dead one
 
         os.makedirs(tag_dir, exist_ok=True)

@@ -331,3 +331,22 @@ Huaneng (January to March 2026, 90% to 96% of possible stack-hours published) pl
 hold-out quarters and October. One training quarter cannot fix a rule and check it; the 36-month
 plan needs about 25 more months, roughly five or six more sittings at the pace seen. OPEN: carry
 on in sittings, shorten the window, or stop here.
+
+**A54. An old background run woke up and sent 21 requests — my error.** The Phase 2 multi-agent
+run of 18 November had been cut off by the usage limit and I had not stopped it. When the limit
+reset at 03:20 on 19 November its agents carried on by themselves and, between 03:24 and 03:28,
+sent 21 requests through the shared queue (Shanghai 5, Shandong 4, Jilin 4, Jiangsu 3, Guangdong 2,
+Gansu 2, a GitHub search 1). I found it from the unexpected files, stopped the run at 03:29 and
+nothing has been sent since. Their saved responses and notes are kept (they change no Phase 2
+conclusion). It also used some of your plan's usage allowance for about nine minutes. One request
+was cut off mid-download when I stopped the run (jiangsu 036, a .part file with no log entry).
+
+**A55. Two of those requests went to the Gansu site.** One at 03:25, while the collector was
+running, opened the company page as a separate visit. One at 03:27, 40 seconds after the site had
+been marked stopped again, asked for November 2026 and was answered normally with no rows. It got
+through because the fetcher checked the stop list before waiting in the queue, not after; that is
+fixed in src/probe.py and src/collect_gansu.py. Two consequences. (1) I cannot rule out that the
+extra visit contributed to the second code demand. (2) The demand appears to apply to one visit
+and not to this connection as a whole, since a different visit was answered straight afterwards.
+I have not acted on that: opening new visits to avoid being asked for the code would be getting
+around the check.

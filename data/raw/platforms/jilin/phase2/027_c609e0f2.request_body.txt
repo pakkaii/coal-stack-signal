@@ -1,0 +1,1 @@
+{"code": "184f0750f67", "searchWord": "重点监控企业自行监测信息", "historySearchWords": [], "dataTypeId": "542", "orderBy": "related", "searchBy": "all", "pageNo": 1, "pageSize": 20, "appendixType": "", "granularity": "CUSTOM", "beginDateTime": 1356969600000, "endDateTime": 1577721600000, "isSearchForced": 0}

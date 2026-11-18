@@ -1,0 +1,625 @@
+<!doctype html><html><head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta charset="utf-8">
+<meta name="renderer" content="webkit">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>江苏省人民政府_检索</title>
+<!-- 公共样式 -->
+<script src="/jrobot/template/jsearch/43/images/jquery.min.js"></script>
+<script src="/jrobot/template/jsearch/43/images/jquery-migrate-1.4.1.min.js"></script>
+<script src="/jrobot/template/jsearch/43/images/common.js"></script>
+<script src="/jrobot/template/jsearch/43/images/view.js"></script>
+<script src="/jrobot/template/jsearch/43/images/condition.js"></script>
+<link rel="stylesheet" type="text/css" href="/jrobot/template/jsearch/43/images/hanweb.css">
+<link rel="stylesheet" type="text/css" href="/jrobot/template/jsearch/43/images/common.css">
+<link rel="stylesheet" type="text/css" href="/jrobot/template/jsearch/43/images/ui.css">
+<link rel="stylesheet" type="text/css" href="/jrobot/template/jsearch/43/images/result.css">
+
+<!-- 自动补全 -->
+<script src="/jrobot/template/jsearch/43/images/jquery.autocomplete.js"></script>
+<script src="/jrobot/template/jsearch/43/images/autocomplete.js"></script>
+<link rel="stylesheet" type="text/css" href="/jrobot/template/jsearch/43/images/autocomplete.css">
+<!-- 分类 -->
+<script src="/jrobot/template/jsearch/43/images/plugin/category/js.js"></script>
+<link rel="stylesheet" type="text/css" href="/jrobot/template/jsearch/43/images/plugin/category/css.css">
+<!-- 分页 -->
+<link rel="stylesheet" type="text/css" href="/jrobot/template/jsearch/43/images/myPagination/page.css">
+<script src="/jrobot/template/jsearch/43/images/myPagination/jquery.myPagination6.0.js"></script>
+<!-- 弹框 -->
+<script src="/jrobot/template/jsearch/43/images/layer/layer.js"></script>
+<!-- 网站选择器 -->
+<link rel="stylesheet" type="text/css" href="/jrobot/template/jsearch/43/images/plugin/webselect/baike_nav.css">
+<!--<script src="images/plugin/webselect/baike_nav.js"></script>-->
+<!--<script src="images/plugin/webselect/webselect.js"></script>-->
+<script src="/jrobot/template/jsearch/43/images/plugin/webselect/jquery.mousewheel.js"></script>
+<script src="/jrobot/template/jsearch/43/images/plugin/webselect/jquery.nicescroll.js"></script>
+<script src="/jrobot/template/jsearch/43/images/plugin/webselect/jquery.scrollTo.js"></script>
+<!-- 相关下载 -->
+<script src="/jrobot/template/jsearch/43/images/plugin/extractcontent/js.js"></script>
+<link rel="stylesheet" type="text/css" href="/jrobot/template/jsearch/43/images/plugin/extractcontent/css.css">
+<!-- 多维度 -->
+<script src="/jrobot/template/jsearch/43/images/plugin/criteria/js.js"></script>
+<link rel="stylesheet" type="text/css" href="/jrobot/template/jsearch/43/images/plugin/criteria/css.css">
+<!-- 日历 -->
+<script src="/jrobot/template/jsearch/43/images/datepicker/WdatePicker.js"></script>
+<!-- 相关热词、图片 -->
+<script src="/jrobot/template/jsearch/43/images/plugin/relation/js.js"></script>
+<link rel="stylesheet" type="text/css" href="/jrobot/template/jsearch/43/images/plugin/relation/css.css">
+<link rel="stylesheet" type="text/css" href="/jrobot/template/jsearch/43/images/plugin/relation/image.css">
+<!-- 框计算 -->
+<script src="/jrobot/template/jsearch/43/images/plugin/mainframe/js.js"></script>
+<link rel="stylesheet" type="text/css" href="/jrobot/template/jsearch/43/images/plugin/mainframe/css.css">
+<!-- 纠错 -->
+<script src="/jrobot/template/jsearch/43/images/plugin/spellcheck/js.js"></script>
+<link rel="stylesheet" type="text/css" href="/jrobot/template/jsearch/43/images/plugin/spellcheck/css.css">
+<!-- 分析 -->
+<script src="/jrobot/template/jsearch/43/images/plugin/analysis/js.js"></script>
+<link rel="stylesheet" type="text/css" href="/jrobot/template/jsearch/43/images/plugin/analysis/css.css">
+<script src="/jrobot/template/jsearch/43/images/plugin/analysis/jquery.windstagball.js"></script>
+<!-- 信息公开 -->
+<link rel="stylesheet" type="text/css" href="/jrobot/template/jsearch/43/images/xxgk.css">
+<!-- 最新新闻 -->
+<link rel="stylesheet" type="text/css" href="/jrobot/template/jsearch/43/images/plugin/topnews/css.css">
+<style>
+* {
+	margin: 0;
+	padding: 0;
+	font-family: "微软雅黑";
+}
+a {
+	color: #333;
+	text-decoration: none;
+	transition: all ease-in-out 0.1s;
+}
+a:visited {
+	color: #333;
+}
+a:hover {
+	color: #4178be;
+}
+.jrobot_top, .jrobot_top div, .jrobot_top a, .jrobot_top form, .jrobot_top input, .jrobot_top span, .ui-foot, .ui-foot div, .ui-foot a, .ui-foot span {
+	box-sizing: border-box;
+}
+.ui-head {
+	position: relative;
+	z-index: 1;
+	background: #4175af;
+	padding-left:0px!important;
+}
+.new_search_r1{
+	margin-left:230px!important;
+}
+.ui-adv-search-box{
+	margin-left:125px!important;
+}
+.ui-adv-search-field-select{
+	width:190px!important;
+}
+.ui-search-q, .ui-search-input-wrap {
+	width: 600px;
+}
+#date-box .jsearch-widget-calendar {
+	width: 100px;
+}
+.Wdate {
+	background-position: 80px center;
+}
+.ui-head {
+	height: 150px;
+}
+.pic-box {
+	width: 170px;
+	margin: 0 15px 8px 0px;
+}
+.ui-search-result-right {
+	width: 381px;
+}
+.jsearch-result-title {
+	line-height: 40px;
+}
+.jsearch-result-abs-content {
+	line-height: 28px;
+}
+.jsearch-result-date {
+	height: 29px;
+	line-height: 28px;
+}
+.jsearch-result-url {
+	height: 29px;
+	line-height: 28px;
+}
+#jsearch-wordrank {
+	margin-top: 20px;
+}
+.ui-relation-items-box {
+	width: 1000px;
+}
+.sub_nav_form {
+	display: none;
+}
+</style>
+<script type="text/javascript">
+$(document).ready(function(){
+    $(".site_list_main a").each(function(){
+        if($(".local_webname").attr("data")==$(this).attr("data")){
+            $(".local_webname").attr("title",$(this).attr("title"));
+            $(".local_webname").text($(this).text());
+        }
+    });
+});
+</script>
+</head>
+
+<body>
+<!--jrobot_top--> 
+
+<!--jrobot_主体-->
+<form id="search-form" action="search.do" method="get">
+  <input id="webid" name="webid" type="hidden" value="14">
+	<input id="analyzeType" name="analyzeType" type="hidden" value="1">
+  <input id="pg" name="pg" type="hidden" value="12">
+  <input id="p" name="p" type="hidden" value="1">
+  <input id="tpl" name="tpl" type="hidden" value="">
+  <input id="category" name="category" type="hidden" value="">
+  <div class="jrobot_top"> 
+    <script src="//www.jiangsu.gov.cn/script/0/1709071518291753.js"></script> 
+  </div>
+  <!--jrobot_banner-->
+  <div class="ui-head" style="height:108px;position:absolute;left:50%;margin-left:-558px;top:171px;padding-left:230px;background:none;">
+    <div class="ui-head-inner fn-pos-center ui-grid-1000">
+      <div class="ui-dynamic-margin">
+        <div class="ui-search-box cb">
+          <div class="ui-search-input-box">
+            <div class="new_search_r1" style="width:748px;"> 
+              <!--<div class="new_search_note">我们可以帮您的？</div>-->
+              <div class="ui-search-input-wrap" style="width:570px;">
+                <div id="jsearch-microphone" class="ui-microphone-box">
+                  <div id="jsearch-microphone-setup" class="ui-microphone-setup"></div>
+                  <embed src="/jrobot/template/jsearch/43/images/SpeechRecognition.swf" wmode="Opaque" quality="high" pluginspage="http://www.macromedia.com/shockwave/download/index.cgi?P1_Prod_Version=ShockwaveFlash" type="application/x-shockwave-flash">
+                </div>
+                <div class="ui-placehoder">欢迎使用<font color="#F0981D">智能搜索</font></div>
+                <input id="q" name="q" type="text" maxlength="50" autocomplete="off" class="ui-search-q" value="重点排污单位自动监测数据">
+              </div>
+              <input class="ui-search-btn" value="检  索" type="button">
+              <a class="ui-search-btn-adv">高级检索</a> </div>
+            <div id="jsearch-adv-box" class="ui-adv-search-box">
+              <div class="ui-adv-search-field-box">
+                <div class="ui-adv-search-field-label">包含以下完整关键词</div>
+                <input class="ui-adv-search-field-input" id="pq" name="pq" type="text" value="" autocomplete="off">
+              </div>
+              <div class="ui-adv-search-field-box">
+                <div class="ui-adv-search-field-label">包含以下任意关键字词</div>
+                <input class="ui-adv-search-field-input" id="oq" name="oq" type="text" value="" autocomplete="off">
+              </div>
+              <div class="ui-adv-search-field-box">
+                <div class="ui-adv-search-field-label">不包含以下关键词</div>
+                <input class="ui-adv-search-field-input" id="eq" name="eq" type="text" value="" autocomplete="off">
+              </div>
+              <div class="ui-adv-search-field-box">
+                <div class="ui-adv-search-field-label">文件格式</div>
+                <select id="doctype" name="doctype" class="ui-adv-search-field-select" style="width:180px;padding:0px;" data-value="">
+                  <option value="" selected>任何格式</option>
+                  <option value="pdf">PDF文档 (.pdf)</option>
+                  <option value="doc">Word文档 (.doc)</option>
+                  <option value="ppt">PowerPoint幻灯片 (.ppt)</option>
+                  <option value="xls">Excel表格 (.xls)</option>
+                  <option value="txt">文本文档(.txt)</option>
+                  <option value="rtf">富文本文档(.rtf)</option>
+                </select>
+              </div>
+            </div>
+            <!-- <div id="jsearch-wordrank" class="ui-relation-box" style="border:0">
+                        <div class="ui-relation-items-box"></div>
+                    </div>--> 
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<div class="ui-category-box-wrap">
+    <div class="fn-pos-center ui-grid-1024" style="width:1100px;">
+        <div class="ui-dynamic-margin">
+              <div id="category-box" class="ui-category-box">
+				  <span>搜索分类：</span>
+                  <a data-cate-sign="js_hbt">江苏省生态环境厅</a>
+                  <a data-cate-sign="新闻中心">新闻中心</a>
+                  <a data-cate-sign="政府信息公开">政府信息公开</a>
+                  <a data-cate-sign="生态环境质量">生态环境质量</a>
+                  <a data-cate-sign="机关党建">机关党建</a>
+              </div>
+          </div>
+      </div>
+  </div>
+  <!--查询范围-->
+  <div style="width:100%;background:#f2f2f2;height:50px;line-height:50px;">
+      <div style="width:1100px;margin:0 auto;">
+        <div id="jsearch-condition-box-content" style="float:left;">
+          <div class="jsearch-condition-box" id="pos-box">
+            <input id="pos" name="pos" type="hidden" value="">
+            <div class="jsearch-condition-box-title">查询范围：<span>默认</span></div>
+            <div class="jsearch-condition-box-items">
+              <div class="jsearch-condition-box-item" data-value="">默认</div>
+              <div class="jsearch-condition-box-item" data-value="title,content,_default_search">全部</div>
+              <div class="jsearch-condition-box-item" data-value="title">标题</div>
+              <div class="jsearch-condition-box-item" data-value="content">正文</div>
+            </div>
+          </div>
+          <div class="jsearch-condition-box" id="od-box">
+            <input id="od" name="od" type="hidden" value="">
+            <div class="jsearch-condition-box-title">排序方式：<span>综合</span></div>
+            <div class="jsearch-condition-box-items">              
+              <div class="jsearch-condition-box-item" data-value="2">综合</div>
+              <div class="jsearch-condition-box-item" data-value="0">相关度</div>
+              <div class="jsearch-condition-box-item" data-value="1">时间</div>
+            </div>
+          </div>
+          <div class="jsearch-condition-box" id="date-box">
+            <div class="jsearch-condition-box-title">时间范围：
+              <input id="date_start" readonly type="text" data-date-format="yyyyMMdd" data-date-end="date_end" class="jsearch-widget-calendar Wdate" name="date" value="">
+              -
+              <input id="date_end" readonly type="text" class="jsearch-widget-calendar Wdate" name="date" data-date-format="yyyyMMdd" data-date-start="date_start" value="">
+              <span class="jsearch-criteria-btn ok">确定</span><span class="jsearch-criteria-btn cancel">清空</span></div>
+            <div class="jsearch-condition-box-items">
+              <div class="jsearch-condition-box-item" data-value="0">全部</div>
+              <div class="jsearch-condition-box-item" data-value="1">一天内</div>
+              <div class="jsearch-condition-box-item" data-value="2">一周内</div>
+              <div class="jsearch-condition-box-item" data-value="3">一月内</div>
+              <div class="jsearch-condition-box-item" data-value="4">一年内</div>
+            </div>
+          </div>
+        </div>
+        <div style="overflow:hidden;float:right;">
+          <div id="criteria-expand" class="open"></div>
+          <div id="jsearch-info-box" data-total="21" data-cost="0.34"></div>
+        </div>
+        <div style="clear:both;"></div>
+      </div></div>
+  <div class="ui-body" style="margin:30px 0;">
+    <!--<div class="jsearch-webselect" data-root-id="1"></div>-->
+    <div class="ui-body-inner fn-pos-center ui-grid-1000">       
+      <div class="ui-dynamic-margin">
+        <div class="ui-h-sep"></div>
+        <!--内容浮动右侧-->
+        <div class="ui-search-result-right">
+          <div class="ui-search-result-right-inner">
+            <div style="width:381px;">
+              <div id="jsearch-rel-images" class="ui-relation-box" style="display:none;">
+                <div class="ui-relation-lebal" style="padding-left: 35px;">热点图片</div>
+                <div class="ui-relation-items-box"></div>
+              </div>
+            </div>
+            <div id="jsearch-hotwords" class="ui-relation-box">
+              <div class="ui-relation-lebal">相关热词</div>
+              <div class="jsearch-hotwords-items ui-relation-items-box"></div>
+            </div>
+            <div id="jsearch-artrank" class="ui-relation-box" style="display:none;">
+              <div class="ui-relation-lebal">热门文章</div>
+              <div class="ui-relation-items-box"></div>
+            </div>
+          </div>
+        </div>
+        
+        <!--内容左侧-->
+        <div class="ui-search-result-left" style="border-right:1px solid #e1e1e1;">
+          <div class="ui-search-result-left-inner">
+            <div id="spellcheck-content"> <span>您是不是要找：</span> </div>
+            <div id="criteria-content"></div>
+            <div id="jsearch-plugin-column"></div>
+            <div id="jsearch-plugin-mainframe"></div>
+            <!--查询结果-->
+
+            <div id="jsearch-result-items" class="ui-search-result-items"> <div class="jsearch-result-box"><div class="jsearch-test">24.75</div>
+    <div class="jsearch-result-title"><a target="_blank" href="/jrobot/plugin/link/show.do?url=http%3A%2F%2Fsthjt.jiangsu.gov.cn%2Fart%2F2021%2F1%2F19%2Fart_89450_10133122.html&amp;q=%E9%87%8D%E7%82%B9%E6%8E%92%E6%B1%A1%E5%8D%95%E4%BD%8D%E8%87%AA%E5%8A%A8%E7%9B%91%E6%B5%8B%E6%95%B0%E6%8D%AE&amp;webid=14&amp;id=1_89450_10133122">一图读懂 《江苏省<em>重</em><em>点</em><em>排</em><em>污</em><em>单</em><em>位</em><em>自</em><em>动</em><em>监</em><em>测</em><em>数</em><em>据</em>执法应用办法（试行）》</a>
+		
+	</div>
+	<div style="font-size: 13px;line-height: 23px;margin-bottom: 10px;"></div>
+    <div class="jsearch-result-abs">
+    	
+    	<div class="jsearch-result-abs-content" style="font-size: 12px;line-height: 23px">
+			
+    		江苏省<em>重</em><em>点</em><em>排</em><em>污</em><em>单</em><em>位</em><em>自</em><em>动</em><em>监</em><em>测</em><em>数</em><em>据</em>执法应用办法（试行）.pdf
+    	</div>
+		
+		<div class="jsearch-result-other-info">
+	        <!--<div class="jsearch-result-url"><a target="_blank" href="/jrobot/plugin/link/show.do?url=http%3A%2F%2Fsthjt.jiangsu.gov.cn%2Fart%2F2021%2F1%2F19%2Fart_89450_10133122.html&q=%E9%87%8D%E7%82%B9%E6%8E%92%E6%B1%A1%E5%8D%95%E4%BD%8D%E8%87%AA%E5%8A%A8%E7%9B%91%E6%B5%8B%E6%95%B0%E6%8D%AE&webid=14&id=1_89450_10133122">http://sthjt.jiangsu.gov.cn/art/2021/1/19/art_89450_10133122.html</def:tag></div>-->
+			<span class="jsearch-result-date">2021年01月19日</span>
+	    </div>
+    </div>
+    <div class="jsearch-attachs">
+    	<div class="jsearch-attachs-tip">相关下载</div>
+    	
+    </div>
+   
+</div><div class="jsearch-result-box"><div class="jsearch-test">24.3</div>
+    <div class="jsearch-result-title"><a target="_blank" href="/jrobot/plugin/link/show.do?url=http%3A%2F%2Fsthjt.jiangsu.gov.cn%2Fart%2F2020%2F12%2F9%2Fart_83857_10213007.html&amp;q=%E9%87%8D%E7%82%B9%E6%8E%92%E6%B1%A1%E5%8D%95%E4%BD%8D%E8%87%AA%E5%8A%A8%E7%9B%91%E6%B5%8B%E6%95%B0%E6%8D%AE&amp;webid=14&amp;id=1_83857_10213007">省生态环境厅关于印发《江苏省<em>重</em><em>点</em><em>排</em><em>污</em><em>单</em><em>位</em><em>自</em><em>动</em><em>监</em><em>测</em><em>数</em><em>据</em>执法应用办法（试行）》的通知</a>
+		
+	</div>
+	<div style="font-size: 13px;line-height: 23px;margin-bottom: 10px;"></div>
+    <div class="jsearch-result-abs">
+    	
+    	<div class="jsearch-result-abs-content" style="font-size: 12px;line-height: 23px">
+			
+    		省生态环境厅关于印发《江苏省<em>重</em><em>点</em><em>排</em><em>污</em><em>单</em><em>位</em><em>自</em><em>动</em><em>监</em><em>测</em><em>数</em><em>据</em>执法应用办法》（试行）的通知.pdf
+    	</div>
+		
+		<div class="jsearch-result-other-info">
+	        <!--<div class="jsearch-result-url"><a target="_blank" href="/jrobot/plugin/link/show.do?url=http%3A%2F%2Fsthjt.jiangsu.gov.cn%2Fart%2F2020%2F12%2F9%2Fart_83857_10213007.html&q=%E9%87%8D%E7%82%B9%E6%8E%92%E6%B1%A1%E5%8D%95%E4%BD%8D%E8%87%AA%E5%8A%A8%E7%9B%91%E6%B5%8B%E6%95%B0%E6%8D%AE&webid=14&id=1_83857_10213007">http://sthjt.jiangsu.gov.cn/art/2020/12/9/art_83857_10213007.html</def:tag></div>-->
+			<span class="jsearch-result-date">2020年12月09日</span>
+	    </div>
+    </div>
+    <div class="jsearch-attachs">
+    	<div class="jsearch-attachs-tip">相关下载</div>
+    	
+    </div>
+   
+</div><div class="jsearch-result-box"><div class="jsearch-test">24.075</div>
+    <div class="jsearch-result-title"><a target="_blank" href="/jrobot/plugin/link/show.do?url=http%3A%2F%2Fsthjt.jiangsu.gov.cn%2Fart%2F2023%2F10%2F18%2Fart_89427_11044326.html&amp;q=%E9%87%8D%E7%82%B9%E6%8E%92%E6%B1%A1%E5%8D%95%E4%BD%8D%E8%87%AA%E5%8A%A8%E7%9B%91%E6%B5%8B%E6%95%B0%E6%8D%AE&amp;webid=14&amp;id=1_89427_11044326">省生态环境厅关于印发《江苏省<em>重</em><em>点</em><em>排</em><em>污</em><em>单</em><em>位</em><em>自</em><em>动</em><em>监</em><em>测</em><em>数</em><em>据</em>执法应用办法（试行）》的通知</a>
+		
+	</div>
+	<div style="font-size: 13px;line-height: 23px;margin-bottom: 10px;"></div>
+    <div class="jsearch-result-abs">
+    	
+    	<div class="jsearch-result-abs-content" style="font-size: 12px;line-height: 23px">
+			
+    		省生态环境厅关于印发《江苏省<em>重</em><em>点</em><em>排</em><em>污</em><em>单</em><em>位</em><em>自</em><em>动</em><em>监</em><em>测</em><em>数</em><em>据</em>执法·应用办法（试行）的通知》.pdf江苏省<em>重</em><em>点</em><em>排</em><em>污</em><em>单</em><em>位</em><em>自</em><em>动</em><em>监</em><em>测</em><em>数</em><em>据</em>执法应用办法--解读.docx
+    	</div>
+		
+		<div class="jsearch-result-other-info">
+	        <!--<div class="jsearch-result-url"><a target="_blank" href="/jrobot/plugin/link/show.do?url=http%3A%2F%2Fsthjt.jiangsu.gov.cn%2Fart%2F2023%2F10%2F18%2Fart_89427_11044326.html&q=%E9%87%8D%E7%82%B9%E6%8E%92%E6%B1%A1%E5%8D%95%E4%BD%8D%E8%87%AA%E5%8A%A8%E7%9B%91%E6%B5%8B%E6%95%B0%E6%8D%AE&webid=14&id=1_89427_11044326">http://sthjt.jiangsu.gov.cn/art/2023/10/18/art_89427_11044326.html</def:tag></div>-->
+			<span class="jsearch-result-date">2023年10月18日</span>
+	    </div>
+    </div>
+    <div class="jsearch-attachs">
+    	<div class="jsearch-attachs-tip">相关下载</div>
+    	
+    </div>
+   
+</div><div class="jsearch-result-box"><div class="jsearch-test">22.5</div>
+    <div class="jsearch-result-title"><a target="_blank" href="/jrobot/plugin/link/show.do?url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FoSBIlEK3Z_i_mEu143vHNQ&amp;q=%E9%87%8D%E7%82%B9%E6%8E%92%E6%B1%A1%E5%8D%95%E4%BD%8D%E8%87%AA%E5%8A%A8%E7%9B%91%E6%B5%8B%E6%95%B0%E6%8D%AE&amp;webid=14&amp;id=1_89450_10133095">一图读懂 | 《江苏省<em>重</em><em>点</em><em>排</em><em>污</em><em>单</em><em>位</em><em>自</em><em>动</em><em>监</em><em>测</em><em>数</em><em>据</em>执法应用办法（试行）》</a>
+		
+	</div>
+	<div style="font-size: 13px;line-height: 23px;margin-bottom: 10px;"></div>
+    <div class="jsearch-result-abs">
+    	
+    	<div class="jsearch-result-abs-content" style="font-size: 12px;line-height: 23px">
+			
+    		
+    	</div>
+		
+		<div class="jsearch-result-other-info">
+	        <!--<div class="jsearch-result-url"><a target="_blank" href="/jrobot/plugin/link/show.do?url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%2FoSBIlEK3Z_i_mEu143vHNQ&q=%E9%87%8D%E7%82%B9%E6%8E%92%E6%B1%A1%E5%8D%95%E4%BD%8D%E8%87%AA%E5%8A%A8%E7%9B%91%E6%B5%8B%E6%95%B0%E6%8D%AE&webid=14&id=1_89450_10133095">https://mp.weixin.qq.com/s/oSBIlEK3Z_i_mEu143vHNQ</def:tag></div>-->
+			<span class="jsearch-result-date">2020年12月18日</span>
+	    </div>
+    </div>
+    <div class="jsearch-attachs">
+    	<div class="jsearch-attachs-tip">相关下载</div>
+    	
+    </div>
+   
+</div><div class="jsearch-result-box"><div class="jsearch-test">22.5</div>
+    <div class="jsearch-result-title"><a target="_blank" href="/jrobot/plugin/link/show.do?url=http%3A%2F%2Fsthjt.jiangsu.gov.cn%2Fart%2F2020%2F12%2F9%2Fart_83585_10047661.html&amp;q=%E9%87%8D%E7%82%B9%E6%8E%92%E6%B1%A1%E5%8D%95%E4%BD%8D%E8%87%AA%E5%8A%A8%E7%9B%91%E6%B5%8B%E6%95%B0%E6%8D%AE&amp;webid=14&amp;id=1_83585_10047661">省生态环境厅关于印发《江苏省<em>重</em><em>点</em><em>排</em><em>污</em><em>单</em><em>位</em><em>自</em><em>动</em><em>监</em><em>测</em><em>数</em><em>据</em>执法应用办法（试行）》的通知</a>
+		
+	</div>
+	<div style="font-size: 13px;line-height: 23px;margin-bottom: 10px;"></div>
+    <div class="jsearch-result-abs">
+    	
+    	<div class="jsearch-result-abs-content" style="font-size: 12px;line-height: 23px">
+			
+    		
+    	</div>
+		
+		<div class="jsearch-result-other-info">
+	        <!--<div class="jsearch-result-url"><a target="_blank" href="/jrobot/plugin/link/show.do?url=http%3A%2F%2Fsthjt.jiangsu.gov.cn%2Fart%2F2020%2F12%2F9%2Fart_83585_10047661.html&q=%E9%87%8D%E7%82%B9%E6%8E%92%E6%B1%A1%E5%8D%95%E4%BD%8D%E8%87%AA%E5%8A%A8%E7%9B%91%E6%B5%8B%E6%95%B0%E6%8D%AE&webid=14&id=1_83585_10047661">http://sthjt.jiangsu.gov.cn/art/2020/12/9/art_83585_10047661.html</def:tag></div>-->
+			<span class="jsearch-result-date">2020年12月09日</span>
+	    </div>
+    </div>
+    <div class="jsearch-attachs">
+    	<div class="jsearch-attachs-tip">相关下载</div>
+    	
+    </div>
+   
+</div><div class="jsearch-result-box"><div class="jsearch-test">18.225</div>
+    <div class="jsearch-result-title"><a target="_blank" href="/jrobot/plugin/link/show.do?url=http%3A%2F%2Fsthjt.jiangsu.gov.cn%2Fart%2F2023%2F11%2F3%2Fart_83594_11061880.html&amp;q=%E9%87%8D%E7%82%B9%E6%8E%92%E6%B1%A1%E5%8D%95%E4%BD%8D%E8%87%AA%E5%8A%A8%E7%9B%91%E6%B5%8B%E6%95%B0%E6%8D%AE&amp;webid=14&amp;id=1_83594_11061880">省生态环境厅公布第七批生态环境执法典型案例（危险废物非法处置、<em>重</em><em>点</em><em>排</em><em>污</em><em>单</em><em>位</em><em>自</em><em>动</em><em>监</em><em>测</em><em>数</em><em>据</em>弄虚作假领域）</a>
+		
+	</div>
+	<div style="font-size: 13px;line-height: 23px;margin-bottom: 10px;"></div>
+    <div class="jsearch-result-abs">
+    	
+    	<div class="jsearch-result-abs-content" style="font-size: 12px;line-height: 23px">
+			
+    		严厉打击危险废物非法处置和<em>重</em><em>点</em><em>排</em><em>污</em><em>单</em><em>位</em><em>自</em><em>动</em><em>监</em><em>测</em><em>数</em><em>据</em>弄虚作假等领域环境违法行为，现公开7起典型案例，指导各地做好相关案件办理工作。一、扬州某再生资源有限公司非法处置危废案【案情简介】2023年...
+    	</div>
+		
+		<div class="jsearch-result-other-info">
+	        <!--<div class="jsearch-result-url"><a target="_blank" href="/jrobot/plugin/link/show.do?url=http%3A%2F%2Fsthjt.jiangsu.gov.cn%2Fart%2F2023%2F11%2F3%2Fart_83594_11061880.html&q=%E9%87%8D%E7%82%B9%E6%8E%92%E6%B1%A1%E5%8D%95%E4%BD%8D%E8%87%AA%E5%8A%A8%E7%9B%91%E6%B5%8B%E6%95%B0%E6%8D%AE&webid=14&id=1_83594_11061880">http://sthjt.jiangsu.gov.cn/art/2023/11/3/art_83594_11061880.html</def:tag></div>-->
+			<span class="jsearch-result-date">2023年11月03日</span>
+	    </div>
+    </div>
+    <div class="jsearch-attachs">
+    	<div class="jsearch-attachs-tip">相关下载</div>
+    	
+    </div>
+   <div class="jsearch-similarly-box">
+	<div class="jsearch-similarly-head"><a>相似文章</a></div>
+    <div class="jsearch-similarly-items">
+    	<div class="jsearch-similarly-item">
+        	<a target="_blank" href="http://sthjt.jiangsu.gov.cn/art/2023/11/3/art_83847_11061881.html" class="jsearch-similarly-item-title">省生态环境厅公布第七批生态环境执法典型案例（危险废物非法处置、重点排污单位自动监测数据弄虚作假领域）</a> - <span class="jsearch-similarly-item-date">20231103</span>
+        </div>
+    </div>
+</div>
+</div><div class="jsearch-result-box"><div class="jsearch-test">5.625</div>
+    <div class="jsearch-result-title"><a target="_blank" href="/jrobot/plugin/link/show.do?url=http%3A%2F%2Fsthjt.jiangsu.gov.cn%2Fart%2F2024%2F5%2F31%2Fart_89841_11259594.html&amp;q=%E9%87%8D%E7%82%B9%E6%8E%92%E6%B1%A1%E5%8D%95%E4%BD%8D%E8%87%AA%E5%8A%A8%E7%9B%91%E6%B5%8B%E6%95%B0%E6%8D%AE&amp;webid=14&amp;id=1_89841_11259594">法韵长江美，绿泽生态城</a>
+		
+	</div>
+	<div style="font-size: 13px;line-height: 23px;margin-bottom: 10px;"></div>
+    <div class="jsearch-result-abs">
+    	
+    	<div class="jsearch-result-abs-content" style="font-size: 12px;line-height: 23px">
+			
+    		最高人民检察院、公安部、生态环境部联合发布4件依法严惩<em>重</em><em>点</em><em>排</em><em>污</em><em>单</em><em>位</em><em>自</em><em>动</em><em>监</em><em>测</em><em>数</em><em>据</em>弄虚作假犯罪典型案例。其中，江苏省常熟市神某针织有限公司被告人周某兴等2人稀释污水干扰自动监测设施污染环境刑事附带民事公益诉讼案入...
+    	</div>
+		
+		<div class="jsearch-result-other-info">
+	        <!--<div class="jsearch-result-url"><a target="_blank" href="/jrobot/plugin/link/show.do?url=http%3A%2F%2Fsthjt.jiangsu.gov.cn%2Fart%2F2024%2F5%2F31%2Fart_89841_11259594.html&q=%E9%87%8D%E7%82%B9%E6%8E%92%E6%B1%A1%E5%8D%95%E4%BD%8D%E8%87%AA%E5%8A%A8%E7%9B%91%E6%B5%8B%E6%95%B0%E6%8D%AE&webid=14&id=1_89841_11259594">http://sthjt.jiangsu.gov.cn/art/2024/5/31/art_89841_11259594.html</def:tag></div>-->
+			<span class="jsearch-result-date">2024年05月31日</span>
+	    </div>
+    </div>
+    <div class="jsearch-attachs">
+    	<div class="jsearch-attachs-tip">相关下载</div>
+    	
+    </div>
+   
+</div><div class="jsearch-result-box"><div class="jsearch-test">4.5</div>
+    <div class="jsearch-result-title"><a target="_blank" href="/jrobot/plugin/link/show.do?url=http%3A%2F%2Fsthjt.jiangsu.gov.cn%2Fart%2F2024%2F7%2F8%2Fart_84025_11291606.html&amp;q=%E9%87%8D%E7%82%B9%E6%8E%92%E6%B1%A1%E5%8D%95%E4%BD%8D%E8%87%AA%E5%8A%A8%E7%9B%91%E6%B5%8B%E6%95%B0%E6%8D%AE&amp;webid=14&amp;id=1_84025_11291606">省生态环境厅、省公安厅、省人民检察院共同举办“三打”专项行动联合培训</a>
+		
+	</div>
+	<div style="font-size: 13px;line-height: 23px;margin-bottom: 10px;"></div>
+    <div class="jsearch-result-abs">
+    	
+    	<div class="jsearch-result-abs-content" style="font-size: 12px;line-height: 23px">
+			
+    		最高人民检察院、公安部关于开展严厉打击危险废物非法处置、<em>重</em><em>点</em><em>排</em><em>污</em><em>单</em><em>位</em><em>自</em><em>动</em><em>监</em><em>测</em><em>数</em><em>据</em>弄虚作假专项行动相关要求，扎实推进我省2024年度“三打”专项行动。7月1日至3日，省生态环境厅、省公安厅、省人民检察院在江苏省检察官学...
+    	</div>
+		
+		<div class="jsearch-result-other-info">
+	        <!--<div class="jsearch-result-url"><a target="_blank" href="/jrobot/plugin/link/show.do?url=http%3A%2F%2Fsthjt.jiangsu.gov.cn%2Fart%2F2024%2F7%2F8%2Fart_84025_11291606.html&q=%E9%87%8D%E7%82%B9%E6%8E%92%E6%B1%A1%E5%8D%95%E4%BD%8D%E8%87%AA%E5%8A%A8%E7%9B%91%E6%B5%8B%E6%95%B0%E6%8D%AE&webid=14&id=1_84025_11291606">http://sthjt.jiangsu.gov.cn/art/2024/7/8/art_84025_11291606.html</def:tag></div>-->
+			<span class="jsearch-result-date">2024年07月08日</span>
+	    </div>
+    </div>
+    <div class="jsearch-attachs">
+    	<div class="jsearch-attachs-tip">相关下载</div>
+    	
+    </div>
+   
+</div><div class="jsearch-result-box"><div class="jsearch-test">4.5</div>
+    <div class="jsearch-result-title"><a target="_blank" href="/jrobot/plugin/link/show.do?url=http%3A%2F%2Fsthjt.jiangsu.gov.cn%2Fart%2F2022%2F6%2F9%2Fart_83548_10479452.html&amp;q=%E9%87%8D%E7%82%B9%E6%8E%92%E6%B1%A1%E5%8D%95%E4%BD%8D%E8%87%AA%E5%8A%A8%E7%9B%91%E6%B5%8B%E6%95%B0%E6%8D%AE&amp;webid=14&amp;id=1_83548_10479452">2022年省生态环境厅大事记（5月）</a>
+		
+	</div>
+	<div style="font-size: 13px;line-height: 23px;margin-bottom: 10px;"></div>
+    <div class="jsearch-result-abs">
+    	
+    	<div class="jsearch-result-abs-content" style="font-size: 12px;line-height: 23px">
+			
+    		省生态环境厅、人民检察院、公安厅联合召开全省深入打击危险废物非法处置、<em>重</em><em>点</em><em>排</em><em>污</em><em>单</em><em>位</em><em>自</em><em>动</em><em>监</em><em>测</em><em>数</em><em>据</em>弄虚作假和废水偷排直排环...
+    	</div>
+		
+		<div class="jsearch-result-other-info">
+	        <!--<div class="jsearch-result-url"><a target="_blank" href="/jrobot/plugin/link/show.do?url=http%3A%2F%2Fsthjt.jiangsu.gov.cn%2Fart%2F2022%2F6%2F9%2Fart_83548_10479452.html&q=%E9%87%8D%E7%82%B9%E6%8E%92%E6%B1%A1%E5%8D%95%E4%BD%8D%E8%87%AA%E5%8A%A8%E7%9B%91%E6%B5%8B%E6%95%B0%E6%8D%AE&webid=14&id=1_83548_10479452">http://sthjt.jiangsu.gov.cn/art/2022/6/9/art_83548_10479452.html</def:tag></div>-->
+			<span class="jsearch-result-date">2022年06月09日</span>
+	    </div>
+    </div>
+    <div class="jsearch-attachs">
+    	<div class="jsearch-attachs-tip">相关下载</div>
+    	
+    </div>
+   
+</div><div class="jsearch-result-box"><div class="jsearch-test">3.9375</div>
+    <div class="jsearch-result-title"><a target="_blank" href="/jrobot/plugin/link/show.do?url=http%3A%2F%2Fsthjt.jiangsu.gov.cn%2Fart%2F2024%2F6%2F26%2Fart_84025_11280463.html&amp;q=%E9%87%8D%E7%82%B9%E6%8E%92%E6%B1%A1%E5%8D%95%E4%BD%8D%E8%87%AA%E5%8A%A8%E7%9B%91%E6%B5%8B%E6%95%B0%E6%8D%AE&amp;webid=14&amp;id=1_84025_11280463">省生态环境系统两单位获通报表扬！</a>
+		
+	</div>
+	<div style="font-size: 13px;line-height: 23px;margin-bottom: 10px;"></div>
+    <div class="jsearch-result-abs">
+    	
+    	<div class="jsearch-result-abs-content" style="font-size: 12px;line-height: 23px">
+			
+    		生态环境部、最高人民检察院、公安部联合对2023年打击危险废物环境违法犯罪和<em>重</em><em>点</em><em>排</em><em>污</em><em>单</em><em>位</em><em>自</em><em>动</em><em>监</em><em>测</em><em>数</em><em>据</em>弄虚作假违法犯罪专项行动中表现突出的89个集体和150名个人予以通报表扬。其中，江苏省苏州市生态环境综合行政执法局、江苏省无锡市宜兴...
+    	</div>
+		
+		<div class="jsearch-result-other-info">
+	        <!--<div class="jsearch-result-url"><a target="_blank" href="/jrobot/plugin/link/show.do?url=http%3A%2F%2Fsthjt.jiangsu.gov.cn%2Fart%2F2024%2F6%2F26%2Fart_84025_11280463.html&q=%E9%87%8D%E7%82%B9%E6%8E%92%E6%B1%A1%E5%8D%95%E4%BD%8D%E8%87%AA%E5%8A%A8%E7%9B%91%E6%B5%8B%E6%95%B0%E6%8D%AE&webid=14&id=1_84025_11280463">http://sthjt.jiangsu.gov.cn/art/2024/6/26/art_84025_11280463.html</def:tag></div>-->
+			<span class="jsearch-result-date">2024年06月26日</span>
+	    </div>
+    </div>
+    <div class="jsearch-attachs">
+    	<div class="jsearch-attachs-tip">相关下载</div>
+    	
+    </div>
+   
+</div><div class="jsearch-result-box"><div class="jsearch-test">3.9375</div>
+    <div class="jsearch-result-title"><a target="_blank" href="/jrobot/plugin/link/show.do?url=http%3A%2F%2Fsthjt.jiangsu.gov.cn%2Fart%2F2017%2F7%2F24%2Fart_83739_10301587.html&amp;q=%E9%87%8D%E7%82%B9%E6%8E%92%E6%B1%A1%E5%8D%95%E4%BD%8D%E8%87%AA%E5%8A%A8%E7%9B%91%E6%B5%8B%E6%95%B0%E6%8D%AE&amp;webid=14&amp;id=1_83739_10301587">《辽宁省大气污染防治条例》8月1日起施行</a>
+		
+	</div>
+	<div style="font-size: 13px;line-height: 23px;margin-bottom: 10px;"></div>
+    <div class="jsearch-result-abs">
+    	
+    	<div class="jsearch-result-abs-content" style="font-size: 12px;line-height: 23px">
+			
+    		处二万元罚款，情节严重的处十万元罚款；<em>重</em><em>点</em><em>排</em><em>污</em><em>单</em><em>位</em><em>自</em><em>动</em><em>监</em><em>测</em><em>数</em><em>据</em>不公开或者不如实公开的，处五万元罚...
+    	</div>
+		
+		<div class="jsearch-result-other-info">
+	        <!--<div class="jsearch-result-url"><a target="_blank" href="/jrobot/plugin/link/show.do?url=http%3A%2F%2Fsthjt.jiangsu.gov.cn%2Fart%2F2017%2F7%2F24%2Fart_83739_10301587.html&q=%E9%87%8D%E7%82%B9%E6%8E%92%E6%B1%A1%E5%8D%95%E4%BD%8D%E8%87%AA%E5%8A%A8%E7%9B%91%E6%B5%8B%E6%95%B0%E6%8D%AE&webid=14&id=1_83739_10301587">http://sthjt.jiangsu.gov.cn/art/2017/7/24/art_83739_10301587.html</def:tag></div>-->
+			<span class="jsearch-result-date">2017年07月24日</span>
+	    </div>
+    </div>
+    <div class="jsearch-attachs">
+    	<div class="jsearch-attachs-tip">相关下载</div>
+    	
+    </div>
+   
+</div><div class="jsearch-result-box"><div class="jsearch-test">3.375</div>
+    <div class="jsearch-result-title"><a target="_blank" href="/jrobot/plugin/link/show.do?url=http%3A%2F%2Fsthjt.jiangsu.gov.cn%2Fart%2F2023%2F7%2F11%2Fart_83601_10948060.html&amp;q=%E9%87%8D%E7%82%B9%E6%8E%92%E6%B1%A1%E5%8D%95%E4%BD%8D%E8%87%AA%E5%8A%A8%E7%9B%91%E6%B5%8B%E6%95%B0%E6%8D%AE&amp;webid=14&amp;id=1_83601_10948060">对省政协十三届一次会议第0685号提案的答复</a>
+		
+	</div>
+	<div style="font-size: 13px;line-height: 23px;margin-bottom: 10px;"></div>
+    <div class="jsearch-result-abs">
+    	
+    	<div class="jsearch-result-abs-content" style="font-size: 12px;line-height: 23px">
+			
+    		最高人民检察院、公安部《关于深入打击危险废物环境违法犯罪和<em>重</em><em>点</em><em>排</em><em>污</em><em>单</em><em>位</em><em>自</em><em>动</em><em>监</em><em>测</em><em>数</em><em>据</em>弄虚作假违法犯罪的通知》要求，每年集中开展深入打击危险废物非法处置、<em>重</em><em>点</em><em>排</em><em>污</em><em>单</em><em>位</em><em>自</em><em>动</em><em>监</em><em>测</em><em>数</em><em>据</em>弄虚作假和废水偷排直排环境违法犯罪专项行动。深入梳理近年来中央和省...
+    	</div>
+		
+		<div class="jsearch-result-other-info">
+	        <!--<div class="jsearch-result-url"><a target="_blank" href="/jrobot/plugin/link/show.do?url=http%3A%2F%2Fsthjt.jiangsu.gov.cn%2Fart%2F2023%2F7%2F11%2Fart_83601_10948060.html&q=%E9%87%8D%E7%82%B9%E6%8E%92%E6%B1%A1%E5%8D%95%E4%BD%8D%E8%87%AA%E5%8A%A8%E7%9B%91%E6%B5%8B%E6%95%B0%E6%8D%AE&webid=14&id=1_83601_10948060">http://sthjt.jiangsu.gov.cn/art/2023/7/11/art_83601_10948060.html</def:tag></div>-->
+			<span class="jsearch-result-date">2023年07月11日</span>
+	    </div>
+    </div>
+    <div class="jsearch-attachs">
+    	<div class="jsearch-attachs-tip">相关下载</div>
+    	
+    </div>
+   
+</div> </div>
+		
+            <!--查询无结果提示-->
+            <div id="jsearch-no-result-box" class="ui-noresult-box" style="min-height:350px;">
+              <div style="margin-bottom: 15px;">抱歉，没有找到与“<em>重点排污单位自动监测数据</em>”相关的网页。</div>
+              <div>建议：</div>
+              <div>检查输入是否正确</div>
+              <div>简化输入词</div>
+              <div>尝试其他相关词，如同义、近义词等</div>
+            </div>
+            <!--查询分页-->
+            <div id="pagination" data-pagecount="2" style="margin:10px;"> </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+
+<!--jrobot_foot-->
+<div class="ui-foot"> 
+  <script src="//www.jiangsu.gov.cn/script/0/1709071038136857.js"></script> 
+</div>
+<script>
+    $(function(){
+        if(window.location.href.indexOf('webid=25')>=0){
+        if(window.location.href.indexOf('category=%E6%B1%9F%E8%8B%8F%E7%A4%BE%E4%BC%9A%E7%BB%84%E7%BB%87')>=0){
+            $('.logo').css('background','url(http://mzt.jiangsu.gov.cn/picture/238/2106081715100439973.png) no-repeat center').css('z-index',999);
+            $('.ui-category-box-wrap').css('display','none');
+        }else{
+                $('.logo').css('background','url(/picture/122/1709081921526933102.png) no-repeat center');
+                $('.ui-category-box a').each(function () {
+                    var lm_name = $.trim($(this).text());
+                    if (lm_name == '江苏社会组织') {
+                        $(this).css('display','none');
+                    }
+                });
+            }
+        }
+    }) 
+</script>
+
+
+</body></html>

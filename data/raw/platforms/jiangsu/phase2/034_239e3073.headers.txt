@@ -1,0 +1,16 @@
+HTTP/1.1 200 
+Date: Wed, 18 Nov 2026 19:28:07 GMT
+Content-Type: text/html;charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Vary: Accept-Encoding
+Vary: Accept-Encoding
+Set-Cookie: user_sid=8edc6a89fce042a28fa16213569e48e0;Max-Age=604800;HTTPOnly;
+Content-Disposition: inline;filename=f.txt
+Content-Encoding: gzip
+X-Via-JSL: 9c59a18,-
+Set-Cookie: JSESSIONID=70CB84D39F3146D5A3D7D307B4727C1C; Path=/jrobot; HttpOnly
+Set-Cookie: d7d579b9-386c-482a-b971-92cad6721901=WyIzNzc1Mzg2MTI0Il0; Expires=Wed, 18-Nov-26 19:48:07 GMT; Domain=www.jiangsu.gov.cn; Path=/; HttpOnly
+Set-Cookie: __jsluid_s=b89734de05458b10045de3ba7f19f9d1; max-age=31536000; path=/; HttpOnly; SameSite=None; secure
+X-Cache: bypass
+

@@ -114,6 +114,8 @@ def send(url, body=None, headers=(), save_stem=None, note=""):
         wait = last_end + random.uniform(probe.PAUSE_MIN, probe.PAUSE_MAX) - time.time()
         if wait > 0:
             time.sleep(wait)
+        if os.path.exists(stop_file()):   # declared stopped while this request waited its turn
+            raise SystemExit("host is marked stopped: " + open(stop_file(), encoding="utf-8").read().strip())
         os.utime(probe.LOCK, None)
         os.makedirs(os.path.dirname(save_stem), exist_ok=True)
         os.makedirs(probe.COOKIES, exist_ok=True)

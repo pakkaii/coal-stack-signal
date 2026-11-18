@@ -129,6 +129,7 @@ def decode(body):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # so -h prints on a Windows console
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tag", required=True, help="source being tested, e.g. shandong, national, ipe, datasets")
     ap.add_argument("--url")

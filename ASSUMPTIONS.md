@@ -283,3 +283,29 @@ after a unit overhaul, 35).
 
 **A46. Monitoring plan not read.** The plan that should state the flow unit and which stack is
 which unit (A38) is on the same site, so it could not be read after the stop. A38 stays open.
+
+## Paid archive check (19 Nov 2026)
+
+**A47. Qingyue Data 青悦数据: what its public pages show.** Read without an account, 12 requests
+(notes in data/raw/platforms/qingyue/phase2/NOTES.md). Price: 0.0004 yuan per record returned for
+hourly self-monitoring data from 1 January 2024, paid from a balance topped up in advance. Gansu
+甘肃 is in the province list. My estimate for Huaneng Pingliang, January 2024 to March 2026: about
+100 to 140 yuan (not a quote). The price of data before 2024 is shown only after sign-in.
+
+**A48. Two things the public pages do not settle — OPEN.** (1) Whether Huaneng Pingliang itself
+is in the archive and for which months: the company lookup and the pre-payment quote (which shows
+a month-by-month count and a data sample) work only when signed in. (2) Whether flue gas flow is
+kept: the published record layout has pollutant, value, corrected value, limit, remark and time,
+and no flow, oxygen, temperature or moisture field. A field named discharge_amount (排放量) exists
+but is empty in the one sample shown. Assumed until answered: flow is not in the archive, so the
+archive alone could not support the brief's flow-based index. A draft enquiry is in
+data/raw/platforms/qingyue/enquiry_draft.md; it has not been sent.
+
+**A49. Stopped at the sign-in.** Nothing was registered, bought or signed in to. The site is in
+logs/stops/data.epmap.org.txt. An account and a top-up would be yours to make; whether
+registration needs a mainland phone number was not looked at.
+
+**A50. Requests outside the monitoring platforms.** Five of the 12 requests fetched the site's own
+page scripts, to see how the public product page loads its download list. One request (a company
+lookup the public page offers) was refused with a form-token error; I did not look for a way to
+obtain the token.

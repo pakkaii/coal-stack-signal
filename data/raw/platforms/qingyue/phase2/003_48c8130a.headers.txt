@@ -1,0 +1,25 @@
+HTTP/1.1 302 Found
+Date: Wed, 18 Nov 2026 18:38:46 GMT
+Transfer-Encoding: chunked
+Connection: keep-alive
+Location: http://sso.epmap.org?from=http://data.epmap.org/cooperation
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+HTTP/1.1 308 Permanent Redirect
+Date: Wed, 18 Nov 2026 18:38:46 GMT
+Content-Type: text/html
+Content-Length: 164
+Connection: keep-alive
+Location: https://sso.epmap.org/?from=http://data.epmap.org/cooperation
+
+HTTP/1.1 200 OK
+Date: Wed, 18 Nov 2026 18:38:47 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+ETag: "9d4e8-1mJG8+Z8uM98o34xPRnwySeSl3Q"
+Accept-Ranges: none
+Vary: Accept-Encoding
+Content-Encoding: gzip
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+

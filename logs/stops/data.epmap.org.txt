@@ -1,0 +1,1 @@
+2026-11-19T02:42:15+08:00 | qingyue | 19 Nov 2026: the public pages were read; the remaining steps (company lookup, price quote with data sample, cooperation terms) need a signed-in account. Not to be contacted again without the owner's say-so.

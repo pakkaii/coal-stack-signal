@@ -1,24 +1,43 @@
-﻿company,plant,province,capacity_mw,company_equity_pct,reason_excluded
-China Resources Power 华润电力,Guoneng Taicang 國能太倉,Jiangsu,1200,40,Associate (not consolidated)
-China Resources Power 华润电力,Xuzhou 徐州,Jiangsu,1280,42.65,Associate (not consolidated)
-China Resources Power 华润电力,Yangzhou No. 2 揚州第二,Jiangsu,1260,45,Associate (not consolidated)
-China Resources Power 华润电力,Zhenjiang 鎮江,Jiangsu,1540,42.5,Associate (not consolidated)
-China Resources Power 华润电力,Jingneng Xilingol 京能錫林郭勒,Inner Mongolia,1320,30,Associate (not consolidated)
-China Resources Power 华润电力,Guizhou (Funeng Guizhou / Liuzhi) 貴州,Guizhou,1320,49,Associate (not consolidated)
-China Resources Power 华润电力,Fuyang 阜陽,Anhui,2600,40,Associate (not consolidated)
-China Resources Power 华润电力,Changle 常樂,Gansu,2000,34,Associate (not consolidated)
-China Resources Power 华润电力,Chongqing Energy Hami 重能哈密,Xinjiang,2000,38.25,Held through associate Chongqing Energy (not consolidated)
-China Resources Power 华润电力,"Chongqing Energy 重慶能源 (7 coal plants plus hydro, wind, PV; one line in report)",Chongqing,3772.3,38.25,"Associate (not consolidated); coal share of the 3,772 MW not stated"
-China Resources Power 华润电力,Jinzhou 錦州,Liaoning,1320,50,Joint venture (not consolidated)
-China Resources Power 华润电力,Ningwu 寧武,Shanxi,700,50,Joint venture (not consolidated)
+﻿company,plant,province,operating_coal_mw,company_equity_pct,reason_excluded
+China Resources Power 华润电力,Anwen Songzao power station (重庆能源集团松藻煤电公司安稳电厂),Chongqing,1320.0,38.25,"Not consolidated: held through Chongqing Songzao Coal Power Co Ltd, an associate or joint venture (stake of 50% or less in the chain)"
+China Resources Power 华润电力,Beijing Energy Wujianfang power station (京能锡林郭勒发电公司五间房电厂),Inner Mongolia,1320.0,30,"Not consolidated: held through Jingneng (Xilinguole) Power Generation Co Ltd, an associate or joint venture (stake of 50% or less in the chain)"
+China Resources Power 华润电力,Chongqing Baihe power station (国家电投重庆白鹤电发厂),Chongqing,600.0,11.54,"Not consolidated: held through Chongqing Baihe Electric Power Co Ltd, an associate or joint venture (stake of 50% or less in the chain)"
+China Resources Power 华润电力,Chongqing Qineng power station (重庆旗能电铝公司自备电厂),Chongqing,660.0,37.73,"Not consolidated: held through Chongqing Qineng Electricity&Aluminum Co Ltd, an associate or joint venture (stake of 50% or less in the chain)"
+China Resources Power 华润电力,Chongqing Shizhu power station (大唐国际石柱发电厂),Chongqing,700.0,11.48,"Not consolidated: held through Chongqing Datang International Shizhu Power Generation Co Ltd, an associate or joint venture (stake of 50% or less in the chain)"
+China Resources Power 华润电力,Chongqing Shuanghuai power station (国家电投重庆合川双槐电厂),Chongqing,1920.0,15.14,"Not consolidated: held through State Power Investment Group Chongqing Hechuan Power Generation Co Ltd, an associate or joint venture (stake of 50% or less in the chain)"
+China Resources Power 华润电力,Fuyang power station (华润电力阜阳发电厂),Anhui,2600.0,40,"Not consolidated: held through China Resources POWER (Fuyang) Co Ltd, an associate or joint venture (stake of 50% or less in the chain)"
+China Resources Power 华润电力,Guazhou Changle power station (甘肃电投常乐发电厂),Gansu,6000.0,34,"Not consolidated: held through Gansu Power Investment Changle Power Generation Co Ltd, an associate or joint venture (stake of 50% or less in the chain)"
+China Resources Power 华润电力,Guohua Taicang power station (神华国华太仓发电厂),Jiangsu,1260.0,40,"Not consolidated: held through Guohua Taicang Power Generation Co Ltd, an associate or joint venture (stake of 50% or less in the chain)"
+China Resources Power 华润电力,Hami-Chongqing UHV Transmission Line power station (新疆天山北麓戈壁能源基地调峰电源),Xinjiang,2000.0,38.25,"Not consolidated: held through Xinjiang Zhongneng Power Development Co Ltd, an associate or joint venture (stake of 50% or less in the chain)"
+China Resources Power 华润电力,Jiangsu Zhenjiang power station (华润电力江苏镇江发电厂),Jiangsu,1260.0,42.5,"Not consolidated: held through Jiangsu Zhenjiang Generator Co Ltd, an associate or joint venture (stake of 50% or less in the chain)"
+China Resources Power 华润电力,Jinzhou CR power station (华润电力锦州发电厂),Liaoning,1320.0,50,"Not consolidated: held through China Resources Power (Jinzhou) Co Ltd, an associate or joint venture (stake of 50% or less in the chain)"
+China Resources Power 华润电力,Kanshan power station (国家电投上海电力贾汪发电厂),Jiangsu,1200.0,2.55,"Not consolidated: held through Jiangsu Banshan Power Generation Co Ltd, an associate or joint venture (stake of 50% or less in the chain)"
+China Resources Power 华润电力,Liuzhi power station (福能贵州六枝发电厂),Guizhou,1320.0,49,"Not consolidated: held through Huarun Power (Liuzhi) Co Ltd, an associate or joint venture (stake of 50% or less in the chain)"
+China Resources Power 华润电力,Nantong Coal Waste power station (重庆能源南桐低热值煤发电厂),Chongqing,600.0,38.25,"Not consolidated: held through Chongqing Nantong Mining Co Ltd, an associate or joint venture (stake of 50% or less in the chain)"
+China Resources Power 华润电力,Ningwu Gangue power station (山西宁武发电厂),Shanxi,700.0,50,"Not consolidated: held through China Resources Power (Ningwu) Co Ltd, an associate or joint venture (stake of 50% or less in the chain)"
+China Resources Power 华润电力,Qagan Nur power station (京能锡林郭勒煤电公司查干淖尔发电厂),Inner Mongolia,1320.0,30,"Not consolidated: held through Jingneng (Xilinguole) Power Generation Co Ltd, an associate or joint venture (stake of 50% or less in the chain)"
+China Resources Power 华润电力,Wansheng power station (国电重庆恒泰发电公司万盛发电厂),Chongqing,600.0,11.48,"Not consolidated: held through Guoneng Hengtai Chongqing Power Generation Co Ltd, an associate or joint venture (stake of 50% or less in the chain)"
+China Resources Power 华润电力,Xuzhou Pengcheng power station (华润江苏彭城发电厂),Jiangsu,1340.0,35,"Not consolidated: held through China Resources Power (Xuzhou) Co Ltd, an associate or joint venture (stake of 50% or less in the chain)"
+China Resources Power 华润电力,Xuzhou Pengcheng power station (华润江苏彭城发电厂),Jiangsu,1340.0,7.65,"Not consolidated: held through China Resources Power (Xuzhou) Co Ltd, an associate or joint venture (stake of 50% or less in the chain)"
 China Resources Power 华润电力,Changzhou Gas 常州燃氣,Jiangsu,103,100,"Gas-fired, not coal (counted in the company's 'thermal' total)"
-China Resources Power 华润电力,Taizhou Gas 泰州燃氣,Jiangsu,80.8,100,"Gas-fired, not coal"
-China Resources Power 华润电力,Zhengzhou Airport Economy Zone Gas 鄭州航空港氣電,Henan,82.2,60,"Gas-fired, not coal"
-China Resources Power 华润电力,Zhuhai Gas 珠海氣電,Guangdong,102,100,"Gas-fired, not coal"
-Huaneng Power International 华能国际,Beijing Thermal 北京热电,Beijing,,41,"Consolidated, but Huaneng reported no coal-fired electricity sold in Beijing in Q1 2026; treated as gas"
-Huaneng Power International 华能国际,Suzhou Thermal 苏州热电,Jiangsu,,53,Consolidated; fuel and capacity not confirmed from a source I could open
-Huaneng Power International 华能国际,Feicheng 华能（肥城）发电,Shandong,,80,"Consolidated; fuel not confirmed (new company, may not be coal)"
-Huaneng Power International 华能国际,Chun'an 华能（淳安）发电,Zhejiang,,75,Consolidated; fuel not confirmed (probably not coal)
-Huaneng Power International 华能国际,Yuwang Phase II 华能雨汪二期（云南）能源,Yunnan,,51,"Consolidated; under construction, not operating"
-Huaneng Power International 华能国际,Zhangzhou Thermal 华能（漳州）热电,Fujian,,100,"Consolidated; newly set up, operating status not confirmed"
-Huaneng Power International 华能国际,"Plants held inside provincial holding companies (Shandong 山东发电, Jilin 吉林发电, Hainan 海南发电, Jiangsu, Zhejiang, Fujian and Guangdong energy development companies) and branch plants of the listed company",several,,,Consolidated but not itemised in any report I could open; needs the Global Coal Plant Tracker file
+China Resources Power 华润电力,Taizhou Gas 泰州燃氣,Jiangsu,80.8,100,"Gas-fired, not coal (counted in the company's 'thermal' total)"
+China Resources Power 华润电力,Zhengzhou Airport Economy Zone Gas 鄭州航空港氣電,Henan,82.2,60,"Gas-fired, not coal (counted in the company's 'thermal' total)"
+China Resources Power 华润电力,Zhuhai Gas 珠海氣電,Guangdong,102,100,"Gas-fired, not coal (counted in the company's 'thermal' total)"
+Huaneng Power International 华能国际,Baoding Northwest Suburb power station (深能保定发电厂),Hebei,700.0,25.02,Not consolidated: held through an associate (stake of 50% or less in the chain to Shenneng Baoding Power Generation Co Ltd)
+Huaneng Power International 华能国际,GreenGen power station (华能天津IGCC示范电站),Tianjin,250.0,11.82,Not consolidated: Minority stake (11.82%)
+Huaneng Power International 华能国际,Hanfeng power station (华能国际河北邯峰发电厂),Hebei,1320.0,40,"Not consolidated: Associate (联营公司), 40%, per annual report"
+Huaneng Power International 华能国际,Heyuan power station (深圳能源合和电力河源发电厂),Guangdong,1244.2,25.02,Not consolidated: held through an associate (stake of 50% or less in the chain to SEC &HOPEWELL POWER (Heyuan) Co Ltd)
+Huaneng Power International 华能国际,Heyuan power station (深圳能源合和电力河源发电厂),Guangdong,2000.0,23.77,Not consolidated: held through an associate (stake of 50% or less in the chain to Shenneng (Heyuan) Electric Power Co Ltd)
+Huaneng Power International 华能国际,Huaneng Jiaxiang power station (华能嘉祥电厂),Shandong,660.0,40,Not consolidated: One ownership link is 50%; control not confirmed in the annual report
+Huaneng Power International 华能国际,Huaneng Jining Gaoxin cogen power station (华能济宁高新区热电),Shandong,0,40,Not consolidated: held through an associate (stake of 50% or less in the chain to Huaneng Jining High Tech Zone Thermal Power Co Ltd); no operating unit left: Unit 2 (30 MW) retired 2023; Unit 1 (30 MW) retired 2023
+Huaneng Power International 华能国际,Huaneng Jining Gaoxin cogen power station (华能济宁高新区热电),Shandong,700.0,40,Not consolidated: Joint venture (合营企业) per annual report
+Huaneng Power International 华能国际,Huaneng Qufu power station (华能曲阜热电厂),Shandong,0,40,Not consolidated: One ownership link is 50%; control not confirmed (annual report treats it as a group plant and tested it for impairment); no operating unit left: Unit 1 (225 MW) retired 2026; Unit 2 (225 MW) retired 2026
+Huaneng Power International 华能国际,Huaneng Yantai power station (华能烟台电厂),Shandong,0,80,No operating coal unit left: Unit 7 (160 MW) retired 2026; Unit 4 (110 MW) retired 2026; Unit 6 (160 MW) retired 2026; Unit 5 (160 MW) retired 2026
+Huaneng Power International 华能国际,Jiangsu Nantong power station (华能江苏南通发电厂),Jiangsu,2000.0,35,Not consolidated: Joint venture (合营企业) per annual report
+Huaneng Power International 华能国际,Mawan power station (妈湾电厂升级改造煤电环保替代一期工程项目),Guangdong,1300.0,18.37,Not consolidated: held through an associate (stake of 50% or less in the chain to Shenzhen Mawan Power Co Ltd)
+Huaneng Power International 华能国际,Nanning power station (国电南宁发电厂),Guangxi,1320.0,11.83,Not consolidated: held through an associate (stake of 50% or less in the chain to Guodian Nanning Power Generation Co Ltd)
+Huaneng Power International 华能国际,Shandong Zhongtai power station (华能众泰电厂),Shandong,0,80,No operating coal unit left: Unit 2 (150 MW) retired 2026; Unit 1 (150 MW) retired 2026
+Huaneng Power International 华能国际,Shenneng Korla power station (深能库尔勒发电厂),Xinjiang,700.0,18.59,Not consolidated: held through an associate (stake of 50% or less in the chain to Guodian Korla Power Generation Co Ltd)
+Huaneng Power International 华能国际,Suzhou Cogen power station (华能苏州热电),Jiangsu,0,53.45,No operating coal unit left: Unit 2 (60 MW) retired 2026; Unit 1 (60 MW) retired 2026
+Huaneng Power International 华能国际,Xibaipo power station (河北建投西柏坡发电厂),Hebei,1200.0,10.01,Not consolidated: held through an associate (stake of 50% or less in the chain to Hebei Xibaipo Power Generation Co Ltd)
+Huaneng Power International 华能国际,Beijing Thermal 北京热电 and other gas plants,several,,,"Gas-fired, not coal"

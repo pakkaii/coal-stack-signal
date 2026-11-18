@@ -67,41 +67,60 @@ Shanghai exchange lists the same Huaneng documents under the next calendar day.
 
 ## Phase 1 (18 Nov 2026)
 
-**A12. Global Coal Plant Tracker not reachable from here — OPEN, needs you.**
-Global Energy Monitor's wiki and download page returned an automated-visitor check from this
-workspace; I did not try to get past it. The cross-check against the tracker has therefore not
-been done. Stand-in: the WRI Global Power Plant Database v1.3 (2021), which took its Chinese coal
-plants from the same tracker at that time. It gives coordinates and old capacities only; it has
-no unit list and nothing after about 2020. Needed: the current tracker file (free, behind a short
-form at globalenergymonitor.org), saved into data/raw/gem/.
+**A12. Plant list sources.**
+China Resources Power: the 2025 annual report's plant table is the base. Huaneng publishes no
+plant table (checked both 2025 annual reports and a 2026 debt prospectus), so its list is built
+from Global Energy Monitor's Global Coal Plant Tracker (July 2026) and Global Energy Ownership
+Tracker (November 2026), which you supplied.
 
-**A13. Huaneng publishes no plant list — OPEN.**
-Neither the 2025 H-share annual report, the 2025 A-share annual report, nor a 2026 debt
-prospectus contains a plant table. The subsidiary note names about 30 coal plant companies; the
-rest sit inside provincial holding companies or are branches of the listed company and are not
-itemised. plants.csv therefore holds 28 Huaneng rows, 21 with a capacity, adding up to 36,705 MW
-against the 91,953 MW of coal capacity the company reports (40%). Sixteen of those capacities are
-2021 figures. The Huaneng list is provisional until A12 is resolved.
+**A13. What "consolidated" means here — OPEN for two plants.**
+China Resources Power: a coal plant is consolidated unless its company appears among the
+principal associates (note 22) or joint ventures (note 23) of the annual report. Every plant with
+a stake of 50% or less appears there.
+Huaneng: a plant is consolidated when every link in the ownership chain is above 50%. Where a
+link is 50% or less, the 2025 A-share annual report decides: Ruijin 瑞金, Yantai Bajiao 烟台八角
+and Zhangzhou (Gulei) 漳州 are subsidiaries with a majority of votes and are kept; Jiangsu
+Nantong 江苏南通 and Jining Huayuan 济宁华源 are joint ventures and Hanfeng 邯峰 an associate, and
+are left out. Not settled: Jiaxiang 嘉祥 (660 MW) and Qufu 曲阜 (450 MW, retired 2026) each have
+one 50% link and I could not confirm control. Assumed: left out.
 
-**A14. China Resources Power: consolidated means "not listed as an associate or joint venture".**
-The annual report's plant table does not mark which plants are consolidated. I treated a coal
-plant as consolidated unless its company appears in the lists of principal associates (note 22)
-or joint ventures (note 23). Every plant with a stake of 50% or less appears in those lists.
-Result: 32 consolidated coal plants, 42,450 MW; 12 excluded as associates or joint ventures.
+**A14. Capacity cross-check.**
+China Resources Power: 32 plants, 42,450 MW. The tracker agrees within 5% on 28 plants. It shows
+more at Puqi 蒲圻 (4,660 against 4,000 MW), Dengkou 磴口 (660 against 600), Gucheng 古城 (640
+against 600) and Nanjing Chemical Industry Park 南京化工园 (710 against 670). Assumed: the annual
+report figure is used; the Puqi gap (660 MW, the size of the two oldest units) is unexplained.
+Huaneng: 62 plant rows, 88,491 MW, against 91,953 MW in the annual report (96%). The tracker is
+as of mid-2026 and the report as of end-2025, and 1,010 MW retired in 2026, so the remaining gap
+is about 2,450 MW that the ownership tracker does not link to the listed company.
 
-**A15. Gas share of "thermal" (closes A6).** China Resources Power's four gas plants total
-368 MW, 0.9% of consolidated thermal capacity. The coal-only index is a fair match for the
-company's thermal line on this point.
+**A15. Equity share.** China Resources Power shares come from the annual report. The ownership
+tracker differs for Yunfu 云浮, Tangshan Fengrun 唐山丰润 and Shenyang 沈阳, and does not link
+Heze 菏泽 or Hezhou 贺州 to the listed company at all. Huaneng shares come from the ownership
+tracker. Shares are not used in the index (plants are weighted by capacity), so this affects
+only the record.
 
-**A16. Fields left blank in plants.csv.** Coordinates for 11 China Resources Power and 7 Huaneng
-plants; unit counts for 27 and 23; subsidiary legal names for 15 China Resources Power plants
-(the annual report names only "principal" subsidiaries); heat supply for all plants whose company
-name does not contain 热电 (heat and power). Each row's open_items column lists what is missing.
-Nothing was filled in from memory.
+**A16. Gas share of "thermal" (closes A6).** China Resources Power's four gas plants total
+368 MW, 0.9% of consolidated thermal capacity.
 
-**A17. Unit changes in the last 36 months** are taken only from company reports: annual results
-for 2023, 2024 and 2025. Changes in 2026 are not yet covered (interim results fall in the
-hold-out window and have not been opened).
+**A17. Plants split in two.** The annual report lists Wenzhou 温州 (Phase I, 55%) and Longgang 龙港
+(Phase II, 80%) separately, and Hunan 湖南 (2 x 650 MW) and Liyujiang 鲤鱼江 (2 x 300 MW)
+separately; the tracker treats each pair as one site. plants.csv keeps the annual report's rows
+and splits the tracker's units between them by start year and by unit size. Huaneng plants with
+two owning companies (for example Yueyang 岳阳) also appear as two rows. Phase 2 sampling will
+treat each site as one plant.
 
-**A18. Large PDFs stay out of git.** Annual reports (10 to 25 MB each) are kept on disk and
-listed in .gitignore; the scripts re-download them. The WRI file (12 MB) is also left out.
+**A18. Heat supply** is the tracker's CHP flag. "partly" means some units at the plant carry it.
+"no" means the tracker does not mark it, which is weaker than a confirmed no.
+
+**A19. Unit changes.** The tracker gives years, not months, so plants.csv lists changes from 2023
+onward rather than from November 2023. Closures and plans stated in Huaneng's annual report but
+not yet in the tracker are added and labelled "Annual report:". Plants whose last coal unit
+retired during the window (Huaneng Yantai 烟台, Zhongtai 众泰, Suzhou 苏州, all 2026) are in
+plants_excluded.csv; they were part of company output before that and Phase 2 will consider them.
+
+**A20. City names** are in English only (the tracker's prefecture field). Two China Resources
+Power plants (Heze, Hezhou) have no Chinese subsidiary name.
+
+**A21. Files.** Source documents are in sources/ (see sources/README.md) and are in git, except
+the 64 MB ownership tracker file, which stays on disk; the rows used from it are in
+data/reference/gem/. The WRI database used in the first draft is no longer needed and was removed.

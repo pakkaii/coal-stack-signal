@@ -1,13 +1,9 @@
 __pycache__/
 *.pyc
 .DS_Store
-data/raw/hkex/2026042801637.pdf
-data/raw/hkex/2026041700840.pdf
-data/raw/hkex/2024041901184.pdf
+# 64 MB, over GitHub's comfortable size; the rows we use are in data/reference/gem/
+sources/gem/Global-Energy-Ownership-Tracker-November-2026-V1.xlsx
+# text extracted from the three large annual reports; re-create with pdftotext
 data/raw/hkex/2026042801637.txt
 data/raw/hkex/2026041700840.txt
 data/raw/hkex/2024041901184.txt
-data/raw/wri/
-data/raw/prospectus/
-data/raw/cninfo/*.pdf
-data/raw/sec/

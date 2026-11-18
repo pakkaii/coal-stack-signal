@@ -4,7 +4,7 @@ Tests whether hourly stack-monitoring data from Chinese coal plants can estimate
 output of China Resources Power (836.HK) and Huaneng Power International (902.HK / 600011.SS)
 before the companies publish it.
 
-Status: Phase 0 (setup) done. See ASSUMPTIONS.md for open choices.
+Status: Phase 0 (setup) done; Phase 1 (plant list) drafted, Huaneng part provisional. See ASSUMPTIONS.md for open choices.
 
 ## Folder layout
 
@@ -30,6 +30,9 @@ Needs Python 3.10+, curl and pdftotext (poppler-utils). `pip install pdfplumber`
 ```
 python3 src/fetch_filings.py            # filing indexes; reuses saved responses
 python3 src/build_release_catalogue.py  # writes data/reference/releases.csv
+python3 src/build_plants.py             # writes plants.csv and data/reference/plants_excluded.csv
+                                        # needs data/raw/wri/global_power_plant_database_v1.3.csv
+                                        # (github.com/wri/global-power-plant-database)
 ```
 
 ## Measured run times
@@ -39,3 +42,4 @@ python3 src/build_release_catalogue.py  # writes data/reference/releases.csv
 | fetch_filings.py, first run | 5 | about 25 s including pauses |
 | fetch_filings.py, second run | 0 | under 1 s |
 | build_release_catalogue.py | 0 | under 1 s |
+| build_plants.py | 0 | under 1 s |

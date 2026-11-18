@@ -1,0 +1,24 @@
+﻿company,plant,province,capacity_mw,company_equity_pct,reason_excluded
+China Resources Power 华润电力,Guoneng Taicang 國能太倉,Jiangsu,1200,40,Associate (not consolidated)
+China Resources Power 华润电力,Xuzhou 徐州,Jiangsu,1280,42.65,Associate (not consolidated)
+China Resources Power 华润电力,Yangzhou No. 2 揚州第二,Jiangsu,1260,45,Associate (not consolidated)
+China Resources Power 华润电力,Zhenjiang 鎮江,Jiangsu,1540,42.5,Associate (not consolidated)
+China Resources Power 华润电力,Jingneng Xilingol 京能錫林郭勒,Inner Mongolia,1320,30,Associate (not consolidated)
+China Resources Power 华润电力,Guizhou (Funeng Guizhou / Liuzhi) 貴州,Guizhou,1320,49,Associate (not consolidated)
+China Resources Power 华润电力,Fuyang 阜陽,Anhui,2600,40,Associate (not consolidated)
+China Resources Power 华润电力,Changle 常樂,Gansu,2000,34,Associate (not consolidated)
+China Resources Power 华润电力,Chongqing Energy Hami 重能哈密,Xinjiang,2000,38.25,Held through associate Chongqing Energy (not consolidated)
+China Resources Power 华润电力,"Chongqing Energy 重慶能源 (7 coal plants plus hydro, wind, PV; one line in report)",Chongqing,3772.3,38.25,"Associate (not consolidated); coal share of the 3,772 MW not stated"
+China Resources Power 华润电力,Jinzhou 錦州,Liaoning,1320,50,Joint venture (not consolidated)
+China Resources Power 华润电力,Ningwu 寧武,Shanxi,700,50,Joint venture (not consolidated)
+China Resources Power 华润电力,Changzhou Gas 常州燃氣,Jiangsu,103,100,"Gas-fired, not coal (counted in the company's 'thermal' total)"
+China Resources Power 华润电力,Taizhou Gas 泰州燃氣,Jiangsu,80.8,100,"Gas-fired, not coal"
+China Resources Power 华润电力,Zhengzhou Airport Economy Zone Gas 鄭州航空港氣電,Henan,82.2,60,"Gas-fired, not coal"
+China Resources Power 华润电力,Zhuhai Gas 珠海氣電,Guangdong,102,100,"Gas-fired, not coal"
+Huaneng Power International 华能国际,Beijing Thermal 北京热电,Beijing,,41,"Consolidated, but Huaneng reported no coal-fired electricity sold in Beijing in Q1 2026; treated as gas"
+Huaneng Power International 华能国际,Suzhou Thermal 苏州热电,Jiangsu,,53,Consolidated; fuel and capacity not confirmed from a source I could open
+Huaneng Power International 华能国际,Feicheng 华能（肥城）发电,Shandong,,80,"Consolidated; fuel not confirmed (new company, may not be coal)"
+Huaneng Power International 华能国际,Chun'an 华能（淳安）发电,Zhejiang,,75,Consolidated; fuel not confirmed (probably not coal)
+Huaneng Power International 华能国际,Yuwang Phase II 华能雨汪二期（云南）能源,Yunnan,,51,"Consolidated; under construction, not operating"
+Huaneng Power International 华能国际,Zhangzhou Thermal 华能（漳州）热电,Fujian,,100,"Consolidated; newly set up, operating status not confirmed"
+Huaneng Power International 华能国际,"Plants held inside provincial holding companies (Shandong 山东发电, Jilin 吉林发电, Hainan 海南发电, Jiangsu, Zhejiang, Fujian and Guangdong energy development companies) and branch plants of the listed company",several,,,Consolidated but not itemised in any report I could open; needs the Global Coal Plant Tracker file

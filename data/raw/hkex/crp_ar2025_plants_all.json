@@ -1,0 +1,4592 @@
+[
+{
+"line": 361,
+"prov": "Jiangsu",
+"en": "Changshu",
+"cn": "常熟",
+"cap": 1950.0,
+"pct": 100.0,
+"att": 1950.0,
+"lead": "Jiangsu"
+},
+{
+"line": 362,
+"prov": "Jiangsu",
+"en": "Guoneng Taicang",
+"cn": "國能太倉",
+"cap": 1200.0,
+"pct": 40.0,
+"att": 480.0,
+"lead": "江蘇省"
+},
+{
+"line": 363,
+"prov": "Jiangsu",
+"en": "Huaxin",
+"cn": "華鑫",
+"cap": 660.0,
+"pct": 72.0,
+"att": 475.2,
+"lead": null
+},
+{
+"line": 364,
+"prov": "Jiangsu",
+"en": "Nanjing Banqiao",
+"cn": "南京板橋",
+"cap": 660.0,
+"pct": 79.0,
+"att": 521.4,
+"lead": null
+},
+{
+"line": 365,
+"prov": "Jiangsu",
+"en": "Nanjing Chemical Industry Park",
+"cn": "南京化工園",
+"cap": 670.0,
+"pct": 90.0,
+"att": 603.0,
+"lead": null
+},
+{
+"line": 366,
+"prov": "Jiangsu",
+"en": "Nanjing Thermal",
+"cn": "南熱",
+"cap": 1200.0,
+"pct": 100.0,
+"att": 1200.0,
+"lead": null
+},
+{
+"line": 367,
+"prov": "Jiangsu",
+"en": "Tongshan",
+"cn": "銅山",
+"cap": 2000.0,
+"pct": 59.9,
+"att": 1197.1,
+"lead": null
+},
+{
+"line": 368,
+"prov": "Jiangsu",
+"en": "Xuzhou",
+"cn": "徐州",
+"cap": 1280.0,
+"pct": 42.7,
+"att": 545.9,
+"lead": null
+},
+{
+"line": 369,
+"prov": "Jiangsu",
+"en": "Yangzhou No. 2",
+"cn": "揚州第二",
+"cap": 1260.0,
+"pct": 45.0,
+"att": 567.0,
+"lead": null
+},
+{
+"line": 370,
+"prov": "Jiangsu",
+"en": "Zhenjiang",
+"cn": "鎮江",
+"cap": 1540.0,
+"pct": 42.5,
+"att": 654.5,
+"lead": null
+},
+{
+"line": 371,
+"prov": "Jiangsu",
+"en": "Changzhou Gas",
+"cn": "常州燃氣",
+"cap": 103.0,
+"pct": 100.0,
+"att": 103.0,
+"lead": null
+},
+{
+"line": 372,
+"prov": "Jiangsu",
+"en": "Taizhou Gas",
+"cn": "泰州燃氣",
+"cap": 80.8,
+"pct": 100.0,
+"att": 80.8,
+"lead": null
+},
+{
+"line": 373,
+"prov": "Jiangsu",
+"en": "Gaoyou Wind",
+"cn": "高郵風電",
+"cap": 53.0,
+"pct": 100.0,
+"att": 53.0,
+"lead": null
+},
+{
+"line": 374,
+"prov": "Jiangsu",
+"en": "Huai’an Bojing Wind",
+"cn": "淮安博景風電",
+"cap": 47.5,
+"pct": 94.0,
+"att": 44.7,
+"lead": null
+},
+{
+"line": 375,
+"prov": "Jiangsu",
+"en": "Huai’an Wind",
+"cn": "淮安風電",
+"cap": 80.0,
+"pct": 100.0,
+"att": 80.0,
+"lead": null
+},
+{
+"line": 376,
+"prov": "Jiangsu",
+"en": "Nantong Wind",
+"cn": "南通風電",
+"cap": 65.5,
+"pct": 100.0,
+"att": 65.5,
+"lead": null
+},
+{
+"line": 377,
+"prov": "Jiangsu",
+"en": "Pizhou Wind",
+"cn": "邳州風電",
+"cap": 87.5,
+"pct": 100.0,
+"att": 87.5,
+"lead": null
+},
+{
+"line": 378,
+"prov": "Jiangsu",
+"en": "Suining Wind",
+"cn": "睢寧風電",
+"cap": 37.1,
+"pct": 100.0,
+"att": 37.1,
+"lead": null
+},
+{
+"line": 379,
+"prov": "Jiangsu",
+"en": "Yancheng Wind",
+"cn": "鹽城風電",
+"cap": 44.0,
+"pct": 80.0,
+"att": 35.2,
+"lead": null
+},
+{
+"line": 380,
+"prov": "Jiangsu",
+"en": "Yixing Wind",
+"cn": "宜興風電",
+"cap": 42.9,
+"pct": 45.0,
+"att": 19.3,
+"lead": null
+},
+{
+"line": 381,
+"prov": "Jiangsu",
+"en": "Yizheng Wind",
+"cn": "儀徵風電",
+"cap": 30.0,
+"pct": 100.0,
+"att": 30.0,
+"lead": null
+},
+{
+"line": 382,
+"prov": "Jiangsu",
+"en": "Gaoyou PV",
+"cn": "高郵光伏",
+"cap": 62.3,
+"pct": 100.0,
+"att": 62.3,
+"lead": null
+},
+{
+"line": 383,
+"prov": "Jiangsu",
+"en": "Hai’an PV",
+"cn": "海安光伏",
+"cap": 99.5,
+"pct": 100.0,
+"att": 99.5,
+"lead": null
+},
+{
+"line": 384,
+"prov": "Jiangsu",
+"en": "Huai’an PV",
+"cn": "淮安光伏",
+"cap": 10.1,
+"pct": 100.0,
+"att": 10.1,
+"lead": null
+},
+{
+"line": 385,
+"prov": "Jiangsu",
+"en": "Jurong PV",
+"cn": "句容光伏",
+"cap": 99.0,
+"pct": 100.0,
+"att": 99.0,
+"lead": null
+},
+{
+"line": 386,
+"prov": "Jiangsu",
+"en": "Lianyungang PV",
+"cn": "連雲港光伏",
+"cap": 135.0,
+"pct": 70.0,
+"att": 94.5,
+"lead": null
+},
+{
+"line": 387,
+"prov": "Jiangsu",
+"en": "Lianyungang PV Phase II",
+"cn": "連雲港光伏二期",
+"cap": 258.0,
+"pct": 100.0,
+"att": 258.0,
+"lead": null
+},
+{
+"line": 388,
+"prov": "Jiangsu",
+"en": "Nanjing PV",
+"cn": "南京光伏",
+"cap": 54.0,
+"pct": 100.0,
+"att": 54.0,
+"lead": null
+},
+{
+"line": 389,
+"prov": "Jiangsu",
+"en": "Peixian PV",
+"cn": "沛縣光伏",
+"cap": 78.6,
+"pct": 100.0,
+"att": 78.6,
+"lead": null
+},
+{
+"line": 390,
+"prov": "Jiangsu",
+"en": "Pizhou PV",
+"cn": "邳州光伏",
+"cap": 26.1,
+"pct": 100.0,
+"att": 26.1,
+"lead": null
+},
+{
+"line": 391,
+"prov": "Jiangsu",
+"en": "Rudong PV",
+"cn": "如東光伏",
+"cap": 175.2,
+"pct": 100.0,
+"att": 175.2,
+"lead": null
+},
+{
+"line": 392,
+"prov": "Jiangsu",
+"en": "Taixing PV",
+"cn": "泰興光伏",
+"cap": 10.5,
+"pct": 100.0,
+"att": 10.5,
+"lead": null
+},
+{
+"line": 393,
+"prov": "Jiangsu",
+"en": "Xuzhou PV",
+"cn": "徐州光伏",
+"cap": 25.2,
+"pct": 100.0,
+"att": 25.2,
+"lead": null
+},
+{
+"line": 394,
+"prov": "Jiangsu",
+"en": "Yancheng Binhai PV",
+"cn": "鹽城濱海光伏",
+"cap": 91.5,
+"pct": 95.0,
+"att": 86.9,
+"lead": null
+},
+{
+"line": 395,
+"prov": "Jiangsu",
+"en": "Yizheng PV",
+"cn": "儀征光伏",
+"cap": 17.7,
+"pct": 100.0,
+"att": 17.7,
+"lead": null
+},
+{
+"line": 396,
+"prov": "Jiangsu",
+"en": "Zhenjiang PV",
+"cn": "鎮江光伏",
+"cap": 119.4,
+"pct": 100.0,
+"att": 119.4,
+"lead": null
+},
+{
+"line": 418,
+"prov": "Jiangsu",
+"en": "Zhirun Gaoyou PV",
+"cn": "智潤高郵光伏",
+"cap": 110.0,
+"pct": 100.0,
+"att": 110.0,
+"lead": null
+},
+{
+"line": 419,
+"prov": "Jiangsu",
+"en": "Boyunte Distributed PV",
+"cn": "博運特分佈式光伏",
+"cap": 28.4,
+"pct": 100.0,
+"att": 28.4,
+"lead": null
+},
+{
+"line": 420,
+"prov": "Jiangsu",
+"en": "Gaoyou Distributed PV",
+"cn": "高郵分佈式光伏",
+"cap": 10.6,
+"pct": 100.0,
+"att": 10.6,
+"lead": null
+},
+{
+"line": 421,
+"prov": "Jiangsu",
+"en": "Gaoyou Distributed PV Phase II",
+"cn": "高郵分佈式光伏二期",
+"cap": 0.3,
+"pct": 100.0,
+"att": 0.3,
+"lead": null
+},
+{
+"line": 422,
+"prov": "Jiangsu",
+"en": "Nanjing Distributed PV",
+"cn": "南京分佈式光伏",
+"cap": 5.2,
+"pct": 100.0,
+"att": 5.2,
+"lead": null
+},
+{
+"line": 423,
+"prov": "Jiangsu",
+"en": "Nanjing Gaochun Distributed PV",
+"cn": "南京高淳分佈式光伏",
+"cap": 0.5,
+"pct": 100.0,
+"att": 0.5,
+"lead": null
+},
+{
+"line": 424,
+"prov": "Jiangsu",
+"en": "Pizhou Distributed PV",
+"cn": "邳州分佈式光伏",
+"cap": 0.5,
+"pct": 100.0,
+"att": 0.5,
+"lead": null
+},
+{
+"line": 425,
+"prov": "Jiangsu",
+"en": "Rudong Distributed PV",
+"cn": "如東分佈式光伏",
+"cap": 8.3,
+"pct": 100.0,
+"att": 8.3,
+"lead": null
+},
+{
+"line": 426,
+"prov": "Jiangsu",
+"en": "Suqian Distributed PV",
+"cn": "宿遷分佈式光伏",
+"cap": 25.1,
+"pct": 100.0,
+"att": 25.1,
+"lead": null
+},
+{
+"line": 427,
+"prov": "Jiangsu",
+"en": "Suzhou Distributed PV",
+"cn": "蘇州分佈式光伏",
+"cap": 9.9,
+"pct": 100.0,
+"att": 9.9,
+"lead": null
+},
+{
+"line": 428,
+"prov": "Jiangsu",
+"en": "Suzhou Changrun Distributed PV",
+"cn": "蘇州常潤分佈式光伏",
+"cap": 35.4,
+"pct": 49.0,
+"att": 17.3,
+"lead": null
+},
+{
+"line": 429,
+"prov": "Jiangsu",
+"en": "Taixing Distributed PV",
+"cn": "泰興分佈式光伏",
+"cap": 4.2,
+"pct": 100.0,
+"att": 4.2,
+"lead": null
+},
+{
+"line": 430,
+"prov": "Jiangsu",
+"en": "Wuxi Distributed PV",
+"cn": "無錫分佈式光伏",
+"cap": 9.3,
+"pct": 100.0,
+"att": 9.3,
+"lead": null
+},
+{
+"line": 431,
+"prov": "Jiangsu",
+"en": "Xuzhou Distributed PV",
+"cn": "徐州分佈式光伏",
+"cap": 17.7,
+"pct": 100.0,
+"att": 17.7,
+"lead": null
+},
+{
+"line": 432,
+"prov": "Jiangsu",
+"en": "Yancheng Binhai Distributed PV",
+"cn": "鹽城濱海分佈式光伏",
+"cap": 33.0,
+"pct": 95.0,
+"att": 31.3,
+"lead": null
+},
+{
+"line": 433,
+"prov": "Jiangsu",
+"en": "Yanjiang Reli Distributed PV",
+"cn": "沿江熱力分佈式光伏",
+"cap": 0.2,
+"pct": 49.0,
+"att": 0.1,
+"lead": null
+},
+{
+"line": 434,
+"prov": "Jiangsu",
+"en": "Yangzhou Distributed PV",
+"cn": "揚州分佈式光伏",
+"cap": 2.8,
+"pct": 100.0,
+"att": 2.8,
+"lead": null
+},
+{
+"line": 435,
+"prov": "Jiangsu",
+"en": "Yizheng Distributed PV",
+"cn": "儀征分佈式光伏",
+"cap": 2.0,
+"pct": 100.0,
+"att": 2.0,
+"lead": null
+},
+{
+"line": 436,
+"prov": "Jiangsu",
+"en": "Yizheng Distributed PV Phase II",
+"cn": "儀征分佈式光伏二期",
+"cap": 11.9,
+"pct": 100.0,
+"att": 11.9,
+"lead": null
+},
+{
+"line": 437,
+"prov": "Jiangsu",
+"en": "Zhangjiagang Distributed PV",
+"cn": "張家港分佈式光伏",
+"cap": 27.2,
+"pct": 47.0,
+"att": 12.8,
+"lead": null
+},
+{
+"line": 438,
+"prov": "Jiangsu",
+"en": "Zhenjiang Distributed PV",
+"cn": "鎮江分佈式光伏",
+"cap": 1.8,
+"pct": 100.0,
+"att": 1.8,
+"lead": null
+},
+{
+"line": 441,
+"prov": "Henan",
+"en": "Dengfeng",
+"cn": "登封",
+"cap": 1840.0,
+"pct": 75.0,
+"att": 1380.0,
+"lead": "Henan"
+},
+{
+"line": 442,
+"prov": "Henan",
+"en": "Gucheng",
+"cn": "古城",
+"cap": 600.0,
+"pct": 100.0,
+"att": 600.0,
+"lead": "河南省"
+},
+{
+"line": 443,
+"prov": "Henan",
+"en": "Jiaozuo Longyuan",
+"cn": "焦作龍源",
+"cap": 1320.0,
+"pct": 100.0,
+"att": 1320.0,
+"lead": null
+},
+{
+"line": 444,
+"prov": "Henan",
+"en": "Shouyangshan",
+"cn": "首陽山",
+"cap": 1200.0,
+"pct": 85.0,
+"att": 1020.0,
+"lead": null
+},
+{
+"line": 445,
+"prov": "Henan",
+"en": "Zhengzhou Airport Economy Zone Gas",
+"cn": "鄭州航空港氣電",
+"cap": 82.2,
+"pct": 60.0,
+"att": 49.3,
+"lead": null
+},
+{
+"line": 446,
+"prov": "Henan",
+"en": "Anyang Wind",
+"cn": "安陽風電",
+"cap": 250.0,
+"pct": 100.0,
+"att": 250.0,
+"lead": null
+},
+{
+"line": 447,
+"prov": "Henan",
+"en": "Biyang Wind",
+"cn": "泌陽風電",
+"cap": 238.9,
+"pct": 100.0,
+"att": 238.9,
+"lead": null
+},
+{
+"line": 448,
+"prov": "Henan",
+"en": "Dengzhou Wind",
+"cn": "鄧州風電",
+"cap": 100.0,
+"pct": 100.0,
+"att": 100.0,
+"lead": null
+},
+{
+"line": 449,
+"prov": "Henan",
+"en": "Fanxian Wind",
+"cn": "范縣風電",
+"cap": 100.0,
+"pct": 89.0,
+"att": 89.0,
+"lead": null
+},
+{
+"line": 450,
+"prov": "Henan",
+"en": "Fengqiu Wind",
+"cn": "封丘風電",
+"cap": 120.0,
+"pct": 100.0,
+"att": 120.0,
+"lead": null
+},
+{
+"line": 451,
+"prov": "Henan",
+"en": "Huaxian Wind",
+"cn": "滑縣風電",
+"cap": 200.0,
+"pct": 100.0,
+"att": 200.0,
+"lead": null
+},
+{
+"line": 452,
+"prov": "Henan",
+"en": "Huojia Wind",
+"cn": "獲嘉風電",
+"cap": 40.0,
+"pct": 100.0,
+"att": 40.0,
+"lead": null
+},
+{
+"line": 453,
+"prov": "Henan",
+"en": "Linying Wind",
+"cn": "臨潁風電",
+"cap": 190.0,
+"pct": 100.0,
+"att": 190.0,
+"lead": null
+},
+{
+"line": 476,
+"prov": "Henan",
+"en": "Luohe Wind",
+"cn": "漯河風電",
+"cap": 52.0,
+"pct": 100.0,
+"att": 52.0,
+"lead": null
+},
+{
+"line": 477,
+"prov": "Henan",
+"en": "Lushan Wind",
+"cn": "魯山風電",
+"cap": 28.6,
+"pct": 100.0,
+"att": 28.6,
+"lead": null
+},
+{
+"line": 478,
+"prov": "Henan",
+"en": "Luyi Wind",
+"cn": "鹿邑風電",
+"cap": 100.0,
+"pct": 100.0,
+"att": 100.0,
+"lead": null
+},
+{
+"line": 479,
+"prov": "Henan",
+"en": "Neihuang Wind",
+"cn": "內黃風電",
+"cap": 830.0,
+"pct": 100.0,
+"att": 830.0,
+"lead": null
+},
+{
+"line": 480,
+"prov": "Henan",
+"en": "Qixian Wind",
+"cn": "杞縣風電",
+"cap": 34.0,
+"pct": 100.0,
+"att": 34.0,
+"lead": null
+},
+{
+"line": 481,
+"prov": "Henan",
+"en": "Queshan Wind",
+"cn": "確山風電",
+"cap": 60.4,
+"pct": 100.0,
+"att": 60.4,
+"lead": null
+},
+{
+"line": 482,
+"prov": "Henan",
+"en": "Shangqiu Wind",
+"cn": "商丘風電",
+"cap": 20.0,
+"pct": 100.0,
+"att": 20.0,
+"lead": null
+},
+{
+"line": 483,
+"prov": "Henan",
+"en": "Tanghe Wind",
+"cn": "唐河風電",
+"cap": 379.0,
+"pct": 90.0,
+"att": 341.1,
+"lead": null
+},
+{
+"line": 484,
+"prov": "Henan",
+"en": "Wugang Wind",
+"cn": "舞鋼風電",
+"cap": 76.0,
+"pct": 100.0,
+"att": 76.0,
+"lead": null
+},
+{
+"line": 485,
+"prov": "Henan",
+"en": "Xinxian Wind",
+"cn": "新縣風電",
+"cap": 22.5,
+"pct": 100.0,
+"att": 22.5,
+"lead": null
+},
+{
+"line": 486,
+"prov": "Henan",
+"en": "Xinyang Hengming Wind",
+"cn": "信陽恆明風電",
+"cap": 14.0,
+"pct": 100.0,
+"att": 14.0,
+"lead": null
+},
+{
+"line": 487,
+"prov": "Henan",
+"en": "Xinyang Mingjie Wind",
+"cn": "信陽明潔風電",
+"cap": 20.0,
+"pct": 100.0,
+"att": 20.0,
+"lead": null
+},
+{
+"line": 488,
+"prov": "Henan",
+"en": "Xinyang Yangming Wind",
+"cn": "信陽揚明風電",
+"cap": 20.0,
+"pct": 100.0,
+"att": 20.0,
+"lead": null
+},
+{
+"line": 489,
+"prov": "Henan",
+"en": "Xinyang Yaoming Wind",
+"cn": "信陽耀明風電",
+"cap": 30.0,
+"pct": 100.0,
+"att": 30.0,
+"lead": null
+},
+{
+"line": 490,
+"prov": "Henan",
+"en": "Xinye Wind",
+"cn": "新野風電",
+"cap": 90.0,
+"pct": 100.0,
+"att": 90.0,
+"lead": null
+},
+{
+"line": 491,
+"prov": "Henan",
+"en": "Yanshi Wind",
+"cn": "偃師風電",
+"cap": 30.0,
+"pct": 100.0,
+"att": 30.0,
+"lead": null
+},
+{
+"line": 492,
+"prov": "Henan",
+"en": "Yexian Wind",
+"cn": "葉縣風電",
+"cap": 24.2,
+"pct": 100.0,
+"att": 24.2,
+"lead": null
+},
+{
+"line": 493,
+"prov": "Henan",
+"en": "Yexian Wind Phase II",
+"cn": "葉縣風電二期",
+"cap": 36.5,
+"pct": 100.0,
+"att": 36.5,
+"lead": null
+},
+{
+"line": 494,
+"prov": "Henan",
+"en": "Yuanyang Wind",
+"cn": "原陽風電",
+"cap": 30.0,
+"pct": 100.0,
+"att": 30.0,
+"lead": null
+},
+{
+"line": 495,
+"prov": "Henan",
+"en": "Yucheng Wind",
+"cn": "虞城風電",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 496,
+"prov": "Henan",
+"en": "Zhoukou Wind",
+"cn": "周口風電",
+"cap": 20.0,
+"pct": 100.0,
+"att": 20.0,
+"lead": null
+},
+{
+"line": 497,
+"prov": "Henan",
+"en": "Zhumadian Wind",
+"cn": "駐馬店風電",
+"cap": 18.0,
+"pct": 100.0,
+"att": 18.0,
+"lead": null
+},
+{
+"line": 498,
+"prov": "Henan",
+"en": "Tanghexian PV",
+"cn": "唐河縣光伏",
+"cap": 200.0,
+"pct": 100.0,
+"att": 200.0,
+"lead": null
+},
+{
+"line": 499,
+"prov": "Henan",
+"en": "Bo’aixian Distributed PV",
+"cn": "博愛縣分佈式光伏",
+"cap": 16.4,
+"pct": 100.0,
+"att": 16.4,
+"lead": null
+},
+{
+"line": 500,
+"prov": "Henan",
+"en": "Dengfeng Distributed PV",
+"cn": "登封分佈式光伏",
+"cap": 5.8,
+"pct": 51.0,
+"att": 2.9,
+"lead": null
+},
+{
+"line": 501,
+"prov": "Henan",
+"en": "Jiaozuo Distributed PV",
+"cn": "焦作分佈式光伏",
+"cap": 4.5,
+"pct": 100.0,
+"att": 4.5,
+"lead": null
+},
+{
+"line": 502,
+"prov": "Henan",
+"en": "Luoyang Distributed PV",
+"cn": "洛陽分佈式光伏",
+"cap": 18.0,
+"pct": 100.0,
+"att": 18.0,
+"lead": null
+},
+{
+"line": 503,
+"prov": "Henan",
+"en": "Qixian Distributed PV",
+"cn": "杞縣分佈式光伏",
+"cap": 2.7,
+"pct": 100.0,
+"att": 2.7,
+"lead": null
+},
+{
+"line": 504,
+"prov": "Henan",
+"en": "Xinxiang Economic Development Zone",
+"cn": "新鄉經開區分佈式光伏",
+"cap": 4.5,
+"pct": 100.0,
+"att": 4.5,
+"lead": null
+},
+{
+"line": 506,
+"prov": "Henan",
+"en": "Xuchang Weidu District Distributed PV",
+"cn": "許昌魏都區分佈式光伏",
+"cap": 3.5,
+"pct": 100.0,
+"att": 3.5,
+"lead": null
+},
+{
+"line": 507,
+"prov": "Henan",
+"en": "Yexian Distributed PV",
+"cn": "葉縣分佈式光伏",
+"cap": 1.5,
+"pct": 100.0,
+"att": 1.5,
+"lead": null
+},
+{
+"line": 508,
+"prov": "Henan",
+"en": "Zhengzhou Distributed PV",
+"cn": "鄭州分佈式光伏",
+"cap": 9.8,
+"pct": 100.0,
+"att": 9.8,
+"lead": null
+},
+{
+"line": 509,
+"prov": "Henan",
+"en": "Zhumadian Distributed PV",
+"cn": "駐馬店分佈式光伏",
+"cap": 3.9,
+"pct": 100.0,
+"att": 3.9,
+"lead": null
+},
+{
+"line": 533,
+"prov": "Guangdong",
+"en": "Guangzhou Thermal",
+"cn": "廣州熱電",
+"cap": 600.0,
+"pct": 100.0,
+"att": 600.0,
+"lead": "Guangdong"
+},
+{
+"line": 534,
+"prov": "Guangdong",
+"en": "Shenshan",
+"cn": "深汕",
+"cap": 4000.0,
+"pct": 100.0,
+"att": 4000.0,
+"lead": "廣東省"
+},
+{
+"line": 535,
+"prov": "Guangdong",
+"en": "Yunfu",
+"cn": "雲浮",
+"cap": 1320.0,
+"pct": 80.0,
+"att": 1056.0,
+"lead": null
+},
+{
+"line": 536,
+"prov": "Guangdong",
+"en": "Zhuhai Gas",
+"cn": "珠海氣電",
+"cap": 102.0,
+"pct": 100.0,
+"att": 102.0,
+"lead": null
+},
+{
+"line": 537,
+"prov": "Guangdong",
+"en": "Fogang Wind",
+"cn": "佛岡風電",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 538,
+"prov": "Guangdong",
+"en": "Huilai Wind",
+"cn": "惠來風電",
+"cap": 133.5,
+"pct": 100.0,
+"att": 133.5,
+"lead": null
+},
+{
+"line": 539,
+"prov": "Guangdong",
+"en": "Leizhou Wind",
+"cn": "雷州風電",
+"cap": 100.0,
+"pct": 100.0,
+"att": 100.0,
+"lead": null
+},
+{
+"line": 540,
+"prov": "Guangdong",
+"en": "Lianzhou Wind",
+"cn": "連州風電",
+"cap": 345.0,
+"pct": 100.0,
+"att": 345.0,
+"lead": null
+},
+{
+"line": 541,
+"prov": "Guangdong",
+"en": "Lianzhou Wind Phase II",
+"cn": "連州風電二期",
+"cap": 150.0,
+"pct": 82.5,
+"att": 123.8,
+"lead": null
+},
+{
+"line": 542,
+"prov": "Guangdong",
+"en": "Longmen Wind",
+"cn": "龍門風電",
+"cap": 81.7,
+"pct": 100.0,
+"att": 81.7,
+"lead": null
+},
+{
+"line": 543,
+"prov": "Guangdong",
+"en": "Lufeng Wind",
+"cn": "陸豐風電",
+"cap": 66.0,
+"pct": 100.0,
+"att": 66.0,
+"lead": null
+},
+{
+"line": 544,
+"prov": "Guangdong",
+"en": "Qingyuan Wind",
+"cn": "清遠風電",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 545,
+"prov": "Guangdong",
+"en": "Qingyuan Fogang Wind",
+"cn": "清遠佛岡風電",
+"cap": 174.3,
+"pct": 82.0,
+"att": 142.9,
+"lead": null
+},
+{
+"line": 546,
+"prov": "Guangdong",
+"en": "Qingyuan Qingxin Wind",
+"cn": "清遠清新風電",
+"cap": 109.9,
+"pct": 82.0,
+"att": 90.1,
+"lead": null
+},
+{
+"line": 547,
+"prov": "Guangdong",
+"en": "Shantou Chaonan Wind",
+"cn": "汕頭潮南風電",
+"cap": 145.9,
+"pct": 100.0,
+"att": 145.9,
+"lead": null
+},
+{
+"line": 548,
+"prov": "Guangdong",
+"en": "Shantou Haojiang Wind",
+"cn": "汕頭濠江風電",
+"cap": 18.0,
+"pct": 100.0,
+"att": 18.0,
+"lead": null
+},
+{
+"line": 549,
+"prov": "Guangdong",
+"en": "Shantou Wind",
+"cn": "汕頭風電",
+"cap": 29.3,
+"pct": 100.0,
+"att": 29.3,
+"lead": null
+},
+{
+"line": 550,
+"prov": "Guangdong",
+"en": "Xinfeng Wind",
+"cn": "新豐風電",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 551,
+"prov": "Guangdong",
+"en": "Xinyi Wind",
+"cn": "信宜風電",
+"cap": 39.0,
+"pct": 100.0,
+"att": 39.0,
+"lead": null
+},
+{
+"line": 552,
+"prov": "Guangdong",
+"en": "Xuwen Wind",
+"cn": "徐聞風電",
+"cap": 100.0,
+"pct": 100.0,
+"att": 100.0,
+"lead": null
+},
+{
+"line": 553,
+"prov": "Guangdong",
+"en": "Yangjiang Wind",
+"cn": "陽江風電",
+"cap": 89.8,
+"pct": 100.0,
+"att": 89.8,
+"lead": null
+},
+{
+"line": 554,
+"prov": "Guangdong",
+"en": "Yangjiang Wind Phase II",
+"cn": "陽江風電二期",
+"cap": 45.5,
+"pct": 100.0,
+"att": 45.5,
+"lead": null
+},
+{
+"line": 555,
+"prov": "Guangdong",
+"en": "Gaozhou PV",
+"cn": "高州光伏",
+"cap": 4.7,
+"pct": 100.0,
+"att": 4.7,
+"lead": null
+},
+{
+"line": 556,
+"prov": "Guangdong",
+"en": "Qingyuan PV",
+"cn": "清遠光伏",
+"cap": 124.9,
+"pct": 100.0,
+"att": 124.9,
+"lead": null
+},
+{
+"line": 557,
+"prov": "Guangdong",
+"en": "Qingyuan PV Phase II",
+"cn": "清遠光伏二期",
+"cap": 128.4,
+"pct": 90.0,
+"att": 115.5,
+"lead": null
+},
+{
+"line": 558,
+"prov": "Guangdong",
+"en": "Yingde PV",
+"cn": "英德光伏",
+"cap": 28.0,
+"pct": 100.0,
+"att": 28.0,
+"lead": null
+},
+{
+"line": 559,
+"prov": "Guangdong",
+"en": "Yunfu Yu’nan PV",
+"cn": "雲浮鬱南光伏",
+"cap": 100.0,
+"pct": 100.0,
+"att": 100.0,
+"lead": null
+},
+{
+"line": 560,
+"prov": "Guangdong",
+"en": "Zhaoqing PV",
+"cn": "肇慶光伏",
+"cap": 87.5,
+"pct": 100.0,
+"att": 87.5,
+"lead": null
+},
+{
+"line": 561,
+"prov": "Guangdong",
+"en": "Zhaoqing PV Phase II",
+"cn": "肇慶光伏二期",
+"cap": 118.8,
+"pct": 100.0,
+"att": 118.8,
+"lead": null
+},
+{
+"line": 562,
+"prov": "Guangdong",
+"en": "Dongguan Distributed PV",
+"cn": "東莞分佈式光伏",
+"cap": 4.6,
+"pct": 74.0,
+"att": 3.4,
+"lead": null
+},
+{
+"line": 563,
+"prov": "Guangdong",
+"en": "Guangzhou Distributed PV",
+"cn": "廣州分佈式光伏",
+"cap": 18.5,
+"pct": 100.0,
+"att": 18.5,
+"lead": null
+},
+{
+"line": 564,
+"prov": "Guangdong",
+"en": "Guangzhou Conghua Distributed PV",
+"cn": "廣州從化分佈式光伏",
+"cap": 1.6,
+"pct": 100.0,
+"att": 1.6,
+"lead": null
+},
+{
+"line": 565,
+"prov": "Guangdong",
+"en": "Heyuan Distributed PV",
+"cn": "河源分佈式光伏",
+"cap": 12.0,
+"pct": 100.0,
+"att": 12.0,
+"lead": null
+},
+{
+"line": 566,
+"prov": "Guangdong",
+"en": "Huizhou Distributed PV",
+"cn": "惠州分佈式光伏",
+"cap": 19.4,
+"pct": 100.0,
+"att": 19.4,
+"lead": null
+},
+{
+"line": 567,
+"prov": "Guangdong",
+"en": "Jiangmen Distributed PV",
+"cn": "江門分佈式光伏",
+"cap": 2.1,
+"pct": 100.0,
+"att": 2.1,
+"lead": null
+},
+{
+"line": 568,
+"prov": "Guangdong",
+"en": "Leizhou Distributed PV",
+"cn": "雷州分佈式光伏",
+"cap": 0.9,
+"pct": 100.0,
+"att": 0.9,
+"lead": null
+},
+{
+"line": 590,
+"prov": "Guangdong",
+"en": "Lianjiang Distributed PV",
+"cn": "廉江分佈式光伏",
+"cap": 3.3,
+"pct": 100.0,
+"att": 3.3,
+"lead": null
+},
+{
+"line": 591,
+"prov": "Guangdong",
+"en": "Shenzhen Distributed PV",
+"cn": "深圳分佈式光伏",
+"cap": 12.9,
+"pct": 100.0,
+"att": 12.9,
+"lead": null
+},
+{
+"line": 592,
+"prov": "Guangdong",
+"en": "Shuntuo Qingyuan Distributed PV",
+"cn": "順拓清遠分佈式光伏",
+"cap": 5.7,
+"pct": 70.0,
+"att": 4.0,
+"lead": null
+},
+{
+"line": 593,
+"prov": "Guangdong",
+"en": "Yangjiang Yangchun Distributed PV",
+"cn": "陽江陽春分佈式光伏",
+"cap": 17.4,
+"pct": 100.0,
+"att": 17.4,
+"lead": null
+},
+{
+"line": 594,
+"prov": "Guangdong",
+"en": "Yunfu Distributed PV",
+"cn": "雲浮分佈式光伏",
+"cap": 9.7,
+"pct": 100.0,
+"att": 9.7,
+"lead": null
+},
+{
+"line": 595,
+"prov": "Guangdong",
+"en": "Yunfu Yun’an Distributed PV",
+"cn": "雲浮雲安分佈式光伏",
+"cap": 8.3,
+"pct": 100.0,
+"att": 8.3,
+"lead": null
+},
+{
+"line": 596,
+"prov": "Guangdong",
+"en": "Yunfu Yu’nan Distributed PV",
+"cn": "雲浮鬱南分佈式光伏",
+"cap": 3.0,
+"pct": 100.0,
+"att": 3.0,
+"lead": null
+},
+{
+"line": 597,
+"prov": "Guangdong",
+"en": "Zhaoqing Distributed PV",
+"cn": "肇慶分佈式光伏",
+"cap": 23.7,
+"pct": 100.0,
+"att": 23.7,
+"lead": null
+},
+{
+"line": 598,
+"prov": "Guangdong",
+"en": "Zhuhai Distributed PV",
+"cn": "珠海分佈式光伏",
+"cap": 10.7,
+"pct": 100.0,
+"att": 10.7,
+"lead": null
+},
+{
+"line": 601,
+"prov": "Hubei",
+"en": "Hubei",
+"cn": "湖北",
+"cap": 4000.0,
+"pct": 100.0,
+"att": 4000.0,
+"lead": "Hubei"
+},
+{
+"line": 602,
+"prov": "Hubei",
+"en": "Xiantao",
+"cn": "仙桃",
+"cap": 1320.0,
+"pct": 100.0,
+"att": 1320.0,
+"lead": "湖北省"
+},
+{
+"line": 603,
+"prov": "Hubei",
+"en": "Yichang",
+"cn": "宜昌",
+"cap": 700.0,
+"pct": 100.0,
+"att": 700.0,
+"lead": null
+},
+{
+"line": 604,
+"prov": "Hubei",
+"en": "Dangyang Wind",
+"cn": "當陽風電",
+"cap": 37.5,
+"pct": 100.0,
+"att": 37.5,
+"lead": null
+},
+{
+"line": 605,
+"prov": "Hubei",
+"en": "Guangshui Wind",
+"cn": "廣水風電",
+"cap": 182.3,
+"pct": 100.0,
+"att": 182.3,
+"lead": null
+},
+{
+"line": 606,
+"prov": "Hubei",
+"en": "Hong’an Wind",
+"cn": "紅安風電",
+"cap": 150.0,
+"pct": 82.0,
+"att": 123.0,
+"lead": null
+},
+{
+"line": 607,
+"prov": "Hubei",
+"en": "Jingshan Wind",
+"cn": "京山風電",
+"cap": 150.0,
+"pct": 100.0,
+"att": 150.0,
+"lead": null
+},
+{
+"line": 608,
+"prov": "Hubei",
+"en": "Laohekou Wind",
+"cn": "老河口風電",
+"cap": 130.0,
+"pct": 100.0,
+"att": 130.0,
+"lead": null
+},
+{
+"line": 609,
+"prov": "Hubei",
+"en": "Qianjiang Wind",
+"cn": "潛江風電",
+"cap": 350.0,
+"pct": 100.0,
+"att": 350.0,
+"lead": null
+},
+{
+"line": 610,
+"prov": "Hubei",
+"en": "Shayang Wind",
+"cn": "沙洋風電",
+"cap": 100.0,
+"pct": 100.0,
+"att": 100.0,
+"lead": null
+},
+{
+"line": 611,
+"prov": "Hubei",
+"en": "Suixian Tianhekou Wind",
+"cn": "隨縣天河口風電",
+"cap": 634.8,
+"pct": 100.0,
+"att": 634.8,
+"lead": null
+},
+{
+"line": 612,
+"prov": "Hubei",
+"en": "Suizhou Fengming Wind",
+"cn": "隨州鳳鳴風電",
+"cap": 76.5,
+"pct": 100.0,
+"att": 76.5,
+"lead": null
+},
+{
+"line": 613,
+"prov": "Hubei",
+"en": "Suizhou Wind",
+"cn": "隨州風電",
+"cap": 49.8,
+"pct": 100.0,
+"att": 49.8,
+"lead": null
+},
+{
+"line": 614,
+"prov": "Hubei",
+"en": "Xiantao Wind",
+"cn": "仙桃風電",
+"cap": 100.0,
+"pct": 100.0,
+"att": 100.0,
+"lead": null
+},
+{
+"line": 615,
+"prov": "Hubei",
+"en": "Yicheng Lvze Wind",
+"cn": "宜城綠澤風電",
+"cap": 75.0,
+"pct": 85.5,
+"att": 64.1,
+"lead": null
+},
+{
+"line": 616,
+"prov": "Hubei",
+"en": "Yicheng Wind",
+"cn": "宜城風電",
+"cap": 217.8,
+"pct": 100.0,
+"att": 217.8,
+"lead": null
+},
+{
+"line": 617,
+"prov": "Hubei",
+"en": "Yingcheng Wind",
+"cn": "應城風電",
+"cap": 530.0,
+"pct": 100.0,
+"att": 530.0,
+"lead": null
+},
+{
+"line": 618,
+"prov": "Hubei",
+"en": "Zaoyang Bailu Wind",
+"cn": "棗陽白鷺風電",
+"cap": 40.0,
+"pct": 70.0,
+"att": 28.0,
+"lead": null
+},
+{
+"line": 619,
+"prov": "Hubei",
+"en": "Zaoyang Wind",
+"cn": "棗陽風電",
+"cap": 181.3,
+"pct": 100.0,
+"att": 181.3,
+"lead": null
+},
+{
+"line": 620,
+"prov": "Hubei",
+"en": "Zhongxiang Wind",
+"cn": "鍾祥風電",
+"cap": 70.0,
+"pct": 100.0,
+"att": 70.0,
+"lead": null
+},
+{
+"line": 621,
+"prov": "Hubei",
+"en": "Chibi PV",
+"cn": "赤壁光伏",
+"cap": 491.8,
+"pct": 100.0,
+"att": 491.8,
+"lead": null
+},
+{
+"line": 622,
+"prov": "Hubei",
+"en": "Qianjiang PV",
+"cn": "潛江光伏",
+"cap": 100.0,
+"pct": 100.0,
+"att": 100.0,
+"lead": null
+},
+{
+"line": 623,
+"prov": "Hubei",
+"en": "Xiaochang PV",
+"cn": "孝昌光伏",
+"cap": 200.0,
+"pct": 90.0,
+"att": 180.0,
+"lead": null
+},
+{
+"line": 624,
+"prov": "Hubei",
+"en": "Xiantao PV",
+"cn": "仙桃光伏",
+"cap": 400.0,
+"pct": 100.0,
+"att": 400.0,
+"lead": null
+},
+{
+"line": 625,
+"prov": "Hubei",
+"en": "Yangxin PV",
+"cn": "陽新光伏",
+"cap": 70.0,
+"pct": 100.0,
+"att": 70.0,
+"lead": null
+},
+{
+"line": 626,
+"prov": "Hubei",
+"en": "Chibi Distributed PV",
+"cn": "赤壁分佈式光伏",
+"cap": 23.1,
+"pct": 100.0,
+"att": 23.1,
+"lead": null
+},
+{
+"line": 648,
+"prov": "Hubei",
+"en": "Ezhou Distributed PV",
+"cn": "鄂州分佈式光伏",
+"cap": 27.4,
+"pct": 100.0,
+"att": 27.4,
+"lead": null
+},
+{
+"line": 649,
+"prov": "Hubei",
+"en": "Hong’an Distributed PV",
+"cn": "紅安分佈式光伏",
+"cap": 2.7,
+"pct": 51.0,
+"att": 1.4,
+"lead": null
+},
+{
+"line": 650,
+"prov": "Hubei",
+"en": "Qianjiang Distributed PV",
+"cn": "潛江分佈式光伏",
+"cap": 1.7,
+"pct": 100.0,
+"att": 1.7,
+"lead": null
+},
+{
+"line": 651,
+"prov": "Hubei",
+"en": "Shiyan Distributed PV",
+"cn": "十堰分佈式光伏",
+"cap": 40.9,
+"pct": 100.0,
+"att": 40.9,
+"lead": null
+},
+{
+"line": 652,
+"prov": "Hubei",
+"en": "Wuhan Distributed PV",
+"cn": "武漢分佈式光伏",
+"cap": 7.1,
+"pct": 100.0,
+"att": 7.1,
+"lead": null
+},
+{
+"line": 653,
+"prov": "Hubei",
+"en": "Xiantao Distributed PV",
+"cn": "仙桃分佈式光伏",
+"cap": 1.6,
+"pct": 100.0,
+"att": 1.6,
+"lead": null
+},
+{
+"line": 654,
+"prov": "Hubei",
+"en": "Yichang Distributed PV",
+"cn": "宜昌分佈式光伏",
+"cap": 8.8,
+"pct": 100.0,
+"att": 8.8,
+"lead": null
+},
+{
+"line": 657,
+"prov": "Hebei",
+"en": "Bohai Xinqu",
+"cn": "渤海新區",
+"cap": 700.0,
+"pct": 100.0,
+"att": 700.0,
+"lead": "Hebei"
+},
+{
+"line": 658,
+"prov": "Hebei",
+"en": "Cangzhou",
+"cn": "滄州",
+"cap": 660.0,
+"pct": 95.0,
+"att": 627.0,
+"lead": "河北省"
+},
+{
+"line": 659,
+"prov": "Hebei",
+"en": "Caofeidian",
+"cn": "曹妃甸",
+"cap": 2600.0,
+"pct": 51.0,
+"att": 1326.0,
+"lead": null
+},
+{
+"line": 660,
+"prov": "Hebei",
+"en": "Tangshan Fengrun",
+"cn": "唐山豐潤",
+"cap": 700.0,
+"pct": 60.0,
+"att": 420.0,
+"lead": null
+},
+{
+"line": 661,
+"prov": "Hebei",
+"en": "Yundong",
+"cn": "運東",
+"cap": 700.0,
+"pct": 90.0,
+"att": 630.0,
+"lead": null
+},
+{
+"line": 662,
+"prov": "Hebei",
+"en": "Chengde Weichang Wind",
+"cn": "承德圍場風電",
+"cap": 246.0,
+"pct": 100.0,
+"att": 246.0,
+"lead": null
+},
+{
+"line": 663,
+"prov": "Hebei",
+"en": "Fucheng Wind",
+"cn": "阜城風電",
+"cap": 100.3,
+"pct": 100.0,
+"att": 100.3,
+"lead": null
+},
+{
+"line": 664,
+"prov": "Hebei",
+"en": "Handan Wind",
+"cn": "邯鄲風電",
+"cap": 150.0,
+"pct": 100.0,
+"att": 150.0,
+"lead": null
+},
+{
+"line": 665,
+"prov": "Hebei",
+"en": "Hejian Wind",
+"cn": "河間風電",
+"cap": 87.5,
+"pct": 100.0,
+"att": 87.5,
+"lead": null
+},
+{
+"line": 666,
+"prov": "Hebei",
+"en": "Linzhang Wind",
+"cn": "臨漳風電",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 667,
+"prov": "Hebei",
+"en": "Mulan Weichang Wind",
+"cn": "木蘭圍場風電",
+"cap": 850.0,
+"pct": 100.0,
+"att": 850.0,
+"lead": null
+},
+{
+"line": 668,
+"prov": "Hebei",
+"en": "Qinghe Wind",
+"cn": "清河風電",
+"cap": 145.0,
+"pct": 90.0,
+"att": 130.5,
+"lead": null
+},
+{
+"line": 669,
+"prov": "Hebei",
+"en": "Qinhuangdao Wind",
+"cn": "秦皇島風電",
+"cap": 100.0,
+"pct": 100.0,
+"att": 100.0,
+"lead": null
+},
+{
+"line": 670,
+"prov": "Hebei",
+"en": "Raoyang Wind",
+"cn": "饒陽風電",
+"cap": 137.5,
+"pct": 94.0,
+"att": 129.3,
+"lead": null
+},
+{
+"line": 671,
+"prov": "Hebei",
+"en": "Zhangbei Wind",
+"cn": "張北風電",
+"cap": 50.5,
+"pct": 100.0,
+"att": 50.5,
+"lead": null
+},
+{
+"line": 672,
+"prov": "Hebei",
+"en": "Cangzhou PV",
+"cn": "滄州光伏",
+"cap": 273.8,
+"pct": 100.0,
+"att": 273.8,
+"lead": null
+},
+{
+"line": 673,
+"prov": "Hebei",
+"en": "Tangshan Caofeidian PV",
+"cn": "唐山曹妃甸光伏",
+"cap": 930.0,
+"pct": 100.0,
+"att": 930.0,
+"lead": null
+},
+{
+"line": 674,
+"prov": "Hebei",
+"en": "Cangzhou Distributed PV",
+"cn": "滄州分佈式光伏",
+"cap": 0.5,
+"pct": 100.0,
+"att": 0.5,
+"lead": null
+},
+{
+"line": 675,
+"prov": "Hebei",
+"en": "Cangzhou Runtou Distributed PV",
+"cn": "滄州潤投分佈式光伏",
+"cap": 5.1,
+"pct": 90.0,
+"att": 4.6,
+"lead": null
+},
+{
+"line": 676,
+"prov": "Hebei",
+"en": "Caofeidian Distributed PV",
+"cn": "曹妃甸分佈式光伏",
+"cap": 11.4,
+"pct": 95.0,
+"att": 10.9,
+"lead": null
+},
+{
+"line": 677,
+"prov": "Hebei",
+"en": "Caofeidian Distributed PV Phase II",
+"cn": "曹妃甸分佈式光伏二期",
+"cap": 11.9,
+"pct": 100.0,
+"att": 11.9,
+"lead": null
+},
+{
+"line": 678,
+"prov": "Hebei",
+"en": "Hebei Xiong’an Distributed PV",
+"cn": "河北雄安分佈式光伏",
+"cap": 3.7,
+"pct": 100.0,
+"att": 3.7,
+"lead": null
+},
+{
+"line": 679,
+"prov": "Hebei",
+"en": "Langfang Distributed PV",
+"cn": "廊坊分佈式光伏",
+"cap": 6.3,
+"pct": 100.0,
+"att": 6.3,
+"lead": null
+},
+{
+"line": 680,
+"prov": "Hebei",
+"en": "Qinghuangdao Distributed PV",
+"cn": "秦皇島分佈式光伏",
+"cap": 18.6,
+"pct": 100.0,
+"att": 18.6,
+"lead": null
+},
+{
+"line": 681,
+"prov": "Hebei",
+"en": "Tangshan Fengnan District",
+"cn": "唐山豐南區分佈式光伏",
+"cap": 8.4,
+"pct": 100.0,
+"att": 8.4,
+"lead": null
+},
+{
+"line": 706,
+"prov": "Shandong",
+"en": "Heze",
+"cn": "菏澤",
+"cap": 1200.0,
+"pct": 90.0,
+"att": 1080.0,
+"lead": "Shandong"
+},
+{
+"line": 707,
+"prov": "Shandong",
+"en": "Caoxian Wind",
+"cn": "曹縣風電",
+"cap": 150.0,
+"pct": 100.0,
+"att": 150.0,
+"lead": "山東省"
+},
+{
+"line": 708,
+"prov": "Shandong",
+"en": "Dezhou Wind",
+"cn": "德州風電",
+"cap": 150.0,
+"pct": 100.0,
+"att": 150.0,
+"lead": null
+},
+{
+"line": 709,
+"prov": "Shandong",
+"en": "Dongying Wind",
+"cn": "東營風電",
+"cap": 100.0,
+"pct": 100.0,
+"att": 100.0,
+"lead": null
+},
+{
+"line": 710,
+"prov": "Shandong",
+"en": "Feixian Wind",
+"cn": "費縣風電",
+"cap": 119.4,
+"pct": 100.0,
+"att": 119.4,
+"lead": null
+},
+{
+"line": 711,
+"prov": "Shandong",
+"en": "Haiyang Wind",
+"cn": "海陽風電",
+"cap": 300.0,
+"pct": 100.0,
+"att": 300.0,
+"lead": null
+},
+{
+"line": 712,
+"prov": "Shandong",
+"en": "Heze Wind",
+"cn": "菏澤風電",
+"cap": 100.0,
+"pct": 100.0,
+"att": 100.0,
+"lead": null
+},
+{
+"line": 713,
+"prov": "Shandong",
+"en": "Jiaozhou Wind",
+"cn": "膠州風電",
+"cap": 28.4,
+"pct": 100.0,
+"att": 28.4,
+"lead": null
+},
+{
+"line": 714,
+"prov": "Shandong",
+"en": "Jining Wind",
+"cn": "濟寧風電",
+"cap": 49.5,
+"pct": 100.0,
+"att": 49.5,
+"lead": null
+},
+{
+"line": 715,
+"prov": "Shandong",
+"en": "Jüxian Wind",
+"cn": "莒縣風電",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 716,
+"prov": "Shandong",
+"en": "Jüxian Wind Phase II",
+"cn": "莒縣風電二期",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 717,
+"prov": "Shandong",
+"en": "Juancheng Wind",
+"cn": "鄄城風電",
+"cap": 99.0,
+"pct": 100.0,
+"att": 99.0,
+"lead": null
+},
+{
+"line": 718,
+"prov": "Shandong",
+"en": "Linyi Wind",
+"cn": "臨沂風電",
+"cap": 86.0,
+"pct": 100.0,
+"att": 86.0,
+"lead": null
+},
+{
+"line": 719,
+"prov": "Shandong",
+"en": "Linyi Wind Phase II",
+"cn": "臨沂風電二期",
+"cap": 80.0,
+"pct": 100.0,
+"att": 80.0,
+"lead": null
+},
+{
+"line": 720,
+"prov": "Shandong",
+"en": "Penglai Daliuhang Wind",
+"cn": "蓬萊大柳行風電",
+"cap": 49.8,
+"pct": 100.0,
+"att": 49.8,
+"lead": null
+},
+{
+"line": 721,
+"prov": "Shandong",
+"en": "Penglai Daxindian Wind",
+"cn": "蓬萊大辛店風電",
+"cap": 49.8,
+"pct": 100.0,
+"att": 49.8,
+"lead": null
+},
+{
+"line": 722,
+"prov": "Shandong",
+"en": "Qingdao Wind",
+"cn": "青島風電",
+"cap": 134.0,
+"pct": 100.0,
+"att": 134.0,
+"lead": null
+},
+{
+"line": 723,
+"prov": "Shandong",
+"en": "Qingdao Wind Phase II",
+"cn": "青島風電二期",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 724,
+"prov": "Shandong",
+"en": "Qingdao Wind Phase III",
+"cn": "青島風電三期",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 725,
+"prov": "Shandong",
+"en": "Rizhao Wind",
+"cn": "日照風電",
+"cap": 48.6,
+"pct": 100.0,
+"att": 48.6,
+"lead": null
+},
+{
+"line": 726,
+"prov": "Shandong",
+"en": "Weihai Huancui Wind",
+"cn": "威海環翠風電",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 727,
+"prov": "Shandong",
+"en": "Weihai Wind",
+"cn": "威海風電",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 728,
+"prov": "Shandong",
+"en": "Wulian Wind",
+"cn": "五蓮風電",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 729,
+"prov": "Shandong",
+"en": "Wulian Wind Phase II",
+"cn": "五蓮風電二期",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 730,
+"prov": "Shandong",
+"en": "Yantai Penglai Wind",
+"cn": "煙台蓬萊風電",
+"cap": 46.6,
+"pct": 95.0,
+"att": 44.3,
+"lead": null
+},
+{
+"line": 731,
+"prov": "Shandong",
+"en": "Yantai Wind",
+"cn": "煙台風電",
+"cap": 48.0,
+"pct": 95.0,
+"att": 45.6,
+"lead": null
+},
+{
+"line": 732,
+"prov": "Shandong",
+"en": "Xiajin Tianchen Wind",
+"cn": "夏津田辰風電",
+"cap": 50.0,
+"pct": 93.5,
+"att": 46.7,
+"lead": null
+},
+{
+"line": 733,
+"prov": "Shandong",
+"en": "Yucheng Wind",
+"cn": "禹城風電",
+"cap": 100.0,
+"pct": 100.0,
+"att": 100.0,
+"lead": null
+},
+{
+"line": 734,
+"prov": "Shandong",
+"en": "Yuncheng Guangrun Wind",
+"cn": "鄆城廣潤風電",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 735,
+"prov": "Shandong",
+"en": "Yuncheng Shangyuan Wind",
+"cn": "鄆城上元風電",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 736,
+"prov": "Shandong",
+"en": "Zibo Wind",
+"cn": "淄博風電",
+"cap": 38.0,
+"pct": 100.0,
+"att": 38.0,
+"lead": null
+},
+{
+"line": 737,
+"prov": "Shandong",
+"en": "Zoucheng Wind",
+"cn": "鄒城風電",
+"cap": 44.0,
+"pct": 100.0,
+"att": 44.0,
+"lead": null
+},
+{
+"line": 738,
+"prov": "Shandong",
+"en": "Dongying PV",
+"cn": "東營光伏",
+"cap": 974.7,
+"pct": 55.0,
+"att": 536.1,
+"lead": null
+},
+{
+"line": 739,
+"prov": "Shandong",
+"en": "Longkou PV",
+"cn": "龍口光伏",
+"cap": 100.0,
+"pct": 100.0,
+"att": 100.0,
+"lead": null
+},
+{
+"line": 740,
+"prov": "Shandong",
+"en": "Zibo PV",
+"cn": "淄博光伏",
+"cap": 58.6,
+"pct": 100.0,
+"att": 58.6,
+"lead": null
+},
+{
+"line": 741,
+"prov": "Shandong",
+"en": "Chaoyi Distributed PV",
+"cn": "超逸分佈式光伏",
+"cap": 0.3,
+"pct": 60.0,
+"att": 0.2,
+"lead": null
+},
+{
+"line": 763,
+"prov": "Shandong",
+"en": "Haiyang Distributed PV",
+"cn": "海陽分佈式光伏",
+"cap": 18.6,
+"pct": 100.0,
+"att": 18.6,
+"lead": null
+},
+{
+"line": 764,
+"prov": "Shandong",
+"en": "Jining Distributed PV",
+"cn": "濟寧分佈式光伏",
+"cap": 18.1,
+"pct": 95.0,
+"att": 17.2,
+"lead": null
+},
+{
+"line": 765,
+"prov": "Shandong",
+"en": "Juancheng Distributed PV",
+"cn": "鄄城分佈式光伏",
+"cap": 15.8,
+"pct": 100.0,
+"att": 15.8,
+"lead": null
+},
+{
+"line": 766,
+"prov": "Shandong",
+"en": "Linyi Distributed PV",
+"cn": "臨沂分佈式光伏",
+"cap": 15.3,
+"pct": 100.0,
+"att": 15.3,
+"lead": null
+},
+{
+"line": 767,
+"prov": "Shandong",
+"en": "Qingdao Distributed PV",
+"cn": "青島分佈式光伏",
+"cap": 10.2,
+"pct": 100.0,
+"att": 10.2,
+"lead": null
+},
+{
+"line": 768,
+"prov": "Shandong",
+"en": "Qingdao Distributed PV Phase II",
+"cn": "青島分佈式光伏二期",
+"cap": 0.6,
+"pct": 100.0,
+"att": 0.6,
+"lead": null
+},
+{
+"line": 771,
+"prov": "Inner Mongolia",
+"en": "Dengkou",
+"cn": "磴口",
+"cap": 600.0,
+"pct": 75.0,
+"att": 450.0,
+"lead": "Inner Mongolia"
+},
+{
+"line": 772,
+"prov": "Autonomous Region",
+"en": "Jingneng Xilingol",
+"cn": "京能錫林郭勒",
+"cap": 1320.0,
+"pct": 30.0,
+"att": 396.0,
+"lead": "Autonomous Region"
+},
+{
+"line": 773,
+"prov": "Autonomous Region",
+"en": "Xilingol",
+"cn": "錫林郭勒",
+"cap": 1320.0,
+"pct": 70.0,
+"att": 924.0,
+"lead": "內蒙古自治區"
+},
+{
+"line": 774,
+"prov": "Autonomous Region",
+"en": "Abagaqi Wind",
+"cn": "阿巴嘎旗風電",
+"cap": 500.0,
+"pct": 100.0,
+"att": 500.0,
+"lead": null
+},
+{
+"line": 775,
+"prov": "Autonomous Region",
+"en": "Alashan Wind",
+"cn": "阿拉善風電",
+"cap": 200.0,
+"pct": 65.0,
+"att": 130.0,
+"lead": null
+},
+{
+"line": 776,
+"prov": "Autonomous Region",
+"en": "Bayannur Wind",
+"cn": "巴彥淖爾風電",
+"cap": 100.0,
+"pct": 100.0,
+"att": 100.0,
+"lead": null
+},
+{
+"line": 777,
+"prov": "Autonomous Region",
+"en": "Bayinxile Wind",
+"cn": "巴音錫勒風電",
+"cap": 198.0,
+"pct": 100.0,
+"att": 198.0,
+"lead": null
+},
+{
+"line": 778,
+"prov": "Autonomous Region",
+"en": "Hangjinqi Wind",
+"cn": "杭錦旗風電",
+"cap": 100.0,
+"pct": 100.0,
+"att": 100.0,
+"lead": null
+},
+{
+"line": 779,
+"prov": "Autonomous Region",
+"en": "Manzhouli Wind",
+"cn": "滿洲里風電",
+"cap": 49.5,
+"pct": 100.0,
+"att": 49.5,
+"lead": null
+},
+{
+"line": 780,
+"prov": "Autonomous Region",
+"en": "Manzhouli Wind Phase II",
+"cn": "滿州里風電二期",
+"cap": 49.5,
+"pct": 100.0,
+"att": 49.5,
+"lead": null
+},
+{
+"line": 781,
+"prov": "Autonomous Region",
+"en": "Ordos Wind",
+"cn": "鄂爾多斯風電",
+"cap": 200.0,
+"pct": 65.0,
+"att": 130.0,
+"lead": null
+},
+{
+"line": 782,
+"prov": "Autonomous Region",
+"en": "Taipusiqi Wind",
+"cn": "太仆寺旗風電",
+"cap": 320.0,
+"pct": 100.0,
+"att": 320.0,
+"lead": null
+},
+{
+"line": 783,
+"prov": "Autonomous Region",
+"en": "Wulanchabu Hongmu Wind",
+"cn": "烏蘭察布紅牧風電",
+"cap": 49.5,
+"pct": 100.0,
+"att": 49.5,
+"lead": null
+},
+{
+"line": 784,
+"prov": "Autonomous Region",
+"en": "Xilinhaote Wind",
+"cn": "錫林浩特風電",
+"cap": 200.0,
+"pct": 100.0,
+"att": 200.0,
+"lead": null
+},
+{
+"line": 785,
+"prov": "Autonomous Region",
+"en": "Zhengxiangbaiqi Wind",
+"cn": "正鑲白旗風電",
+"cap": 225.0,
+"pct": 100.0,
+"att": 225.0,
+"lead": null
+},
+{
+"line": 786,
+"prov": "Autonomous Region",
+"en": "Dengkou PV",
+"cn": "磴口光伏",
+"cap": 140.0,
+"pct": 100.0,
+"att": 140.0,
+"lead": null
+},
+{
+"line": 787,
+"prov": "Autonomous Region",
+"en": "Baotou Distributed PV",
+"cn": "包頭分佈式光伏",
+"cap": 6.1,
+"pct": 100.0,
+"att": 6.1,
+"lead": null
+},
+{
+"line": 788,
+"prov": "Autonomous Region",
+"en": "Dengkou Distributed PV",
+"cn": "磴口分佈式光伏",
+"cap": 3.5,
+"pct": 100.0,
+"att": 3.5,
+"lead": null
+},
+{
+"line": 789,
+"prov": "Autonomous Region",
+"en": "Xilinhaote Distributed PV",
+"cn": "錫林浩特分佈式光伏",
+"cap": 5.0,
+"pct": 100.0,
+"att": 5.0,
+"lead": null
+},
+{
+"line": 792,
+"prov": "Liaoning",
+"en": "Jinzhou",
+"cn": "錦州",
+"cap": 1320.0,
+"pct": 50.0,
+"att": 660.0,
+"lead": "Liaoning"
+},
+{
+"line": 793,
+"prov": "Liaoning",
+"en": "Panjin",
+"cn": "盤錦",
+"cap": 700.0,
+"pct": 100.0,
+"att": 700.0,
+"lead": "遼寧省"
+},
+{
+"line": 794,
+"prov": "Liaoning",
+"en": "Shenyang",
+"cn": "沈陽",
+"cap": 700.0,
+"pct": 100.0,
+"att": 700.0,
+"lead": null
+},
+{
+"line": 795,
+"prov": "Liaoning",
+"en": "Beipiao Wind",
+"cn": "北票風電",
+"cap": 240.1,
+"pct": 100.0,
+"att": 240.1,
+"lead": null
+},
+{
+"line": 796,
+"prov": "Liaoning",
+"en": "Chaoyang Wind",
+"cn": "朝陽風電",
+"cap": 975.0,
+"pct": 70.0,
+"att": 682.5,
+"lead": null
+},
+{
+"line": 797,
+"prov": "Liaoning",
+"en": "Faku Wind",
+"cn": "法庫風電",
+"cap": 325.0,
+"pct": 100.0,
+"att": 325.0,
+"lead": null
+},
+{
+"line": 798,
+"prov": "Liaoning",
+"en": "Fuxin Wind",
+"cn": "阜新風電",
+"cap": 99.0,
+"pct": 100.0,
+"att": 99.0,
+"lead": null
+},
+{
+"line": 799,
+"prov": "Liaoning",
+"en": "Fuxin Wind Phase II",
+"cn": "阜新風電二期",
+"cap": 97.5,
+"pct": 100.0,
+"att": 97.5,
+"lead": null
+},
+{
+"line": 822,
+"prov": "Liaoning",
+"en": "Jianping Wind",
+"cn": "建平風電",
+"cap": 99.0,
+"pct": 100.0,
+"att": 99.0,
+"lead": null
+},
+{
+"line": 823,
+"prov": "Liaoning",
+"en": "Jinzhou Wind",
+"cn": "錦州風電",
+"cap": 48.0,
+"pct": 100.0,
+"att": 48.0,
+"lead": null
+},
+{
+"line": 824,
+"prov": "Liaoning",
+"en": "Kangping Wind",
+"cn": "康平風電",
+"cap": 300.0,
+"pct": 100.0,
+"att": 300.0,
+"lead": null
+},
+{
+"line": 825,
+"prov": "Liaoning",
+"en": "Linghai Wind",
+"cn": "凌海風電",
+"cap": 90.0,
+"pct": 100.0,
+"att": 90.0,
+"lead": null
+},
+{
+"line": 826,
+"prov": "Liaoning",
+"en": "Shenyang Liaozhong Wind",
+"cn": "沈陽遼中風電",
+"cap": 150.0,
+"pct": 100.0,
+"att": 150.0,
+"lead": null
+},
+{
+"line": 827,
+"prov": "Liaoning",
+"en": "Faku Distributed PV",
+"cn": "法庫分佈式光伏",
+"cap": 1.0,
+"pct": 100.0,
+"att": 1.0,
+"lead": null
+},
+{
+"line": 828,
+"prov": "Liaoning",
+"en": "Huludao Distributed PV",
+"cn": "葫蘆島分佈式光伏",
+"cap": 3.8,
+"pct": 100.0,
+"att": 3.8,
+"lead": null
+},
+{
+"line": 829,
+"prov": "Liaoning",
+"en": "Jinzhou Distributed PV",
+"cn": "錦州分佈式光伏",
+"cap": 7.7,
+"pct": 100.0,
+"att": 7.7,
+"lead": null
+},
+{
+"line": 830,
+"prov": "Liaoning",
+"en": "Jinzhou Distributed PV Phase II",
+"cn": "錦州分佈式光伏二期",
+"cap": 4.2,
+"pct": 50.0,
+"att": 2.1,
+"lead": null
+},
+{
+"line": 831,
+"prov": "Liaoning",
+"en": "Shenyang Distributed PV",
+"cn": "沈陽分佈式光伏",
+"cap": 3.6,
+"pct": 100.0,
+"att": 3.6,
+"lead": null
+},
+{
+"line": 834,
+"prov": "Liaoning",
+"en": "Guangxi Autonomous Hezhou",
+"cn": "賀州",
+"cap": 2000.0,
+"pct": 100.0,
+"att": 2000.0,
+"lead": null
+},
+{
+"line": 835,
+"prov": "Region",
+"en": "Beiliu Wind",
+"cn": "北流風電",
+"cap": 46.2,
+"pct": 100.0,
+"att": 46.2,
+"lead": "Region"
+},
+{
+"line": 836,
+"prov": "Region",
+"en": "Cangwu Wind",
+"cn": "蒼梧風電",
+"cap": 225.0,
+"pct": 100.0,
+"att": 225.0,
+"lead": "廣西自治區"
+},
+{
+"line": 837,
+"prov": "Region",
+"en": "Cangwu Wind Phase II",
+"cn": "蒼梧風電二期",
+"cap": 50.0,
+"pct": 90.0,
+"att": 45.0,
+"lead": null
+},
+{
+"line": 838,
+"prov": "Region",
+"en": "Cenxi Wind",
+"cn": "岑溪風電",
+"cap": 70.0,
+"pct": 100.0,
+"att": 70.0,
+"lead": null
+},
+{
+"line": 839,
+"prov": "Region",
+"en": "Hezhou Wind",
+"cn": "賀州風電",
+"cap": 80.0,
+"pct": 49.0,
+"att": 39.2,
+"lead": null
+},
+{
+"line": 840,
+"prov": "Region",
+"en": "Longan Wind",
+"cn": "隆安風電",
+"cap": 100.0,
+"pct": 100.0,
+"att": 100.0,
+"lead": null
+},
+{
+"line": 841,
+"prov": "Region",
+"en": "Nanning Wind",
+"cn": "南寧風電",
+"cap": 20.0,
+"pct": 100.0,
+"att": 20.0,
+"lead": null
+},
+{
+"line": 842,
+"prov": "Region",
+"en": "Rongxian Wind",
+"cn": "容縣風電",
+"cap": 130.0,
+"pct": 100.0,
+"att": 130.0,
+"lead": null
+},
+{
+"line": 843,
+"prov": "Region",
+"en": "Tengxian Wind",
+"cn": "藤縣風電",
+"cap": 263.2,
+"pct": 100.0,
+"att": 263.2,
+"lead": null
+},
+{
+"line": 844,
+"prov": "Region",
+"en": "Tiandong Wind",
+"cn": "田東風電",
+"cap": 100.0,
+"pct": 100.0,
+"att": 100.0,
+"lead": null
+},
+{
+"line": 845,
+"prov": "Region",
+"en": "Tianlin Wind",
+"cn": "田林風電",
+"cap": 200.0,
+"pct": 100.0,
+"att": 200.0,
+"lead": null
+},
+{
+"line": 846,
+"prov": "Region",
+"en": "Xiangzhou Wind",
+"cn": "象州風電",
+"cap": 50.0,
+"pct": 51.0,
+"att": 25.5,
+"lead": null
+},
+{
+"line": 847,
+"prov": "Region",
+"en": "Xiangzhou Wind Phase II",
+"cn": "象州風電二期",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 848,
+"prov": "Region",
+"en": "Yulin Wind",
+"cn": "玉林風電",
+"cap": 84.0,
+"pct": 100.0,
+"att": 84.0,
+"lead": null
+},
+{
+"line": 849,
+"prov": "Region",
+"en": "Baise PV",
+"cn": "百色光伏",
+"cap": 300.0,
+"pct": 100.0,
+"att": 300.0,
+"lead": null
+},
+{
+"line": 850,
+"prov": "Region",
+"en": "Hezhou PV",
+"cn": "賀州光伏",
+"cap": 146.0,
+"pct": 100.0,
+"att": 146.0,
+"lead": null
+},
+{
+"line": 851,
+"prov": "Region",
+"en": "Nanning PV",
+"cn": "南寧光伏",
+"cap": 300.0,
+"pct": 100.0,
+"att": 300.0,
+"lead": null
+},
+{
+"line": 852,
+"prov": "Region",
+"en": "Hezhou Distributed PV",
+"cn": "賀州分佈式光伏",
+"cap": 20.0,
+"pct": 100.0,
+"att": 20.0,
+"lead": null
+},
+{
+"line": 853,
+"prov": "Region",
+"en": "Guangxi Distributed PV",
+"cn": "廣西分佈式光伏",
+"cap": 71.5,
+"pct": 100.0,
+"att": 71.5,
+"lead": null
+},
+{
+"line": 854,
+"prov": "Region",
+"en": "Rongan Distributed PV",
+"cn": "融安分佈式光伏",
+"cap": 5.3,
+"pct": 100.0,
+"att": 5.3,
+"lead": null
+},
+{
+"line": 878,
+"prov": "Zhejiang",
+"en": "Longgang",
+"cn": "龍港",
+"cap": 2000.0,
+"pct": 80.0,
+"att": 1600.0,
+"lead": "Zhejiang"
+},
+{
+"line": 879,
+"prov": "Zhejiang",
+"en": "Wenzhou",
+"cn": "溫州",
+"cap": 2030.0,
+"pct": 55.0,
+"att": 1116.5,
+"lead": "浙江省"
+},
+{
+"line": 880,
+"prov": "Zhejiang",
+"en": "Cangnan Offshore Wind",
+"cn": "蒼南海上風電",
+"cap": 600.0,
+"pct": 100.0,
+"att": 600.0,
+"lead": null
+},
+{
+"line": 881,
+"prov": "Zhejiang",
+"en": "Anji PV",
+"cn": "安吉光伏",
+"cap": 115.2,
+"pct": 100.0,
+"att": 115.2,
+"lead": null
+},
+{
+"line": 882,
+"prov": "Zhejiang",
+"en": "Daishan PV",
+"cn": "岱山光伏",
+"cap": 175.6,
+"pct": 100.0,
+"att": 175.6,
+"lead": null
+},
+{
+"line": 883,
+"prov": "Zhejiang",
+"en": "Wencheng PV",
+"cn": "文成光伏",
+"cap": 17.0,
+"pct": 100.0,
+"att": 17.0,
+"lead": null
+},
+{
+"line": 884,
+"prov": "Zhejiang",
+"en": "Wenzhou PV",
+"cn": "溫州光伏",
+"cap": 2.1,
+"pct": 55.0,
+"att": 1.1,
+"lead": null
+},
+{
+"line": 885,
+"prov": "Zhejiang",
+"en": "Zhejiang Distributed PV",
+"cn": "浙江分佈式光伏",
+"cap": 8.7,
+"pct": 100.0,
+"att": 8.7,
+"lead": null
+},
+{
+"line": 888,
+"prov": "Guizhou",
+"en": "Guizhou",
+"cn": "貴州",
+"cap": 1320.0,
+"pct": 49.0,
+"att": 646.8,
+"lead": "Guizhou"
+},
+{
+"line": 889,
+"prov": "Guizhou",
+"en": "Jianhe Wind",
+"cn": "劍河風電",
+"cap": 182.0,
+"pct": 100.0,
+"att": 182.0,
+"lead": "貴州省"
+},
+{
+"line": 890,
+"prov": "Guizhou",
+"en": "Jinping Wind",
+"cn": "錦屏風電",
+"cap": 35.1,
+"pct": 100.0,
+"att": 35.1,
+"lead": null
+},
+{
+"line": 891,
+"prov": "Guizhou",
+"en": "Kaili Wind",
+"cn": "凱里風電",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 892,
+"prov": "Guizhou",
+"en": "Liping Wind",
+"cn": "黎平風電",
+"cap": 440.6,
+"pct": 100.0,
+"att": 440.6,
+"lead": null
+},
+{
+"line": 893,
+"prov": "Guizhou",
+"en": "Wangmo Wind",
+"cn": "望謨風電",
+"cap": 147.2,
+"pct": 100.0,
+"att": 147.2,
+"lead": null
+},
+{
+"line": 894,
+"prov": "Guizhou",
+"en": "Zunyi Bozhou Wind",
+"cn": "遵義播州風電",
+"cap": 48.0,
+"pct": 100.0,
+"att": 48.0,
+"lead": null
+},
+{
+"line": 895,
+"prov": "Guizhou",
+"en": "Guizhou Distributed PV",
+"cn": "貴州分佈式光伏",
+"cap": 4.9,
+"pct": 100.0,
+"att": 4.9,
+"lead": null
+},
+{
+"line": 898,
+"prov": "Shanxi",
+"en": "Ningwu",
+"cn": "寧武",
+"cap": 700.0,
+"pct": 50.0,
+"att": 350.0,
+"lead": "Shanxi"
+},
+{
+"line": 899,
+"prov": "Shanxi",
+"en": "Datong Guangling Wind",
+"cn": "大同廣靈風電",
+"cap": 99.0,
+"pct": 100.0,
+"att": 99.0,
+"lead": "山西省"
+},
+{
+"line": 900,
+"prov": "Shanxi",
+"en": "Datong Wind",
+"cn": "大同風電",
+"cap": 198.0,
+"pct": 100.0,
+"att": 198.0,
+"lead": null
+},
+{
+"line": 901,
+"prov": "Shanxi",
+"en": "Datong Yanggao Wind",
+"cn": "大同陽高風電",
+"cap": 129.0,
+"pct": 100.0,
+"att": 129.0,
+"lead": null
+},
+{
+"line": 902,
+"prov": "Shanxi",
+"en": "Guxian Wind",
+"cn": "古縣風電",
+"cap": 19.5,
+"pct": 100.0,
+"att": 19.5,
+"lead": null
+},
+{
+"line": 903,
+"prov": "Shanxi",
+"en": "Linfen Wind",
+"cn": "臨汾風電",
+"cap": 114.4,
+"pct": 100.0,
+"att": 114.4,
+"lead": null
+},
+{
+"line": 904,
+"prov": "Shanxi",
+"en": "Taiyuan Wind",
+"cn": "太原風電",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 905,
+"prov": "Shanxi",
+"en": "Wuzhai Wind",
+"cn": "五寨風電",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 906,
+"prov": "Shanxi",
+"en": "Xinrong Wind",
+"cn": "新榮風電",
+"cap": 60.0,
+"pct": 100.0,
+"att": 60.0,
+"lead": null
+},
+{
+"line": 907,
+"prov": "Shanxi",
+"en": "Xinzhou Wind",
+"cn": "忻州風電",
+"cap": 190.0,
+"pct": 100.0,
+"att": 190.0,
+"lead": null
+},
+{
+"line": 908,
+"prov": "Shanxi",
+"en": "Zhongyang Wind",
+"cn": "中陽風電",
+"cap": 220.0,
+"pct": 100.0,
+"att": 220.0,
+"lead": null
+},
+{
+"line": 909,
+"prov": "Shanxi",
+"en": "Datong PV",
+"cn": "大同光伏",
+"cap": 20.0,
+"pct": 100.0,
+"att": 20.0,
+"lead": null
+},
+{
+"line": 910,
+"prov": "Shanxi",
+"en": "Fenxi PV",
+"cn": "汾西光伏",
+"cap": 100.0,
+"pct": 100.0,
+"att": 100.0,
+"lead": null
+},
+{
+"line": 911,
+"prov": "Shanxi",
+"en": "Lanxian PV",
+"cn": "嵐縣光伏",
+"cap": 30.0,
+"pct": 50.0,
+"att": 15.0,
+"lead": null
+},
+{
+"line": 912,
+"prov": "Shanxi",
+"en": "Linfen PV",
+"cn": "臨汾光伏",
+"cap": 200.0,
+"pct": 100.0,
+"att": 200.0,
+"lead": null
+},
+{
+"line": 913,
+"prov": "Shanxi",
+"en": "Pingding PV",
+"cn": "平定光伏",
+"cap": 100.0,
+"pct": 100.0,
+"att": 100.0,
+"lead": null
+},
+{
+"line": 937,
+"prov": "Shanxi",
+"en": "Puxian PV",
+"cn": "蒲縣光伏",
+"cap": 100.0,
+"pct": 100.0,
+"att": 100.0,
+"lead": null
+},
+{
+"line": 938,
+"prov": "Shanxi",
+"en": "Xiangning PV",
+"cn": "鄉寧光伏",
+"cap": 100.0,
+"pct": 100.0,
+"att": 100.0,
+"lead": null
+},
+{
+"line": 939,
+"prov": "Shanxi",
+"en": "Xinrong PV",
+"cn": "新榮光伏",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 940,
+"prov": "Shanxi",
+"en": "Chaoyi Distributed PV",
+"cn": "超逸分佈式光伏",
+"cap": 9.0,
+"pct": 60.0,
+"att": 5.4,
+"lead": null
+},
+{
+"line": 941,
+"prov": "Shanxi",
+"en": "Datong Distributed PV",
+"cn": "大同分佈式光伏",
+"cap": 3.3,
+"pct": 100.0,
+"att": 3.3,
+"lead": null
+},
+{
+"line": 942,
+"prov": "Shanxi",
+"en": "Ningwu Distributed PV",
+"cn": "寧武分佈式光伏",
+"cap": 2.3,
+"pct": 50.0,
+"att": 1.2,
+"lead": null
+},
+{
+"line": 945,
+"prov": "Hunan",
+"en": "Hunan",
+"cn": "湖南",
+"cap": 1300.0,
+"pct": 100.0,
+"att": 1300.0,
+"lead": "Hunan"
+},
+{
+"line": 946,
+"prov": "Hunan",
+"en": "Lianyuan",
+"cn": "漣源",
+"cap": 600.0,
+"pct": 100.0,
+"att": 600.0,
+"lead": "湖南省"
+},
+{
+"line": 947,
+"prov": "Hunan",
+"en": "Liyujiang",
+"cn": "鯉魚江",
+"cap": 600.0,
+"pct": 60.0,
+"att": 360.0,
+"lead": null
+},
+{
+"line": 948,
+"prov": "Hunan",
+"en": "Linwu Wind",
+"cn": "臨武風電",
+"cap": 68.0,
+"pct": 100.0,
+"att": 68.0,
+"lead": null
+},
+{
+"line": 949,
+"prov": "Hunan",
+"en": "Zixing PV",
+"cn": "資興光伏",
+"cap": 60.0,
+"pct": 100.0,
+"att": 60.0,
+"lead": null
+},
+{
+"line": 950,
+"prov": "Hunan",
+"en": "Chenzhou Beihu Distributed PV",
+"cn": "郴州北湖分佈式光伏",
+"cap": 7.2,
+"pct": 85.0,
+"att": 6.1,
+"lead": null
+},
+{
+"line": 951,
+"prov": "Hunan",
+"en": "Chenzhou Suxian Distributed PV",
+"cn": "郴州蘇仙分佈式光伏",
+"cap": 2.6,
+"pct": 51.0,
+"att": 1.3,
+"lead": null
+},
+{
+"line": 952,
+"prov": "Hunan",
+"en": "Jiahe Distributed PV",
+"cn": "嘉禾分佈式光伏",
+"cap": 1.8,
+"pct": 66.0,
+"att": 1.2,
+"lead": null
+},
+{
+"line": 953,
+"prov": "Hunan",
+"en": "Lianyuan Distributed PV",
+"cn": "漣源分佈式光伏",
+"cap": 2.1,
+"pct": 100.0,
+"att": 2.1,
+"lead": null
+},
+{
+"line": 954,
+"prov": "Hunan",
+"en": "Loudi Distributed PV",
+"cn": "婁底分佈式光伏",
+"cap": 2.8,
+"pct": 90.0,
+"att": 2.5,
+"lead": null
+},
+{
+"line": 955,
+"prov": "Hunan",
+"en": "Wugang Distributed PV",
+"cn": "武岡分佈式光伏",
+"cap": 5.6,
+"pct": 100.0,
+"att": 5.6,
+"lead": null
+},
+{
+"line": 956,
+"prov": "Hunan",
+"en": "Xintian Distributed PV",
+"cn": "新田分佈式光伏",
+"cap": 7.7,
+"pct": 100.0,
+"att": 7.7,
+"lead": null
+},
+{
+"line": 957,
+"prov": "Hunan",
+"en": "Zixing Distributed PV",
+"cn": "資興分佈式光伏",
+"cap": 13.2,
+"pct": 100.0,
+"att": 13.2,
+"lead": null
+},
+{
+"line": 958,
+"prov": "Hunan",
+"en": "Zixing Distributed PV Phase II",
+"cn": "資興分佈式光伏二期",
+"cap": 0.2,
+"pct": 51.0,
+"att": 0.1,
+"lead": null
+},
+{
+"line": 959,
+"prov": "Hunan",
+"en": "Zixing Distributed PV Phase III",
+"cn": "資興分佈式光伏三期",
+"cap": 2.6,
+"pct": 51.0,
+"att": 1.3,
+"lead": null
+},
+{
+"line": 962,
+"prov": "Anhui",
+"en": "Fuyang",
+"cn": "阜陽",
+"cap": 2600.0,
+"pct": 40.0,
+"att": 1040.0,
+"lead": "Anhui"
+},
+{
+"line": 963,
+"prov": "Anhui",
+"en": "Dingyuan Wind",
+"cn": "定遠風電",
+"cap": 25.0,
+"pct": 100.0,
+"att": 25.0,
+"lead": "安徽省"
+},
+{
+"line": 964,
+"prov": "Anhui",
+"en": "Dingyuan Wind Phase II",
+"cn": "定遠風電二期",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 965,
+"prov": "Anhui",
+"en": "Fengyang Wind",
+"cn": "鳳陽風電",
+"cap": 30.8,
+"pct": 100.0,
+"att": 30.8,
+"lead": null
+},
+{
+"line": 966,
+"prov": "Anhui",
+"en": "Lingbi Wind",
+"cn": "靈璧風電",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 967,
+"prov": "Anhui",
+"en": "Mengcheng Wind",
+"cn": "蒙城風電",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 968,
+"prov": "Anhui",
+"en": "Mengcheng Wind Phase II",
+"cn": "蒙城風電二期",
+"cap": 100.0,
+"pct": 100.0,
+"att": 100.0,
+"lead": null
+},
+{
+"line": 969,
+"prov": "Anhui",
+"en": "Mingguang Wind",
+"cn": "明光風電",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 970,
+"prov": "Anhui",
+"en": "Suixi Wind",
+"cn": "濉溪風電",
+"cap": 130.0,
+"pct": 100.0,
+"att": 130.0,
+"lead": null
+},
+{
+"line": 971,
+"prov": "Anhui",
+"en": "Zhoulai Wind",
+"cn": "洲來風電",
+"cap": 200.0,
+"pct": 80.0,
+"att": 160.0,
+"lead": null
+},
+{
+"line": 972,
+"prov": "Anhui",
+"en": "Chizhou PV",
+"cn": "池州光伏",
+"cap": 105.6,
+"pct": 49.0,
+"att": 51.7,
+"lead": null
+},
+{
+"line": 996,
+"prov": "Anhui",
+"en": "Chizhou Distributed PV",
+"cn": "池州分佈式光伏",
+"cap": 1.8,
+"pct": 100.0,
+"att": 1.8,
+"lead": null
+},
+{
+"line": 997,
+"prov": "Anhui",
+"en": "Huaibei Distributed PV",
+"cn": "淮北分佈式光伏",
+"cap": 5.8,
+"pct": 100.0,
+"att": 5.8,
+"lead": null
+},
+{
+"line": 998,
+"prov": "Anhui",
+"en": "Huaiyuan Distributed PV",
+"cn": "懷遠分佈式光伏",
+"cap": 12.2,
+"pct": 100.0,
+"att": 12.2,
+"lead": null
+},
+{
+"line": 999,
+"prov": "Anhui",
+"en": "Huoshan Distributed PV",
+"cn": "霍山分佈式光伏",
+"cap": 16.5,
+"pct": 100.0,
+"att": 16.5,
+"lead": null
+},
+{
+"line": 1000,
+"prov": "Anhui",
+"en": "Lu’an Distributed PV",
+"cn": "六安分佈式光伏",
+"cap": 29.5,
+"pct": 100.0,
+"att": 29.5,
+"lead": null
+},
+{
+"line": 1001,
+"prov": "Anhui",
+"en": "Xiaoxian Distributed PV",
+"cn": "蕭縣分佈式光伏",
+"cap": 9.8,
+"pct": 100.0,
+"att": 9.8,
+"lead": null
+},
+{
+"line": 1004,
+"prov": "Ningxia Autonomous",
+"en": "Haiyuan Wind",
+"cn": "海原風電",
+"cap": 710.0,
+"pct": 100.0,
+"att": 710.0,
+"lead": "Ningxia Autonomous"
+},
+{
+"line": 1005,
+"prov": "Region",
+"en": "Shizuishan City Wind",
+"cn": "石嘴山市風電",
+"cap": 100.0,
+"pct": 100.0,
+"att": 100.0,
+"lead": "Region"
+},
+{
+"line": 1006,
+"prov": "Region",
+"en": "Wuzhong City Wind",
+"cn": "吳忠市風電",
+"cap": 58.8,
+"pct": 100.0,
+"att": 58.8,
+"lead": "寧夏自治區"
+},
+{
+"line": 1007,
+"prov": "Region",
+"en": "Zhongwei City Wind",
+"cn": "中衛市風電",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 1008,
+"prov": "Region",
+"en": "Haiyuan PV",
+"cn": "海原光伏",
+"cap": 310.0,
+"pct": 100.0,
+"att": 310.0,
+"lead": null
+},
+{
+"line": 1009,
+"prov": "Region",
+"en": "Shizuishan City PV",
+"cn": "石嘴山市光伏",
+"cap": 20.0,
+"pct": 100.0,
+"att": 20.0,
+"lead": null
+},
+{
+"line": 1010,
+"prov": "Region",
+"en": "Haiguang PV",
+"cn": "海光光伏",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 1011,
+"prov": "Region",
+"en": "Yuanguang PV",
+"cn": "原光光伏",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 1012,
+"prov": "Region",
+"en": "Zhongningxian Shidai PV",
+"cn": "中寧縣時代光伏",
+"cap": 200.0,
+"pct": 100.0,
+"att": 200.0,
+"lead": null
+},
+{
+"line": 1013,
+"prov": "Region",
+"en": "Zhongningxian PV",
+"cn": "中寧縣光伏",
+"cap": 350.0,
+"pct": 100.0,
+"att": 350.0,
+"lead": null
+},
+{
+"line": 1014,
+"prov": "Region",
+"en": "Shizuishan City Distributed PV",
+"cn": "石嘴山市分佈式光伏",
+"cap": 1.0,
+"pct": 100.0,
+"att": 1.0,
+"lead": null
+},
+{
+"line": 1017,
+"prov": "Gansu",
+"en": "Changle",
+"cn": "常樂",
+"cap": 2000.0,
+"pct": 34.0,
+"att": 680.0,
+"lead": "Gansu"
+},
+{
+"line": 1018,
+"prov": "Gansu",
+"en": "Guazhou Wind",
+"cn": "瓜州風電",
+"cap": 501.0,
+"pct": 100.0,
+"att": 501.0,
+"lead": "甘肅省"
+},
+{
+"line": 1019,
+"prov": "Gansu",
+"en": "Huachi Wind",
+"cn": "華池風電",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 1020,
+"prov": "Gansu",
+"en": "Huanxian Wind",
+"cn": "環縣風電",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 1021,
+"prov": "Gansu",
+"en": "Jinchang Yongneng Wind",
+"cn": "金昌永能風電",
+"cap": 100.0,
+"pct": 100.0,
+"att": 100.0,
+"lead": null
+},
+{
+"line": 1022,
+"prov": "Gansu",
+"en": "Subei Wind",
+"cn": "肅北風電",
+"cap": 200.0,
+"pct": 60.0,
+"att": 120.0,
+"lead": null
+},
+{
+"line": 1023,
+"prov": "Gansu",
+"en": "Zhangye Lilong Wind",
+"cn": "張掖立隴風電",
+"cap": 400.0,
+"pct": 100.0,
+"att": 400.0,
+"lead": null
+},
+{
+"line": 1024,
+"prov": "Gansu",
+"en": "Guazhou PV",
+"cn": "瓜州光伏",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 1025,
+"prov": "Gansu",
+"en": "Yongdeng PV",
+"cn": "永登光伏",
+"cap": 900.0,
+"pct": 100.0,
+"att": 900.0,
+"lead": null
+},
+{
+"line": 1049,
+"prov": "Heilongjiang",
+"en": "Fujin Wind",
+"cn": "富錦風電",
+"cap": 200.0,
+"pct": 100.0,
+"att": 200.0,
+"lead": "Heilongjiang"
+},
+{
+"line": 1050,
+"prov": "Heilongjiang",
+"en": "Fuxin Wind",
+"cn": "阜新風電",
+"cap": 125.0,
+"pct": 100.0,
+"att": 125.0,
+"lead": "黑龍江省"
+},
+{
+"line": 1051,
+"prov": "Heilongjiang",
+"en": "Jiamusi Wind",
+"cn": "佳木斯風電",
+"cap": 43.5,
+"pct": 100.0,
+"att": 43.5,
+"lead": null
+},
+{
+"line": 1052,
+"prov": "Heilongjiang",
+"en": "Huananxian Wind",
+"cn": "樺南縣風電",
+"cap": 300.0,
+"pct": 100.0,
+"att": 300.0,
+"lead": null
+},
+{
+"line": 1053,
+"prov": "Heilongjiang",
+"en": "Anda PV",
+"cn": "安達光伏",
+"cap": 120.0,
+"pct": 100.0,
+"att": 120.0,
+"lead": null
+},
+{
+"line": 1054,
+"prov": "Heilongjiang",
+"en": "Tailai PV",
+"cn": "泰來光伏",
+"cap": 20.0,
+"pct": 100.0,
+"att": 20.0,
+"lead": null
+},
+{
+"line": 1055,
+"prov": "Heilongjiang",
+"en": "Anda Distributed PV",
+"cn": "安達分佈式光伏",
+"cap": 0.6,
+"pct": 100.0,
+"att": 0.6,
+"lead": null
+},
+{
+"line": 1058,
+"prov": "Shaanxi",
+"en": "Baoji Wind",
+"cn": "寶雞風電",
+"cap": 200.0,
+"pct": 100.0,
+"att": 200.0,
+"lead": "Shaanxi"
+},
+{
+"line": 1059,
+"prov": "Shaanxi",
+"en": "Dali Wind",
+"cn": "大荔風電",
+"cap": 20.0,
+"pct": 100.0,
+"att": 20.0,
+"lead": "陝西省"
+},
+{
+"line": 1060,
+"prov": "Shaanxi",
+"en": "Dingbian Wind",
+"cn": "定邊風電",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 1061,
+"prov": "Shaanxi",
+"en": "Tongguan Wind",
+"cn": "潼關風電",
+"cap": 69.4,
+"pct": 100.0,
+"att": 69.4,
+"lead": null
+},
+{
+"line": 1062,
+"prov": "Shaanxi",
+"en": "Weinan Wind",
+"cn": "渭南風電",
+"cap": 205.0,
+"pct": 100.0,
+"att": 205.0,
+"lead": null
+},
+{
+"line": 1063,
+"prov": "Shaanxi",
+"en": "Yan’an Wind",
+"cn": "延安風電",
+"cap": 100.0,
+"pct": 100.0,
+"att": 100.0,
+"lead": null
+},
+{
+"line": 1064,
+"prov": "Shaanxi",
+"en": "Dingbian PV",
+"cn": "定邊光伏",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 1065,
+"prov": "Shaanxi",
+"en": "Baoji Distributed PV",
+"cn": "寶雞分佈式光伏",
+"cap": 9.0,
+"pct": 100.0,
+"att": 9.0,
+"lead": null
+},
+{
+"line": 1066,
+"prov": "Shaanxi",
+"en": "Shaanxi Distributed PV",
+"cn": "陝西分佈式光伏",
+"cap": 5.7,
+"pct": 100.0,
+"att": 5.7,
+"lead": null
+},
+{
+"line": 1067,
+"prov": "Shaanxi",
+"en": "Meixian Distributed PV",
+"cn": "眉縣分佈式光伏",
+"cap": 2.7,
+"pct": 100.0,
+"att": 2.7,
+"lead": null
+},
+{
+"line": 1068,
+"prov": "Shaanxi",
+"en": "Yanchuan Distributed PV",
+"cn": "延川分佈式光伏",
+"cap": 2.9,
+"pct": 100.0,
+"att": 2.9,
+"lead": null
+},
+{
+"line": 1071,
+"prov": "Yunnan",
+"en": "Honghe Hydro",
+"cn": "紅河水電",
+"cap": 210.0,
+"pct": 70.0,
+"att": 147.0,
+"lead": "Yunnan"
+},
+{
+"line": 1072,
+"prov": "Yunnan",
+"en": "Yiliang Wind",
+"cn": "宜良風電",
+"cap": 80.0,
+"pct": 100.0,
+"att": 80.0,
+"lead": "雲南省"
+},
+{
+"line": 1073,
+"prov": "Yunnan",
+"en": "Jinghong PV",
+"cn": "景洪光伏",
+"cap": 230.0,
+"pct": 100.0,
+"att": 230.0,
+"lead": null
+},
+{
+"line": 1074,
+"prov": "Yunnan",
+"en": "Kunming Xishan PV",
+"cn": "昆明西山光伏",
+"cap": 100.0,
+"pct": 100.0,
+"att": 100.0,
+"lead": null
+},
+{
+"line": 1075,
+"prov": "Yunnan",
+"en": "Midu PV",
+"cn": "彌渡光伏",
+"cap": 20.0,
+"pct": 100.0,
+"att": 20.0,
+"lead": null
+},
+{
+"line": 1076,
+"prov": "Yunnan",
+"en": "Shilin PV",
+"cn": "石林光伏",
+"cap": 120.0,
+"pct": 100.0,
+"att": 120.0,
+"lead": null
+},
+{
+"line": 1077,
+"prov": "Yunnan",
+"en": "Songming PV",
+"cn": "嵩明光伏",
+"cap": 200.0,
+"pct": 100.0,
+"att": 200.0,
+"lead": null
+},
+{
+"line": 1078,
+"prov": "Yunnan",
+"en": "Yiliang PV",
+"cn": "宜良光伏",
+"cap": 675.0,
+"pct": 100.0,
+"att": 675.0,
+"lead": null
+},
+{
+"line": 1079,
+"prov": "Yunnan",
+"en": "Yimen PV",
+"cn": "易門光伏",
+"cap": 110.0,
+"pct": 100.0,
+"att": 110.0,
+"lead": null
+},
+{
+"line": 1080,
+"prov": "Yunnan",
+"en": "Yulong PV",
+"cn": "玉龍光伏",
+"cap": 120.0,
+"pct": 100.0,
+"att": 120.0,
+"lead": null
+},
+{
+"line": 1081,
+"prov": "Yunnan",
+"en": "Zhaotong PV",
+"cn": "昭通光伏",
+"cap": 20.0,
+"pct": 100.0,
+"att": 20.0,
+"lead": null
+},
+{
+"line": 1082,
+"prov": "Yunnan",
+"en": "Diqing Distributed PV",
+"cn": "迪慶分佈式光伏",
+"cap": 9.3,
+"pct": 100.0,
+"att": 9.3,
+"lead": null
+},
+{
+"line": 1083,
+"prov": "Yunnan",
+"en": "Fengqing Distributed PV",
+"cn": "鳳慶分佈式光伏",
+"cap": 4.6,
+"pct": 100.0,
+"att": 4.6,
+"lead": null
+},
+{
+"line": 1084,
+"prov": "Yunnan",
+"en": "Jianshui Distributed PV",
+"cn": "建水分佈式光伏",
+"cap": 6.0,
+"pct": 100.0,
+"att": 6.0,
+"lead": null
+},
+{
+"line": 1108,
+"prov": "Yunnan",
+"en": "Kunming Distributed PV",
+"cn": "昆明分佈式光伏",
+"cap": 1.0,
+"pct": 100.0,
+"att": 1.0,
+"lead": null
+},
+{
+"line": 1109,
+"prov": "Yunnan",
+"en": "Midu Distributed PV",
+"cn": "彌渡分佈式光伏",
+"cap": 5.5,
+"pct": 100.0,
+"att": 5.5,
+"lead": null
+},
+{
+"line": 1110,
+"prov": "Yunnan",
+"en": "Shilin Distributed PV",
+"cn": "石林分佈式光伏",
+"cap": 2.8,
+"pct": 100.0,
+"att": 2.8,
+"lead": null
+},
+{
+"line": 1111,
+"prov": "Yunnan",
+"en": "Songming Distributed PV",
+"cn": "嵩明分佈式光伏",
+"cap": 2.0,
+"pct": 100.0,
+"att": 2.0,
+"lead": null
+},
+{
+"line": 1112,
+"prov": "Yunnan",
+"en": "Wenshan Distributed PV",
+"cn": "文山分佈式光伏",
+"cap": 5.7,
+"pct": 100.0,
+"att": 5.7,
+"lead": null
+},
+{
+"line": 1113,
+"prov": "Yunnan",
+"en": "Yiliang Distributed PV",
+"cn": "宜良分佈式光伏",
+"cap": 17.0,
+"pct": 100.0,
+"att": 17.0,
+"lead": null
+},
+{
+"line": 1114,
+"prov": "Yunnan",
+"en": "Yimen Distributed PV",
+"cn": "易門分佈式光伏",
+"cap": 7.0,
+"pct": 100.0,
+"att": 7.0,
+"lead": null
+},
+{
+"line": 1117,
+"prov": "Sichuan",
+"en": "Yazuihe Hydro",
+"cn": "鴨嘴河水電",
+"cap": 260.0,
+"pct": 51.0,
+"att": 132.6,
+"lead": "Sichuan"
+},
+{
+"line": 1118,
+"prov": "Sichuan",
+"en": "Yuexi Wind",
+"cn": "越西風電",
+"cap": 211.1,
+"pct": 100.0,
+"att": 211.1,
+"lead": "四川省"
+},
+{
+"line": 1119,
+"prov": "Sichuan",
+"en": "Heishui PV",
+"cn": "黑水光伏",
+"cap": 30.0,
+"pct": 75.0,
+"att": 22.5,
+"lead": null
+},
+{
+"line": 1120,
+"prov": "Sichuan",
+"en": "Heishui PV Phase II",
+"cn": "黑水光伏二期",
+"cap": 50.0,
+"pct": 100.0,
+"att": 50.0,
+"lead": null
+},
+{
+"line": 1121,
+"prov": "Sichuan",
+"en": "Xichang PV",
+"cn": "西昌光伏",
+"cap": 230.0,
+"pct": 100.0,
+"att": 230.0,
+"lead": null
+},
+{
+"line": 1122,
+"prov": "Sichuan",
+"en": "Chengdu Distributed PV",
+"cn": "成都分佈式光伏",
+"cap": 7.0,
+"pct": 100.0,
+"att": 7.0,
+"lead": null
+},
+{
+"line": 1125,
+"prov": "Jiangxi",
+"en": "De’an Wind",
+"cn": "德安風電",
+"cap": 70.0,
+"pct": 100.0,
+"att": 70.0,
+"lead": "Jiangxi"
+},
+{
+"line": 1126,
+"prov": "Jiangxi",
+"en": "Dingnan Wind",
+"cn": "定南風電",
+"cap": 70.0,
+"pct": 100.0,
+"att": 70.0,
+"lead": "江西省"
+},
+{
+"line": 1127,
+"prov": "Jiangxi",
+"en": "Ganzhou Nankang Wind",
+"cn": "贛州南康風電",
+"cap": 106.0,
+"pct": 100.0,
+"att": 106.0,
+"lead": null
+},
+{
+"line": 1128,
+"prov": "Jiangxi",
+"en": "Jishui Wind",
+"cn": "吉水風電",
+"cap": 60.0,
+"pct": 100.0,
+"att": 60.0,
+"lead": null
+},
+{
+"line": 1129,
+"prov": "Jiangxi",
+"en": "Ruichang Wind",
+"cn": "瑞昌風電",
+"cap": 36.0,
+"pct": 100.0,
+"att": 36.0,
+"lead": null
+},
+{
+"line": 1130,
+"prov": "Jiangxi",
+"en": "Xiajiang Wind",
+"cn": "峽江風電",
+"cap": 182.0,
+"pct": 100.0,
+"att": 182.0,
+"lead": null
+},
+{
+"line": 1131,
+"prov": "Jiangxi",
+"en": "Fuzhou PV",
+"cn": "撫州光伏",
+"cap": 239.0,
+"pct": 100.0,
+"att": 239.0,
+"lead": null
+},
+{
+"line": 1132,
+"prov": "Jiangxi",
+"en": "Guangchang PV",
+"cn": "廣昌光伏",
+"cap": 74.2,
+"pct": 100.0,
+"att": 74.2,
+"lead": null
+},
+{
+"line": 1135,
+"prov": "Fujian",
+"en": "Changting Wind",
+"cn": "長汀風電",
+"cap": 46.0,
+"pct": 100.0,
+"att": 46.0,
+"lead": "Fujian"
+},
+{
+"line": 1136,
+"prov": "Fujian",
+"en": "Longyan Wind",
+"cn": "龍岩風電",
+"cap": 48.0,
+"pct": 100.0,
+"att": 48.0,
+"lead": "褔建省"
+},
+{
+"line": 1137,
+"prov": "Fujian",
+"en": "Minqing Wind",
+"cn": "閩清風電",
+"cap": 30.0,
+"pct": 100.0,
+"att": 30.0,
+"lead": null
+},
+{
+"line": 1138,
+"prov": "Fujian",
+"en": "Putian PV",
+"cn": "莆田光伏",
+"cap": 62.7,
+"pct": 100.0,
+"att": 62.7,
+"lead": null
+},
+{
+"line": 1139,
+"prov": "Fujian",
+"en": "Fujian Distributed PV",
+"cn": "褔建分佈式光伏",
+"cap": 13.6,
+"pct": 70.0,
+"att": 9.5,
+"lead": null
+},
+{
+"line": 1140,
+"prov": "Fujian",
+"en": "Fuqing Distributed PV",
+"cn": "褔清分佈式光伏",
+"cap": 6.6,
+"pct": 65.0,
+"att": 4.3,
+"lead": null
+},
+{
+"line": 1141,
+"prov": "Fujian",
+"en": "Fuzhou Distributed PV",
+"cn": "福州分佈式光伏",
+"cap": 12.8,
+"pct": 100.0,
+"att": 12.8,
+"lead": null
+},
+{
+"line": 1142,
+"prov": "Fujian",
+"en": "Nanping Distributed PV",
+"cn": "南平分佈式光伏",
+"cap": 19.5,
+"pct": 100.0,
+"att": 19.5,
+"lead": null
+},
+{
+"line": 1143,
+"prov": "Fujian",
+"en": "Putian Distributed PV",
+"cn": "莆田分佈式光伏",
+"cap": 12.7,
+"pct": 100.0,
+"att": 12.7,
+"lead": null
+},
+{
+"line": 1144,
+"prov": "Fujian",
+"en": "Zhangzhou Distributed PV",
+"cn": "漳州分佈式光伏",
+"cap": 4.5,
+"pct": 100.0,
+"att": 4.5,
+"lead": null
+}
+]

@@ -1,3 +1,13 @@
 __pycache__/
 *.pyc
 .DS_Store
+data/raw/hkex/2026042801637.pdf
+data/raw/hkex/2026041700840.pdf
+data/raw/hkex/2024041901184.pdf
+data/raw/hkex/2026042801637.txt
+data/raw/hkex/2026041700840.txt
+data/raw/hkex/2024041901184.txt
+data/raw/wri/
+data/raw/prospectus/
+data/raw/cninfo/*.pdf
+data/raw/sec/

@@ -64,3 +64,44 @@ Shanghai exchange lists the same Huaneng documents under the next calendar day.
 
 **A11. Raw files in git.** Filing indexes and the handful of PDFs opened are committed
 (a few MB). Whether raw platform responses go into git is decided at Phase 3 once their size is known.
+
+## Phase 1 (18 Nov 2026)
+
+**A12. Global Coal Plant Tracker not reachable from here — OPEN, needs you.**
+Global Energy Monitor's wiki and download page returned an automated-visitor check from this
+workspace; I did not try to get past it. The cross-check against the tracker has therefore not
+been done. Stand-in: the WRI Global Power Plant Database v1.3 (2021), which took its Chinese coal
+plants from the same tracker at that time. It gives coordinates and old capacities only; it has
+no unit list and nothing after about 2020. Needed: the current tracker file (free, behind a short
+form at globalenergymonitor.org), saved into data/raw/gem/.
+
+**A13. Huaneng publishes no plant list — OPEN.**
+Neither the 2025 H-share annual report, the 2025 A-share annual report, nor a 2026 debt
+prospectus contains a plant table. The subsidiary note names about 30 coal plant companies; the
+rest sit inside provincial holding companies or are branches of the listed company and are not
+itemised. plants.csv therefore holds 28 Huaneng rows, 21 with a capacity, adding up to 36,705 MW
+against the 91,953 MW of coal capacity the company reports (40%). Sixteen of those capacities are
+2021 figures. The Huaneng list is provisional until A12 is resolved.
+
+**A14. China Resources Power: consolidated means "not listed as an associate or joint venture".**
+The annual report's plant table does not mark which plants are consolidated. I treated a coal
+plant as consolidated unless its company appears in the lists of principal associates (note 22)
+or joint ventures (note 23). Every plant with a stake of 50% or less appears in those lists.
+Result: 32 consolidated coal plants, 42,450 MW; 12 excluded as associates or joint ventures.
+
+**A15. Gas share of "thermal" (closes A6).** China Resources Power's four gas plants total
+368 MW, 0.9% of consolidated thermal capacity. The coal-only index is a fair match for the
+company's thermal line on this point.
+
+**A16. Fields left blank in plants.csv.** Coordinates for 11 China Resources Power and 7 Huaneng
+plants; unit counts for 27 and 23; subsidiary legal names for 15 China Resources Power plants
+(the annual report names only "principal" subsidiaries); heat supply for all plants whose company
+name does not contain 热电 (heat and power). Each row's open_items column lists what is missing.
+Nothing was filled in from memory.
+
+**A17. Unit changes in the last 36 months** are taken only from company reports: annual results
+for 2023, 2024 and 2025. Changes in 2026 are not yet covered (interim results fall in the
+hold-out window and have not been opened).
+
+**A18. Large PDFs stay out of git.** Annual reports (10 to 25 MB each) are kept on disk and
+listed in .gitignore; the scripts re-download them. The WRI file (12 MB) is also left out.

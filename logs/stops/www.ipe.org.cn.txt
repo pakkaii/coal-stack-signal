@@ -1,0 +1,1 @@
+2026-11-18T17:58:05+08:00 | ipe | Sign-in wall: the site's own public company search (cmd=getRecords, keyword Huaneng Dezhou power plant) returned {isSuccess:'201',msg:'本栏目需要登录才能访问'} = 'This section requires sign-in to access'. Saved data/raw/platforms/ipe/phase2/008_2fdb44f8.txt. Also: User Agreement II.5 forbids machine scraping without IPE permission (005_1fff9315.html).

@@ -1,0 +1,369 @@
+{
+ "issues": [
+  {
+   "claim": "12 requests were used for tag hebei",
+   "verdict": "supported",
+   "evidence": "data/raw/platforms/hebei/phase2/requests.jsonl has exactly 12 rows (seq 1-12); 'python src/probe.py --tag hebei --log' reports requests: 12; logs/probe_index.jsonl shows the same 12 rows."
+  },
+  {
+   "claim": "Provincial platform http://111.62.218.180:9051/index/ does not load: timeout twice (requests 3 and 9), no body",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 3 (17:50:52) and seq 9 (18:03:20): status 0, bytes 0, 'curl exit 28: Connection timed out after 15005/15003 milliseconds', saved_as null. 003_70280257.headers.txt and 009_70280257.headers.txt are 0-byte files. The two attempts are about 12.5 minutes apart (record says 'about 10')."
+  },
+  {
+   "claim": "The :9051 address is linked as 重点污染源在线监控 (key pollution source online monitoring) on the Hengshui bureau page saved from Singapore",
+   "verdict": "supported",
+   "evidence": "data/raw/platforms/hebei/phase2/008_1a1b4729.html line 858: <a href=\"http://111.62.218.180:9051/index/\">重点污染源在线监控</a>. Request 8 returned HTTP 200, 66,748 bytes, title 衡水市生态环境局 (Hengshui Municipal Ecology and Environment Bureau)."
+  },
+  {
+   "claim": "The :9051 platform is province-wide because the Baoding bureau page gives the same address",
+   "verdict": "unsupported",
+   "evidence": "No saved response from the Baoding bureau exists; the Baoding link is recorded only in NOTES.md as a US-based WebFetch lead. The only saved evidence is one city bureau page (Hengshui). Province-wide scope is a reasonable inference (a Hengshui page linking a bare-IP site also used elsewhere) but not shown by any saved response. Downgraded to 'probably provincial; lead'."
+  },
+  {
+   "claim": "Hengshui page links the national platform sister page https://wryjc.cnemc.cn/gkpt/mainJdxjc/130000",
+   "verdict": "supported",
+   "evidence": "008_1a1b4729.html line 866: <a href=\"https://wryjc.cnemc.cn/gkpt/mainJdxjc/130000\">重点排污单位监测信息公开平台</a> (key polluter monitoring information disclosure platform)."
+  },
+  {
+   "claim": "Self-monitoring page https://wryjc.cnemc.cn/gkpt/mainZxjc/130000 is the Hebei self-monitoring disclosure address (from Baoding and Shijiazhuang bureau pages)",
+   "verdict": "unsupported",
+   "evidence": "The mainZxjc URL does not appear in any saved response under data/raw/platforms/hebei/phase2/ (grep of 008_1a1b4729.html finds only mainJdxjc). It is a WebFetch lead written in NOTES.md only. The record already labels it 'Lead only', which is accurate; kept as a lead."
+  },
+  {
+   "claim": "National platform (wryjc.cnemc.cn) was not requested by the Hebei agent",
+   "verdict": "supported",
+   "evidence": "No row in requests.jsonl targets cnemc.cn; src/probe.py RESERVED refuses cnemc.cn for any tag other than 'national'. Additional fact on disk: logs/stops/wryjc.cnemc.cn.txt (written by the national agent, 17:48) records that host as stopped (data API needs a script-computed signature, CAPTCHA dialog, sign-in wall on home page). Added to the corrected record as context."
+  },
+  {
+   "claim": "Shijiazhuang city platform http://222.222.8.168:9050/index timed out twice (requests 5 and 10)",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 5 (17:56:23) and seq 10 (18:04:01): status 0, bytes 0, curl exit 28 timeout after 15 s. 005_02226b78.headers.txt and 010_02226b78.headers.txt are 0 bytes."
+  },
+  {
+   "claim": "222.222.8.168:9050 is the Shijiazhuang bureau's 污染源自动监控数据查询 (pollution source automatic monitoring data query) link and probably the same software as the provincial platform",
+   "verdict": "unsupported",
+   "evidence": "The address appears in no saved response; it is a US-based WebFetch lead recorded only in NOTES.md. That it is a Shijiazhuang monitoring platform, and that it shares software with :9051, are unverified (no page from either was ever received)."
+  },
+  {
+   "claim": "Old provincial address http://121.28.49.84:8003/ timed out twice (requests 6 and 11)",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 6 (17:58:34) and seq 11 (18:08:15): status 0, bytes 0, curl exit 28 timeout. 006_e4a6e354.headers.txt and 011_e4a6e354.headers.txt are 0 bytes."
+  },
+  {
+   "claim": "121.28.49.84:8003 is Hebei's old supervisory/self-monitoring disclosure platform",
+   "verdict": "unsupported",
+   "evidence": "Address comes from a web-search snippet noted in NOTES.md; not present in any saved response (not in 008_1a1b4729.html). Its identity and whether it still exists are unverified. Note also that only the root '/' was requested, not the quoted path /MonResData.aspx."
+  },
+  {
+   "claim": "Provincial agency site hbepb.hebei.gov.cn timed out on https twice (requests 1, 2) and on http once (request 4)",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 1, 2 (https://hbepb.hebei.gov.cn/hbhjt/sjzx/) and seq 4 (http://hbepb.hebei.gov.cn/): all status 0, curl exit 28 timeout; header stubs 001, 002, 004 are 0 bytes."
+  },
+  {
+   "claim": "A US-based WebFetch of hbepb.hebei.gov.cn was refused (ECONNREFUSED)",
+   "verdict": "unsupported",
+   "evidence": "Stated only in NOTES.md; no saved response. It is not evidence about this connection in any case. Kept as a note, flagged as unverifiable."
+  },
+  {
+   "claim": "Tangshan bureau site returned HTTP 405 firewall block page, title 'NWAF页面', Server CT2-WAAP, China Telecom website protection text",
+   "verdict": "supported",
+   "evidence": "007_2c01915e.headers.txt: 'HTTP/1.1 405 Not Allowed', 'Server: CT2-WAAP'. 007_2c01915e.html: title NWAF页面; text '该网站已接入 中国电信•网站安全防护服务 ... 被网站安全防护拦截' (this site uses China Telecom website security protection ... intercepted)."
+  },
+  {
+   "claim": "The block page offers a feedback form asking for a mobile number; not used",
+   "verdict": "supported",
+   "evidence": "007_2c01915e.html contains input id='mobile' and a script validating a mainland mobile pattern /^1(3|4|5|6|7|8|9)\\d{9}$/ that would POST to waf-daq.damddos.com. requests.jsonl and logs/probe_index.jsonl contain no POST and no request to damddos.com."
+  },
+  {
+   "claim": "Host sthjj.tangshan.gov.cn was declared stopped and not contacted again",
+   "verdict": "supported",
+   "evidence": "logs/stops/sthjj.tangshan.gov.cn.txt dated 2026-11-18T18:00:04 with tag hebei and the 405 reason; the only request to that host in the whole index is hebei seq 7 at 17:59:54."
+  },
+  {
+   "claim": "Cangzhou bureau site http://hb.cangzhou.gov.cn/ timed out, one attempt, not retried; address taken from the Hengshui page",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 12: status 0, curl exit 28 timeout; 012_fa01244d.headers.txt 0 bytes. 008_1a1b4729.html line 1304 links 沧州市生态环境局 (Cangzhou bureau) at that address."
+  },
+  {
+   "claim": "No CAPTCHA, sign-in wall or phone-number request was seen on any monitoring platform because no platform page was received",
+   "verdict": "supported",
+   "evidence": "The only two responses with a body are 007 (Tangshan bureau block page, not a platform) and 008 (Hengshui bureau home page, not a platform). All platform candidates have 0-byte results."
+  },
+  {
+   "claim": "All data fields (flow, oxygen, SO2, NOx, PM, limits, temperature, moisture), time resolution, registration: unknown; history: not tested",
+   "verdict": "supported",
+   "evidence": "No data response exists for any platform, so 'unknown'/'not tested' is the only defensible value. No field is marked 'yes' anywhere in the record."
+  },
+  {
+   "claim": "All six target plants: found = not_searched",
+   "verdict": "supported",
+   "evidence": "No company search or list request appears in requests.jsonl. The six plants match plants.csv rows 18-22 and 79 (province 'Hebei 河北')."
+  },
+  {
+   "claim": "epmap.org lists 1 year of history for Hebei's provincial automatic monitoring platform",
+   "verdict": "unsupported",
+   "evidence": "Only in NOTES.md (third-party page read by US-based WebFetch); no saved copy. The record already labels it an unverified lead; kept as such."
+  },
+  {
+   "claim": "best_platform_url = http://111.62.218.180:9051/index/",
+   "verdict": "unsupported",
+   "evidence": "This address never loaded from this machine, so it is the best LEAD (confirmed as an official link by the saved Hengshui page) rather than a working platform. Kept in the field for reference; usable_for_collection stays 'no'."
+  },
+  {
+   "claim": "Request recipe: none can be given; the only command is the entry URL, which times out",
+   "verdict": "supported",
+   "evidence": "No endpoint beyond the entry URL was ever reached; consistent with requests.jsonl."
+  },
+  {
+   "claim": "stopped = true with the stated stop_reason",
+   "verdict": "supported",
+   "evidence": "One host stop (Tangshan bureau, block page) is on file in logs/stops/. The claim that the web-search budget ran out is recorded only in NOTES.md and cannot be checked from saved responses."
+  }
+ ],
+ "rule_breaches": [],
+ "corrected": {
+  "province": "Hebei 河北",
+  "platforms": [
+   {
+    "name_cn": "排污单位自行监测信息公开平台 (全国污染源监测数据管理与共享系统, 河北页面)",
+    "name_en": "Polluter self-monitoring disclosure platform (the national pollution source monitoring system, Hebei page, province code 130000)",
+    "url": "https://wryjc.cnemc.cn/gkpt/mainZxjc/130000",
+    "kind": "uses_national_platform",
+    "how_found": "The saved Hengshui bureau (衡水市生态环境局) home page, data/raw/platforms/hebei/phase2/008_1a1b4729.html line 866, links 重点排污单位监测信息公开平台 (key polluter monitoring information disclosure platform) to https://wryjc.cnemc.cn/gkpt/mainJdxjc/130000 on the national host. The self-monitoring address .../mainZxjc/130000 itself is a LEAD ONLY (US-based WebFetch of the Baoding and Shijiazhuang bureau pages, written in NOTES.md, no saved copy).",
+    "loads": "not_tested",
+    "load_detail": "Not requested under the hebei tag: the helper reserves cnemc.cn for the 'national' tag. See data/raw/platforms/national/phase2/.",
+    "access_barrier": "other",
+    "barrier_detail": "Not tested under the hebei tag. For context only: logs/stops/wryjc.cnemc.cn.txt (written by the national-platform agent on 2026-11-18 17:48) records this host as stopped: the public page loads but its data API demands a script-computed signature, with a CAPTCHA dialog and a sign-in wall on the home page. Check the national record for the verified detail.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "emission_limits": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "time_resolution": "unknown",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "not tested",
+    "request_recipe": "Not tested under the hebei tag; see data/raw/platforms/national/phase2/NOTES.md.",
+    "requests_per_plant_month": "unknown",
+    "fields_detail": "unknown",
+    "evidence_files": [
+     "data/raw/platforms/hebei/phase2/008_1a1b4729.html",
+     "data/raw/platforms/hebei/phase2/NOTES.md",
+     "logs/stops/wryjc.cnemc.cn.txt"
+    ]
+   },
+   {
+    "name_cn": "重点污染源在线监控 / 污染源自动监控系统 (河北省)",
+    "name_en": "Key pollution source online monitoring / pollution source automatic monitoring system (probably the Hebei provincial platform)",
+    "url": "http://111.62.218.180:9051/index/",
+    "kind": "automatic_monitoring_disclosure",
+    "how_found": "Link labelled 重点污染源在线监控 (key pollution source online monitoring) on the Hengshui bureau home page saved from Singapore (data/raw/platforms/hebei/phase2/008_1a1b4729.html line 858). That it is province-wide rather than Hengshui's own is an inference: the Baoding bureau page is said to give the same address, but that is a US-based WebFetch lead in NOTES.md with no saved copy.",
+    "loads": "no",
+    "load_detail": "No HTTP status. curl exit 28 'Connection timed out after 15 s' on both attempts (requests 3 at 17:50 and 9 at 18:03, about 12 minutes apart). No body received; header stubs 003_70280257.headers.txt and 009_70280257.headers.txt are empty.",
+    "access_barrier": "timeout",
+    "barrier_detail": "Connection never established from Singapore in two attempts. No page was received, so no CAPTCHA, sign-in or block page was seen. Cannot tell whether the service is down or simply not reachable from outside mainland China.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "emission_limits": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "time_resolution": "unknown",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "Not tested (entry page never loaded). Unverified third-party lead in NOTES.md only: epmap.org is said to list 1 year (1年) of history for Hebei's provincial automatic monitoring platform.",
+    "request_recipe": "None: endpoints, parameters, paging and date span are unknown because the entry page timed out. Only command on record: python src/probe.py --tag hebei --url \"http://111.62.218.180:9051/index/\" --retry-failed (timed out twice from Singapore; the helper will now answer from the saved failure).",
+    "requests_per_plant_month": "unknown",
+    "fields_detail": "unknown (no page or data response received)",
+    "evidence_files": [
+     "data/raw/platforms/hebei/phase2/003_70280257.headers.txt",
+     "data/raw/platforms/hebei/phase2/009_70280257.headers.txt",
+     "data/raw/platforms/hebei/phase2/008_1a1b4729.html",
+     "data/raw/platforms/hebei/phase2/requests.jsonl",
+     "data/raw/platforms/hebei/phase2/NOTES.md"
+    ]
+   },
+   {
+    "name_cn": "污染源自动监控数据查询 (石家庄市) (未核实)",
+    "name_en": "Pollution source automatic monitoring data query (said to be the Shijiazhuang city platform; identity unverified; Shang'an plant is in Shijiazhuang)",
+    "url": "http://222.222.8.168:9050/index",
+    "kind": "automatic_monitoring_disclosure",
+    "how_found": "LEAD ONLY: NOTES.md says a US-based WebFetch of the Shijiazhuang bureau home page showed this link. The address appears in no saved response, so what it is (and whether it is the same software as the :9051 platform) is unverified.",
+    "loads": "no",
+    "load_detail": "No HTTP status. curl exit 28 'Connection timed out after 15 s' on both attempts (requests 5 and 10). Header stubs 005_02226b78.headers.txt and 010_02226b78.headers.txt are empty.",
+    "access_barrier": "timeout",
+    "barrier_detail": "Connection never established from Singapore in two attempts. No page received.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "emission_limits": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "time_resolution": "unknown",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "not tested",
+    "request_recipe": "None: entry page timed out. python src/probe.py --tag hebei --url \"http://222.222.8.168:9050/index\" --retry-failed (timed out twice from Singapore).",
+    "requests_per_plant_month": "unknown",
+    "fields_detail": "unknown",
+    "evidence_files": [
+     "data/raw/platforms/hebei/phase2/005_02226b78.headers.txt",
+     "data/raw/platforms/hebei/phase2/010_02226b78.headers.txt",
+     "data/raw/platforms/hebei/phase2/requests.jsonl"
+    ]
+   },
+   {
+    "name_cn": "河北省国家重点监控企业污染源监督性监测/自行监测信息公开平台 (旧地址, 未核实)",
+    "name_en": "Hebei disclosure platform for state key monitored enterprises, supervisory and self-monitoring (old address from a search snippet; identity unverified, possibly retired)",
+    "url": "http://121.28.49.84:8003/",
+    "kind": "self_monitoring_disclosure",
+    "how_found": "LEAD ONLY: NOTES.md says a web search result for an undated Hengshui bureau article quoted http://121.28.49.84:8003/MonResData.aspx. The address appears in no saved response. Only the root address '/' was requested.",
+    "loads": "no",
+    "load_detail": "No HTTP status. curl exit 28 'Connection timed out after 15 s' on both attempts (requests 6 and 11). Header stubs 006_e4a6e354.headers.txt and 011_e4a6e354.headers.txt are empty.",
+    "access_barrier": "timeout",
+    "barrier_detail": "Connection never established from Singapore in two attempts. Cannot tell whether the service still exists.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "emission_limits": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "time_resolution": "unknown",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "not tested",
+    "request_recipe": "None: entry page timed out.",
+    "requests_per_plant_month": "unknown",
+    "fields_detail": "unknown",
+    "evidence_files": [
+     "data/raw/platforms/hebei/phase2/006_e4a6e354.headers.txt",
+     "data/raw/platforms/hebei/phase2/011_e4a6e354.headers.txt",
+     "data/raw/platforms/hebei/phase2/requests.jsonl"
+    ]
+   },
+   {
+    "name_cn": "河北省生态环境厅 网站 (数据中心)",
+    "name_en": "Hebei Department of Ecology and Environment website (data centre page; not a data platform, used to look for official links)",
+    "url": "https://hbepb.hebei.gov.cn/hbhjt/sjzx/",
+    "kind": "other",
+    "how_found": "Web search lead (NOTES.md): the agency's data centre page is said to list 企业自行监测信息公开 (enterprise self-monitoring disclosure) and 重点污染源在线监控数据 (key pollution source online monitoring data); link targets not seen.",
+    "loads": "no",
+    "load_detail": "curl exit 28 timeout on https twice (requests 1 and 2) and on http://hbepb.hebei.gov.cn/ once (request 4). Header stubs 001_f6847efa, 002_f6847efa, 004_8f1eab0f are empty. (NOTES.md also mentions a refused US-based WebFetch; that has no saved copy and says nothing about this connection.)",
+    "access_barrier": "timeout",
+    "barrier_detail": "Agency website does not answer from Singapore (three timeouts).",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "emission_limits": "unknown",
+    "time_resolution": "unknown",
+    "history_earliest_confirmed": "not tested",
+    "request_recipe": "None.",
+    "evidence_files": [
+     "data/raw/platforms/hebei/phase2/001_f6847efa.headers.txt",
+     "data/raw/platforms/hebei/phase2/002_f6847efa.headers.txt",
+     "data/raw/platforms/hebei/phase2/004_8f1eab0f.headers.txt",
+     "data/raw/platforms/hebei/phase2/requests.jsonl"
+    ]
+   },
+   {
+    "name_cn": "唐山市生态环境局 网站",
+    "name_en": "Tangshan Municipal Ecology and Environment Bureau website (not a data platform; requested to look for its link to 河北省污染源自动监控信息公开, Hebei pollution source automatic monitoring information disclosure)",
+    "url": "https://sthjj.tangshan.gov.cn/sthjj/index.html",
+    "kind": "other",
+    "how_found": "Web search lead (NOTES.md) that the Tangshan bureau home page carries a link named 河北省污染源自动监控信息公开.",
+    "loads": "no",
+    "load_detail": "HTTP 405 with a firewall block page, title 'NWAF页面', Server: CT2-WAAP; text says the request was intercepted by China Telecom website security protection (中国电信网站安全防护服务). Saved as data/raw/platforms/hebei/phase2/007_2c01915e.html with headers 007_2c01915e.headers.txt.",
+    "access_barrier": "block_page",
+    "barrier_detail": "Web application firewall block page (request 7). The page carries a feedback form that asks for a mainland mobile number; it was not used. Host declared stopped (logs/stops/sthjj.tangshan.gov.cn.txt, 18:00:04); no later request to it exists in the log.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "emission_limits": "unknown",
+    "time_resolution": "unknown",
+    "history_earliest_confirmed": "not tested",
+    "request_recipe": "None. Host is stopped.",
+    "evidence_files": [
+     "data/raw/platforms/hebei/phase2/007_2c01915e.html",
+     "data/raw/platforms/hebei/phase2/007_2c01915e.headers.txt",
+     "logs/stops/sthjj.tangshan.gov.cn.txt"
+    ]
+   }
+  ],
+  "usable_for_collection": "no",
+  "best_platform_url": "http://111.62.218.180:9051/index/",
+  "plants_checked": [
+   {
+    "company": "China Resources Power 华润电力",
+    "plant_en": "Caofeidian (China Resources Caofeidian power station), Tangshan, 2600 MW",
+    "plant_cn": "华润电力（唐山曹妃甸）有限公司",
+    "found": "not_searched",
+    "hourly_data_seen": "unknown"
+   },
+   {
+    "company": "China Resources Power 华润电力",
+    "plant_en": "Bohai Xinqu (Cangzhou Bohai power station), Cangzhou, 700 MW",
+    "plant_cn": "华润电力（渤海新区）有限公司",
+    "found": "not_searched",
+    "hourly_data_seen": "unknown"
+   },
+   {
+    "company": "China Resources Power 华润电力",
+    "plant_en": "Tangshan Fengrun (Tangshan West power station), Tangshan, 700 MW",
+    "plant_cn": "唐山华润热电有限公司",
+    "found": "not_searched",
+    "hourly_data_seen": "unknown"
+   },
+   {
+    "company": "China Resources Power 华润电力",
+    "plant_en": "Yundong (Cangzhou Yundong Cogen power station), Cangzhou, 700 MW",
+    "plant_cn": "华润电力（沧州运东）有限公司",
+    "found": "not_searched",
+    "hourly_data_seen": "unknown"
+   },
+   {
+    "company": "China Resources Power 华润电力",
+    "plant_en": "Cangzhou (Cangzhou power station), Cangzhou, 660 MW",
+    "plant_cn": "沧州华润热电有限公司",
+    "found": "not_searched",
+    "hourly_data_seen": "unknown"
+   },
+   {
+    "company": "Huaneng Power International 华能国际",
+    "plant_en": "Shang'an power station, Shijiazhuang, 2540 MW",
+    "plant_cn": "华能国际电力股份有限公司上安电厂",
+    "found": "not_searched",
+    "hourly_data_seen": "unknown"
+   }
+  ],
+  "stopped": true,
+  "stop_reason": "One host was stopped under the stop rules: sthjj.tangshan.gov.cn (Tangshan municipal bureau website, not a data platform) returned an HTTP 405 firewall block page (data/raw/platforms/hebei/phase2/007_2c01915e.html); the stop is on file in logs/stops/sthjj.tangshan.gov.cn.txt and the host was not contacted again. No CAPTCHA, sign-in wall or phone-number request was seen on any monitoring platform, because no monitoring platform page was received at all: the three candidate addresses each timed out twice. Work ended with 12 of 80 requests used.",
+  "requests_used": 12,
+  "open_questions": [
+   "The online-monitoring address http://111.62.218.180:9051/index/ (linked from the saved Hengshui bureau page) timed out twice from Singapore. Is it reachable only from mainland China, or is the service down? Sign-in needs, fields, hourly data and history are all unknown.",
+   "Whether that address is the province-wide platform is inferred, not shown: only one saved city page (Hengshui) links it. The provincial agency site hbepb.hebei.gov.cn timed out three times, so the agency's own link was never read.",
+   "The Shijiazhuang address http://222.222.8.168:9050/index and the old address http://121.28.49.84:8003/ come from unsaved search/WebFetch leads; both timed out twice, and what they are is unverified.",
+   "Hebei bureaus point to the national platform (wryjc.cnemc.cn, Hebei code 130000) for company monitoring disclosure. It was not tested under this tag; a stop note from the national-platform check (logs/stops/wryjc.cnemc.cn.txt) says its data API is behind a script signature and CAPTCHA. See the national record.",
+   "Five of the six target plants are in Tangshan and Cangzhou. No city-level platform was located: the Tangshan bureau site is firewalled (stopped) and the Cangzhou bureau site http://hb.cangzhou.gov.cn/ timed out once (not retried).",
+   "Unverified third-party lead (epmap.org, in NOTES.md only): Hebei's provincial automatic monitoring platform may keep only 1 year of history."
+  ],
+  "summary_plain_english": "Checked against the saved files: the Hebei record holds up. Nothing in Hebei can be collected from this Singapore connection at present. Three candidate monitoring addresses (http://111.62.218.180:9051/index/, http://222.222.8.168:9050/index, http://121.28.49.84:8003/) each timed out twice with no page received; the log (data/raw/platforms/hebei/phase2/requests.jsonl) and the empty header files confirm this. The provincial agency website timed out three times, the Cangzhou bureau site once, and the Tangshan bureau site returned a firewall block page (007_2c01915e.html), after which that host was correctly stopped and left alone. Only one Hebei page loaded: the Hengshui city bureau home page (008_1a1b4729.html), which confirms the :9051 address as an official link for 重点污染源在线监控 (key pollution source online monitoring) and a link to the national platform. Corrections made: the claim that the :9051 site is province-wide, and the identities of the Shijiazhuang and old addresses, rest on leads that were not saved, so they are now labelled unverified. No data fields, hourly readings, history dates or plant listings were ever seen; all stay unknown or not tested. No stop rule was broken: 12 plain GET requests, default helper identity, no sign-in, no form submitted, no request to a host after its wall."
+ },
+ "worth_followup": false,
+ "followup_tasks": []
+}

@@ -1,0 +1,11 @@
+HTTP/1.1 200 OK
+Date: Wed, 18 Nov 2026 14:52:42 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+ETag: "1d4f8-rb1T2K0qMObl3nIyhLSjwHdA3A8"
+Accept-Ranges: none
+Vary: Accept-Encoding
+Content-Encoding: br
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+

@@ -1,0 +1,215 @@
+{
+ "issues": [
+  {
+   "claim": "Request count: 4 requests used (of a cap of 80), all through probe.py",
+   "verdict": "supported",
+   "evidence": "data/raw/platforms/anhui/phase2/requests.jsonl has exactly 4 rows (seq 1-4); logs/probe_index.jsonl shows the same 4 rows for tag anhui and no other request by any tag to sthjt.ah.gov.cn, sthjj.hefei.gov.cn or 39.145.0.253. src/probe.py DEFAULT_CAP = 80."
+  },
+  {
+   "claim": "Provincial self-monitoring site http://39.145.0.253:8081/index does not load: two attempts, both 'curl exit 28: Connection timed out after 15 s', no body",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 2 (22:43:36) and seq 3 (22:44:50): status 0, bytes 0, error 'curl: (28) Connection timed out after 15008 / 15007 milliseconds', saved_as null. Minor wording points: 002_c4f8faa8.headers.txt and 003_c4f8faa8.headers.txt exist but are 0 bytes, so the only real evidence is requests.jsonl; the two attempts were 74 seconds apart, not 'within a minute'."
+  },
+  {
+   "claim": "Barrier for 39.145.0.253:8081 is a plain timeout, not a wall; only one retry was made",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 2-3: connection never opened (remote_ip null, no HTTP status). Exactly one repeat of the same URL, as the rules allow. No other port or path tried."
+  },
+  {
+   "claim": "The address 39.145.0.253:8081/index comes from the ministry's own list (entry 340000 Anhui) in data/raw/platforms/national/phase2/018_a4c88f29.js, and the script labels the Anhui site 历史自行监测数据 (historical self-monitoring data)",
+   "verdict": "supported",
+   "evidence": "018_a4c88f29.js contains 34e4:`http://39.145.0.253:8081/index` in the province-to-URL map, and the array [`110000`,`210000`,`340000`,...] selects the label 历史自行监测数据 (historical self-monitoring data). This is a lead read from script code, not a tested fact about what the site holds; the record already says 'not verified'."
+  },
+  {
+   "claim": "Platform 1 Chinese name is 安徽省排污单位自行监测信息发布平台 (Anhui Province Polluter Self-Monitoring Information Publishing Platform)",
+   "verdict": "unsupported",
+   "evidence": "No saved response shows any name for this site (nothing loaded; the ministry script gives only the URL and a button label). The record itself says 'name as commonly given; not confirmed'. Downgraded to 'name unknown' in the corrected record."
+  },
+  {
+   "claim": "Platform 1: registration, all fields, time resolution, history, recipe = unknown / not tested",
+   "verdict": "supported",
+   "evidence": "No data response exists for this host (0 bytes saved), so 'unknown' / 'not tested' is the only defensible value."
+  },
+  {
+   "claim": "Anhui Department of Ecology and Environment home page https://sthjt.ah.gov.cn/ answered HTTP 403, 7,366 bytes, header X-Via-JSL, Knownsec 创宇盾 (Chuangyu Shield) block page",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 1: status 403, bytes 7366. 001_e2721f4a.headers.txt: 'HTTP/1.1 403 Forbidden', 'X-Via-JSL: b92ecb0,-'. 001_e2721f4a.html contains the labels 当前网址 (current URL), 客户端特征 (client fingerprint), 拦截时间 (time intercepted), 本次事件ID (event ID) and the text 知道创宇云防御 (Knownsec cloud defence)."
+  },
+  {
+   "claim": "Hefei Municipal Ecology and Environment Bureau home page https://sthjj.hefei.gov.cn/ answered HTTP 403, 7,386 bytes, same block page",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 4: status 403, bytes 7386. 004_22d2ad77.headers.txt: 'HTTP/1.1 403 Forbidden', 'X-Via-JSL: b20b407,-'. 004_22d2ad77.html is the same Knownsec template."
+  },
+  {
+   "claim": "Open question 5: the firewall block might be 'specific to automated requests' and an ordinary browser might get through",
+   "verdict": "contradicted",
+   "evidence": "The saved block pages state the reason, which the record did not report. 001_e2721f4a.html: error_403_type 'cc_ip_area', message 创宇盾提示您：您的IP所在区域不允许访问此网站 (Chuangyu Shield: the region your IP address is in is not allowed to visit this website). 004_22d2ad77.html: error_403_type 'foregin_ip' [sic], message 'Knownsec CloudWAF: Your IP is not allowed to visit this website!'. So both sites block by geography / foreign IP address, not by client type; an ordinary browser on this Singapore connection would be expected to meet the same page (not tested). Open question rewritten."
+  },
+  {
+   "claim": "Both agency hosts were declared stopped with probe.py --stop after one request each and not contacted again",
+   "verdict": "supported",
+   "evidence": "logs/stops/sthjt.ah.gov.cn.txt (2026-11-18T22:35:17, tag anhui) written 28 s after seq 1; logs/stops/sthjj.hefei.gov.cn.txt (22:47:44) written 19 s after seq 4. No later request to either host appears in requests.jsonl or logs/probe_index.jsonl."
+  },
+  {
+   "claim": "sthjt.ah.gov.cn appears as the Anhui agency link on another agency's saved page (data/raw/platforms/fujian/phase2/003_3f1a9101.html)",
+   "verdict": "supported",
+   "evidence": "That file contains <a href=\"http://sthjt.ah.gov.cn/\" title=\"安徽省生态环境厅\"> (Anhui Department of Ecology and Environment)."
+  },
+  {
+   "claim": "National platform page for Anhui (https://wryjc.cnemc.cn/gkpt/mainZxjc/340000): not tested by this agent; Anhui code 340000 is one of 23 codes the public page accepts; the national agent stopped that host for a script-computed signature plus CAPTCHA",
+   "verdict": "supported",
+   "evidence": "No wryjc.cnemc.cn request in the anhui log. national/phase2/NOTES.md lists 340000 Anhui 安徽 among the 23 router codes and 003_b74c80c4.js contains '340000'. logs/stops/wryjc.cnemc.cn.txt and national 006_46ff28bc.json ({\"code\":400,\"message\":\"missing signature\"}) show the host-wide refusal. Note the exact Anhui URL was never requested by anyone (the national agent loaded only .../mainZxjc/370000), so 'loads: not_tested' is right; I changed access_barrier from 'other' to 'anti_bot_challenge' because the host-level barrier is documented by a saved response, with the caveat that it was seen on the national agent's requests, not on the Anhui page."
+  },
+  {
+   "claim": "No Anhui platform for automatic (CEMS) monitoring data was identified; WebSearch was unavailable (shared budget used up)",
+   "verdict": "unsupported",
+   "evidence": "That no such platform was requested is supported by the request log. The reason given (search tool refused every query) is recorded only in the agent's own NOTES.md; no saved file can confirm or refute it. It does not affect any data claim. Kept as a stated, unverified reason."
+  },
+  {
+   "claim": "Only one Anhui target plant: Huaneng Chaohu power station 华能巢湖发电厂 (operating subsidiary 华能巢湖发电有限责任公司 Huaneng Chaohu Power Generation Co Ltd), Chaohu, 1200 MW, 2 x 600 MW; no China Resources Power plants in Anhui",
+   "verdict": "supported",
+   "evidence": "plants.csv has exactly one row with province 'Anhui 安徽': company Huaneng Power International 华能国际, city Chaohu, coal_capacity_mw 1200.0, unit_sizes_mw 2x600. ('part of Hefei' is general geography, not in plants.csv.)"
+  },
+  {
+   "claim": "Plant marked found = not_searched, hourly data unknown, stacks unknown",
+   "verdict": "supported",
+   "evidence": "No platform returned any content, so no search could have been made; no saved response mentions 巢湖 (Chaohu)."
+  },
+  {
+   "claim": "usable_for_collection = no; best platform = none reachable",
+   "verdict": "supported",
+   "evidence": "Of the 4 saved attempts, 2 are timeouts with no response and 2 are HTTP 403 geo-block pages. Nothing for Anhui loaded from this connection. Strictly this means 'nothing reachable today from the addresses tried', not proof that no Anhui source exists."
+  }
+ ],
+ "rule_breaches": [],
+ "corrected": {
+  "province": "Anhui 安徽",
+  "platforms": [
+   {
+    "name_cn": "名称未确认 (name not confirmed: the page never loaded). 生态环境部脚本中安徽 340000 的「历史自行监测数据」链接",
+    "name_en": "Name unknown. Anhui provincial self-monitoring site that the ministry's script opens from a button labelled 历史自行监测数据 (historical self-monitoring data)",
+    "url": "http://39.145.0.253:8081/index",
+    "kind": "self_monitoring_disclosure",
+    "how_found": "Address read from the ministry's own list of provincial self-monitoring sites inside a script saved by the national agent: data/raw/platforms/national/phase2/018_a4c88f29.js (entry 34e4 = 340000 Anhui 安徽). No web search was done for Anhui (the agent's notes say the shared search allowance was used up; not verifiable from saved files).",
+    "loads": "no",
+    "load_detail": "No HTTP response. Two attempts (requests.jsonl seq 2 at 22:43:36 and seq 3 at 22:44:50 on 2026-11-18, 74 seconds apart) both ended 'curl exit 28: Connection timed out after 15 s'; the connection never opened. No body saved. The two .headers.txt files (002_c4f8faa8, 003_c4f8faa8) exist but are empty; the evidence is data/raw/platforms/anhui/phase2/requests.jsonl.",
+    "access_barrier": "timeout",
+    "barrier_detail": "Plain connection timeout from the Singapore connection, not a wall. One retry made, as the rules allow; no other ports or paths tried. Whether the site is retired, down, or unreachable only from abroad is unknown.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "fields_detail": "Not tested: nothing loaded.",
+    "time_resolution": "unknown (nothing loaded)",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "Not tested. Only a second-hand hint: the ministry script labels the Anhui site's button 历史自行监测数据 (historical self-monitoring data), suggesting older data only. Not verified.",
+    "request_recipe": "None: the host does not answer. The only command on record is the entry-page probe, which timed out: python src/probe.py --tag anhui --url \"http://39.145.0.253:8081/index\" (answers from the saved failed attempt unless --retry-failed is added).",
+    "requests_per_plant_month": "unknown",
+    "evidence_files": [
+     "data/raw/platforms/anhui/phase2/requests.jsonl",
+     "data/raw/platforms/national/phase2/018_a4c88f29.js",
+     "data/raw/platforms/anhui/phase2/NOTES.md"
+    ]
+   },
+   {
+    "name_cn": "全国环境监测数据公开平台 (安徽 340000 页面)",
+    "name_en": "National Environmental Monitoring Data Disclosure Platform (Anhui page, province code 340000), part of the national pollution-source monitoring system",
+    "url": "https://wryjc.cnemc.cn/gkpt/mainZxjc/340000",
+    "kind": "uses_national_platform",
+    "how_found": "data/raw/platforms/national/phase2/NOTES.md and the saved router script national/phase2/003_b74c80c4.js: 340000 Anhui 安徽 is one of the 23 province codes the national public page accepts.",
+    "loads": "not_tested",
+    "load_detail": "This exact Anhui URL was never requested by any agent (the national agent loaded only the Shandong page .../mainZxjc/370000). Not contacted by the Anhui agent.",
+    "access_barrier": "anti_bot_challenge",
+    "barrier_detail": "Seen by the national agent on this host, not on the Anhui page itself: the data API answers a plain request with HTTP 400 'missing signature' (data/raw/platforms/national/phase2/006_46ff28bc.json); the page script computes a signed token for every call and can show a CAPTCHA. Host declared stopped (logs/stops/wryjc.cnemc.cn.txt). According to the national notes the content is manual self-monitoring results, not hourly CEMS data (read from script code, not from a data response).",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "fields_detail": "Not tested: no data response exists.",
+    "time_resolution": "unknown (not tested)",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "Not tested.",
+    "request_recipe": "None. Host is stopped; see the national agent's record.",
+    "requests_per_plant_month": "unknown",
+    "evidence_files": [
+     "data/raw/platforms/national/phase2/NOTES.md",
+     "data/raw/platforms/national/phase2/006_46ff28bc.json",
+     "data/raw/platforms/national/phase2/003_b74c80c4.js",
+     "logs/stops/wryjc.cnemc.cn.txt"
+    ]
+   },
+   {
+    "name_cn": "安徽省生态环境厅 网站 与 合肥市生态环境局 网站 (官方链接入口，非数据平台)",
+    "name_en": "Anhui Department of Ecology and Environment website and Hefei Municipal Ecology and Environment Bureau website (official sites that would link to monitoring-data platforms; not data platforms themselves)",
+    "url": "https://sthjt.ah.gov.cn/",
+    "kind": "other",
+    "how_found": "Official agency addresses; sthjt.ah.gov.cn appears as the Anhui agency link (安徽省生态环境厅) on data/raw/platforms/fujian/phase2/003_3f1a9101.html. The Hefei bureau (https://sthjj.hefei.gov.cn/) was tried because the only Anhui target plant is in Chaohu.",
+    "loads": "no",
+    "load_detail": "Both home pages answered HTTP 403 with a web-firewall block page. Provincial: 7,366 bytes, data/raw/platforms/anhui/phase2/001_e2721f4a.html. Hefei: 7,386 bytes, data/raw/platforms/anhui/phase2/004_22d2ad77.html. Both responses carry the header X-Via-JSL.",
+    "access_barrier": "block_page",
+    "barrier_detail": "知道创宇云防御 / 创宇盾 (Knownsec 'Chuangyu Shield' cloud web firewall) interception page. The pages give the reason: provincial site, type 'cc_ip_area', 您的IP所在区域不允许访问此网站 (the region your IP address is in is not allowed to visit this website); Hefei site, type 'foregin_ip', 'Your IP is not allowed to visit this website'. So this is a block on overseas addresses, not on automated clients as such. Both hosts declared stopped after one request each (logs/stops/sthjt.ah.gov.cn.txt, logs/stops/sthjj.hefei.gov.cn.txt); nothing was done to get round it. The saved block pages include this machine's public IP address.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "fields_detail": "Not applicable: blocked before any content.",
+    "time_resolution": "not applicable",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "Not applicable.",
+    "request_recipe": "None. Hosts sthjt.ah.gov.cn and sthjj.hefei.gov.cn are stopped; the helper refuses further requests to them.",
+    "requests_per_plant_month": "not applicable",
+    "evidence_files": [
+     "data/raw/platforms/anhui/phase2/001_e2721f4a.html",
+     "data/raw/platforms/anhui/phase2/001_e2721f4a.headers.txt",
+     "data/raw/platforms/anhui/phase2/004_22d2ad77.html",
+     "data/raw/platforms/anhui/phase2/004_22d2ad77.headers.txt",
+     "logs/stops/sthjt.ah.gov.cn.txt",
+     "logs/stops/sthjj.hefei.gov.cn.txt"
+    ]
+   }
+  ],
+  "best_platform_url": "none reachable (the only known provincial address http://39.145.0.253:8081/index timed out twice)",
+  "usable_for_collection": "no",
+  "plants_checked": [
+   {
+    "company": "Huaneng Power International 华能国际",
+    "plant_en": "Chaohu power station (operating subsidiary: Huaneng Chaohu Power Generation Co Ltd), Chaohu; 1200 MW, 2 x 600 MW",
+    "plant_cn": "华能巢湖发电厂 (华能巢湖发电有限责任公司)",
+    "found": "not_searched",
+    "hourly_data_seen": "unknown",
+    "platform_enterprise_name": "",
+    "platform_enterprise_id": "",
+    "stacks_listed": "unknown (no platform loaded)",
+    "evidence_file": "data/raw/platforms/anhui/phase2/NOTES.md"
+   }
+  ],
+  "stopped": true,
+  "stop_reason": "Two agency hosts stopped under the block-page rule: https://sthjt.ah.gov.cn/ (Anhui Department of Ecology and Environment 安徽省生态环境厅) and https://sthjj.hefei.gov.cn/ (Hefei Municipal Ecology and Environment Bureau 合肥市生态环境局) each returned HTTP 403 with the 创宇盾 (Knownsec Chuangyu Shield web firewall) page on the first request; both pages say the block is on the IP address's region / foreign IP (saved 001_e2721f4a.html and 004_22d2ad77.html). The provincial self-monitoring address http://39.145.0.253:8081/index was not a stop case: it timed out twice. No other candidate addresses were available (no web search was done for Anhui), so work ended after 4 of 80 requests.",
+  "requests_used": 4,
+  "open_questions": [
+   "No web search was done for Anhui (the agent's notes say the shared search allowance was used up). A later search for 安徽省 重点排污单位 自动监控数据 公开 (Anhui key polluter automatic monitoring data disclosure) and for the Anhui self-monitoring publishing platform could show whether a current address other than 39.145.0.253:8081 exists. 76 of 80 requests remain for testing any address found.",
+   "No Anhui platform publishing automatic (CEMS) monitoring data was identified at all; whether one exists is unknown, not disproved.",
+   "The provincial site 39.145.0.253:8081 timed out twice, 74 seconds apart, on one evening. Whether it is retired, temporarily down, or closed to overseas connections is unknown; a single re-test on another day would help.",
+   "The two agency websites refuse this connection because of where its IP address is (the block pages say so: 您的IP所在区域不允许访问此网站 = the region your IP address is in is not allowed). An ordinary browser on the same Singapore connection would be expected to see the same page (not tested). Under the project rules nothing may be done to get round this.",
+   "Anhui has only one target plant in plants.csv (Huaneng Chaohu 华能巢湖, 1200 MW; no China Resources Power plants), so the project owner may decide Anhui is not worth further effort."
+  ],
+  "summary_plain_english": "Anhui has one plant on the project list: Huaneng's Chaohu power station (华能巢湖发电厂, 2 x 600 MW); no China Resources Power plants. Nothing for Anhui loaded from this Singapore connection. The only known address for the province's own self-monitoring site (http://39.145.0.253:8081/index, read from the ministry's list in a script saved by the national agent) timed out twice with no response; its name and contents are unconfirmed. The websites of the Anhui environment department and the Hefei city environment bureau both returned an HTTP 403 firewall page (创宇盾, Knownsec Chuangyu Shield) which states that visitors from this IP address's region / foreign IP addresses are not allowed (saved as data/raw/platforms/anhui/phase2/001_e2721f4a.html and 004_22d2ad77.html); both hosts were stopped after one request each. No web search was done, so no separate site for automatic (CEMS) monitoring data was found, and none was guessed. The national platform's Anhui page was not requested; that host was already stopped by the national agent for a request-signature and CAPTCHA protection. The plant was therefore not looked up anywhere, and hourly data, fields, history depth and a request recipe are all unknown. Treat Anhui as not collectable for now (4 of 80 requests used). The request log shows no rule breaches."
+ },
+ "worth_followup": false,
+ "followup_tasks": []
+}

@@ -1,0 +1,13 @@
+HTTP/1.1 200 
+Server: nginx
+Date: Wed, 18 Nov 2026 14:43:11 GMT
+Content-Type: application/json;charset=UTF-8
+Transfer-Encoding: chunked
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+X-Trace-Id: 31c50f668a6949b4baf061af866bf0f2
+Access-Control-Allow-Headers: *
+Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS
+Access-Control-Allow-Credentials: true
+

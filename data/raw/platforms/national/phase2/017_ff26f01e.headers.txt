@@ -1,0 +1,14 @@
+HTTP/1.1 200 OK
+Server: nginx
+Date: Wed, 18 Nov 2026 10:08:02 GMT
+Content-Type: application/javascript; charset=utf-8
+Last-Modified: Sat, 09 May 2026 02:00:06 GMT
+Transfer-Encoding: chunked
+Connection: keep-alive
+Vary: Accept-Encoding
+ETag: W/"69fe9526-af4"
+Expires: Fri, 18 Dec 2026 10:08:02 GMT
+Cache-Control: max-age=2592000
+Cache-Control: public, immutable
+Content-Encoding: gzip
+

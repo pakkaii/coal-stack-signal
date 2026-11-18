@@ -1,0 +1,1 @@
+{"search_for": "CEMS China power plant hourly", "page_size": 50}

@@ -1,0 +1,8 @@
+HTTP/1.1 301 Moved Permanently
+Server: nginx/1.16.1
+Date: Wed, 18 Nov 2026 10:17:42 GMT
+Content-Type: text/html
+Content-Length: 169
+Connection: keep-alive
+Location: http://meicmodel.org.cn/wp-content/uploads/2022/04/Provincial_Daily_Emissions_from_Coal-Fired_Power_Plants_in_China_2017%E2%80%932020.xlsx.xlsx
+

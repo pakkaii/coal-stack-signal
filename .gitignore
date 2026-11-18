@@ -7,3 +7,6 @@ sources/gem/Global-Energy-Ownership-Tracker-November-2026-V1.xlsx
 data/raw/hkex/2026042801637.txt
 data/raw/hkex/2026041700840.txt
 data/raw/hkex/2024041901184.txt
+logs/cookies/
+logs/probe.lock/
+logs/probe_last.txt

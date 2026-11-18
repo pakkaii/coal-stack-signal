@@ -1,0 +1,14 @@
+HTTP/1.1 200 OK
+Date: Wed, 18 Nov 2026 14:50:01 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: max-age=1800
+Content-Encoding: gzip
+Etag: W/"6ae40eea-2907"
+Last-Modified: Fri, 30 Oct 2026 03:28:42 GMT
+Vary: Accept-Encoding
+X-Cache: MISS
+Server: WAF
+X-Request-Id: ddf2da7dedb71bf80f203d5e1216d393
+

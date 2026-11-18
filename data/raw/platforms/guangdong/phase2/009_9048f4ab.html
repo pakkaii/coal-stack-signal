@@ -1,0 +1,631 @@
+﻿
+
+    <!DOCTYPE html>
+    <html lang="zh">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="Keywords" content="广东生态环境厅公众网,广东生态环境厅，数据查询"/>
+        <meta name="description" content="广东生态环境厅公众网由广东省生态环境厅主办"/>
+        <meta name="SiteName" content="广东生态环境厅公众网">
+        <meta name="SiteDomain" content="https://gdee.gd.gov.cn">
+        <meta name="SiteIDCode" content="4400000086">
+        <meta name="ColumnName" content="数据查询">
+        <meta name="ColumnDescription" content="广东生态环境厅，企业环境信息依法披露系统">
+        <meta name="ColumnKeywords" content="广东生态环境厅，企业环境信息依法披露系统">
+        <meta name="ColumnType" content="数据查询">
+        <title>广东省生态环境厅公众网</title>
+        <link rel="shortcut icon" href="/gdeepub/images/favicon.ico" type="image/x-icon"/>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge"/>
+<meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' name='viewport'>
+<link type="text/css" rel="stylesheet" href="/gdeepub/css/global.css?_=001">
+<link type="text/css" rel="stylesheet" href="/gdeepub/css/fxcalandar.css">
+
+<script type="text/javascript" src="/gdeepub/3/jquery/jquery-2.2.3.min.js"></script>
+<script type="text/javascript" src="/gdeepub/3/echart/echarts.min.js"></script>
+<script type="text/javascript" src="/gdeepub/3/bootstrap/4.1.3/js/bootstrap.js"></script>
+<script type="text/javascript" src="/gdeepub/js/jquery/fx.plugins.min.js?v=1609031707"></script>
+<script type="text/javascript" src="/gdeepub/js/jquery/fx.min.js?v=1608121035"></script>
+<script type="text/javascript" src="/gdeepub/js/js.cookie.min.js"></script>            <link rel="stylesheet" href="/gdeepub/3/bootstrap/4.1.3/css/bootstrap.css">
+            <link rel="stylesheet" href="/gdeepub/css/layui.css">
+            <script src="/gdeepub/3/layui/layui.js" type="text/javascript"></script>
+            <script src="/gdeepub/js/crypto-js.min4.4.1.js" type="text/javascript"></script>
+    </head>
+    <script>
+        function tyrzLogin(rPath) {
+            if (rPath) {
+                location.href = "https://tyrz.gd.gov.cn/pscp/sso/connect/page/oauth2/authorize?service=initService&response_type=code&scope=all&client_id=gdrz_gdsthjtgzzc&redirect_uri=https://www-app.gdeei.cn/gdeepub/sso/login" + rPath;
+            }
+            location.href = "https://tyrz.gd.gov.cn/pscp/sso/connect/page/oauth2/authorize?service=initService&response_type=code&scope=all&client_id=gdrz_gdsthjtgzzc&redirect_uri=https://www-app.gdeei.cn/gdeepub/sso/login?rPath=L2dkZWVwdWIvZnJvbnQvZGFsL2VudC9saXN0L2RldGFpbD9lbnRJZD1jOWNjYTE3NC1mOGNlLTQzNjMtYmE0NS1jNGY5MmUxMjE0NTg=";
+        }
+
+        function getQueryVariable(variable) {
+            var vars = document.location.search.substring(1).split("&");
+            for (var i = 0; i < vars.length; i++) {
+                var pair = vars[i].split("=");
+                if (pair[0] === variable) {
+                    return pair[1];
+                }
+            }
+            return false;
+        }
+
+
+        function insertParam(key, value) {
+            key = encodeURIComponent(key);
+            value = encodeURIComponent(value);
+
+            var kvp = document.location.search.substr(1).split('&');
+            let i = 0;
+
+            for (; i < kvp.length; i++) {
+                if (kvp[i].startsWith(key + '=')) {
+                    let pair = kvp[i].split('=');
+                    pair[1] = value;
+                    kvp[i] = pair.join('=');
+                    break;
+                }
+            }
+
+            if (i >= kvp.length) {
+                kvp[kvp.length] = [key, value].join('=');
+            }
+            return kvp.join('&');
+        }
+    </script>
+    <body>
+    <style>
+        .detail-root {
+            background-color: #ececec;
+            padding: 24px;
+        }
+
+        .col-card {
+            height: 450px;
+        }
+
+        .col-card-title {
+            color: #0c6270;
+            font-size: 24px;
+            font-weight: bold;
+            padding: 4px;
+        }
+
+        .col-card-body {
+            padding: 10px;
+            margin: 0;
+        }
+
+        .car-line {
+            border-top: 1px solid #dadada;
+            margin: 0 -1.25rem 1rem;
+        }
+
+        .empty td:empty::after,
+        .empty:empty::after {
+            content: "暂无数据";
+            color: #dadada;
+        }
+        .modal {
+            display: none; /* 默认隐藏 */
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 400px;
+            height: 260px;
+            display: flex;
+            flex-direction: column;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .modal-title {
+            margin: 0;
+        }
+        .close {
+            cursor: pointer;
+            font-size: 15px;
+        }
+        .modal-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+        }
+        .confirm-btn {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .confirm-btn:hover {
+            background-color: #45a049;
+        }
+    </style>
+    <!-- 模态框结构 -->
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">下载验证</h4>
+                <a class="close" onclick="closeCheck()">关闭</a>
+            </div>
+            <div class="modal-body" id="Aimg">
+                <input type="hidden" name="codeId" id="codeId" value=""/>
+                <input type="text" name="captcha" id="captcha" placeholder="请输入计算数值" style="height: 30px;">
+            </div>
+            <div class="modal-footer">
+                <button class="confirm-btn" onclick="download()">确认</button>
+            </div>
+        </div>
+    </div>
+    <div class="detail-root">
+        <div class="yfol_index">
+            <div class="header"  id="header" style="height: 150px!important;margin-bottom: 5px">
+                <div class="logo">
+                    <img src="/gdeepub/images/yfpl/logo3.png">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+
+            <div class="col ">
+                <div class="card col-card">
+                    <div class="card-body">
+                        <div class="card-title">
+                            <div class="col-card-title">
+                                企业基本信息
+                            </div>
+                        </div>
+                        <div class="car-line"></div>
+                        <table class="table table-bordered empty">
+                            <colgroup>
+                                <col style="width: 150px;">
+                                <col>
+                            </colgroup>
+                            <tbody>
+                            <tr>
+                                <td>企业名称</td>
+                                <td>华能（广东）能源开发有限公司海门电厂</td>
+                            </tr>
+                            <tr>
+                                <td>统一社会行用代码</td>
+                                <td>91440500MA55UFP39N</td>
+                            </tr>
+                            <tr>
+                                <td>所属行业</td>
+                                <td>D4419</td>
+                            </tr>
+                            <tr>
+                                <td>法人</td>
+                                <td>**青</td>
+                            </tr>
+                            <tr>
+                                <td>联系方式</td>
+                                <td>133****5663</td>
+                            </tr>
+                            <tr>
+                                <td>经纬度</td>
+                                <td>
+                                        11**7,23***72
+                                    </td>
+                            </tr>
+                            <tr>
+                                <td>地址</td>
+                                <td>汕头市潮阳区海门镇洪洞村</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card col-card">
+                    <div class="card-body">
+                        <div class="card-title">
+                            <div class="col-card-title">
+                                位置信息
+                            </div>
+                        </div>
+                        <div class="car-line"></div>
+                            <iframe style="border: none; width: 100%; height: 350px;"
+                                    src="/gdeepub/front/dal/ent/list/detail/map?lat=23.2472&long=116.7"></iframe>
+                    </div>
+                </div>
+            </div>
+            <div class="w-100 mb-4"></div>
+            <div class="col">
+                <div class="card col-card">
+                    <div class="card-body">
+
+                        <div class="card-title">
+                            <div class="col-card-title">
+                                披露报告
+                            </div>
+                        </div>
+                        <div class="car-line"></div>
+                        <div>
+                                <ul>
+                                        <li style="display: flex">
+                                            <div style="flex: 1">
+                                                <a onclick="showCheck('6cfe2112-6721-4308-8adc-a33abf5a9838')">
+                                                    [2026
+                                                        <span style="color: #79cbfd">
+                                                临时报告
+                                            </span>
+                                                    ]关于华能（广东）能源开发有限公司海门电厂临时报告
+                                                </a>
+                                            </div>
+                                            <span style="color: #c2c2c2">2026-11-05</span>
+                                        </li>
+                                        <li style="display: flex">
+                                            <div style="flex: 1">
+                                                <a onclick="showCheck('38295b9a-7102-4b32-9125-a5a6f536a4e0')">
+                                                    [2026
+                                                        <span style="color: #79cbfd">
+                                                临时报告
+                                            </span>
+                                                    ]关于华能（广东）能源开发有限公司海门电厂临时报告
+                                                </a>
+                                            </div>
+                                            <span style="color: #c2c2c2">2026-11-05</span>
+                                        </li>
+                                        <li style="display: flex">
+                                            <div style="flex: 1">
+                                                <a onclick="showCheck('ffebd140-1534-442e-b761-5fa789748041')">
+                                                    [2025
+                                                        <span style="color: #79cbfd">
+                                                临时报告
+                                            </span>
+                                                    ]关于华能（广东）能源开发有限公司海门电厂临时报告
+                                                </a>
+                                            </div>
+                                            <span style="color: #c2c2c2">2025-08-13</span>
+                                        </li>
+                                        <li style="display: flex">
+                                            <div style="flex: 1">
+                                                <a onclick="showCheck('86654459-937a-49d5-b5fa-8b0d73ee5cf6')">
+                                                    [2025
+                                                        <span style="color: #f6a995">
+                                                年度报告
+                                                </span>
+                                                    ]关于华能（广东）能源开发有限公司海门电厂年度报告
+                                                                                                    </a>
+                                            </div>
+                                            <span style="color: #c2c2c2">2026-02-06</span>
+                                        </li>
+                                        <li style="display: flex">
+                                            <div style="flex: 1">
+                                                <a onclick="showCheck('a6c68a56-9123-4cca-910d-378e94af26cb')">
+                                                    [2024
+                                                        <span style="color: #f6a995">
+                                                年度报告
+                                                </span>
+                                                    ]关于华能（广东）能源开发有限公司海门电厂年度报告
+                                                                                                    </a>
+                                            </div>
+                                            <span style="color: #c2c2c2">2025-02-20</span>
+                                        </li>
+                                        <li style="display: flex">
+                                            <div style="flex: 1">
+                                                <a onclick="showCheck('38b4606e-0642-4d45-9e4a-015ab05027f8')">
+                                                    [2024
+                                                        <span style="color: #79cbfd">
+                                                临时报告
+                                            </span>
+                                                    ]关于华能（广东）能源开发有限公司海门电厂临时报告
+                                                </a>
+                                            </div>
+                                            <span style="color: #c2c2c2">2024-02-21</span>
+                                        </li>
+                                        <li style="display: flex">
+                                            <div style="flex: 1">
+                                                <a onclick="showCheck('7641040f-9307-4034-a0f9-29e3423e1bf0')">
+                                                    [2023
+                                                        <span style="color: #79cbfd">
+                                                临时报告
+                                            </span>
+                                                    ]关于华能（广东）能源开发有限公司海门电厂临时报告
+                                                </a>
+                                            </div>
+                                            <span style="color: #c2c2c2">2023-03-09</span>
+                                        </li>
+                                        <li style="display: flex">
+                                            <div style="flex: 1">
+                                                <a onclick="showCheck('a857dcf1-c4fa-4b2e-ab7a-120b2dae4357')">
+                                                    [2023
+                                                        <span style="color: #f6a995">
+                                                年度报告
+                                                </span>
+                                                    ]关于华能（广东）能源开发有限公司海门电厂年度报告
+                                                                                                    </a>
+                                            </div>
+                                            <span style="color: #c2c2c2">2024-02-29</span>
+                                        </li>
+                                        <li style="display: flex">
+                                            <div style="flex: 1">
+                                                <a onclick="showCheck('061be36f-835f-4ad1-805f-fd923647f324')">
+                                                    [2022
+                                                        <span style="color: #f6a995">
+                                                年度报告
+                                                </span>
+                                                    ]关于华能（广东）能源开发有限公司海门电厂年度报告
+                                                                                                    </a>
+                                            </div>
+                                            <span style="color: #c2c2c2">2023-03-09</span>
+                                        </li>
+                                </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card col-card">
+                    <div class="card-body">
+                        <div class="card-title">
+                            <div class="col-card-title">
+                                关键数据
+                            </div>
+                        </div>
+                        <div class="car-line"></div>
+                            <div class="empty"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div id="footer" class="footer">
+<style>
+    .clear {
+        clear: both;
+    }
+
+    .foot-box {
+        width: 900px;
+        padding-left: 40px;
+        margin: 0 auto;
+        font-size: 13px;
+        line-height: 32px;
+        color: #727171;
+        padding-top: 14px;
+    }
+
+    .foot-box p, .foot-box td, .foot-box span, .foot-box b, .foot-box a {
+        font-size: 13px;
+        color: #727171;
+        line-height: 32px;
+        margin: 0;
+    }
+
+    .foot-left {
+        width: 130px;
+        height: 140px;
+        float: left;
+        border-right: 1px solid #999;
+        margin-right: 18px;
+    }
+
+    .foot-left p {
+        text-align: left;
+    }
+
+    .foot-right {
+        width: 700px;
+        float: left;
+    }
+
+    @media screen and (max-width: 700px) {
+        .foot-box {
+            width: 100%;
+            text-align: center
+        }
+
+        .foot-left p {
+            text-align: center;
+        }
+
+        .foot-left {
+            width: 100%;
+            float: none;
+        }
+
+        .foot-right {
+            width: 100%;
+            float: none
+        }
+    }
+    /*body{*/
+    /*    background-color: #e4e7e6;*/
+    /*}*/
+</style>
+<div class="data-footer">
+    <div class="footer-pc">
+        <div class="foot-box">
+            <div class="foot-left">
+                <div style=" margin-left:20px; width: 80px; height: 70px; z-index: 9999;">
+                    <span id="_ideConac">
+                    <a href="//bszs.conac.cn/sitename?method=show&id=09DA4C0DDCDB534AE053012819AC4BA0" target="_blank">
+                        <img id="imgConac" src="/gdeepub/images/red.png" border="0" vspace="0" hspace="0" data-bd-imgshare-binded="1">
+                    </a>
+                </span>
+                </div>
+                <div style=" margin-top:8px; width: 110px; height: 45px; z-index: 9999;">
+                    <script id="_jiucuo_" sitecode="4400000086"
+                            src="https://zfwzgl.www.gov.cn/exposure/jiucuo.js"></script>
+                </div>
+
+            </div>
+            <div class="foot-right">
+                <table width="100%" border="0" align="center" cellpadding="0" cellspacing="0" style="font-size:13px;">
+                    <tbody>
+                    <tr>
+                        <td height="22">
+                            <a href="http://gdee.gd.gov.cn/about4041/content/post_2353128.html">关于本站</a>&nbsp;|&nbsp;
+                            <a href="http://gdee.gd.gov.cn/location/index.html">地理位置</a> &nbsp;|&nbsp;
+                            <a href="http://gdee.gd.gov.cn/gywm4042/content/post_2353129.html"
+                               target="_blank">隐私声明 </a>&nbsp;&nbsp; 建议使用1024×768分辨率 IE6.0以上版本浏览器
+                        </td>
+                    </tr>
+                    <tr>
+                        <td height="32">主办：<strong>广东省生态环境厅</strong>&nbsp;&nbsp; 运营：<strong><a
+                                        href="http://www.gdaes.com.cn/">广东省环境科学研究院</a></strong>&nbsp;&nbsp;<a
+                                    href="http://gdee.gd.gov.cn/gywm4042/content/post_2353130.html"> 版权所有</a>：广东省生态环境厅&nbsp;<script
+                                    src="http://s22.cnzz.com/stat.php?id=3588456&amp;web_id=3588456&amp;show=pic1"></script>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td height="32" style=" padding-top: 3px;"><span><a href="http://beian.miit.gov.cn"> </a></span><span>地址：<strong>广州市龙口西路213号</strong>&nbsp;&nbsp; 联系方式：020-28368521/85515087（仅受理网站建设维护相关事宜）</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span><a href="http://beian.miit.gov.cn">粤ICP备05077635号</a>&nbsp;&nbsp; 网站标识码:4400000086 </span>&nbsp;&nbsp;<a
+                                    href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=44010602008136"
+                                    target="_blank"><img src="/gdeepub/images/icon_ga.png" width="20" height="20"
+                                                         border="0">粤公网安备 44010602008136号</a></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="clear"></div>
+        </div>
+        <script>window.NFCMS_SITE_ID = 160;
+            window.NFCMS_PUB_TYPE = "cat";
+            window.NFCMS_CAT_ID = "38801";</script>
+        <script>
+            if (window && window.location && window.location.href && window.location.href.indexOf("front/dal") > -1) {
+                document.body.style.background = '#e4e7e6';
+            } else {
+                document.body.style.background = '#ffffff';
+            }
+        </script>
+        <script src="//statistics.gd.gov.cn/scripts/s.js?t=1697597056" async=""></script>
+        <div class="clear"></div>
+    </div>
+
+</div>
+    </div>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var header = document.getElementById('header');
+        var footer = document.getElementById('footer');
+        if (header || footer){
+            if (window.__POWERED_BY_WUJIE__ || (window.top != window && window.top?.__IS_WUJIE_BASE__)) {
+                header.remove();
+                footer.remove();
+            }
+        }
+    });
+    function showCheck(id) {
+        document.getElementById("myModal").style.display = "block";
+        getCheck(id)
+    }
+    function closeCheck() {
+        document.getElementById("myModal").style.display = "none";
+    }
+    function getCheck(id) {
+        var uuid = uuidCreate();
+        var parentElement = document.getElementById("Aimg");
+        parentElement.innerHTML =`加载中....`
+        $.ajax({
+            type: 'GET',
+            url: '/gdeepub/api/dalapi/get_captcha?time=' + Date.now() + '&codeId=' + uuid + '&key=' + id,
+            dataType: 'text',
+            success: function (data) {
+                setTimeout(function () {
+                    const decrypted = decryptAES(data, "OPP4567890AEDSEF");
+                    parentElement.innerHTML =`
+                        <input type="hidden" name="codeId" id="codeId" value="`+uuid+`"/>
+                        <div style="margin-bottom: 10px;">请计算：<strong>`+decrypted+`</strong> <a onclick="getCheck('`+id+`')"><strong>=?</strong> 点击刷新</a></div>
+                        <input type="text" name="captcha" id="captcha" placeholder="请输入计算结果" style="height: 30px;" />`;
+                    return
+                }, 1000);
+            },
+            error: function (data) {
+                console.log(data);
+                alert('报告下载异常!....')
+            }
+        });
+    }
+    function decryptAES(encryptedText, key) {
+        const keyHex = CryptoJS.enc.Utf8.parse(key);
+        const encryptedHexStr = CryptoJS.enc.Base64.parse(encryptedText);
+        const decrypted = CryptoJS.AES.decrypt(
+            { ciphertext: encryptedHexStr },
+            keyHex,
+            { mode: CryptoJS.mode.ECB, padding: CryptoJS.pad.Pkcs7 }
+        );
+        // 转换为 UTF-8 字符串并返回
+        return decrypted.toString(CryptoJS.enc.Utf8);
+    }
+    function uuidCreate() {
+        var s = [];
+        var hexDigits = "0123456789abcdef";
+        for (var i = 0; i < 36; i++) {
+            s[i] = hexDigits.substr(Math.floor(Math.random() * 0x10), 1);
+        }
+        s[14] = "4"; // bits 12-15 of the time_hi_and_version field to 0010
+        s[19] = hexDigits.substr((s[19] & 0x3) | 0x8, 1); // bits 6-7 of the clock_seq_hi_and_reserved to 01
+        s[8] = s[13] = s[18] = s[23] = "-";
+
+        var uuid = s.join("");
+        return uuid.trim();
+    }
+    function download() {
+        let codeId = document.getElementById('codeId').value
+        let captcha = document.getElementById('captcha').value
+        closeCheck()
+        window.open('https://www-app.gdeei.cn/stfw'+'/dal/report/pdf/download/gzw?codeId='+codeId+'&code='+captcha);
+    }
+    function openHtmls(id) {
+        $.ajax({
+            type: 'GET',
+            url: 'https://www-app.gdeei.cn/stfw'+"/dal/report/pdf/getHtml?id="+id,
+            xhrFields: {
+                withCredentials: true
+            },
+            crossDomain: true,
+            data : {
+                "sampleType":"c",
+                "typeComic":"1",
+                "essence":"1"
+            },
+            dataType : "json",
+            async : false,
+            success : function(res) {
+                if (res.code === 200) {
+                    window.open('https://www-app.gdeei.cn/stfw'+'/preview/'+res.result+'.html');
+                }else{
+                    alert("预览异常");
+                }
+            },
+            error : function() {
+                alert("预览异常");
+            }
+        });
+
+    }
+</script>
+
+
+    </body>
+    </html>

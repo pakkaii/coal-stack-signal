@@ -1,0 +1,15 @@
+HTTP/1.1 200 OK
+Date: Wed, 18 Nov 2026 14:49:32 GMT
+Content-Type: application/json;charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Set-Cookie: _ud_=a875011201784e079e865b7a1076fdd5;Max-Age=2592000;path=/jpaas-publish-server;HTTPOnly;
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+content-encoding: gzip
+Access-Control-Allow-Credentials: true
+Server: WAF
+X-Request-Id: 3e60e3ef672097d05c47a80b2b254d13
+X-Cache: BYPASS
+

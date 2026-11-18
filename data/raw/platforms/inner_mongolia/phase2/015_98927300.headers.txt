@@ -1,0 +1,11 @@
+HTTP/1.1 200 OK
+Server: nginx
+Date: Wed, 18 Nov 2026 14:48:00 GMT
+Content-Type: text/html
+Content-Length: 31562
+Last-Modified: Tue, 29 Sep 2026 09:46:43 GMT
+Connection: keep-alive
+ETag: "6abb8903-7b4a"
+Set-Cookie: ; SameSite=Lax; secure; HttpOnly
+Accept-Ranges: bytes
+

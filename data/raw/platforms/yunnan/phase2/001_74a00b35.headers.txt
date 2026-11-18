@@ -1,0 +1,14 @@
+HTTP/1.1 200 OK
+Server: openresty
+Date: Wed, 18 Nov 2026 09:36:51 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Set-Cookie: HWWAFSESTIME=1794994555351; path=/
+Set-Cookie: HWWAFSESID=028e27618990920bde; path=/
+Content-Encoding: gzip
+Cache-Control: max-age=60
+Age: 1
+Ctl-Cache-Status: MISS from sg-singapore2-ca22, MISS from sg-singapore4-ca16
+Request-Id: 0fa76afd71b3c177ad52c01aba8fd556
+

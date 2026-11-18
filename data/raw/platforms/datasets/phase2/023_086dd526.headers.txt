@@ -1,0 +1,14 @@
+HTTP/1.1 200 OK
+Server: nginx
+Date: Wed, 18 Nov 2026 14:27:15 GMT
+Content-Type: text/html
+Last-Modified: Mon, 16 Nov 2026 08:30:11 GMT
+Transfer-Encoding: chunked
+Connection: keep-alive
+Vary: Accept-Encoding
+ETag: W/"6afabf13-582a"
+X-Frame-Options: "SAMEORIGIN"
+X-XSS-Protection: "1; mode=block"
+X-Content-Type-Options: "nosniff"
+Content-Encoding: gzip
+

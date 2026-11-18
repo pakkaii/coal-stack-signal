@@ -1,0 +1,23 @@
+HTTP/1.1 200 OK
+Server: *****
+Date: Wed, 18 Nov 2026 14:24:50 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Vary: Accept-Encoding
+Expires: Wed, 18 Nov 2026 14:26:51 GMT
+Cache-Control: max-age=120
+Content-Encoding: gzip
+Content-Security-Policy: upgrade-insecure-requests;connect-src *
+Referrer-Policy: origin
+X-Download-Options: noopen
+Strict-Transport-Security: max-age=16070400
+X-Permitted-Cross-Domain-Policies: master-only
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Access-Control-Allow-Origin: www.gov.cn
+Access-Control-Allow-Origin: dcs.conac.cn
+Access-Control-Allow-Origin: recv1.conac.cn
+X-XSS-Protection: 1; mode=block
+Set-Cookie: Path=/; HttpOnly; Secure
+

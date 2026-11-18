@@ -1,0 +1,29 @@
+{
+ "code": 200,
+ "msg": "调用成功",
+ "data": {
+  "industryName": "火力发电",
+  "qylx": "一般工业企业",
+  "address": "湖南省郴州市苏仙区飞天山镇下渡村",
+  "companyType": "县以上工业企业",
+  "valleyName": "耒水（东江、沤水）",
+  "corporationName": "王恩泽",
+  "regionName": "苏仙区",
+  "latitude": 25.94056,
+  "psId": "430000000031",
+  "enterpriseSize": "大型一档",
+  "monitorType": "大气环境重点",
+  "isMonitor": "是",
+  "areaCode": "苏仙区",
+  "creditCode": "914310007178615539",
+  "psName": "华润电力湖南有限公司",
+  "psStatus": "正常",
+  "registCode": "国有企业",
+  "indurstyType": "火电",
+  "manufactureDate": "2007-08-19 00:00:00",
+  "shortName": "华润电力B厂",
+  "isPower30w": "是",
+  "longitude": 113.19278,
+  "subjectionCode": "省"
+ }
+}

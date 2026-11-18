@@ -1,0 +1,96 @@
+{
+ "province": "Tianjin 天津",
+ "platforms": [
+  {
+   "name_cn": "天津市污染源监测数据管理与信息共享平台 (title recalled from general knowledge, not seen on a loaded page)",
+   "name_en": "Tianjin Pollution Source Monitoring Data Management and Information Sharing Platform (enterprise self-monitoring disclosure)",
+   "url": "https://zxjc.sthj.tj.gov.cn:8888/PollutionMonitor-tj/publish.do",
+   "kind": "self_monitoring_disclosure",
+   "how_found": "Web search was unavailable (search budget for the turn was already used up, so zero searches were run). The address was first recalled from general knowledge as a lead, then confirmed as the official one: the Ministry of Ecology and Environment's permit-platform script saved by the national agent, data/raw/platforms/national/phase2/018_a4c88f29.js, contains the province link entry 12e4 (120000 = Tianjin) -> https://zxjc.sthj.tj.gov.cn:8888/PollutionMonitor-tj/publish.do.",
+   "loads": "no",
+   "load_detail": "No HTTP response at all. Five attempts, all 'curl exit 28: Connection timed out after ~15000 milliseconds': http on port 8888 (seq 2, retry seq 3), https on port 8888 (seq 4, retry seq 5), and http on port 80 of the same host (seq 6). No response bodies exist; the attempts are recorded in data/raw/platforms/tianjin/phase2/requests.jsonl (seq 2-6) with empty header files 002_723b2d78.headers.txt to 006_3f7f4771.headers.txt. The host name does resolve (local DNS lookup gave 180.213.33.131), so this is a connection timeout, not a DNS failure.",
+   "access_barrier": "timeout",
+   "barrier_detail": "TCP connection times out on ports 8888 and 80 from the Singapore connection (tested 22:43-22:50 China time, 2026-11-18). Cause unknown: could be closed to overseas addresses or temporarily down. Nothing was done to get around it.",
+   "registration_needed": "unknown",
+   "flue_gas_flow": "unknown",
+   "oxygen": "unknown",
+   "so2": "unknown",
+   "nox": "unknown",
+   "pm": "unknown",
+   "temperature": "unknown",
+   "moisture": "unknown",
+   "emission_limits": "unknown",
+   "fields_detail": "Not tested: the platform never loaded, so no field labels were seen.",
+   "time_resolution": "unknown (platform did not load)",
+   "history_earliest_confirmed": "not tested",
+   "history_detail": "No date could be tested (2026-11-10, 2025-11-10, 2024-11-10, 2023-11-20 all untested) because the entry page never loaded.",
+   "request_recipe": "None established. Only the entry-page probe exists, and it times out: python src/probe.py --tag tianjin --url \"https://zxjc.sthj.tj.gov.cn:8888/PollutionMonitor-tj/publish.do\" --retry-failed . Endpoints, parameters, paging and maximum date span are unknown. (Inference from the URL only, untested: the path 'PollutionMonitor-tj/publish.do' looks like the same software family as the Inner Mongolia, Hainan and Gansu 'PollutionMonitor/publish.action' sites in the Ministry's list, so a recipe that works there would be a lead for Tianjin.)",
+   "requests_per_plant_month": "unknown",
+   "evidence_files": [
+    "data/raw/platforms/tianjin/phase2/requests.jsonl",
+    "data/raw/platforms/tianjin/phase2/002_723b2d78.headers.txt",
+    "data/raw/platforms/tianjin/phase2/003_723b2d78.headers.txt",
+    "data/raw/platforms/tianjin/phase2/004_d45512a3.headers.txt",
+    "data/raw/platforms/tianjin/phase2/005_d45512a3.headers.txt",
+    "data/raw/platforms/tianjin/phase2/006_3f7f4771.headers.txt",
+    "data/raw/platforms/national/phase2/018_a4c88f29.js",
+    "data/raw/platforms/tianjin/phase2/NOTES.md"
+   ]
+  },
+  {
+   "name_cn": "天津市生态环境局 网站",
+   "name_en": "Tianjin Ecology and Environment Bureau website (the place where a link to an automatic-monitoring (online CEMS) data disclosure page, kind (b), would be published)",
+   "url": "https://sthj.tj.gov.cn/",
+   "kind": "other",
+   "how_found": "Standard address of the municipal bureau; also listed as 天津市生态环境局 (Tianjin Ecology and Environment Bureau) in link lists on other provinces' saved pages (e.g. data/raw/platforms/shandong/phase2/011_f8d0337d.html). Tried first in order to find the bureau's own links to its disclosure platforms.",
+   "loads": "no",
+   "load_detail": "HTTP 403 Forbidden; body is 13 bytes, '<html></html>'; response header 'WZWS-RAY' indicates a web application firewall. Saved data/raw/platforms/tianjin/phase2/001_e71cd0af.html and 001_e71cd0af.headers.txt.",
+   "access_barrier": "block_page",
+   "barrier_detail": "Firewall 403 with an empty page on the very first request. Stop rule applied: host sthj.tj.gov.cn declared stopped with probe.py --stop; no further requests were made to it. Because of this, and because web search was unavailable, no kind (b) automatic-monitoring disclosure platform for Tianjin could be discovered; whether one exists is unknown.",
+   "registration_needed": "unknown",
+   "flue_gas_flow": "unknown",
+   "oxygen": "unknown",
+   "so2": "unknown",
+   "nox": "unknown",
+   "pm": "unknown",
+   "temperature": "unknown",
+   "moisture": "unknown",
+   "emission_limits": "unknown",
+   "fields_detail": "Not applicable / not tested: blocked before any content.",
+   "time_resolution": "unknown",
+   "history_earliest_confirmed": "not tested",
+   "history_detail": "Not tested: blocked.",
+   "request_recipe": "None. Host is stopped; do not contact again. The only request made was: python src/probe.py --tag tianjin --url \"https://sthj.tj.gov.cn/\" (returned 403, now answered from the saved copy).",
+   "requests_per_plant_month": "unknown",
+   "evidence_files": [
+    "data/raw/platforms/tianjin/phase2/001_e71cd0af.html",
+    "data/raw/platforms/tianjin/phase2/001_e71cd0af.headers.txt",
+    "data/raw/platforms/tianjin/phase2/NOTES.md"
+   ]
+  }
+ ],
+ "best_platform_url": "https://zxjc.sthj.tj.gov.cn:8888/PollutionMonitor-tj/publish.do",
+ "usable_for_collection": "no",
+ "plants_checked": [
+  {
+   "company": "Huaneng Power International 华能国际",
+   "plant_en": "Yangliuqing power station (operating subsidiary: Tianjin Huaneng Yangliuqing Co-Generation LLC), 1,200 MW, 4 x 300 MW",
+   "plant_cn": "华能杨柳青发电厂 (天津华能杨柳青热电有限责任公司)",
+   "found": "not_searched",
+   "hourly_data_seen": "unknown",
+   "stacks_listed": "unknown - no platform loaded, so no company search was possible",
+   "evidence_file": "data/raw/platforms/tianjin/phase2/requests.jsonl"
+  }
+ ],
+ "stopped": true,
+ "stop_reason": "Two separate outcomes. (1) Bureau website https://sthj.tj.gov.cn/ returned a firewall block page (HTTP 403, empty '<html></html>', header WZWS-RAY; saved data/raw/platforms/tianjin/phase2/001_e71cd0af.html): stop rule applied, host declared stopped with probe.py --stop, no further requests. (2) The official self-monitoring platform host zxjc.sthj.tj.gov.cn timed out on every attempt (ports 8888 http/https with one retry each, and port 80): a plain network failure, recorded, not circumvented. With web search unavailable there was no other candidate to test, so work ended at 6 of 80 requests.",
+ "requests_used": 6,
+ "open_questions": [
+  "Is the Tianjin self-monitoring host (zxjc.sthj.tj.gov.cn, resolves to 180.213.33.131) closed to overseas connections, or was it just down at the time of the test (22:43-22:50 China time on 2026-11-18)? A repeat of the same probe at a different time of day (python src/probe.py --tag tianjin --url \"https://zxjc.sthj.tj.gov.cn:8888/PollutionMonitor-tj/publish.do\" --retry-failed) would help tell; the helper allows only one retry per saved failure, so the owner may need to decide whether a later re-test is wanted.",
+  "Does Tianjin have a separate public page for automatic (online CEMS) monitoring data of key polluters (重点排污单位自动监控数据公开)? It could not be looked for: web search was unavailable in this run (search budget already exhausted, zero searches performed) and the bureau's own website returned a firewall 403. A follow-up run with web search available could look for an address, which would then still need testing from this connection.",
+  "Everything about data content is unknown for Tianjin: registration, company list, hourly readings, fields (flow 烟气流量, oxygen 氧含量, SO2 二氧化硫, NOx 氮氧化物, particulate 颗粒物, limits 排放限值), history depth, request recipe.",
+  "Only one target plant is affected (Huaneng Yangliuqing 华能杨柳青, 1,200 MW). If Tianjin stays unreachable, the next source in the brief's order (IPE, tested by another agent) would have to cover it, or the plant is recorded as not observable in ASSUMPTIONS.md.",
+  "The national platform is not a fallback: per the national agent's saved router script and notes (data/raw/platforms/national/phase2/NOTES.md item 3), wryjc.cnemc.cn does not accept Tianjin's province code 120000; the Ministry instead links to the Tianjin site that timed out."
+ ],
+ "summary_plain_english": "Tianjin has one target plant: Huaneng's Yangliuqing power station 华能杨柳青发电厂 (1,200 MW), and no China Resources Power plant. The official Tianjin site where companies publish their own monitoring results (address confirmed in the Ministry's own link table saved at data/raw/platforms/national/phase2/018_a4c88f29.js) did not answer from this Singapore connection: all five attempts timed out with no response at all (data/raw/platforms/tianjin/phase2/requests.jsonl, entries 2 to 6). The Tianjin environment bureau's main website answered with a firewall refusal (HTTP 403, empty page, saved as data/raw/platforms/tianjin/phase2/001_e71cd0af.html), so I stopped contacting it as the rules require and could not look there for a second, automatic-monitoring data page. Web search was not available in this run, so no other Tianjin address could be discovered, and Tianjin is not served by the national platform either. As a result nothing about the data itself (hourly readings, flow, oxygen, SO2, NOx, dust, limits, history) could be checked, and Tianjin is currently not usable for collection from this machine. Only 6 of the 80 allowed requests were used; full notes are in C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/tianjin/phase2/NOTES.md."
+}

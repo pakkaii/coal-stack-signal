@@ -1,0 +1,23 @@
+HTTP/1.1 301 Moved Permanently
+Server: nginx/1.16.1
+Date: Wed, 18 Nov 2026 10:13:18 GMT
+Content-Type: text/html
+Content-Length: 169
+Connection: keep-alive
+Location: http://meicmodel.org.cn/?page_id=2232
+
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Date: Wed, 18 Nov 2026 10:13:18 GMT
+X-Powered-By: PHP/8.2.35
+Set-Cookie: jwt=deleted; expires=Thu, 01 Jan 1970 00:00:01 GMT; Max-Age=0
+Set-Cookie: jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJrZXkiOiJlbWlzLXNlcnZlciIsInVpZCI6IjAiLCJ1bmFtZSI6ImFub255bW91cyJ9.qI1pAKXuPhXN4wre8nmpg0SmlaKyx8g-yayQ529mFaU; expires=Thu, 19 Nov 2026 10:13:18 GMT; Max-Age=86400; path=/
+Set-Cookie: pll_language=zh; expires=Thu, 18 Nov 2027 10:13:18 GMT; Max-Age=31536000; path=/; SameSite=Lax
+Link: <http://meicmodel.org.cn/index.php?rest_route=/>; rel="https://api.w.org/"
+Link: <http://meicmodel.org.cn/index.php?rest_route=/wp/v2/pages/2232>; rel="alternate"; title="JSON"; type="application/json"
+Link: <http://meicmodel.org.cn/?p=2232>; rel=shortlink
+Content-Encoding: gzip
+Server: APISIX/3.19.0
+

@@ -1,0 +1,13 @@
+HTTP/1.1 200 OK
+Date: Wed, 18 Nov 2026 10:18:51 GMT
+Content-Type: application/json;charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Set-Cookie: AWSALB=k4PquFMYsBMGfnUA/JYVVMmYnBnfeN8FuhZmqjsc9fhVy/r+dyvWXyLtkJ/xxIbReL5QZonqe7u+jq5SgFYTKbvZLSJkBaW0pOcoZi2WJVFdWtZhfCH3/pVEV3c5; Expires=Wed, 25 Nov 2026 10:18:51 GMT; Path=/
+Set-Cookie: AWSALBCORS=k4PquFMYsBMGfnUA/JYVVMmYnBnfeN8FuhZmqjsc9fhVy/r+dyvWXyLtkJ/xxIbReL5QZonqe7u+jq5SgFYTKbvZLSJkBaW0pOcoZi2WJVFdWtZhfCH3/pVEV3c5; Expires=Wed, 25 Nov 2026 10:18:51 GMT; Path=/; SameSite=None; Secure
+Server: Apache
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: GET, POST, OPTIONS, PUT, DELETE
+Access-Control-Allow-Headers: Accept, Content-Type, X-Dataverse-key, Range
+Access-Control-Expose-Headers: Accept-Ranges, Content-Range, Content-Encoding
+

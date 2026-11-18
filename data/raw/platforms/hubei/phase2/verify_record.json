@@ -1,0 +1,395 @@
+{
+ "issues": [
+  {
+   "claim": "Platform B (http://219.140.164.18:8045/pointModule/) loads from this machine: entry page HTTP 200, 1,217 bytes; bundle HTTP 200, 6.9 MB",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 5 (status 200, 1217 bytes, remote_ip 219.140.164.18) and seq 6 (200, 6,867,364 bytes); 005_7b93928b.html has title 湖北省污染源自动监控综合管理系统 (Hubei pollution source automatic monitoring integrated management system); 005/006 headers files show HTTP/1.1 200 OK."
+  },
+  {
+   "claim": "The public page's data calls answer HTTP 200 JSON with no cookie, token, sign-in or CAPTCHA (access_barrier none, registration_needed no)",
+   "verdict": "supported",
+   "evidence": "seq 7-21 and 24-26 all status 200; extra_headers in the log are only Content-Type and Referer; response headers (e.g. 007_2e0be895.headers.txt, 009_f905e96e.headers.txt) carry no Set-Cookie; logs/cookies/hubei.txt holds no cookie lines; bodies are JSON with code 200. Bundle 006 lists /hubeiPoint/dashboard in routesWhiteList (no-sign-in routes)."
+  },
+  {
+   "claim": "City list returns 17 cities; lists fetched for Wuhan, Xianning, Yichang, Jingmen, Xiaogan; Xiantao and Qianjiang lists are empty",
+   "verdict": "supported",
+   "evidence": "007_2e0be895.txt (17 areaId entries); 008 (17 districts/377 companies/920 points), 011 (8/111/213), 013 (15/263/503), 014 (8/179/391), 015 (8/247/378) - counts re-derived by parsing the saved JSON; 012_9271d57b.txt and 024_b30c1962.txt are {\"code\":200,\"data\":[]} with request bodies areaId 429004 and 429005."
+  },
+  {
+   "claim": "Flue gas flow, oxygen, SO2, NOx, dust/PM, temperature and moisture are all published for real target-plant stacks",
+   "verdict": "supported",
+   "evidence": "Data responses 009, 016 (Yangluo units 5, 6), 017, 018 (Puqi units 5, 1), 019 (Yichang unit 1), 020 (Jingmen unit 1), 021 (Yingcheng boiler 2) each contain paramCodes a00000, a19001, a21026, a21002, a34013, a01012, a01014 with dataAvgValue; code-to-name mapping from 010_17e0324f.txt and 025_36986ff5.txt (标干废气流量 dry standard flue gas flow, 氧含量 oxygen, 二氧化硫 SO2, 氮氧化物 NOx, 烟尘 dust, 烟气温度 temperature, 烟气湿度 humidity). Caveat: these are DAILY means, not hourly readings."
+  },
+  {
+   "claim": "Both raw (dataAvgValue) and oxygen-corrected (dataZsavgValue) concentrations are given for SO2, NOx and dust; dataCouValue is a daily total",
+   "verdict": "supported",
+   "evidence": "017_652b5359.txt: SO2 dataAvgValue 17.48, dataZsavgValue 16.829, dataCouValue 1062.553. Page template in 006 labels them 均值 (mean), 折算值 (corrected value), 排量 (discharge amount). Flow total equals mean x 86,400 s (701.779 m3/s x 86400 = 60.63 million m3 vs 60,633,688.9 reported), confirming a 24-hour total. Addition: pollutant totals are consistent with kilograms (17.48 mg/m3 x 60.63 million m3 = about 1,060 kg vs 1062.553); the platform's own unit label for these totals is blank (010) or wrongly 'mg/m3' (025)."
+  },
+  {
+   "claim": "Emission limits are published: Yangluo unit 5 SO2 50, NOx 100, dust 20 mg/m3; Puqi unit 5 SO2 100, NOx 100, dust blank",
+   "verdict": "supported",
+   "evidence": "010_17e0324f.txt upValue 50.000000 / 100.000000 / 20.000000 (plus hydrogen chloride 60); 025_36986ff5.txt upValue 100.000000 for SO2 and NOx, empty for 烟尘 (dust). Only two stacks were sampled for limits."
+  },
+  {
+   "claim": "Hydrogen chloride (a21024) appears at Yangluo only",
+   "verdict": "supported",
+   "evidence": "a21024 present in 009 and 016 (both Yangluo), absent in 017-021. True of the 7 stacks sampled only."
+  },
+  {
+   "claim": "No data-quality flag on the daily record although a flag legend exists",
+   "verdict": "supported",
+   "evidence": "No dataFlag/isValid key in 009, 016-021; legend of 20 flag codes in 026_8217435c.txt."
+  },
+  {
+   "claim": "Time resolution is daily mean only; one record for the previous calendar day; no hourly data on the public page",
+   "verdict": "supported",
+   "evidence": "All seven data responses carry a single list with dataTime \"2026-11-17\" (date only, no hour), fetched 2026-11-18; flow total = mean x 86,400 s. Page code in 006 (module 761c) shows the result as a one-row table. That it is always 'yesterday' rests on one fetch day."
+  },
+  {
+   "claim": "History: no date parameter and no date picker on the public page; earliest hourly history = none; only 2026-11-17 daily means seen",
+   "verdict": "supported",
+   "evidence": "006_79e4f3e4.js module ce869 getDataList and component 761c call getDataList({stationId:t}) only; no el-date-picker inside the 761c component or its template (the bundle's date-picker strings are at unrelated offsets). No saved response contains any other date. The four history dates were not tested because there is no public way to ask."
+  },
+  {
+   "claim": "Bundle contains the signed-in system's token call with a built-in client id; not used",
+   "verdict": "supported",
+   "evidence": "006 contains url:\"oauth/token\" with a hard-coded client_id; the request log has no request to any oauth, login or register URL."
+  },
+  {
+   "claim": "Request recipe (4 POST calls, JSON body, Content-Type + Referer, no paging, one day per call) and the working probe.py command",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 7-21, 24-26 with saved *.request_body.txt files; the example command equals seq 17 (017_652b5359.txt). probe.py adds the Content-Type header itself when --json-body is used (src/probe.py line 195)."
+  },
+  {
+   "claim": "Puqi (华润电力湖北有限公司, China Resources Power Hubei) found: orgId 6478472942408294385, Chibi 421281, 7 point records = 6 units, unit 6 listed twice, 6 online",
+   "verdict": "supported",
+   "evidence": "011_4cb72154.txt: stationIdAllSum 7, bonlineSum 6; duplicate 6#废气排放口 (unit 6 flue gas outlet) record has mn \"HBXN0715CB0037 .\" and blank online flag. Data in 017, 018. Extra: 008 (Wuhan) holds a test record under the same company name/orgId (mn TEST0002, point TEST02) - not a real stack."
+  },
+  {
+   "claim": "CR Power (Yichang) (华润电力（宜昌）有限公司) found: orgId 6478472942320214016, Xiaoting 420505, 3 points (2 online, #3炉烟囱 boiler 3 chimney not online)",
+   "verdict": "supported",
+   "evidence": "013_1fd86b8b.txt (stationIdAllSum 3, bonlineSum 2); data 019_22e5a052.txt."
+  },
+  {
+   "claim": "Huaneng Wuhan / Yangluo (华能武汉发电有限责任公司) found: orgId 6478472944065044349, Changjiang New Area 420130, 7 points all online (6 unit stacks + 1 waste water)",
+   "verdict": "supported",
+   "evidence": "008_05753ae7.txt (stationIdAllSum 7, bonlineSum 7; six st=31 points, one st=32); data 009, 016; limits 010."
+  },
+  {
+   "claim": "Huaneng Jingmen (华能荆门热电有限责任公司) found: orgId 6478472942135664614, Dongbao 420802, 2 online points; coordinates wrong (28.2 N, 112.9 E)",
+   "verdict": "supported",
+   "evidence": "014_15153db0.txt (lat 28.200001, lng 112.900002); data 020_e69765f1.txt (flow mean 0, oxygen 20.8 %)."
+  },
+  {
+   "claim": "Huaneng Yingcheng (华能应城热电有限责任公司) found: orgId 6478472943951798169, Yingcheng 420981, 3 points (1 online)",
+   "verdict": "supported",
+   "evidence": "015_698a12e3.txt (stationIdAllSum 3, bonlineSum 1); data 021_f060d73f.txt."
+  },
+  {
+   "claim": "CR Power (Xiantao) (华润电力（仙桃）有限公司) not found: Xiantao list empty",
+   "verdict": "supported",
+   "evidence": "012_9271d57b.txt is empty; the string 仙桃 (Xiantao) does not occur in any of the five saved city lists (008, 011, 013, 014, 015). Limits: 11 other city lists (and Tianmen, Shennongjia) were never fetched, so 'not listed anywhere on the platform' is not proven."
+  },
+  {
+   "claim": "The empty Xiantao/Qianjiang lists are probably because province-administered cities have no districts",
+   "verdict": "unsupported",
+   "evidence": "Inference only (the record says so). It is weakened by 008: the Wuhan response includes a node for the city itself (areaId 420100) holding companies directly, so a district-less city could in principle still return its own node. Cause of the empty lists is unknown."
+  },
+  {
+   "claim": "About 540 requests per month for all five plants (18 stacks)",
+   "verdict": "contradicted",
+   "evidence": "Online air stacks in the saved lists: Yangluo 6, Puqi 6, Yichang 2, Jingmen 2, Yingcheng 1 (boiler 1 chimney DA001 is offline, bonline 0 in 015) = 17 online, 18 only if the offline Yingcheng stack is counted. So about 510 to 540 per month. Small arithmetic point."
+  },
+  {
+   "claim": "Self-monitoring platform http://223.76.234.172:9001/epsm/ timed out twice",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 22 and 23: curl exit 28, timed out after 15 s, status 0; 022/023 headers files are 0 bytes."
+  },
+  {
+   "claim": "Agency page http://sthjt.hubei.gov.cn/hjsj/nbxtrk/ returned HTTP 412 with a script-only anti-bot challenge; host stopped and not contacted again",
+   "verdict": "supported",
+   "evidence": "seq 1 status 412, 3067 bytes; 001_2b596b5d.html begins with <meta ... r=\"m\"> and a $_ss script; logs/stops/sthjt.hubei.gov.cn.txt dated 17:37:12; no later request to that host in requests.jsonl or in logs/probe_index.jsonl under any tag."
+  },
+  {
+   "claim": "Old addresses 113.57.151.5:4504 (timed out twice) and 59.172.208.45:8099 (timed out once)",
+   "verdict": "supported",
+   "evidence": "seq 2, 3, 4: curl exit 28, status 0; 0-byte headers files 002, 003, 004. 'Likely retired' is inference."
+  },
+  {
+   "claim": "How the platform addresses were found (municipal bureau pages in Wuhan and Huangshi, a 2020 Wuhan page, a 2021 Yichang notice, web search)",
+   "verdict": "unsupported",
+   "evidence": "Recorded only in NOTES.md; no saved response shows these link pages (they were read outside probe.py, so they are leads, as the record itself says). Does not affect the tested results."
+  },
+  {
+   "claim": "requests_used 26 (of 80)",
+   "verdict": "supported",
+   "evidence": "probe.py --tag hubei --log reports 26 requests; DEFAULT_CAP = 80 in src/probe.py."
+  },
+  {
+   "claim": "usable_for_collection: no",
+   "verdict": "supported",
+   "evidence": "Judgement consistent with the evidence: the only reachable platform returns one daily mean for one day per stack, with no hourly data and no way to request past dates."
+  }
+ ],
+ "rule_breaches": [
+  "No stop-rule breach found on walls: after the HTTP 412 anti-bot challenge at sthjt.hubei.gov.cn (seq 1, stop declared 17:37:12) no further request went to that host under any tag; no sign-in, registration, token or CAPTCHA request appears; the User-Agent was the helper's fixed one and the only added headers were Content-Type and Referer (normal use).",
+  "Size limit exceeded once: seq 6 downloaded the site's JavaScript bundle of 6,867,364 bytes (data/raw/platforms/hubei/phase2/006_79e4f3e4.js), above the 5 MB limit. The server sent it gzip-chunked with no length, so the size was not knowable beforehand; the record discloses this. Fetched once only.",
+  "Not checkable from the request log: NOTES.md says municipal bureau link pages (hbj.wuhan.gov.cn, sthjj.huangshi.gov.cn) were read through the reference fetch tool rather than probe.py. These are agency web pages, not monitoring platforms, and were treated as leads only; flagged as a grey area for the project owner."
+ ],
+ "corrected": {
+  "province": "Hubei 湖北",
+  "platforms": [
+   {
+    "name_cn": "湖北省污染源自动监控综合管理系统 (公开页面: 湖北污染源监测点; 市级网站上的链接名: 污染源环境信息发布)",
+    "name_en": "Hubei pollution source automatic monitoring integrated management system (public page: Hubei pollution source monitoring points map; linked on municipal sites as 'pollution source environmental information release')",
+    "url": "http://219.140.164.18:8045/pointModule/#/hubeiPoint/dashboard",
+    "kind": "automatic_monitoring_disclosure",
+    "how_found": "Per NOTES.md only (no saved response shows it): linked on the Wuhan and Huangshi municipal environment bureau service pages, read as leads outside probe.py; then tested from this machine with probe.py.",
+    "loads": "yes",
+    "load_detail": "Entry page HTTP 200, 1,217 bytes (005_7b93928b.html). JavaScript bundle HTTP 200, 6,867,364 bytes (006_79e4f3e4.js; above the 5 MB limit, size not knowable beforehand). The page's own data calls all answer HTTP 200 JSON with no cookie, token, sign-in or CAPTCHA: city list (007), company/point lists for Wuhan, Xianning, Yichang, Jingmen, Xiaogan (008, 011, 013, 014, 015), stack data (009, 016 to 021), parameter/limit tables (010, 025), flag legend (026). Xiantao and Qianjiang lists come back empty (012, 024).",
+    "access_barrier": "none",
+    "barrier_detail": "No barrier on the public map page. The rest of the system is behind a sign-in and was not touched; the bundle contains the signed-in system's token call (oauth/token with a built-in client id), which was not used.",
+    "registration_needed": "no",
+    "flue_gas_flow": "yes",
+    "oxygen": "yes",
+    "so2": "yes",
+    "nox": "yes",
+    "pm": "yes",
+    "temperature": "yes",
+    "moisture": "yes",
+    "emission_limits": "yes",
+    "fields_detail": "All 'yes' marks refer to DAILY values, not hourly readings. Per stack, one record = the previous day's daily values. Parameter codes with names/units from getParamCodeStand (010_17e0324f.txt, 025_36986ff5.txt), each present in the seven saved data responses (009, 016 to 021): a00000 标干废气流量 (dry standard flue gas flow) m3/s as daily mean, plus the day's total volume in m3; a19001 氧含量 (oxygen content) %; a21026 二氧化硫 (SO2) mg/m3; a21002 氮氧化物 (NOx) mg/m3; a34013 烟尘 (dust/particulate) mg/m3; a01012 烟气温度 (flue gas temperature) C; a01014 烟气湿度 (flue gas humidity/moisture) %; a01011 烟气流速 (flue gas velocity) m/s; a01013 烟气压力 (flue gas pressure) kPa; a21024 氯化氢 (hydrogen chloride) at the two Yangluo stacks sampled only. Value fields: dataAvgValue = 均值 (mean, raw measured 实测); dataZsavgValue = 折算值 (oxygen-corrected 折算 mean), given for SO2, NOx, dust; dataCouValue = 排量 (discharge amount, the day's total; for flow the total volume in m3; for pollutants the numbers are consistent with kilograms, but the platform's own unit label is blank or wrongly 'mg/m3'). Both raw and corrected concentrations are published. Limits (upValue, 'at most'), sampled for two stacks only: Yangluo unit 5 SO2 50, NOx 100, dust 20 mg/m3 (010); Puqi unit 5 SO2 100, NOx 100, dust blank (025). No data-quality flag field in the daily record, although a flag legend exists (026_8217435c.txt).",
+    "time_resolution": "Daily mean only: one record per stack, stamped with a date and no hour (2026-11-17, fetched 2026-11-18); the flow total equals the mean times 86,400 seconds. No hourly data on the public page.",
+    "history_earliest_confirmed": "none - no saved response contains hourly readings; the only data returned are daily means for 2026-11-17",
+    "history_detail": "The public page's data call takes only a stack id; there is no date parameter and no date picker in the page code (006_79e4f3e4.js, modules ce869 and 761c). All seven stack responses (009, 016 to 021) carry dataTime 2026-11-17 only. The history dates 2026-11-10, 2025-11-10, 2024-11-10 and 2023-11-20 were therefore not tested: there is no public way to ask for a date. No date parameters were invented and the signed-in system's endpoints were not called. That the record is always 'yesterday' rests on a single fetch day.",
+    "request_recipe": "All POST, JSON body, header Content-Type: application/json;charset=UTF-8 (probe.py adds it with --json-body), Referer http://219.140.164.18:8045/pointModule/, no cookie/token, no paging. Base http://219.140.164.18:8045/lua/SVR00024/pollution/hubeiMap/ . (1) getArea body {\"\":\"\"} -> 17 cities with areaId. (2) getAreaOrgMn body {\"areaId\":\"420100\"} -> the whole city in one response (districts -> companies -> points with stationId, mn device code, point name, st 31 air / 32 water, online flag, lat/lng). (3) getParamCodeStand body {\"stationId\":\"<id>\"} -> parameter names, units, limits. (4) getDataList body {\"stationId\":\"<id>\"} -> one record: yesterday's daily mean (raw and oxygen-corrected) and daily total per parameter. No date span: each call returns exactly one day. Working command (equals saved request 17): python src/probe.py --tag hubei --url \"http://219.140.164.18:8045/lua/SVR00024/pollution/hubeiMap/getDataList\" --json-body '{\"stationId\":\"3680117821506850285\"}' --referer \"http://219.140.164.18:8045/pointModule/\"",
+    "requests_per_plant_month": "Hourly data: not obtainable. Daily means, forward-looking only: 1 request per stack per day, i.e. about 30 per month for a 1-stack plant up to about 180 for a 6-stack plant (Yangluo, Puqi); about 510 per month for the 17 online stacks at the five plants found (540 if Yingcheng's offline boiler 1 chimney is included). Past days cannot be requested.",
+    "evidence_files": [
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/005_7b93928b.html",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/006_79e4f3e4.js",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/007_2e0be895.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/008_05753ae7.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/009_f905e96e.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/010_17e0324f.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/011_4cb72154.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/012_9271d57b.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/013_1fd86b8b.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/014_15153db0.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/015_698a12e3.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/016_bca5acbf.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/017_652b5359.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/018_a674e8a1.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/019_22e5a052.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/020_e69765f1.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/021_f060d73f.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/024_b30c1962.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/025_36986ff5.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/026_8217435c.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/requests.jsonl",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/NOTES.md"
+    ]
+   },
+   {
+    "name_cn": "湖北省污染源监测信息共享平台 (epsm)",
+    "name_en": "Hubei pollution source monitoring information sharing platform (the 'epsm' enterprise self-monitoring system)",
+    "url": "http://223.76.234.172:9001/epsm/",
+    "kind": "self_monitoring_disclosure",
+    "how_found": "Per NOTES.md only: linked on the Huangshi municipal environment bureau's services page (a lead read outside probe.py).",
+    "loads": "no",
+    "load_detail": "Connection timed out after 15 s, twice (requests 22 and 23, curl exit 28). No HTTP status, no body; headers files 022_964166a5.headers.txt and 023_964166a5.headers.txt are empty.",
+    "access_barrier": "timeout",
+    "barrier_detail": "Plain connection timeout from this Singapore connection; nothing was returned, so whether a sign-in or CAPTCHA exists behind it is unknown.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "fields_detail": "Not reachable; nothing seen.",
+    "time_resolution": "unknown",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "Not reachable.",
+    "request_recipe": "None: the host did not answer. Attempt made: python src/probe.py --tag hubei --url \"http://223.76.234.172:9001/epsm/\"",
+    "requests_per_plant_month": "unknown",
+    "evidence_files": [
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/022_964166a5.headers.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/023_964166a5.headers.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/requests.jsonl"
+    ]
+   },
+   {
+    "name_cn": "湖北省生态环境厅 系统入口页面 (内部系统入口)",
+    "name_en": "Hubei Department of Ecology and Environment website - page listing system entry links",
+    "url": "http://sthjt.hubei.gov.cn/hjsj/nbxtrk/",
+    "kind": "other",
+    "how_found": "Per NOTES.md: web search result for the agency's own page of links to its monitoring systems.",
+    "loads": "no",
+    "load_detail": "HTTP 412, 3,067 bytes; the body is an obfuscated-JavaScript challenge page (001_2b596b5d.html). Host declared stopped with probe.py --stop; no further requests made to it under any tag.",
+    "access_barrier": "anti_bot_challenge",
+    "barrier_detail": "HTTP 412 with a script-only page (anti-bot challenge) before any content. Stop rule applied to host sthjt.hubei.gov.cn.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "fields_detail": "Not a data platform; a link page that could not be read.",
+    "time_resolution": "not applicable",
+    "history_earliest_confirmed": "not tested",
+    "request_recipe": "None. Stopped host; do not contact.",
+    "requests_per_plant_month": "not applicable",
+    "evidence_files": [
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/001_2b596b5d.html",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/001_2b596b5d.headers.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/logs/stops/sthjt.hubei.gov.cn.txt"
+    ]
+   },
+   {
+    "name_cn": "污染源环境信息发布 (旧地址 EAFMS)",
+    "name_en": "Pollution source environmental information release (old address, EAFMS guest page)",
+    "url": "http://113.57.151.5:4504/EAFMS/Guest.aspx",
+    "kind": "automatic_monitoring_disclosure",
+    "how_found": "Per NOTES.md: listed on a 2020 Wuhan municipal bureau page (lead from web search).",
+    "loads": "no",
+    "load_detail": "Connection timed out after 15 s, twice (requests 2 and 3). Headers files 002_b6d4a72b.headers.txt and 003_b6d4a72b.headers.txt are empty; no body.",
+    "access_barrier": "timeout",
+    "barrier_detail": "Plain timeout. That it is a retired address replaced by the 219.140.164.18:8045 system is an inference, not shown by any saved response.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "time_resolution": "unknown",
+    "history_earliest_confirmed": "not tested",
+    "request_recipe": "None: the host did not answer.",
+    "requests_per_plant_month": "unknown",
+    "evidence_files": [
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/002_b6d4a72b.headers.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/003_b6d4a72b.headers.txt"
+    ]
+   },
+   {
+    "name_cn": "湖北省重点污染源监测数据管理系统 (旧地址 epsm)",
+    "name_en": "Hubei key pollution source monitoring data management system (old address of the epsm self-monitoring system)",
+    "url": "http://59.172.208.45:8099/epsm",
+    "kind": "self_monitoring_disclosure",
+    "how_found": "Per NOTES.md: named in a 2021 Yichang notice (web search snippet).",
+    "loads": "no",
+    "load_detail": "Connection timed out after 15 s, once (request 4; not retried). Headers file 004_33b4474f.headers.txt is empty; no body.",
+    "access_barrier": "timeout",
+    "barrier_detail": "Plain timeout. That it is an older address of the system now at 223.76.234.172:9001 is an inference.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "time_resolution": "unknown",
+    "history_earliest_confirmed": "not tested",
+    "request_recipe": "None: the host did not answer.",
+    "requests_per_plant_month": "unknown",
+    "evidence_files": [
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/004_33b4474f.headers.txt"
+    ]
+   }
+  ],
+  "best_platform_url": "http://219.140.164.18:8045/pointModule/#/hubeiPoint/dashboard",
+  "usable_for_collection": "no",
+  "plants_checked": [
+   {
+    "company": "China Resources Power 华润电力",
+    "plant_en": "China Resources Power Hubei Co Ltd (Puqi plant, Chibi, Xianning; 4,000 MW)",
+    "plant_cn": "华润电力湖北有限公司 (蒲圻电厂)",
+    "found": "yes",
+    "platform_enterprise_name": "华润电力湖北有限公司 (China Resources Power Hubei Co Ltd), district 赤壁市 (Chibi) 421281",
+    "platform_enterprise_id": "6478472942408294385",
+    "stacks_listed": "7 point records = 6 unit flue gas outlets (1# to 6# 废气排放口, unit 1 to 6 flue gas outlet); unit 6 appears twice (the second record has device code 'HBXN0715CB0037 .' and is not online, looks like a duplicate); 6 online. A separate test record (TEST02) under the same company id sits in the Wuhan list (008) and is not a real stack.",
+    "hourly_data_seen": "no",
+    "evidence_file": "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/011_4cb72154.txt (list); 017_652b5359.txt and 018_a674e8a1.txt (daily means for units 5 and 1); 025_36986ff5.txt (limits)"
+   },
+   {
+    "company": "China Resources Power 华润电力",
+    "plant_en": "China Resources Power (Xiantao) Co Ltd (Xiantao; 1,320 MW)",
+    "plant_cn": "华润电力（仙桃）有限公司",
+    "found": "no",
+    "stacks_listed": "none - the public page's company list for Xiantao 仙桃 (areaId 429004) is empty, as is Qianjiang 潜江 (429005); the name does not occur in the five other city lists saved. Eleven further city lists were not fetched, so absence from the whole platform is not proven.",
+    "hourly_data_seen": "no",
+    "evidence_file": "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/012_9271d57b.txt (and 024_b30c1962.txt)"
+   },
+   {
+    "company": "China Resources Power 华润电力",
+    "plant_en": "CR Power (Yichang) Co Ltd (Yichang Xiaoting; 700 MW)",
+    "plant_cn": "华润电力（宜昌）有限公司",
+    "found": "yes",
+    "platform_enterprise_name": "华润电力（宜昌）有限公司 (CR Power (Yichang) Co Ltd), district 猇亭区 (Xiaoting) 420505",
+    "platform_enterprise_id": "6478472942320214016",
+    "stacks_listed": "3 points: ＃1机组烟囱入口 and ＃2机组烟囱入口 (unit 1 and unit 2 chimney inlet, both online) and #3炉烟囱 (boiler 3 chimney, not online)",
+    "hourly_data_seen": "no",
+    "evidence_file": "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/013_1fd86b8b.txt (list); 019_22e5a052.txt (daily mean, unit 1)"
+   },
+   {
+    "company": "Huaneng Power International 华能国际",
+    "plant_en": "Huaneng Wuhan Power Generation Co Ltd (Yangluo plant, Wuhan; 2,600 MW)",
+    "plant_cn": "华能武汉发电有限责任公司 (华能阳逻电厂)",
+    "found": "yes",
+    "platform_enterprise_name": "华能武汉发电有限责任公司 (Huaneng Wuhan Power Generation Co Ltd), district 长江新区 (Changjiang New Area) 420130",
+    "platform_enterprise_id": "6478472944065044349",
+    "stacks_listed": "7 points, all online: 6 unit flue gas outlets (一期1＃/2＃, 二期3＃/4＃, 三期5＃/6＃ 机组废气排放口 = Phase I units 1-2, Phase II units 3-4, Phase III units 5-6) plus 1 waste-water outlet (废水排放口)",
+    "hourly_data_seen": "no",
+    "evidence_file": "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/008_05753ae7.txt (list); 009_f905e96e.txt and 016_bca5acbf.txt (daily means, units 5 and 6); 010_17e0324f.txt (limits)"
+   },
+   {
+    "company": "Huaneng Power International 华能国际",
+    "plant_en": "Huaneng Jingmen Thermal Power Co Ltd (Jingmen; 700 MW)",
+    "plant_cn": "华能荆门热电有限责任公司",
+    "found": "yes",
+    "platform_enterprise_name": "华能荆门热电有限责任公司 (Huaneng Jingmen Thermal Power Co Ltd), district 东宝区 (Dongbao) 420802",
+    "platform_enterprise_id": "6478472942135664614",
+    "stacks_listed": "2 points, both online: 1#机组出口 and 2#机组出口 (unit 1 and unit 2 outlet). Listed coordinates are wrong (28.2 N, 112.9 E).",
+    "hourly_data_seen": "no",
+    "evidence_file": "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/014_15153db0.txt (list); 020_e69765f1.txt (daily mean, unit 1: zero flow that day)"
+   },
+   {
+    "company": "Huaneng Power International 华能国际",
+    "plant_en": "Huaneng Yingcheng Thermal Power Co Ltd (Yingcheng, Xiaogan; 400 MW)",
+    "plant_cn": "华能应城热电有限责任公司",
+    "found": "yes",
+    "platform_enterprise_name": "华能应城热电有限责任公司 (Huaneng Yingcheng Thermal Power Co Ltd), district 应城市 (Yingcheng) 420981",
+    "platform_enterprise_id": "6478472943951798169",
+    "stacks_listed": "3 points: 2号锅炉烟囱DA002 (boiler 2 chimney, online), 1号锅炉烟囱DA001 (boiler 1 chimney, offline), 2#废气入口 (unit 2 flue gas inlet, offline)",
+    "hourly_data_seen": "no",
+    "evidence_file": "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/015_698a12e3.txt (list); 021_f060d73f.txt (daily mean, boiler 2)"
+   }
+  ],
+  "stopped": true,
+  "stop_reason": "Stop rule applied to ONE host only: the provincial agency website sthjt.hubei.gov.cn answered HTTP 412 with a script-only anti-bot challenge page (C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/001_2b596b5d.html); the host was declared stopped and the request log confirms it was not contacted again. The other candidate platforms were then tested normally; none showed a CAPTCHA, sign-in wall or phone request.",
+  "requests_used": 26,
+  "open_questions": [
+   "Hubei's one reachable public platform gives only the previous day's DAILY average per stack, with no date choice. Is a forward-only daily series (about 17 requests a day for the five plants found) of any use, given that no past data can be collected this way?",
+   "The public data call has no date parameter. Made-up date parameters and the signed-in system's endpoints were not tried, because that goes beyond what the public page offers. Should this be left alone (recommended)?",
+   "China Resources Power (Xiantao) 华润电力（仙桃）有限公司 (1,320 MW) was not found: the list for Xiantao 仙桃 is empty (012), as is Qianjiang 潜江 (024). The cause is unknown; the earlier guess (no districts) is weakened by the Wuhan list, which does include a city-level node. Eleven other city lists were never fetched, so the plant could in principle be filed under another city; checking would cost about 12 requests and only matters if daily forward collection is wanted.",
+   "The self-monitoring platform 湖北省污染源监测信息共享平台 (Hubei pollution source monitoring information sharing platform, http://223.76.234.172:9001/epsm/) timed out twice from Singapore, so what it holds is unknown. It may only answer from inside mainland China.",
+   "Whether Hubei companies also publish self-monitoring data on the national platform (全国污染源监测数据管理与共享系统, national pollution source monitoring data management and sharing system) was not established by any saved response.",
+   "That the daily record always refers to 'yesterday' rests on one fetch day (2026-11-18 returning 2026-11-17); it would need a fetch on another day to confirm, and the helper would have to be told not to answer from its saved copy.",
+   "Data-quality notes if daily collection goes ahead: Puqi unit 6 is listed twice; a TEST record under the Puqi company id sits in the Wuhan list; Yichang has a third, not-online point (#3炉烟囱, boiler 3 chimney); Jingmen's coordinates are wrong on the platform; limits are entered inconsistently (Yangluo SO2 50 vs Puqi SO2 100 mg/m3; dust limit blank at Puqi); the unit label for daily pollutant totals is blank or wrong (values look like kilograms); Yangluo units 5 and 6 and Jingmen unit 1 showed near-air oxygen (about 21 %) on 2026-11-17, i.e. apparently not firing.",
+   "The 6.9 MB JavaScript bundle (006_79e4f3e4.js) exceeded the 5 MB limit; it was fetched once before its size was known and is kept so it never needs fetching again.",
+   "The link pages that led to the platform addresses were read outside probe.py (per NOTES.md) and are not saved, so the 'how found' entries cannot be checked from disk."
+  ],
+  "summary_plain_english": "Checked against the saved files, the earlier Hubei record holds up almost entirely. From this Singapore connection only one Hubei platform loads: the public map page of the provincial automatic-monitoring system (湖北省污染源自动监控综合管理系统, Hubei pollution source automatic monitoring integrated management system) at http://219.140.164.18:8045, with no sign-in, cookie or CAPTCHA (005_7b93928b.html, 007_2e0be895.txt). Five of the six target plants are listed with their stacks: Huaneng Yangluo, CR Power Puqi, CR Power Yichang, Huaneng Jingmen and Huaneng Yingcheng (008, 011, 013, 014, 015); CR Power Xiantao is not, because the Xiantao list comes back empty (012). For each stack the page returns one record only: the previous day's daily average (flow, oxygen, SO2, NOx, dust, temperature, moisture, raw and oxygen-corrected, plus a daily total and limits), dated 2026-11-17 in all seven saved responses (009, 016 to 021). There are no hourly readings and no way to ask for an earlier date, so Hubei cannot supply the hourly history the project needs; at best one could save one daily value per stack per day from now on. The self-monitoring platform (湖北省污染源监测信息共享平台, http://223.76.234.172:9001/epsm/) and two older addresses timed out, and the provincial agency's website answered with an anti-bot challenge (HTTP 412, 001_2b596b5d.html), after which that site was correctly left alone. Corrections made: the stack count is 17 online (not 18), the reason for the empty Xiantao list is marked unknown, and the 'how found' notes are marked as unverifiable from disk. 26 of 80 requests were used. Notes: C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hubei/phase2/NOTES.md"
+ },
+ "worth_followup": false,
+ "followup_tasks": []
+}

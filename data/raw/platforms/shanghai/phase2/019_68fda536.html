@@ -1,0 +1,223 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+
+
+<html lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="keywords" content="" />
+<meta name="description" content="" />
+<meta name="generator" content="Notepad++" />
+<title></title>
+<link rel="stylesheet" href="/qygkzxjc/bootstrap-table/bootstrap/css/bootstrap/bootstrap.css" />
+<link href="/qygkzxjc/bootstrap-table/bootstrap-table/1.9.1/bootstrap-table.min.css" rel="stylesheet"/>
+<script src="/qygkzxjc/plugins/js/jquery-3.3.1.min.js"></script>
+<script src="/qygkzxjc/plugins/js/jquery-migrate-1.4.1.min.js"></script>
+<script src="/qygkzxjc/bootstrap-table/bootstrap-table/1.9.1/bootstrap-table.min.js"></script>
+<script src="/qygkzxjc/bootstrap-table/bootstrap-table/1.9.1/bootstrap-table-zh-CN.min.js"></script>
+
+<!--bootstrap-multiselect-->
+<link rel="stylesheet" href="/qygkzxjc/bootstrap-table/bootstrap-multiselect-0.9.13/bootstrap-multiselect.css" />
+<script src="/qygkzxjc/bootstrap-table/bootstrap-multiselect-0.9.13/bootstrap-multiselect.js"></script>
+
+<script type="text/javascript" src="/qygkzxjc/jquery-easyui-1.3.2/form2js.js"></script>
+<script type="text/javascript" src="/qygkzxjc/jquery-easyui-1.3.2/index.js"></script>
+<script type="text/javascript" src="/qygkzxjc/jsp/view/plugins/imgbox/jquery.imgbox.js"></script>
+<script language="javascript" type="text/javascript" src="/qygkzxjc/xhyf/js/my97DatePicker/WdatePicker.js"></script>
+
+
+
+
+<link rel="stylesheet" type="text/css" href="/qygkzxjc/jquery-easyui-1.7.0/themes/bootstrap/easyui.css"><!--bootstrap-->
+<link rel="stylesheet" type="text/css" href="/qygkzxjc/jquery-easyui-1.7.0/themes/icon.css">
+<script type="text/javascript" src="/qygkzxjc/jquery-easyui-1.7.0/jquery.easyui.min.js"></script>
+<script type="text/javascript" src="/qygkzxjc/jquery-easyui-1.7.0/locale/easyui-lang-zh_CN.js"></script>
+<script type="text/javascript" src="/qygkzxjc/jquery-easyui-1.7.0/jquery.form.min.js"></script>
+
+
+<link rel="stylesheet" type="text/css" href="/qygkzxjc/jsp/view/stylesheets/add.css" />
+<script type="text/javascript" src="/qygkzxjc/site/shhjkxw/js/dateformate.js"></script>
+</head>
+
+<body>
+<div id="wrapper">
+<center><h3>在线监测记录<span style="color:red">（在线监测数据实时发布，未经审核。）</span><a href="wasteAutoInfoMore.jsp?baseId=51" style="font-size:14px;font-weight:normal;float:right;">更多>></a></h3></center>
+<form id="searchForm">
+<table class="table" style="width:100%;">
+	<tbody>
+		<tr>
+			<td style="line-height:34px;">监测类型:
+				<select id="type" name="type" class="form-control" style="display:inline-block;width:200px;" onchange="goWaste();">
+					<option value="WATER">废水</option>
+					<option value="AIR" selected>废气</option>
+				</select>
+			</td>
+		</tr>
+	</tbody>
+</table>				
+</form>
+<table id="wasteAutoList" >
+	<thead>
+		<tr class="odd2" style="height:40px;">
+			<th data-align="center" data-field="OUTPUTNAME">排放口名称</th>
+			<th data-align="center" data-field="TSTAMP" data-formatter="Common3.DateFormatter">监测时间</th>
+			<th data-align="center" data-field="FACTORNAME" data-formatter="jcxmformat">监测项目</th>
+			<th data-align="center" data-field="POLLUTANTVALUE" data-formatter="valueformat">监测值</th>
+			<th data-align="center" data-field="UNIT" >单位</th>
+			<th data-align="center" data-field="FLAG" data-formatter="flagformat">状态</th>
+			<th data-align="center" data-field="BZ" data-formatter="fmtComment">备注</th>
+		</tr>
+	</thead>
+</table>
+</div>
+<!--dialog 弹窗-->
+<div id="dlgInfo" title="数据备注" style="overflow:auto;padding:5px">
+	<form id = "info" name="info" >
+		备注&nbsp;：
+		<textarea name="comment" id="comment" rows="3" cols="50" style="font-size:14px;width:100%;"  readonly></textarea>
+		<p></p>
+		<p></p>
+		<iframe name="fileIinfo_comment" id="fileIinfo_comment" src="" width="100%" height="0px;" frameborder="0" scrolling="auto"></iframe>
+	</form>
+</div>
+<div id="yzmInfo" title="验证" style="overflow:auto;padding:5px;display:none;">
+	<table style="width:90%;margin:20px 0px 0px 20px;">
+		<tr>
+			<td>
+				<div style="display:inline-block"><input style="width:105px;height:35px;margin-top:-20px;" type="text" id="yzm" name="yzm" class="login_input" placeholder="请输入验证码" maxlength="6"/></div>
+				<div style="display:inline-block"><img id="checkImg" style="cursor:pointer; width:90px; margin-right:10px;" style="cursor:pointer" onclick="showCheckImage()"></div>
+				<input type="button" value="提交" class="btn btn-primary" onclick="tjYzm();"/>
+			</td>
+		</tr>
+	</table>
+</div>
+</body>
+</html>
+<script language="javascript">
+$(function(){
+	querWasteAutoList();
+	$('#dlgInfo').dialog({
+		closed:true,
+		modal:true,
+		onClose:function(){
+			$("#comment").val('');
+		}
+	});
+});
+function showYzm(){
+	showCheckImage();
+	$('#yzmInfo').dialog({top:$(document).scrollTop()+120,width:400,height:150});
+	$('#yzmInfo').dialog('open');
+}
+function tjYzm(){
+	$('#wasteAutoList').bootstrapTable('refresh');
+	$('#yzmInfo').dialog('close');
+}
+function showCheckImage(){
+	$("#checkImg").attr("src", "/qygkzxjc/jsp/view/qygkzxjc/validate_code2.do?pscode=X07283576002");
+	$(".yzm").show();
+}
+function goWaste(){
+	var type = $("#type").val();
+	if(type=="WATER"){
+		window.location.href = "/qygkzxjc/jsp/view/jcsj/waterAutoInfo.jsp?baseId=51";
+	}
+}
+function querWasteAutoList(){
+	var $table = $('#wasteAutoList');
+	$table.bootstrapTable({
+		url:'/qygkzxjc/jsp/view/wasteAuto/list.do',
+		dataType: "json",
+		local:'zh-CN',
+		method:'post',
+		contentType: "application/x-www-form-urlencoded",
+		striped: true,
+		showRefresh:false,//是否有刷新按钮
+		pagination: false, //分页
+		pageNumber: 1,
+		pageSize: 5,
+		pageList: [5, 10,20],
+		singleSelect: true,
+		sidePagination: "server", //表示服务端请求  
+		search: false, //显示搜索框
+		queryParams:function(params){
+			params.pscode = 'X07283576002';
+			params.pageSize = 10;
+			params.beginTime = '2026-11-18 18:00:00';
+			//params.token = $('#yzm').val();
+			params.currentPage = 1;
+			return params;
+		},
+		onLoadSuccess:function(data){
+			/**if(data.ERR&&data.ERR==1){
+				showYzm();
+			}**/
+			//渲染easyui组件
+			$(".linkbutton_view").linkbutton({plain:true,iconCls:'icon-search'});
+		},
+		onLoadError:function(data){
+			
+		}
+      });
+}
+function jcxmformat(value, row, index){
+	var vt=row.FACTORNAME;
+	if(row.VALUETYPE=='ZsAvg'){
+		vt=row.FACTORNAME+'-折算';
+	}
+	return vt;
+}
+function flagformat(value, row, index){
+	var title='';
+	if(value!=null){
+		title=value;
+		if(value.length>6){
+			value=value.substring(0,6)+'..';
+		}
+	}else{
+		value='';
+	}
+	return '<span title="'+title+'">'+value+'</span>';
+	return value;
+}
+function valueformat(value, row, index){
+	var flag=row.FLAG;
+	if(flag==null){
+		return value;
+	}else if(flag=='正常'){
+		return value;
+	}else{
+		return '-';
+	}
+}
+function fmtComment(value, row, index){
+	if(value!=""&&value!=null){
+		var str = '';
+		var v = value;
+		if(value.length>10){
+			str = '<span title="'+value+'">'+v.substring(0,10)+'...</span>';
+		}else{
+			str = '<span title="'+value+'">'+value+'</span>';
+		}
+		str += '<a href="javascript:void(0);" class="linkbutton_view" title = "查看" onclick="showComment(\''+row.ID+'\',\''+row.BZ+'\');">&nbsp;&nbsp;</a>';
+		return str;
+	}
+	return '';
+}
+function showComment(id,comment){
+	var url = '';
+	if(id && id!=""){
+		$("#comment").val(comment);
+		url = "/qygkzxjc/jsp/view/common/file_list_jc_data.jsp?ST_EVENT_ID="+id+"&ST_FILE_CATEGORY=COMMENT_WASTE";
+		$("#fileIinfo_comment").attr("height","350px");
+		$("#fileIinfo_comment").attr("src",url);
+		$('#dlgInfo').dialog({top:$(document).scrollTop()+50,width:500,height:330});
+		$('#dlgInfo').dialog('open');
+	}
+}
+function validateDate(sdate1,sdate2){
+	var date1 = new Date(sdate1);
+	var date2 = new Date(sdate2);
+	var cjt=(date2.getTime()-date1.getTime())/(1000*60*60*24);
+	return cjt;
+}
+</script>

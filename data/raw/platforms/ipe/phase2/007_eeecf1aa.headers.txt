@@ -1,0 +1,14 @@
+HTTP/1.1 200 OK
+Date: Wed, 18 Nov 2026 09:53:17 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Vary: Accept-Encoding
+Cache-Control: private
+X-AspNet-Version: 4.0.30319
+Set-Cookie: ajaxkey=6CB3F01C35ABAF6B7EB45B8C5D7580BA30C1DCD9527634FD; path=/
+X-Powered-By: ASP.NET
+Set-Cookie: SERVERID=8e0b855325ce148f6a4de5c2ad545358|1794995597|1794994321;Path=/
+Content-Encoding: gzip
+Strict-Transport-Security: max-age=31536000
+

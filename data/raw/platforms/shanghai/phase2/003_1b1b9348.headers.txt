@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Date: Wed, 18 Nov 2026 09:43:27 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Last-Modified: Thu, 12 Nov 2026 05:29:05 GMT
+Vary: Accept-Encoding
+ETag: W/"6af54ea1-1018d"
+Referrer-Policy: strict-origin-when-cross-origin
+X-Permitted-Cross-Domain-Policies: master-only
+X-XSS-Protection: 1; mode=block;
+X-Download-Options: noopen
+X-Content-Type-Options: nosniff
+Set-Cookie: Path=/; HttpOnly; Secure; SameSite=Lax
+Content-Encoding: gzip
+

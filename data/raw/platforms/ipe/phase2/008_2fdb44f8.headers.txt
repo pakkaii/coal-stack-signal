@@ -1,0 +1,11 @@
+HTTP/1.1 200 OK
+Date: Wed, 18 Nov 2026 09:57:27 GMT
+Content-Type: text/plain; charset=utf-8
+Content-Length: 57
+Connection: keep-alive
+Cache-Control: private
+X-AspNet-Version: 4.0.30319
+X-Powered-By: ASP.NET
+Set-Cookie: SERVERID=8e0b855325ce148f6a4de5c2ad545358|1794995846|1794994321;Path=/
+Strict-Transport-Security: max-age=31536000
+

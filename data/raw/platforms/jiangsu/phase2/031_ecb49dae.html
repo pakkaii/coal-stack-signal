@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+    <meta name="SiteName" content="南京市生态环境局">
+	<meta name="SiteDomain"content="https://sthjj.nanjing.gov.cn/">
+	<meta name="SiteIDCode" content="3201000020">
+	<title>南京市生态环境局</title>
+    <!-- START Public head -->
+    <link type="text/css" rel="stylesheet" href="./images/trs_web_style.css" />
+    <!-- END Public head -->
+	<!-- START Plugin CSS -->
+    <link rel="stylesheet" href="./images/index_style_20180423.css" type="text/css">
+    <!-- END Plugin CSS -->
+    
+
+	
+<style>
+.gov-con-r-tit{ float: left;}
+.gov-con-r-con{ float: left; width: 98%;}
+.gov-con-r-tit ul li a{padding-left:  8px; padding-right: 8px;}
+.zt-con ul li{ width:auto; height:auto; line-height:auto}
+.service-con1 a{ border:none;height: 30px; line-height: 30px;  margin-bottom:0px;padding-left: 50px;width: 86%;}
+.service-con1 a:hover{border:none;}
+.scroll_content{width:1000px; height:100px; overflow:hidden;}
+.i_scroll_list{width:4000px; height:100px;}
+.i_scroll_list li{ float:left; height:100px; line-height:100px; margin-right:18px;}
+
+.i_zt_content{ float:left; width:185px; }
+.i_zt_content_img{ float:left; width:185px;}
+.scroll_content #t_demo { float:left; width:1000px; overflow:hidden;}
+.scroll_content #t_indemo { width:800%; float:left;}
+.scroll_content #t_demo1,.scroll_content #t_demo2 { float:left;}
+.gwymore{
+    display:none !important;
+}
+.new-con-tit p {
+    width: 98px;
+}
+#mail{
+	padding-top: 13px;
+    padding-left: 14px;
+}
+#mail li{
+	line-height: 29px;
+    font-size: 14px;
+}
+.ymbgpc{
+    width: 276px;
+    position: fixed;
+    bottom: 20px;
+    right: 0;
+    font-size: 16px;
+    text-align: center;
+    font-family: "微软雅黑";
+    line-height: 22px;
+    z-index: 9999;
+}
+.ymbgcontent{
+    background: #1561af;
+    color: #ffff;
+    padding: 10px;
+}
+.ymbgpc .name{
+    margin-top: 10px;
+    text-align: right;
+}
+.ymbgpc .data{
+    text-align: right;
+    margin-right: 5px;
+}
+.ymbgpc .title{
+    margin-bottom: 5px;
+}
+.xxgk_fj{float: left;width: 834px;    margin-left: 24px;background: #f2f2f2; height: 80px;}
+.xxgk_fj li{float: left;width: 16%; height: 40px; line-height: 40px;font-size: 14px;}
+.xxgk_fj li:nth-child(1),.xxgk_fj li:nth-child(7){margin-left:20px;}
+.xxgk_zs{float: left;width: 834px;margin-left: 27px;background: #f2f2f2; height: 80px;}
+.xxgk_zs li{float: left;min-width: 35%; height: 40px; line-height: 40px;font-size: 14px;}
+</style>
+
+<script type="text/javascript" src="./images/floatadv.js"></script>
+
+ 
+</head>
+
+<body>
+<!--    <div class="ymbgpc">
+        <div class="ymbgcontent">
+            <div class="title">
+                网站域名变更公告
+            </div>
+            <div style="    text-indent: 32px;text-align: left;">根据政府门户网站域名管理要求，南京市生态环境局网站域名于2023年9月20日起变更为sthjj.nanjing.gov.cn。因网站域名变更给您带来的不便，敬请谅解。</div>
+            <div style="text-align: left;    text-indent: 32px;">特此公告。</div>
+            <div class="name">南京市生态环境局</div>
+            <div class="data">2023年9月21日</div>
+        </div>
+        <div style="text-align:right ;" onclick="hideymbg()">关闭</div>
+    </div>-->
+<!--header-->
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+    <!-- START Public head -->
+    <link type="text/css" rel="stylesheet" href="/images/trs_web_style.css" />
+    <!-- END Public head -->
+	<!-- START Plugin CSS -->
+    <link rel="stylesheet" href="/images/public_style_20180423.css">
+
+    <!-- END Plugin CSS -->
+ <script src="/szfmaterial/JS/jquery.min.js"></script>
+    <script type="text/javascript" src="/images/time-20170828.js"></script>
+	<script src="/szfmaterial/JS/jquery_trs_web.js"></script>
+    <script src="/images/jquery_trs_web_bindKey13.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+        $(document).ready(function(){
+			$('#content').bindKey13('#search_button');
+		
+	  });
+</script>
+<style>
+.nav-tit ul li {width:110px!important;}
+    .nav-tit ul li{margin-left: 5px !important;}
+</style>
+</head>
+<script>
+
+function searchCK(){
+	var reg= /\<|\>|%|\&|\+|\-|\||\;|\$|\@|\'|\"|\(|\)|\,/g;
+
+	 if(reg.test(document.getElementById("content").value)){
+		alert('您输入的信息包含非法字符!');
+		return false;
+}
+
+    if ($.trim(document.getElementById("content").value) ==""||document.getElementById("content").value =="请输入关键字")
+      {
+        alert("请输入检索内容!");
+        return false;
+      }else{
+			var url = "https://sthjj.nanjing.gov.cn/site/njhbj/search.html";
+	window.open( url+"?searchWord="+encodeURI(document.getElementById("content").value)+"&siteId=57&pageSize=10");
+	  }
+}
+</script>
+<body>
+<!--header-->
+<div class="top">
+<div class="top-con">
+	<div class="top-time">
+     <p>欢迎访问南京市生态环境局网站</p>  
+    </div>
+    <div class="lagu">
+          <a href="http://www.nanjing.gov.cn/index.html" target="_blank">南京市人民政府网站</a> | <a id="toolbarSwitch" href="javascript:void(0);">无障碍阅读</a>
+    <a class="weib" href="https://passport.weibo.com/visitor/visitor?entry=miniblog&a=enter&url=https%3A%2F%2Fweibo.com%2Fnjepb&domain=.weibo.com&sudaref=http%3A%2F%2Fwww.njhb.gov.cn%2F&ua=php-sso_sdk_client-0.6.28&_rand=1524643755.0093" target="_blank"><img src="/images/tymb_weibo_20170217.png" /></a>
+    <a class="weix" style=" position:relative" onmouseover="show(this)" onmouseout="hide(this)"><img src="/images/tymb_weixin_20170217.png" />
+    <div style="position:absolute;  display:none; left: -132px; top: 17px; z-index:1000" >
+        <img src="/images/hbewm_20180423.jpg" width="150" height="150" />
+    </div>
+    </a>
+	<script type="text/javascript">
+        function show(a){
+            $(a).find("div").css("display","block");
+        }
+         
+        function hide(a){
+            $(a).find("div").css("display","none");
+        }
+    </script>
+    </div>
+</div>
+</div>
+<div class="header">
+	<div class="head_con">
+	<img src="/material/images/njhbj_heared_logo_20220818.jpg" alt="南京市生态环境局" />
+    </div>
+	<div class="nav">
+    	<div class="nav-tit">
+        	<ul>
+            	<li class="nav-hover" rel="navtit"><a href="/" target="_top">网站首页</a></li>
+                <li rel="navtit"><a href="https://sthjj.nanjing.gov.cn/jgxx/" target="_top">机构信息</a></li>
+                <li rel="navtit"><a href="https://sthjj.nanjing.gov.cn/zwgk/" target="_top">政府信息公开</a></li>
+                <li rel="navtit"><a href="https://sthjj.nanjing.gov.cn/hdjl/" target="_blank">互动交流</a></li>
+                <li rel="navtit"><a href="https://sthjj.nanjing.gov.cn/zwfw/"  target="_blank">政务服务</a></li>
+                <li rel="navtit"><a href="https://sthjj.nanjing.gov.cn/hbyw/"  target="_blank">环保业务</a></li>
+            </ul>
+            <div class="seah">
+    			<input name="content" id="content" value="请输入关键字" onfocus="this.value = this.value == this.defaultValue ? '' : this.value" onblur="this.value = this.value == '' ? this.defaultValue : this.value" type="text" class="seah-con" />
+        		<input src="/images/seah-bottom-20180423.jpg" id="search_button" onclick="searchCK()" type="image" class="search_button" />
+    		</div>
+        </div>
+        <div class="nav-con">
+        	<div class="nav-con-nr" rel="nav_pad">
+            	<p><span id="currentDate"></span>
+<script language="JavaScript" type="text/JavaScript">
+ $(function(){ 
+var date = getCurrentDateTime(); 
+var calendar = showCal(); 
+$("#currentDate").html("今天是: " + date); 
+//$("#currentDate").html("今天是: " + date + "&nbsp;&nbsp;农历" + calendar); 
+});
+</script></p>
+            </div>
+            <div class="nav-con-nr undis" rel="nav_pad">
+            	<ul class="nav-zwgk" style="padding-left: 20px;">
+                	
+<li style="padding-left: 16px;"><a href="/njshjbhj/?id=xxgk_215" target="_blank" title="局机关">局机关</a></li>
+<li style="padding-left: 16px;"><a href="/njshjbhj/?id=xxgk_215" target="_blank" title="直属单位">直属单位</a></li>
+<li style="padding-left: 16px;"><a href="/ztzl/xzxkhxzzfxxgs/pcjxxgk/njssthjjjbxqfj/index.html" target="_blank" title="江北新区分局">江北新区分局</a></li>
+<li style="padding-left: 16px;">各派出生态环境局(</li>
+
+                    <li style="padding-left: 16px;"><a href="https://sthjj.nanjing.gov.cn/ztzl/xzxkhxzzfxxgs/pcjxxgk/xw/" target="_blank" title="玄武">玄武</a></li>
+                    
+                    <li style="padding-left: 16px;"><a href="https://sthjj.nanjing.gov.cn/ztzl/xzxkhxzzfxxgs/pcjxxgk/qh/" target="_blank" title="秦淮">秦淮</a></li>
+                    
+                    <li style="padding-left: 16px;"><a href="https://sthjj.nanjing.gov.cn/ztzl/xzxkhxzzfxxgs/pcjxxgk/jy/" target="_blank" title="建邺">建邺</a></li>
+                    
+                    <li style="padding-left: 16px;"><a href="https://sthjj.nanjing.gov.cn/ztzl/xzxkhxzzfxxgs/pcjxxgk/gl/" target="_blank" title="鼓楼">鼓楼</a></li>
+                    
+                    <li style="padding-left: 16px;"><a href="https://sthjj.nanjing.gov.cn/ztzl/xzxkhxzzfxxgs/pcjxxgk/qx/" target="_blank" title="栖霞">栖霞</a></li>
+                    
+                    <li style="padding-left: 16px;"><a href="https://sthjj.nanjing.gov.cn/ztzl/xzxkhxzzfxxgs/pcjxxgk/yht/" target="_blank" title="雨花台">雨花台</a></li>
+                    
+                    <li style="padding-left: 16px;"><a href="https://sthjj.nanjing.gov.cn/ztzl/xzxkhxzzfxxgs/pcjxxgk/jn/" target="_blank" title="江宁">江宁</a></li>
+                    
+                    <li style="padding-left: 16px;"><a href="https://sthjj.nanjing.gov.cn/ztzl/xzxkhxzzfxxgs/pcjxxgk/pk/" target="_blank" title="浦口">浦口</a></li>
+                    
+                    <li style="padding-left: 16px;"><a href="https://sthjj.nanjing.gov.cn/ztzl/xzxkhxzzfxxgs/pcjxxgk/lh/" target="_blank" title="六合">六合</a></li>
+                    
+                    <li style="padding-left: 16px;"><a href="https://sthjj.nanjing.gov.cn/ztzl/xzxkhxzzfxxgs/pcjxxgk/ls/" target="_blank" title="溧水">溧水</a></li>
+                    
+                    <li style="padding-left: 16px;"><a href="https://sthjj.nanjing.gov.cn/ztzl/xzxkhxzzfxxgs/pcjxxgk/gc/" target="_blank" title="高淳">高淳</a></li>
+                    <li style="padding-left: 16px;">)</li>
+                </ul>
+            </div>
+            <div class="nav-con-nr undis" rel="nav_pad">
+            	<ul class="nav-zwgk" style="padding-left: 0px;">
+                    <li><a href="/njshjbhj/xxgkzl/ysqgk/" target="_blank" rel="noopener noreferrer">申请公开政府信息</a></li>
+                	
+                    <li><a href="https://sthjj.nanjing.gov.cn/zwgk/zdgz/" target="_blank" title="重点工作">重点工作</a></li>
+                    
+                    <li><a href="https://sthjj.nanjing.gov.cn/zwgk/czxx/" target="_blank" title="财政信息">财政信息</a></li>
+                    
+                    <li><a href="https://sthjj.nanjing.gov.cn/zwgk/rsxx/" target="_blank" title="人事信息">人事信息</a></li>
+                    
+                    <li><a href="https://sthjj.nanjing.gov.cn/zwgk/wjjjd/" target="_blank" title="文件及解读">文件及解读</a></li>
+                    
+                    <li><a href="https://sthjj.nanjing.gov.cn/zwgk/hjtj/" target="_blank" title="环境统计">环境统计</a></li>
+                    
+                    <li><a href="https://sthjj.nanjing.gov.cn/zwgk/hpgs/" target="_blank" title="环评信息公开">环评信息公开</a></li>
+                    
+                    <li><a href="https://sthjj.nanjing.gov.cn/zwgk/flfg/" target="_blank" title="法律法规">法律法规</a></li>
+                    
+
+                </ul>
+            </div>
+            <div class="nav-con-nr undis" rel="nav_pad">
+            	<ul class="nav-hdjl">
+                	
+                    <li><a href="https://sthjj.nanjing.gov.cn/hdjl/lxbltj/" target="_blank" title="来信办理统计">来信办理统计</a></li>
+                    
+                    <li><a href="https://sthjj.nanjing.gov.cn/hdjl/jcxx/" target="_blank" title="局长信箱">局长信箱</a></li>
+                    
+                    <li><a href="https://sthjj.nanjing.gov.cn/hdjl/dczj/" target="_blank" title="调查征集">调查征集</a></li>
+                    
+                </ul>
+            </div>
+            <div class="nav-con-nr undis" rel="nav_pad">
+            	<ul class="nav-bsfw" style="padding-left: 200px;">
+                	
+                    <li><a href="https://sthjj.nanjing.gov.cn/zwfw/xzqlqd/" target="_blank" title="行政权力清单">行政权力清单</a></li>
+                    
+
+                    <li><a href="https://sthjj.nanjing.gov.cn/zwfw/spfw/" target="_blank" title="审批服务">审批服务</a></li>
+                    
+ <li><a href="/ztzl/xzxkhxzzfxxgs/xzxkhzfxxhz/index.html" target="_blank" title="行政许可和行政执法信息公示">行政许可和行政执法信息公示</a></li>
+ <li><a href="/njsxzzftygspt/xzzfrygs/" target="_blank" title="行政执法人员公示">行政执法人员公示</a></li>
+
+                    <li><a href="https://sthjj.nanjing.gov.cn/zwfw/xzfw/" target="_blank" title="下载服务">下载服务</a></li>
+                    
+                </ul>
+            </div>
+            <div class="nav-con-nr undis" rel="nav_pad">
+            	<ul class="nav-bsfw" style="padding-left: 0px;">
+                	
+                    <li style="padding-left: 20px;"><a href="https://sthjj.nanjing.gov.cn/hbyw/jgdj/" target="_blank" title="党建工作">党建工作</a></li>
+                    
+                    <li style="padding-left: 20px;"><a href="https://sthjj.nanjing.gov.cn/hbyw/jckj/" target="_blank" title="监测科技">监测科技</a></li>
+                    
+                    <li style="padding-left: 20px;"><a href="https://sthjj.nanjing.gov.cn/hbyw/gffs/" target="_blank" title="核与辐射">核与辐射</a></li>
+                    
+                    <li style="padding-left: 20px;"><a href="https://sthjj.nanjing.gov.cn/hbyw/hpsp/" target="_blank" title="环评审批">环评审批</a></li>
+                    
+                    <li style="padding-left: 20px;"><a href="https://sthjj.nanjing.gov.cn/hbyw/hjzhzl/" target="_blank" title="环境综合治理">环境综合治理</a></li>
+                    
+                    <li style="padding-left: 20px;"><a href="https://sthjj.nanjing.gov.cn/hbyw/zrst/" target="_blank" title="土壤生态">土壤生态</a></li>
+                    
+                    <li style="padding-left: 20px;"><a href="https://sthjj.nanjing.gov.cn/hbyw/xzzf/" target="_blank" title="行政执法">行政执法</a></li>
+                    
+                    <li style="padding-left: 20px;"><a href="https://sthjj.nanjing.gov.cn/hbyw/hjky/" target="_blank" title="环境科研">环境科研</a></li>
+                    
+                    <li style="padding-left: 20px;"><a href="https://sthjj.nanjing.gov.cn/hbyw/jcjk/" target="_blank" title="监测监控">监测监控</a></li>
+                    
+                    <li style="padding-left: 20px;"><a href="https://sthjj.nanjing.gov.cn/hbyw/xjxx/" target="_blank" title="宣教信息">宣教信息</a></li>
+                    
+                    <li style="padding-left: 20px;"><a href="https://sthjj.nanjing.gov.cn/hbyw/hjkxxh/" target="_blank" title="环境科学学会">环境科学学会</a></li>
+                    
+                </ul>
+            </div>
+        </div>
+<script type="text/javascript">
+        $(document).ready(function(){
+			$('#content').bindKey13('#search_button');
+		 	$("[rel=navtit]").tab('[rel=nav_pad]','nav-hover','');
+
+	  });
+
+</script>
+     
+    </div>
+</div>
+<!--header-->
+</body>
+</html>
+<!--header-->
+<div class="main">
+	<div class="new clearfix">
+    	<div class="new-flash">
+        	<div id="slide_x" class="slide_x">
+    		<div class="box">
+    			<ul class="list">
+                
+				<li>
+             	<a href="./bmdt/202608/t20260818_5895469.html" target="_blank"><img src="./bmdt/202608/W020260818543330753778_340.png" width="340" height="256"/></a>
+             	<p><a href="./bmdt/202608/t20260818_5895469.html" target="_blank">当“苏超”遇上“生态”！这场赛事，他...</a></p>
+         		</li>
+                
+				<li>
+             	<a href="./bmdt/202604/t20260415_5823941.html" target="_blank"><img src="./bmdt/202604/W020260415390331496428_340.jpg" width="340" height="256"/></a>
+             	<p><a href="./bmdt/202604/t20260415_5823941.html" target="_blank">南京市生态环境局举办学习贯彻党的二十...</a></p>
+         		</li>
+                
+				<li>
+             	<a href="./bmdt/202506/t20250606_5578936.html" target="_blank"><img src="./bmdt/202506/W020250606407400985476_340.jpg" width="340" height="256"/></a>
+             	<p><a href="./bmdt/202506/t20250606_5578936.html" target="_blank">美丽中国我先行｜南京市举办2025年六五...</a></p>
+         		</li>
+                
+				<li>
+             	<a href="./bmdt/202505/t20250521_5566645.html" target="_blank"><img src="./bmdt/202505/W020250528646422908579_340.jpg" width="340" height="256"/></a>
+             	<p><a href="./bmdt/202505/t20250521_5566645.html" target="_blank">万物共生 和美永续 南京市举办2025年“...</a></p>
+         		</li>
+                
+    			</ul>
+    		</div>
+    		<ul class="btn">
+        		<li class="b_1 selected"></li>
+        		<li class="b_2"></li>
+        		<li class="b_3"></li>
+        		<li class="b_4"></li>
+        		<li class="b_5"></li>
+    		</ul>
+			</div>
+
+        </div>
+        <div class="new-con">
+        	<div class="new-con-tit">
+            	<p class="curr" rel="dtxx">部门动态</p>
+            	<p rel="dtxx">各区动态</p>
+                <p rel="dtxx">政声传递</p>
+                <a href="./bmdt/" target="_blank" rel="dtxx_gd">更多>></a>
+                <a href="./gqdt/" target="_blank" rel="dtxx_gd">更多>></a>
+                <a href="./gwyxx/" target="_blank" rel="dtxx_gd">更多>></a>
+            </div>
+            <div class="new-con-list" rel="dtxx_blk">
+            
+            	
+            	<h3><a href="./bmdt/202611/t20261118_6042949.html" title="巨型穹顶罩住工地基坑：南京首个“气膜”工地让防尘降噪有了新解法">巨型穹顶罩住工地基坑：南京首个“气...</a></h3>
+                
+                <ul>
+                
+                	<li><a href="./bmdt/202611/t20261111_6037317.html" title="十一区同台竞技 南京生态环境损害赔偿培训“实战味”浓">十一区同台竞技 南京生态环境损害赔偿...</a><span>11-11</span></li>
+                
+                	<li><a href="./bmdt/202611/t20261104_6032052.html" title="2026年南京市突发环境事件应急监测演练顺利举行">2026年南京市突发环境事件应急监测演...</a><span>11-04</span></li>
+                
+                	<li><a href="./bmdt/202610/t20261029_6028057.html" title="向世界讲好美丽江苏故事——COP17聚焦江苏生物多样性保护实践">向世界讲好美丽江苏故事——COP17聚焦...</a><span>10-29</span></li>
+                
+                	<li><a href="./bmdt/202610/t20261023_6024531.html" title="江苏南京：守好金陵山水本底 激活绿色发展动能">江苏南京：守好金陵山水本底 激活绿色...</a><span>10-23</span></li>
+                
+                	<li><a href="./bmdt/202610/t20261014_5971246.html" title="美丽南京建设“十五五”规划，一图读懂！">美丽南京建设“十五五”规划，一图读懂！</a><span>10-14</span></li>
+                
+                	<li><a href="./bmdt/202609/t20260930_5920640.html" title="送法入园区 法典进企业——南京市生态环境综合行政执法局开展普法助企帮扶活动">送法入园区 法典进企业——南京市生态...</a><span>09-30</span></li>
+                
+                	<li><a href="./bmdt/202609/t20260924_5917105.html" title="课堂搬到长江边，南京这群孩子开启“江豚寻踪”之旅">课堂搬到长江边，南京这群孩子开启“...</a><span>09-24</span></li>
+                
+                	<li><a href="./bmdt/202609/t20260916_5911722.html" title="童声传绿意，少年话金陵！南京少年解锁城市生态密码">童声传绿意，少年话金陵！南京少年解...</a><span>09-16</span></li>
+                
+                </ul>
+            
+            </div>
+            <div class="new-con-list" rel="dtxx_blk">
+            
+            	
+            	<h3><a href="./gqdt/202611/t20261118_6042950.html" title="数百页报告一键“读薄”，栖霞区土壤地下水审核迎来AI“小助手”">数百页报告一键“读薄”，栖霞区土壤...</a></h3>
+                
+                <ul>
+                
+                	<li><a href="./gqdt/202611/t20261111_6037326.html" title="溧水区生态文明教育在行动">溧水区生态文明教育在行动</a><span>11-11</span></li>
+                
+                	<li><a href="./gqdt/202611/t20261104_6032056.html" title="从“压力表为零”到“心里有底”——江宁生态环境局“服务包”助企纾困">从“压力表为零”到“心里有底”——...</a><span>11-04</span></li>
+                
+                	<li><a href="./gqdt/202610/t20261029_6028059.html" title="南京玄武：合力书写铁人三项赛事“碳答卷”">南京玄武：合力书写铁人三项赛事“碳...</a><span>10-29</span></li>
+                
+                	<li><a href="./gqdt/202610/t20261023_6024533.html" title="六合生态环境局：多措并举防风险 凝心聚力保安全">六合生态环境局：多措并举防风险 凝心...</a><span>10-23</span></li>
+                
+                	<li><a href="./gqdt/202610/t20261014_5973462.html" title="停用胶烘房带来减污降碳红利——江苏溧水制造企业各显其能加快绿色低碳转型">停用胶烘房带来减污降碳红利——江苏...</a><span>10-14</span></li>
+                
+                	<li><a href="./gqdt/202609/t20260930_5920641.html" title="一笔赔款“种”成林，一笔赔偿“上”成课——全省生态环境损害赔偿典型案例公布，南京栖霞入选2个">一笔赔款“种”成林，一笔赔偿“上”...</a><span>09-30</span></li>
+                
+                	<li><a href="./gqdt/202609/t20260924_5917099.html" title="送上政策“金钥匙” 打开绿色“发展锁”——栖霞生态环境局打通环保惠企落地通道">送上政策“金钥匙” 打开绿色“发展锁...</a><span>09-24</span></li>
+                
+                	<li><a href="./gqdt/202609/t20260916_5911723.html" title="南京又发现新物种">南京又发现新物种</a><span>09-16</span></li>
+                
+                </ul>
+            
+            </div>
+            <div class="new-con-list" rel="dtxx_blk">
+                <h3 class="gwyTopone"></h3>
+                <ul class="gwyLists">
+                </ul>
+				<script src="https://sthjj.nanjing.gov.cn/material/getGwydata.js"></script>
+                </div>
+				
+        </div>
+        <div class="new-right">
+        	<div class="new-right-tit">
+            	<h3 class="curr2 " rel="rightTitle">通知公告</h3>
+                <h3 rel="rightTitle" >政府采购</h3>
+                <a href="./njshjbhj/?id=xxgk_228" target="_blank" rel="tzgg_gd">更多>></a>
+                <a href="./njshjbhj/?id=xxgk_236" target="_blank" rel="tzgg_gd">更多>></a>
+            </div>
+            <div class="new-right-con" style=" height: 255px; overflow: hidden;" id="demo" rel="rightList">
+            	<ul id="demo1">
+            
+            	<li class="new-xx"><a href="./njshjbhj/202611/t20261117_6041995.html" target="_blank" title="中共南京市生态环境局党组关于市委巡察整改进展情况的通报">中共南京市生态环境局党组关于市委巡察整改进展情况的通报</a></li>
+            
+            	<li class="new-xx"><a href="./njshjbhj/202611/t20261106_6033764.html" target="_blank" title="关于公布2026年南京市生态环境工程中级专业技术资格评审委员会评审结果的通知">关于公布2026年南京市生态环境工程中级专业技术资格评审委员会评审结果的通知</a></li>
+            
+            	<li class="new-xx"><a href="./njshjbhj/202610/t20261019_6021270.html" target="_blank" title="关于2026年度拟奖补南京市挥发性有机物（VOCs）污染治理资金项目的公示">关于2026年度拟奖补南京市挥发性有机物（VOCs）污染治理资金项目的公示</a></li>
+            
+            	<li class="new-xx"><a href="./njshjbhj/202609/t20260928_5918763.html" target="_blank" title="南京市生态环境局2026年三季度初定工程类初级职称通过人员名单公示">南京市生态环境局2026年三季度初定工程类初级职称通过人员名单公示</a></li>
+            
+            	<li class="new-xx"><a href="./njshjbhj/202609/t20260924_5917553.html" target="_blank" title="南京市2026年度重污染天气应急管控豁免企业初审名单">南京市2026年度重污染天气应急管控豁免企业初审名单</a></li>
+            
+            	<li class="new-xx"><a href="./njshjbhj/202609/t20260917_5912456.html" target="_blank" title="南京市生态环境领域行政执法主体和行政检查主体资格名单公告">南京市生态环境领域行政执法主体和行政检查主体资格名单公告</a></li>
+            
+            	<li class="new-xx"><a href="./njshjbhj/202608/t20260819_5896388.html" target="_blank" title="2026年南京市生态环境工程 初、中级专业技术资格评审申报 初审通过人员名单公示">2026年南京市生态环境工程 初、中级专业技术资格评审申报 初审通过人员名单公示</a></li>
+            
+            	<li class="new-xx"><a href="./njshjbhj/202608/t20260810_5891755.html" target="_blank" title="关于2025年度清洁生产典型案例和先进技术的公示">关于2025年度清洁生产典型案例和先进技术的公示</a></li>
+            
+            	</ul>
+                <div id="demo2"></div>
+            </div>
+            <div class="new-right-con" style=" height: 255px; overflow: hidden;" id="demo0" rel="rightList">
+            	<ul id="demo01">
+            
+            	<li class="new-xx"><a href="./njshjbhj/202611/t20261118_6042925.html" target="_blank" title="2026年栖霞区重点餐饮企业油烟治理技术分析应用项目采购结果公示">2026年栖霞区重点餐饮企业油烟治理技术分析应用项目采购结果公示</a></li>
+            
+            	<li class="new-xx"><a href="./njshjbhj/202611/t20261118_6042923.html" target="_blank" title="南京市生态环境综合行政执法局2026年机动车检验机构典型违法行为AI模型构建与数据筛查采购合同公示">南京市生态环境综合行政执法局2026年机动车检验机构典型违法行为AI模型构建与数据筛查采购合同公示</a></li>
+            
+            	<li class="new-xx"><a href="./njshjbhj/202611/t20261118_6042384.html" target="_blank" title="南京市生态环境智慧应用平台夜间施工作业证明管理系统信创适配改造项目成交通知书">南京市生态环境智慧应用平台夜间施工作业证明管理系统信创适配改造项目成交通知书</a></li>
+            
+            	<li class="new-xx"><a href="./njshjbhj/202611/t20261118_6042377.html" target="_blank" title="南京市生态环境智慧应用平台夜间施工作业证明管理系统应用支撑服务项目成交通知书">南京市生态环境智慧应用平台夜间施工作业证明管理系统应用支撑服务项目成交通知书</a></li>
+            
+            	<li class="new-xx"><a href="./njshjbhj/202611/t20261117_6041869.html" target="_blank" title="2026年度栖霞区环境统计技术服务项目采购结果公示">2026年度栖霞区环境统计技术服务项目采购结果公示</a></li>
+            
+            	<li class="new-xx"><a href="./njshjbhj/202611/t20261116_6041242.html" target="_blank" title="公交车常态化颗粒物走航项目比选公告">公交车常态化颗粒物走航项目比选公告</a></li>
+            
+            	<li class="new-xx"><a href="./njshjbhj/202611/t20261116_6040744.html" target="_blank" title="南京市江宁生态环境监测监控中心能力建设及实验室监测仪器设备项目采购合同">南京市江宁生态环境监测监控中心能力建设及实验室监测仪器设备项目采购合同</a></li>
+            
+            	<li class="new-xx"><a href="./njshjbhj/202611/t20261116_6040725.html" target="_blank" title="南京市生态环境局关于2026年11月16日高淳生 态环境局技术服务采购公示">南京市生态环境局关于2026年11月16日高淳生 态环境局技术服务采购公示</a></li>
+            
+            	</ul>
+                <div id="demo02"></div>
+            </div>
+        </div>
+    </div>
+    <div class="clear"></div>
+<div style="    margin-top: 20px;">
+<iframe src="/show/#/" width="1000" height="465" frameborder="0"> 
+</iframe> 
+</div>
+    <div class="mt15"><!---->
+    <div class="ck-slide">
+			<ul class="ck-slide-wrapper">
+            
+				<li>
+                	<a href="https://sthjj.nanjing.gov.cn/ztzl/2026ngjwlaqxcz/index.html" target="_blank"><img src="./gdbanner/202609/W020260911543346651623.jpg" width="1000"/></a>
+				</li>
+            
+            
+                <li style="display:none">
+					<a href="https://www.nanjing.gov.cn/zt/2026nlwhjrqmlszxgjmlzg/index.html" target="_blank"><img src="./gdbanner/202606/W020260604606444057736.jpg" width="1000"/></a>
+				</li>
+				</trs_record>
+			
+                <li style="display:none">
+					<a href="https://sthjj.nanjing.gov.cn/ztzl/njsljfyyhcljfdlydjxttgxbt/" target="_blank"><img src="./gdbanner/202605/W020260526346432271000.jpg" width="1000"/></a>
+				</li>
+				</trs_record>
+			
+                <li style="display:none">
+					<a href="https://sthjj.nanjing.gov.cn/ztzl/ldnjthjl/index.html" target="_blank"><img src="./gdbanner/202605/W020260509383690702585.jpg" width="1000"/></a>
+				</li>
+				</trs_record>
+			
+                <li style="display:none">
+					<a href="http://sthjj.nanjing.gov.cn/ztzl/mlnjdcsm/" target="_blank"><img src="./gdbanner/202410/W020241030388485308544.jpg" width="1000"/></a>
+				</li>
+				</trs_record>
+			
+                <li style="display:none">
+					<a href="/ztzl/xxgcxjpxsdzgtsshzysxztjy/" target="_blank"><img src="./gdbanner/202304/W020230421451524870650.jpg" width="1000"/></a>
+				</li>
+				</trs_record>
+			
+                <li style="display:none">
+					<a href="/ztzl/dqhlsthm/" target="_blank"><img src="./gdbanner/202208/W020220823582805370643.jpg" width="1000"/></a>
+				</li>
+				</trs_record>
+			
+                <li style="display:none">
+					<a href="/ztzl/jxstwmcjwmcs/index.html" target="_blank"><img src="./gdbanner/201910/W020191014589872587382.jpg" width="1000"/></a>
+				</li>
+				</trs_record>
+			
+            </ul>
+			<!--<a href="javascript:;" class="ctrl-slide ck-prev">上一张</a> <a href="javascript:;" class="ctrl-slide ck-next">下一张</a>-->
+			<div class="ck-slidebox">
+				<div class="slideWrap">
+					<ul class="dot-wrap">
+                    
+						<li class="current"><em>1</em></li>
+                    
+                    
+						<li><em>1</em></li>
+					
+						<li><em>2</em></li>
+					
+						<li><em>3</em></li>
+					
+						<li><em>4</em></li>
+					
+						<li><em>5</em></li>
+					
+						<li><em>6</em></li>
+					
+						<li><em>7</em></li>
+					
+                    </ul>
+				</div>
+			</div>
+		</div>
+        
+    </div>
+    <div class="clear"></div>
+	<div class="gov clearfix">
+    <div style=" float:left; width:715px;">
+    	<div class="gov-box">
+        	<div class="gov-box-tit">
+            	<h3>政务公开</h3>
+                <ul>
+                	<li><a href="./njshjbhj/?id=xxgkgknr" target="_blank">法定主动公开内容</a>|</li>
+                	<li><a href="./njshjbhj/?id=xxgkzn" target="_blank">政府信息公开指南</a>|</li>
+                    <li><a href="./njshjbhj/?id=xxgkzd" target="_blank">政府信息公开制度</a>|</li>
+                    <li><a href="./njshjbhj/?id=xxgknb" target="_blank">政府信息公开年度报告</a>|</li>
+                    <li><a href="./njshjbhj/xxgkzl/ysqgk/" target="_blank">申请公开政府信息</a></li>
+                </ul>
+            </div>
+            <div class="gov-con">
+            	<div class="gov-con-left">
+                	<ul>
+                    	<li><a href="./njshjbhj/?id=xxgk_227" target="_blank">重点工作</a></li>
+                        <li><a href="./njshjbhj/?id=xxgk_425" target="_blank">应急管理</a></li>
+                        <li><a href="./njshjbhj/?id=xxgk_218" target="_blank">财政信息</a></li>
+                        <li><a href="./njshjbhj/?id=xxgk_226" target="_blank">人事信息</a></li>
+                    </ul>
+                </div>
+                <div class="gov-con-right">
+                	<div class="gov-con-r-tit clearfix">
+                    	<ul>
+                        	<li class="gov-hover" rel="govtit"><a href="./njshjbhj/?id=xxgk_224" target="_blank">文件及解读</a>|</li>
+                            <li rel="govtit"><a href="./ztzl/xzxkhxzzfxxgs/xzxkhzfxxhz/xmhpslqk_68811/" target="_blank">环评信息公开</a>|</li>
+                            <li rel="govtit"><a href="./njshjbhj/?id=xxgk_277" target="_blank">水质月报</a>|</li>
+                            <li rel="govtit"><a href="./zwgk/flfg/" target="_blank">法律法规</a></li>
+                            
+                        </ul>
+                    </div>
+                    <div class="gov-con-r-con" rel="gov_pad">
+                    	<ul>
+                        
+                        	<li><a href="./njshjbhj/202611/t20261112_6038109.html" target="_blank" title="关于印发《南京市生态环境行政处罚实施办法》的通知">关于印发《南京市生态环境行政处罚实施办法》的通知</a><span>2026-11-12</span></li>
+                        
+                        	<li><a href="./njshjbhj/202610/t20261023_6024645.html" target="_blank" title="关于废止部分文件的通知">关于废止部分文件的通知</a><span>2026-10-23</span></li>
+                        
+                        	<li><a href="./njshjbhj/202610/t20261019_6021303.html" target="_blank" title="市政府办公厅关于印发《美丽南京建设“十五五”规划》的通知">市政府办公厅关于印发《美丽南京建设“十五五”规划》的通知</a><span>2026-09-18</span></li>
+                        
+                        	<li><a href="./njshjbhj/202511/t20251127_5699082.html" target="_blank" title="关于印发《南京市碳普惠管理实施方案》的通知">关于印发《南京市碳普惠管理实施方案》的通知</a><span>2025-11-27</span></li>
+                        
+                        	<li><a href="./njshjbhj/202507/t20250730_5618842.html" target="_blank" title="关于继续延长《南京市产业园区规划环评与项目环评联动改革试点实施方案（试行）》 有效期的通知">关于继续延长《南京市产业园区规划环评与项目环评联动改...</a><span>2025-07-25</span></li>
+                        
+                        </ul>
+                    </div>
+                    <div class="gov-con-r-con undis" rel="gov_pad">
+                    	<ul>
+                        
+                        	<li><a href="./ztzl/xzxkhxzzfxxgs/pcjxxgk/lh/xmhpslqk_68872/202611/t20261117_6041783.html" target="_blank" title="南京市生态环境局关于2026年11月17日建设项目生态环境影响评价文件受理情况的公示（六合）">南京市生态环境局关于2026年11月17日建设项目生态环境影...</a><span>2026-11-17</span></li>
+                        
+                        	<li><a href="./ztzl/xzxkhxzzfxxgs/pcjxxgk/lh/xmhpslqk_68872/202611/t20261116_6041179.html" target="_blank" title="南京市生态环境局关于2026年11月16日建设项目生态环境影响评价文件受理情况的公示（六合）">南京市生态环境局关于2026年11月16日建设项目生态环境影...</a><span>2026-11-16</span></li>
+                        
+                        	<li><a href="./ztzl/xzxkhxzzfxxgs/pcjxxgk/jn/xmhpslqk_68860/202611/t20261116_6040758.html" target="_blank" title="南京市生态环境局关于2026年11月16日建设项目生态环境影响评价文件受理情况的公示（江宁）">南京市生态环境局关于2026年11月16日建设项目生态环境影...</a><span>2026-11-16</span></li>
+                        
+                        	<li><a href="./ztzl/xzxkhxzzfxxgs/pcjxxgk/jn/xmhpslqk_68860/202611/t20261113_6038960.html" target="_blank" title="南京市生态环境局关于2026年11月13日建设项目生态环境影响评价文件受理情况的公示（江宁）">南京市生态环境局关于2026年11月13日建设项目生态环境影...</a><span>2026-11-13</span></li>
+                        
+                        	<li><a href="./ztzl/xzxkhxzzfxxgs/sjxzxkhzfxx/xmhpslqk_68817/202611/t20261111_6037391.html" target="_blank" title="南京市生态环境局关于2026年11月11日建设项目生态环境影响评价文件受理情况的公示（市级）">南京市生态环境局关于2026年11月11日建设项目生态环境影...</a><span>2026-11-11</span></li>
+                        
+                        </ul>
+                    </div>
+                    <div class="gov-con-r-con undis" rel="gov_pad">
+                    	<ul>
+                        
+                        	<li><a href="./njshjbhj/202611/t20261116_6040957.html" target="_blank" title="2026年10月南京市区县级以上集中式生活饮用水水源水质状况报告">2026年10月南京市区县级以上集中式生活饮用水水源水质状...</a><span>2026-11-16</span></li>
+                        
+                        	<li><a href="./njshjbhj/202611/t20261116_6040949.html" target="_blank" title="2026年1—10月南京市国控断面水质月报">2026年1—10月南京市国控断面水质月报</a><span>2026-11-16</span></li>
+                        
+                        	<li><a href="./njshjbhj/202610/t20261014_6018501.html" target="_blank" title="2026年9月南京市区县级以上集中式生活饮用水水源水质状况报告">2026年9月南京市区县级以上集中式生活饮用水水源水质状况...</a><span>2026-10-14</span></li>
+                        
+                        	<li><a href="./njshjbhj/202610/t20261014_6018494.html" target="_blank" title="2026年1—9月南京市国控断面水质月报">2026年1—9月南京市国控断面水质月报</a><span>2026-10-14</span></li>
+                        
+                        	<li><a href="./njshjbhj/202609/t20260916_5911971.html" target="_blank" title="2026年8月南京市区县级以上集中式生活饮用水水源水质状况报告">2026年8月南京市区县级以上集中式生活饮用水水源水质状况...</a><span>2026-09-16</span></li>
+                        
+                        </ul>
+                    </div>
+                    <div class="gov-con-r-con undis" rel="gov_pad">
+                    	<ul>
+                        
+                        	<li><a href="./zwgk/flfg/202608/t20260805_5889502.html" title="关于废止部分行政规范性文件的通知">关于废止部分行政规范性文件的通知</a><span>2026-08-05</span></li>
+                        
+                        	<li><a href="./zwgk/flfg/202604/t20260417_5825616.html" title="中华人民共和国生态环境法典">中华人民共和国生态环境法典</a><span>2026-04-17</span></li>
+                        
+                        	<li><a href="./zwgk/flfg/202509/t20250919_5652521.html" title="“码上说法”（二十二）">“码上说法”（二十二）</a><span>2025-09-19</span></li>
+                        
+                        	<li><a href="./zwgk/flfg/202509/t20250919_5652519.html" title="“码上说法”（二十一）">“码上说法”（二十一）</a><span>2025-09-19</span></li>
+                        
+                        	<li><a href="./zwgk/flfg/202509/t20250919_5652518.html" title="“码上说法”（二十）">“码上说法”（二十）</a><span>2025-09-19</span></li>
+                        
+                        </ul>
+                    </div>
+
+                   
+                </div>
+            </div>
+        </div>
+        
+        <div class="con_but">
+        	<a href="http://1.202.247.200/netreport/netreport/index" target="_blank"><img src="/material/images/qgsthj.jpg" /></a>
+            <a href="https://beian.china-eia.com/" target="_blank"><img src="./images/hbj_banner_02.jpg" /></a>
+            <a href="https://beian.china-eia.com/f/announcement/announcementShow" target="_blank"><img src="./images/mmexport1699339309949.jpg" /></a>
+            <a href="http://yjsgk.jsczt.cn/" target="_blank"><img src="./images/hbj_banner_04.jpg" /></a>
+            <a href="./zwgk/xzzf/" target="_blank"><img src="./images/hbj_banner_06.jpg" /></a>
+
+        </div>
+    </div>    
+        <div class="zt">
+        	<div class="zt-tit">
+            	<h3 class="curr2" rel="ztlm"><a>专题专栏</a></h3>
+                <!-- <h3 rel="ztlm"><a>专题回顾</a></h3> -->
+            </div>
+            <div class="zt-con" rel="ztlm_blk">
+            	<ul>
+                
+                    <li>
+                        <a href="http://sthjj.nanjing.gov.cn/ztzl/xzxkhxzzfxxgs/" target="_blank">
+                            <img src="https://sthjj.nanjing.gov.cn/ztzl/202401/W020240118570306423222.jpg" width="115" height="55" alt="行政许可 行政执法" /></a>
+                    </li>
+                
+                    <li>
+                        <a href="http://sthjj.nanjing.gov.cn/ztzl/aqsczl/" target="_blank">
+                            <img src="https://sthjj.nanjing.gov.cn/ztzl/202401/W020240118576750829470.jpg" width="115" height="55" alt="安全生产" /></a>
+                    </li>
+                
+                    <li>
+                        <a href="http://sthjj.nanjing.gov.cn/ztzl/wryjgxxgk/" target="_blank">
+                            <img src="https://sthjj.nanjing.gov.cn/ztzl/202401/W020240118575098756832.jpg" width="115" height="55" alt="污染源监管" /></a>
+                    </li>
+                
+                    <li>
+                        <a href="http://njcredit.nanjing.gov.cn/sgszl/index_16569.html?n=HUANBAO" target="_blank">
+                            <img src="https://sthjj.nanjing.gov.cn/ztzl/202401/W020240118573936142253.jpg" width="115" height="55" alt="双公示专栏" /></a>
+                    </li>
+                
+                    <li>
+                        <a href="http://sthjj.nanjing.gov.cn/ztzl/qyhbjdr/" target="_blank">
+                            <img src="https://sthjj.nanjing.gov.cn/ztzl/202401/W020240118573294852121.jpg" width="115" height="55" alt="企业环保接待日" /></a>
+                    </li>
+                
+                    <li>
+                        <a href="http://sthjj.nanjing.gov.cn/ztzl/njssthjjdzfzmqd20211019/" target="_blank">
+                            <img src="https://sthjj.nanjing.gov.cn/ztzl/202401/W020240118572447348608.jpg" width="115" height="55" alt="监督执法 正面清单" /></a>
+                    </li>
+                
+                    <li>
+                        <a href="http://sthjj.nanjing.gov.cn/ztzl/ssjygk/" target="_blank">
+                            <img src="https://sthjj.nanjing.gov.cn/ztzl/202401/W020240118571228263729.jpg" width="115" height="55" alt="双随机一公开" /></a>
+                    </li>
+                
+                </ul>
+            </div>
+            <!-- <div class="zt-con" rel="ztlm_blk">
+            	<ul style="padding:10px 12px 0 0;">
+                    
+              
+                </ul>
+            </div> -->
+        </div>
+    </div>
+    <div class="main-box mt10 clearfix">
+    	<div class="cctaa">
+    	<div class="cctaa-tit">
+        	<h3>互动交流</h3>
+        </div>
+        <div class="cctaa-con">
+        	<div class="cctaa-box">
+            	<div class="cctaa-box-tit">
+                	<h3><a>咨询与投诉</a></h3>
+                    <a href="./hdjl/zxjy/" target="_blank">我要写信</a>
+                </div>
+                <div class="cctaa-box-con ">
+                	<ul id="mail">
+
+					</ul>
+                </div>
+            </div>
+            <div class="cctaa-box ml14 ">
+            	<div class="cctaa-box-tit">
+                	<h3><a href="./hdjl/dczj/" target="_blank">调查征集</a></h3>
+                </div>
+                <div class="cctaa-box-con">
+                	<ul>
+                    
+                    	<li><a href="./hdjl/dczj/202609/t20260923_5916349.html" title="关于公开征求《南京市建设工程夜间施工作业证明管理办法（征求意见稿）》 意见的通知">关于公开征求《南京市建设工程夜间施工...</a></li>
+                    
+                    	<li><a href="./hdjl/dczj/202609/t20260921_5914933.html" title="【征集结果】关于公开征求《南京市美丽蓝天建设项目资金管理办法（征求意见稿）》意见的结果反馈">【征集结果】关于公开征求《南京市美丽...</a></li>
+                    
+                    	<li><a href="./hdjl/dczj/202609/t20260911_5909531.html" title="关于公开征求《南京市生态环境行政处罚实施办法（征求意见稿）》意见的通知">关于公开征求《南京市生态环境行政处罚...</a></li>
+                    
+                    	<li><a href="./hdjl/dczj/202608/t20260805_5889505.html" title="关于公开征求《南京市美丽蓝天建设项目资金管理办法（征求意见稿）》意见的通知">关于公开征求《南京市美丽蓝天建设项目...</a></li>
+                    
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    	<div class="service">
+    		<div class="service-tit">
+            	<h3 class="curr1" rel="zwye">政务服务</h3>
+                <h3 rel="zwye">业务平台</h3>
+            </div>
+            <div class="service-con" rel="zwye_blk">
+            	<ul>
+
+                	<li>
+                    	<a href="./zwfw/spfw/" class="service-sp" target="_blank">审批服务</a>
+                    </li>
+
+                    <li><a href="./zwfw/xzqlqd/" target="_blank" class="service-sp">行政权力清单</a></li>
+                    <li><a href="/ztzl/xzxkhxzzfxxgs/xzxkhzfxxhz/index.html" target="_blank" class="bmxz" style="width: 99%;">行政许可和行政执法信息公示</a></li>
+                </ul>
+            </div>
+            <div class="service-con1" rel="zwye_blk">
+
+<a href="https://nqt.nanjing.gov.cn/nqtmh/njyst/pages/matter_detail_g.html?serviceguid=87973238-5b79-4fd8-b6bf-7c9646ad5030" target="_blank" style="background:url(./ywpt/202503/W020250305428133402146.jpg) no-repeat 20px center;" >建筑施工噪声信息公开平台</a>
+
+<a href="https://sthjj.nanjing.gov.cn/njshjbhj/202504/t20250421_5132650.html" target="_blank" style="background:url(./ywpt/202503/W020250305428024395457.jpg) no-repeat 20px center;" >机动车环保查询</a>
+
+            </div>
+    	</div>
+    </div>
+    <div class="scroll_content mt10 clearfix">
+        <div class="i_scroll_list" >
+            <div id="t_demo" >
+                <div id="t_indemo">
+                    <div id="t_demo1">
+                        <ul>
+                            
+                            <li>
+                                
+                                <div class="i_zt_content">
+                                    <div class="i_zt_content_img">
+                                     
+                                        <a href="http://www.jiangsu.gov.cn/wwzfgzbgtjy/jsurvey/questionnaire/jsurvey_306.html?islogin=1" target="_blank">
+                                        <img src="https://sthjj.nanjing.gov.cn/pcnew/202611/W020261109378445927018.jpg" width="185" height="100" alt="2027年江苏省政府工作报告意见建议征集" /></a>
+                                       
+                                    </div>
+                                </div>
+                              
+                            </li>
+                            
+                            <li>
+                                
+                                <div class="i_zt_content">
+                                    <div class="i_zt_content_img">
+                                     
+                                        <a href="https://hblp.jsshbt.cn/shencai-envfacial-web/web/view/facialDetail/facialDetail.html?cantonCode=320100" target="_blank">
+                                        <img src="https://sthjj.nanjing.gov.cn/pcnew/202102/W020210222609165730134.jpg" width="185" height="100" alt="南京市企业环保脸谱" /></a>
+                                       
+                                    </div>
+                                </div>
+                              
+                            </li>
+                            
+                                <li>
+                                
+                                <div class="i_zt_content">
+                                    <div class="i_zt_content_img">
+                                     
+                                        <a href="http://www.gov.cn/hudong/index.htm" target="_blank">
+                                        <img src="https://sthjj.nanjing.gov.cn/pcnew/202403/W020240311357057772870.jpg" width="185" height="100" alt="1100-610.jpg" /></a>
+                                       
+                                    </div>
+                                </div>
+                              
+                            </li>
+                            
+                            <li>
+                                
+                                <div class="i_zt_content">
+                                    <div class="i_zt_content_img">
+                                     
+                                        <a href="https://wjk.jsrd.gov.cn:8004/#/home" target="_blank">
+                                        <img src="https://sthjj.nanjing.gov.cn/pcnew/202312/W020231219342051789002.png" width="185" height="100" alt="江苏省法规规章规范性文件数据库" /></a>
+                                       
+                                    </div>
+                                </div>
+                              
+                            </li>
+                            <li>
+                                
+                                <div class="i_zt_content">
+                                    <div class="i_zt_content_img">
+                                     
+                                        <a href="https://sthjj.nanjing.gov.cn/njshjbhj/?id=wzgzndbg" target="_blank">
+                                        <img src="https://sthjj.nanjing.gov.cn/pcnew/202401/W020250107529201243763.png" width="185" height="100" alt="部门185 -100.png" /></a>
+                                       
+                                    </div>
+                                </div>
+                              
+                            </li>
+                            
+                            <li>
+                                <div class="i_zt_content">
+                                    <div class="i_zt_content_img">
+                                        <a href="/njsxzzftygspt/index.html" target="_blank">
+                                        <img src="https://sthjj.nanjing.gov.cn/pcnew/201910/W020191014346842370996.png" width="185" height="100" alt="行政执法 信息公开" /></a>
+                                    </div>
+                                </div>
+                            </li>
+                            
+                            
+                            <li>
+                                <div class="i_zt_content">
+                                    <div class="i_zt_content_img">
+                                        <a href="/njshjbhj/?id=xxgk_1895" target="_blank">
+                                        <img src="https://sthjj.nanjing.gov.cn/pcnew/202009/W020210810340152403280.jpg" width="185" height="100" alt="南京市环境质量公报" /></a>
+                                    </div>
+                                </div>
+                            </li>
+                            
+                            
+                            <li>
+                                <div class="i_zt_content">
+                                    <div class="i_zt_content_img">
+                                        <a href="http://www.js.gov.cn/col/col59348/index.html" target="_blank">
+                                        <img src="https://sthjj.nanjing.gov.cn/pcnew/201807/W020190514626214287475.jpg" width="185" height="100" alt="江苏省政府信息公开申请须知" /></a>
+                                    </div>
+                                </div>
+                            </li>
+                            
+                            
+                        </ul>
+                    </div>
+                    <div id="t_demo2"></div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+<div class="mt10">
+	<div style="float: left;">
+		<img src="/material/images/pgjgxxgk-20220831.png" />
+	</div>
+	<div class="xxgk_fj">
+		<li>
+			<a href="/ztzl/xzxkhxzzfxxgs/pcjxxgk/njssthjjjbxqfj/index.html" target="_blank"
+				title="江北新区分局">江北新区分局</a></li>
+		
+			<li class="jhz">
+				<a href="./ztzl/xzxkhxzzfxxgs/pcjxxgk/xw/" target="_blank">
+					玄武生态环境局
+				</a>
+			</li>
+		
+			<li class="jhz">
+				<a href="./ztzl/xzxkhxzzfxxgs/pcjxxgk/qh/" target="_blank">
+					秦淮生态环境局
+				</a>
+			</li>
+		
+			<li class="jhz">
+				<a href="./ztzl/xzxkhxzzfxxgs/pcjxxgk/jy/" target="_blank">
+					建邺生态环境局
+				</a>
+			</li>
+		
+			<li class="jhz">
+				<a href="./ztzl/xzxkhxzzfxxgs/pcjxxgk/gl/" target="_blank">
+					鼓楼生态环境局
+				</a>
+			</li>
+		
+			<li class="jhz">
+				<a href="./ztzl/xzxkhxzzfxxgs/pcjxxgk/qx/" target="_blank">
+					栖霞生态环境局
+				</a>
+			</li>
+		
+			<li class="jhz">
+				<a href="./ztzl/xzxkhxzzfxxgs/pcjxxgk/yht/" target="_blank">
+					雨花台生态环境局
+				</a>
+			</li>
+		
+			<li class="jhz">
+				<a href="./ztzl/xzxkhxzzfxxgs/pcjxxgk/jn/" target="_blank">
+					江宁生态环境局
+				</a>
+			</li>
+		
+			<li class="jhz">
+				<a href="./ztzl/xzxkhxzzfxxgs/pcjxxgk/pk/" target="_blank">
+					浦口生态环境局
+				</a>
+			</li>
+		
+			<li class="jhz">
+				<a href="./ztzl/xzxkhxzzfxxgs/pcjxxgk/lh/" target="_blank">
+					六合生态环境局
+				</a>
+			</li>
+		
+			<li class="jhz">
+				<a href="./ztzl/xzxkhxzzfxxgs/pcjxxgk/ls/" target="_blank">
+					溧水生态环境局
+				</a>
+			</li>
+		
+			<li class="jhz">
+				<a href="./ztzl/xzxkhxzzfxxgs/pcjxxgk/gc/" target="_blank">
+					高淳生态环境局
+				</a>
+			</li>
+		
+		<div class="clear"></div>
+	</div>
+	<div class="clear"></div>
+</div>
+<!-- 直属单位信息公开 -->
+<div class="mt10">
+	<div style="float: left;">
+		<img src="/material/images/zsdwxxgk_1015.png" />
+	</div>
+	<div style="" class="xxgk_zs">
+		<div style="margin-left: 20px;">
+			
+				<li class="jhz">
+					<a href="http://sthjj.nanjing.gov.cn/hbyw/xzzf/index.html" target="_blank">
+						南京市生态环境综合行政执法局
+					</a>
+				</li>
+			
+				<li class="jhz">
+					<a href="http://sthjj.nanjing.gov.cn/hbyw/hjky/index.html" target="_blank">
+						南京市生态环境保护科学研究院
+					</a>
+				</li>
+			
+				<li class="jhz">
+					<a href="http://sthjj.nanjing.gov.cn/hbyw/jcjk/index.html" target="_blank">
+						南京市生态环境监测监控中心
+					</a>
+				</li>
+			
+				<li class="jhz">
+					<a href="http://sthjj.nanjing.gov.cn/hbyw/xjxx/index.html" target="_blank">
+						南京市生态环境保护宣传教育中心（南京市生态环境信息服务中心）
+					</a>
+				</li>
+			
+		</div>
+		<div class="clear"></div>
+	</div>
+	<div class="clear"></div>
+</div>
+<div class="clear"></div>
+</div>
+
+
+
+
+<!--<script type="text/javascript">
+        //飘窗
+        var ad1 = new AdMove("fdpc", false, 20);
+     
+        ad1.Run();
+
+
+    </script>-->
+    <script>
+        function hideBox(id) {
+            document.getElementById(id).style.display = "none";
+        }
+    </script>
+
+<!--footer-->
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+    <!-- START Public head -->
+    <link type="text/css" rel="stylesheet" href="/images/trs_web_style.css"ignoreapd=1 />
+    <!-- END Public head -->
+	<!-- START Plugin CSS< -->
+
+    <link rel="stylesheet" href="/images/public_style_20180423.css">
+    <!-- END Plugin CSS -->
+    <style>
+    .foot-nj{left: 24px;}
+	.wzjc{left: 145px;}
+.footer-nav{
+display:block !important;
+background:none
+}
+.footer-nav>a {
+    color: #666 !important;
+}
+    </style>
+<script>
+if (typeof jQuery == 'undefined') {
+    document.write(unescape("%3Cscript src='/szfmaterial/JS/jquery.min.js' type='text/javascript'%3E%3C/script%3E"));
+  }
+</script>
+</head>
+<body>
+<!--footer-->
+<div class="footer">
+	<div class="footer-nav">
+        	<a href="https://sthjj.nanjing.gov.cn/wzdt/" target="_blank" class="footer-line">网站地图</a><span>|</span>
+            <a href="https://sthjj.nanjing.gov.cn/lxwm/" target="_blank">联系我们</a> 
+    </div>
+    <div class="footer-con">
+    	
+        <p>主办单位：南京市生态环境局 支持单位：南京市城市数字治理中心</p>
+        <p>
+<a href="https://beian.miit.gov.cn/" target="_blank">苏ICP备05004952号-7</a>&nbsp;&nbsp;网站标识码：3201000020 &nbsp;&nbsp;<a target="_blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=32010502010239" style="display:inline-block; width:200px; text-decoration:none;line-height:20px;"><img src="/images/typic_gabah_bn.png" style="float:left;" />苏公网安备 32010502010239号</a></p>
+<p>您是本站第 <span id='monitor_69'>显示网站总访问量</span>
+<script>var siteId = 69;var countType = 'all'; </script>
+<script language='JavaScript' charset='utf-8' src='/ubas/js/siteCounts.js'></script>位访客</p>
+        <div class="foot-nj">
+        <a href="http://www.nanjing.gov.cn" target="_blank"><img src="/images/zgnj_logo_20170905.png" alt="南京市人民政府" width="95" height="38" /></a>
+        </div>
+  <div class="foot-dzjg" style="width:105px;right:130px">
+<img style="position: absolute;
+    left: 120px;
+    top: 12px;
+    width: 110px" src="https://www.nanjing.gov.cn/material/IMAGE/wza-20230529.png" />
+<script type="text/javascript">document.write(unescape("%3Cspan id='_ideConac' %3E%3C/span%3E%3Cscript src='https://dcs.conac.cn/js/11/173/0000/60491754/CA111730000604917540003.js' type='text/javascript'%3E%3C/script%3E"));</script>
+        </div>
+        <div class="wzjc" style="">
+<script id="_jiucuo_" sitecode='3201000020' src='https://zfwzgl.www.gov.cn/exposure/jiucuo.js'></script>
+        	<!--<script id="_jiucuo_" sitecode='3201000020' src='/images/jiucuo.js'ignoreapd=1></script>-->
+        </div>
+    </div>
+</div>
+<!--footer-->
+<script type="text/javascript" src="/szfmaterial/JS/jquery_trs_web_OutSiteLink0910.js"></script>
+<!-- UBAS Start -->
+
+	<script src="/slh/esdToolsInit.js" charset="UTF-8"></script>
+<script>
+
+// function testJs(){
+//             if($("script[src='/szfmaterial/JS/jquery.min.js']").length > 0){
+//               console.log($("script[src='/szfmaterial/JS/jquery.min.js']"))
+//                 return;
+//             }else{
+            
+//                 var script =  document.createElement("script");
+//                 script.setAttribute('type','text/javascript');
+//                 script.setAttribute('src','/szfmaterial/JS/jquery.min.js');
+                
+//                 document.body.appendChild(script);
+//                 console.log(document.body)
+           
+//             }
+//         }
+
+
+	var elsemsg = "\n 您将离开“南京市生态环境局”门户网站。您是否仍要继续？";
+var wangzhi="https://sthjj.nanjing.gov.cn/";
+
+// testJs()
+
+ function IndexDemo(str1,str2){
+    var list = str1
+   var s = list.indexOf(str2);
+  return(s);
+ }
+</script>
+
+
+<!-- UBAS End --></body>
+</html>
+<!--footer-->
+
+<!-- Monitor Start -->
+<!-- Monitor Start -->
+<script language='JavaScript' charset='utf-8' src='/ubas/js/count.js'></script>
+<script type='text/javascript'>
+params.docId='';
+params.doctitle='';
+params.siteId='69';
+params.channelId='';
+params.channelName='';
+params.siteName='南京市环境保护局';
+</script>
+<script language='JavaScript' charset='utf-8' src='/ubas/js/submit.js'></script>
+<!-- Monitor End -->
+<!-- Monitor End -->
+
+
+<script src="/szfmaterial/JS/jquery.cxslide.min.js"></script>
+<script>
+      function hideymbg(){
+    $(".ymbgpc").hide()
+}
+var hf = "/szfmaterial/JS/hf_70th.js?v="+Math.random();
+document.write("<script type='text/javascript' src='"+hf+"'><\/script>");
+</script>
+<script>
+$("#slide_x").cxSlide({plus:true,minus:true});
+</script>
+<script>
+		$(document).ready(function() {   
+			 
+			$("[rel=govtit]").tab('[rel=gov_pad]','gov-hover','');
+			// $("[rel=ztlm]").tab('[rel=ztlm_blk]','curr2','');
+			$("[rel=zwye]").tab('[rel=zwye_blk]','curr1','');
+			$("[rel=dtxx]").tab('[rel=dtxx_blk]','curr','');
+			$("[rel=dtxx]").tab('[rel=dtxx_gd]','curr','');
+            $("[rel=rightTitle]").tab('[rel=tzgg_gd]','curr2','');
+			$("[rel=rightTitle]").tab('[rel=rightList]','curr2','');
+		});
+</script>
+<script src="./images/sy_slide_1206.js"></script>
+		<script>
+			$('.ck-slide').ckSlide({
+				autoPlay: true,//默认为不自动播放，需要时请以此设置
+				dir: 'x',//默认效果淡隐淡出，x为水平移动，y 为垂直滚动
+				interval:5000//默认间隔2000毫秒
+				
+			});
+		</script>
+<script type="text/javascript"> 
+var speed=80
+window.onload=function(){
+var demo=document.getElementById("demo"); 
+var demo2=document.getElementById("demo2"); 
+var demo1=document.getElementById("demo1"); 
+demo2.innerHTML=demo1.innerHTML 
+function Marquee(){ 
+if(demo.scrollTop>=demo1.offsetHeight){
+demo.scrollTop=0; 
+}
+else{ 
+demo.scrollTop=demo.scrollTop+1;
+} 
+} 
+var MyMar=setInterval(Marquee,speed) 
+demo.onmouseover=function(){clearInterval(MyMar)} 
+demo.onmouseout=function(){MyMar=setInterval(Marquee,speed)} 
+}
+    // window.onload=function(){
+    var demo0=document.getElementById("demo0"); 
+    var demo02=document.getElementById("demo02"); 
+    var demo01=document.getElementById("demo01"); 
+    demo02.innerHTML=demo01.innerHTML 
+    function Marquee0(){ 
+    if(demo0.scrollTop>=demo01.offsetHeight){
+    demo0.scrollTop=0; 
+    }
+    else{ 
+    demo0.scrollTop=demo0.scrollTop+1;
+    } 
+    } 
+    var MyMar0=setInterval(Marquee0,speed) 
+    demo0.onmouseover=function(){clearInterval(MyMar0)} 
+    demo0.onmouseout=function(){MyMar0=setInterval(Marquee0,speed)} 
+    // }
+    </script>
+<script type="text/javascript">
+  
+                                $.ajax({  
+                                    type: "get",
+                                    dataType: "json",
+                                    
+                                    url: "/IGI/nbhd/openGovmsgbox.do",
+                                    data: {
+                                      method: "listGovmsgboxs",
+                                      siteId:69,
+                                    appId:263,
+                                    order:1
+                                    },
+                                    
+                                    success: function (res) {
+                                    var doc = res.datas.data;
+                                    if(doc.length>4){
+                                            doc = doc.slice(0,4);
+                                            }
+                                    
+                                    var showhtml2="";
+                                    for(var i=0 ;i<doc.length;i++){
+                                    var title = doc[i].TITLE;
+                                    var link="/mailbox/xj-detail.html?metadataId="+doc[i].METADATAID+"&siteId=69";
+                                        if(title.length>22){
+                                            title = title.substr(0,22)+"...";
+                                        }
+                                    
+                                     showhtml2 += "<li><a title='"+doc[i].TITLE+"' href='"+link+"' target='_blank'>"+title+"</a></li>";
+                                    
+                                    }
+                                    
+
+                                    
+                                    $("#mail").html(showhtml2);
+                                   
+                                                }  
+                                            }); 
+
+                                </script>
+<script type="text/javascript"> 
+//var speed=80;
+//window.onload=function(){
+//var demo=document.getElementById("demo3"); 
+//var demo2=document.getElementById("demo5"); 
+//var demo1=document.getElementById("demo4"); 
+//demo2.innerHTML=demo1.innerHTML 
+//function Marquee(){ 
+//if(demo.scrollTop>=demo1.offsetHeight){
+//demo.scrollTop=0; 
+//}
+//else{ 
+//demo.scrollTop=demo.scrollTop+1;
+//} 
+//} 
+//var MyMar=setInterval(Marquee,speed) 
+//demo.onmouseover=function(){clearInterval(MyMar)} 
+//demo.onmouseout=function(){MyMar=setInterval(Marquee,speed)} 
+//}
+</script>
+<script type="text/javascript">
+
+var speed=45;
+	var tab=document.getElementById("t_demo");
+	var tab1=document.getElementById("t_demo1");
+	var tab2=document.getElementById("t_demo2");
+
+if(tab1.offsetWidth>1020){
+tab2.innerHTML=tab1.innerHTML;
+	function Marquee(){
+	if(tab2.offsetWidth-tab.scrollLeft<=0)
+	tab.scrollLeft-=tab1.offsetWidth
+	else{
+	tab.scrollLeft++;
+	}
+	}
+	var MyMar=setInterval(Marquee,speed);
+	tab.onmouseover=function() {clearInterval(MyMar)};
+	tab.onmouseout=function() {MyMar=setInterval(Marquee,speed)};
+}
+	
+</script>
+</body>
+</html>

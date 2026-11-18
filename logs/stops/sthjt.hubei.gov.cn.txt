@@ -1,0 +1,1 @@
+2026-11-18T17:37:12+08:00 | hubei | HTTP 412 anti-bot script challenge: page body is only obfuscated JavaScript (meta r=m, $_ss, /8aLU4IL2XLG3/ script) that sets a cookie and reloads; saved 001_2b596b5d.html

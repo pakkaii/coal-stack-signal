@@ -1,0 +1,1 @@
+{"code": "184f0750f67", "searchWord": "自动监控数据公开", "historySearchWords": [], "dataTypeId": "542", "orderBy": "related", "searchBy": "all", "pageNo": 1, "pageSize": 10, "appendixType": "", "granularity": "ALL", "beginDateTime": "", "endDateTime": "", "isSearchForced": 0}

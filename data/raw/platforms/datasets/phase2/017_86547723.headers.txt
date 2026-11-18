@@ -1,0 +1,15 @@
+HTTP/1.1 200 OK
+Date: Wed, 18 Nov 2026 10:06:00 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: nginx
+Vary: Accept-Encoding
+X-Cursor: .eJwlzUEKgzAQheGrSNaCkxmTmF6lKZLECQqibaJCKb17lb7Nv_ngiY8TZc1bf_h55-LErbpLBUSk8SxAXSlCC2QfdeUEL8NznZbtck40BzY-b1OcuTSFfY6jExd77Zzf_ejL-Icau9QGUmEwhNh1Idp4DhIM54UOEhIbaI3GFsCiNRwBrVZWakmcrBNf8QPDGTCx.Y0J5a8nd-IMI20IP0ID1Qy22EQQ
+Access-Control-Allow-Credentials: true
+Vary: Origin
+Access-Control-Allow-Methods: GET, POST, OPTIONS, DELETE, PUT, PATCH
+Access-Control-Allow-Headers: Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Authorization,X-API-Revision
+Access-Control-Expose-Headers: Location
+Content-Encoding: gzip
+

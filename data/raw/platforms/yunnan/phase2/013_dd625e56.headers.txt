@@ -1,0 +1,12 @@
+HTTP/1.1 200 OK
+Server: openresty
+Date: Wed, 18 Nov 2026 10:04:29 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Content-Encoding: gzip
+Cache-Control: no-cache
+Age: 0
+Ctl-Cache-Status: MISS from sg-singapore2-ca03, MISS from sg-singapore4-ca16
+Request-Id: 0f116afd782dc177778fcf5379636d51
+

@@ -1,0 +1,333 @@
+{
+ "issues": [
+  {
+   "claim": "Platform 1 address http://222.143.24.250:8215/ is published under 'business information systems' (业务信息系统) on the Jiyuan bureau home page, which loads from here",
+   "verdict": "supported",
+   "evidence": "data/raw/platforms/henan/phase2/008_7f870a92.html lines 1086-1089: block headed 业务信息系统 with links to :8215 labelled 河南省排污单位自行监测信息公开 and 河南省污染源自行监测信息公开 (Henan polluter / pollution-source self-monitoring information disclosure) and :8210 labelled 河南省排污单位执法监测信息公开 (enforcement-monitoring disclosure). requests.jsonl seq 8: HTTP 200, 68638 bytes, 3.6 s, IP 221.13.152.231."
+  },
+  {
+   "claim": "Platform 1 loads = no: :8215 timed out twice (requests 9, 10), headers files empty",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 9 and 10: status 0, 'curl exit 28: Connection timed out after 15007/15008 milliseconds'; 009_1e851b6a.headers.txt and 010_1e851b6a.headers.txt are 0 bytes. (Use of --retry-failed is not recorded in the log but a second row with the same key exists, consistent with it.)"
+  },
+  {
+   "claim": "Older ports also timed out: :98 twice (002, 003), :97 once (007); www.hnep.gov.cn:8215 DNS failure (014)",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 2, 3, 7 (curl exit 28, ~15 s each) and seq 14 (curl exit 6 'Could not resolve host: www.hnep.gov.cn'); matching headers files are 0 bytes."
+  },
+  {
+   "claim": "how_found: the :98 address came 'from a 2019 agency notice seen only in search results'",
+   "verdict": "contradicted",
+   "evidence": "The request log note written at the time (requests.jsonl seq 2) says 'lead from memory (unverified): old address of Henan enterprise self-monitoring disclosure platform'. The 2019-notice attribution appears only later in NOTES.md and no saved file shows it. The :97 attribution (2013 notice via WebSearch) is consistent between log note seq 7 and NOTES.md but also has no saved evidence."
+  },
+  {
+   "claim": "barrier_detail: 8 attempts to 222.143.24.250 on ports 97, 98, 8210, 8215, 8247 all timed out at the connection stage",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 2, 3 (:98), 4, 6 (:8247), 7 (:97), 9, 10 (:8215), 11 (:8210): all status 0, 'Connection timed out after ~15000 milliseconds', remote_ip null. The same eight rows are the only rows for that IP in logs/probe_index.jsonl."
+  },
+  {
+   "claim": "barrier_detail: 'other Henan hosts in the same address range (Zhengzhou bureau 222.143.52.131) answered in 1-4 s in the same session'",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 12 (222.143.52.131, HTTP 200, 1.47 s, 18:15) and seq 13 (1.26 s). Caveat: only ONE host in the 222.143.x.x range answered (the Jiyuan host that took 3.6 s is 221.13.152.231, a different range), and all eight timeouts fall in a 35-minute window (17:39-18:13 Beijing time); the server was not retested in the second session (22:24-22:42)."
+  },
+  {
+   "claim": "No CAPTCHA, sign-in wall or block page was seen on 222.143.24.250; access_barrier = timeout; registration/fields/resolution/history all unknown or not tested",
+   "verdict": "supported",
+   "evidence": "No response body or header was ever saved for that IP (all headers files 0 bytes, saved_as null). Nothing exists on disk from which a field, a time resolution or a history date could be claimed, and the record claims none."
+  },
+  {
+   "claim": "fields_detail: third-party lead epmap.org says Henan publishes manual results only and 'more monitoring data through an APP'; page 'updated 2025-10-30'",
+   "verdict": "unsupported",
+   "evidence": "No saved response (read by WebFetch, not by probe.py). NOTES.md is internally inconsistent on the date: line 36 says 'updated to 2025-10-20', line 72 says '2025-10-30'. The record does label it as an unverified lead; it must stay a lead."
+  },
+  {
+   "claim": "fields_detail: Jiyuan news item of 2026-11-12 (016) describes an 'ecological-environment monitoring management service platform' (生态环境监测管理服务平台) covering the manual-monitoring system (生态环境手工监测系统), with no web address",
+   "verdict": "supported",
+   "evidence": "016_35db40b8.html line 648 '日期： 2026-11-12'; body line 652 names 生态环境监测管理服务平台, 生态环境手工监测系统, 信息公开公示 (public disclosure) and 顺利上线 (going live); no URL in the article body. The article is also linked from 008 line 738. Caveat: the article does not say the platform is provincial, does not say it replaces :8215 and says nothing about automatic/hourly data, so it does not prove 'manual only'."
+  },
+  {
+   "claim": "Platform 2 (:8210 enforcement-monitoring disclosure) timed out (request 11); :8247 timed out twice (004, 006)",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 11 (one attempt only, no retry), seq 4 and 6; headers files 0 bytes. The name is in 008 line 1088. The description of :8247 as 企业环境信息依法披露系统 (enterprise environmental information legal disclosure system) rests on a third-party list only (log note seq 4) - no saved evidence."
+  },
+  {
+   "claim": "Platform 3 (national platform wryjc.cnemc.cn): not tested by this agent",
+   "verdict": "supported",
+   "evidence": "No request to that host in data/raw/platforms/henan/phase2/requests.jsonl. Cross-reference found on disk: logs/stops/wryjc.cnemc.cn.txt and logs/stops/wryjc.mee.gov.cn.txt (tag 'national', 2026-11-18) record that host as stopped for an anti-bot signed-token protection; data/raw/platforms/national/phase2/006_46ff28bc.json contains {\"code\":400,\"message\":\"missing signature\"}. The record's 'no barrier observed or ruled out' is therefore out of date for the project as a whole."
+  },
+  {
+   "claim": "Platform 3 how_found: a 2018 Henan notice (h2o-china.com reprint) tells enterprises to publish on the national platform as well",
+   "verdict": "unsupported",
+   "evidence": "No saved response; third-party page seen by search only (NOTES.md line 35). Labelled as a lead in the record."
+  },
+  {
+   "claim": "Platform 4: https://sthjt.henan.gov.cn/ returned HTTP 403, 1.6 KB block page 'Sorry, you have been blocked / 抱歉，您的请求被阻断了' from a CDN at 138.113.117.184; Nanyang bureau page returned the same",
+   "verdict": "supported",
+   "evidence": "001_369e623a.html (1624 bytes, title '403 Forbidden', script sets 抱歉，您的请求被阻断了 / Sorry, you have been blocked and 您无法继续访问 / You are unable to access); 001 headers 'HTTP/1.1 403 Forbidden', 'x-via ... (Cdn Cache Server V2.0)'; requests.jsonl seq 1 and 5 both remote_ip 138.113.117.184; 005_c6fb6ef5.html (1647 bytes) is the same page."
+  },
+  {
+   "claim": "The Nanyang page is titled 'Henan polluter self-monitoring disclosure platform'",
+   "verdict": "unsupported",
+   "evidence": "The page never loaded (403); the title comes from a search result only (log note seq 5). No saved evidence."
+  },
+  {
+   "claim": "Stop rule applied: both blocked hosts were declared stopped with probe.py --stop and not contacted again",
+   "verdict": "supported",
+   "evidence": "logs/stops/sthjt.henan.gov.cn.txt (2026-11-18T17:38:35, tag henan) and logs/stops/sthj.nanyang.gov.cn.txt (17:47:52, tag henan). requests.jsonl has exactly one request to each host (seq 1 at 17:38:10, seq 5 at 17:47:25), none later. logs/probe_index.jsonl shows no request to either host from any other tag."
+  },
+  {
+   "claim": "The two municipal bureau sites that load (Jiyuan, Zhengzhou) link to no automatic-monitoring (自动监控) disclosure site",
+   "verdict": "supported",
+   "evidence": "Search of 008, 012, 013, 016, 019 for 自动监控 / 在线监测 / 自行监测 and all external links: only the :8215/:8210 links (008), a noise system at 222.143.24.250:8236 (008, 012), air-quality pages, and one unrelated Q&A headline 烟气在线监测设备验收的问题 (question about acceptance of flue-gas online monitoring equipment, 012 line 659). Scope caveat: only the home pages plus one data page (Zhengzhou) and three disclosure-index pages (Jiyuan) were read, not the whole sites."
+  },
+  {
+   "claim": "open_questions: the :8215 link is 'current on a 2026 agency page'",
+   "verdict": "unsupported",
+   "evidence": "008 was fetched live on 2026-11-18 and carries news dated 2026-11-17, so the page is live; but the same page still lists http://www.hnep.gov.cn:8000/REG/ (008 line 979), whose host name does not resolve from here (seq 14), and a legacy permit.mep.gov.cn link. The link block is evidently not maintained, so the :8215 address being current is not shown."
+  },
+  {
+   "claim": "WebSearch budget was exhausted, preventing further discovery",
+   "verdict": "unsupported",
+   "evidence": "Process claim recorded only in NOTES.md (lines 39, 58); nothing on disk can confirm or deny it."
+  },
+  {
+   "claim": "All seven Henan plants: found = not_searched, hourly data unknown, stacks unknown",
+   "verdict": "supported",
+   "evidence": "No request in requests.jsonl carries a plant name or reaches any search endpoint. The seven names and capacities match the Henan rows of plants.csv (four China Resources Power, three Huaneng)."
+  },
+  {
+   "claim": "Request recipe: none; requests_used = 19 of 80",
+   "verdict": "supported",
+   "evidence": "'python src/probe.py --tag henan --log' reports requests: 19; no data endpoint appears in the log. The cap of 80 is stated in NOTES.md line 3 (enforced by probe.py; not independently displayed in the log)."
+  },
+  {
+   "claim": "summary_plain_english: outside information suggests 'hourly data shown through a phone app'",
+   "verdict": "contradicted",
+   "evidence": "The lead as quoted in NOTES.md lines 36 and 72 says only 更多监测数据通过APP公开 ('more monitoring data is published through an APP'); it does not say hourly. The summary overstates the lead; corrected below."
+  },
+  {
+   "claim": "open_questions: sthjj.ly.gov.cn 'does not exist'",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 15: curl exit 6 'Could not resolve host'. Strictly this shows only that the name did not resolve from this connection; it was a guessed hostname (log note says 'unverified guess')."
+  },
+  {
+   "claim": "Process check: no wall was worked around, no sign-in/registration, no altered identity",
+   "verdict": "supported",
+   "evidence": "All 19 rows are plain GETs; extra_headers are null or a single same-site Referer (seq 13, 16-19); probe.py uses one fixed User-Agent (src/probe.py line 42); no POST, no form, no --insecure. Minor points that are not stop-rule breaches: seq 2 used an address 'from memory'; seq 14 (www.hnep.gov.cn:8215) and seq 15 (sthjj.ly.gov.cn) were addresses constructed/guessed by the agent, not published anywhere - both failed at DNS so no server was contacted; seq 5 went to a different host name that turned out to sit on the same CDN address as the already-blocked provincial site (not knowable beforehand, and it was stopped at once)."
+  }
+ ],
+ "rule_breaches": [],
+ "worth_followup": false,
+ "followup_tasks": [],
+ "corrected": {
+  "province": "Henan 河南",
+  "platforms": [
+   {
+    "name_cn": "河南省排污单位自行监测信息公开（平台）/ 河南省污染源自行监测信息公开",
+    "name_en": "Henan polluter (pollution-source) self-monitoring information disclosure platform",
+    "url": "http://222.143.24.250:8215/",
+    "kind": "self_monitoring_disclosure",
+    "how_found": "Link published under 'business information systems' (业务信息系统) on the Jiyuan municipal bureau (济源产城融合示范区生态环境局) home page https://hbj.jiyuan.gov.cn/, which loads from here (saved data/raw/platforms/henan/phase2/008_7f870a92.html, lines 1086-1089). Older ports on the same server were also tried: :98 (per the request log this address came from the testing agent's memory, unverified; a later note attributes it to a 2019 notice seen in search results, not saved) and :97 (from a 2013 notice seen only in search results, not saved).",
+    "loads": "no",
+    "load_detail": "No HTTP status: connection timed out after 15 s, twice (requests 9 and 10; data/raw/platforms/henan/phase2/009_1e851b6a.headers.txt and 010_1e851b6a.headers.txt are empty). Older ports on the same server also timed out: :98 twice (002, 003), :97 once (007). A host name built by the agent from the agency's old domain, www.hnep.gov.cn:8215 (not a published address), does not resolve (DNS failure, 014). All in data/raw/platforms/henan/phase2/requests.jsonl.",
+    "access_barrier": "timeout",
+    "barrier_detail": "All 8 attempts to server 222.143.24.250 (ports 97, 98, 8210, 8215, 8247) timed out at the connection stage, all within one 35-minute window (17:39-18:13 Beijing time, 2026-11-18); the server was not retested later that day. One other Henan host in the same 222.143.x.x range (Zhengzhou bureau, 222.143.52.131) answered in about 1.3-1.5 s in the same session. Nothing came back, so no CAPTCHA, sign-in wall or block page was seen on this server. Whether it filters overseas addresses or was simply down cannot be told from here.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "fields_detail": "Not tested: no page ever loaded. Unverified third-party lead only (epmap.org/selfmonitorplatform, not saved, not read from this connection; the notes give its update date inconsistently as 2025-10-20 and 2025-10-30): Henan's provincial platform publishes manual (手工) monitoring results only, with 'more monitoring data published through an APP' (更多监测数据通过APP公开; the APP is not named and the lead does not say the APP data are hourly). A Jiyuan bureau news item dated 2026-11-12 (data/raw/platforms/henan/phase2/016_35db40b8.html) reports training on an 'ecological-environment monitoring management service platform' (生态环境监测管理服务平台) covering the 'manual-monitoring system' (生态环境手工监测系统) ahead of that platform going live; it gives no web address, does not say whether the platform is provincial or replaces :8215, and says nothing about automatic/hourly data.",
+    "time_resolution": "unknown (not tested)",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "No data request could be made because the entry page never loaded.",
+    "request_recipe": "None. No endpoint was reached. The only reproducible command is the failing entry-page probe: python src/probe.py --tag henan --url \"http://222.143.24.250:8215/\" (answers from the saved timeout record).",
+    "requests_per_plant_month": "unknown (no endpoint reached)",
+    "evidence_files": [
+     "data/raw/platforms/henan/phase2/008_7f870a92.html",
+     "data/raw/platforms/henan/phase2/009_1e851b6a.headers.txt",
+     "data/raw/platforms/henan/phase2/010_1e851b6a.headers.txt",
+     "data/raw/platforms/henan/phase2/002_2978830b.headers.txt",
+     "data/raw/platforms/henan/phase2/003_2978830b.headers.txt",
+     "data/raw/platforms/henan/phase2/007_16c03b10.headers.txt",
+     "data/raw/platforms/henan/phase2/014_c117d2c8.headers.txt",
+     "data/raw/platforms/henan/phase2/016_35db40b8.html",
+     "data/raw/platforms/henan/phase2/requests.jsonl",
+     "data/raw/platforms/henan/phase2/NOTES.md"
+    ]
+   },
+   {
+    "name_cn": "河南省排污单位执法监测信息公开",
+    "name_en": "Henan polluter enforcement-monitoring information disclosure (government spot-check results, judging by its title only; not hourly CEMS)",
+    "url": "http://222.143.24.250:8210/",
+    "kind": "other",
+    "how_found": "Link published next to the self-monitoring platform link on the Jiyuan municipal bureau home page (data/raw/platforms/henan/phase2/008_7f870a92.html, line 1088).",
+    "loads": "no",
+    "load_detail": "No HTTP status: connection timed out after 15 s (request 11, one attempt only; data/raw/platforms/henan/phase2/011_d1578068.headers.txt is empty). The same server's :8247 timed out twice (004, 006); that port's description as the 'enterprise environmental information legal disclosure system' (企业环境信息依法披露系统) comes from a third-party list only, with no saved evidence.",
+    "access_barrier": "timeout",
+    "barrier_detail": "Same server as the self-monitoring platform; all five ports tried timed out from this connection on 2026-11-18.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "fields_detail": "Not tested: nothing loaded.",
+    "time_resolution": "unknown",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "Not tested.",
+    "request_recipe": "None. No endpoint was reached. Failing probe: python src/probe.py --tag henan --url \"http://222.143.24.250:8210/\"",
+    "requests_per_plant_month": "unknown",
+    "evidence_files": [
+     "data/raw/platforms/henan/phase2/011_d1578068.headers.txt",
+     "data/raw/platforms/henan/phase2/004_546a284b.headers.txt",
+     "data/raw/platforms/henan/phase2/006_546a284b.headers.txt",
+     "data/raw/platforms/henan/phase2/008_7f870a92.html"
+    ]
+   },
+   {
+    "name_cn": "全国污染源监测数据管理与共享系统",
+    "name_en": "National pollution-source monitoring data management and sharing system",
+    "url": "https://wryjc.cnemc.cn/",
+    "kind": "uses_national_platform",
+    "how_found": "Lead only, with no saved evidence: a third-party reprint (h2o-china.com, seen by search) of a 2018 Henan provincial notice is said to require enterprises to publish self-monitoring results on the national platform as well as the provincial one.",
+    "loads": "not_tested",
+    "load_detail": "Not tested under the Henan tag (no request to this host in the Henan request log). This host was tested by the agent for the national platform; see data/raw/platforms/national/phase2/.",
+    "access_barrier": "other",
+    "barrier_detail": "Not tested by the Henan agent. Cross-reference found on disk: logs/stops/wryjc.cnemc.cn.txt and logs/stops/wryjc.mee.gov.cn.txt (written 2026-11-18 by the national-platform agent) record this host as stopped because its data interface answers a plain request with HTTP 400 'missing signature' (data/raw/platforms/national/phase2/006_46ff28bc.json) and requires a script-computed signed token, i.e. an anti-bot protection. Treat the national-platform record, not this one, as the authority.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "fields_detail": "Not tested.",
+    "time_resolution": "unknown",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "Not tested.",
+    "request_recipe": "Not tested by this agent.",
+    "requests_per_plant_month": "unknown",
+    "evidence_files": [
+     "data/raw/platforms/henan/phase2/NOTES.md",
+     "logs/stops/wryjc.cnemc.cn.txt",
+     "logs/stops/wryjc.mee.gov.cn.txt"
+    ]
+   },
+   {
+    "name_cn": "河南省生态环境厅 门户网站",
+    "name_en": "Henan Department of Ecology and Environment website (the place where platform links are normally published; not a data platform itself)",
+    "url": "https://sthjt.henan.gov.cn/",
+    "kind": "other",
+    "how_found": "Official agency domain (also linked from the Jiyuan and Zhengzhou bureau pages saved as 008 and 012); loaded to read the links it publishes to monitoring-data platforms.",
+    "loads": "no",
+    "load_detail": "HTTP 403, 1.6 KB block page reading '抱歉，您的请求被阻断了 / Sorry, you have been blocked' and '您无法继续访问 / You are unable to access', served by a CDN at 138.113.117.184 (data/raw/platforms/henan/phase2/001_369e623a.html and .headers.txt). A Nanyang municipal bureau (南阳市生态环境局) page, https://sthj.nanyang.gov.cn/2022/12-27/335627.html (its title, 'Henan polluter self-monitoring disclosure platform', is known only from a search result), returned the same block page from the same CDN address (005_c6fb6ef5.html).",
+    "access_barrier": "block_page",
+    "barrier_detail": "Stop rule applied: both hosts (sthjt.henan.gov.cn and sthj.nanyang.gov.cn) were declared stopped with probe.py --stop (logs/stops/sthjt.henan.gov.cn.txt, logs/stops/sthj.nanyang.gov.cn.txt) and the request log shows no later request to either. Not worked around.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "fields_detail": "Not applicable: an agency website, and it did not load.",
+    "time_resolution": "not applicable",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "Not applicable.",
+    "request_recipe": "None (blocked; host stopped).",
+    "requests_per_plant_month": "not applicable",
+    "evidence_files": [
+     "data/raw/platforms/henan/phase2/001_369e623a.html",
+     "data/raw/platforms/henan/phase2/001_369e623a.headers.txt",
+     "data/raw/platforms/henan/phase2/005_c6fb6ef5.html",
+     "logs/stops/sthjt.henan.gov.cn.txt",
+     "logs/stops/sthj.nanyang.gov.cn.txt"
+    ]
+   }
+  ],
+  "usable_for_collection": "no",
+  "best_platform_url": "http://222.143.24.250:8215/",
+  "plants_checked": [
+   {
+    "company": "Huaneng Power International 华能国际",
+    "plant_en": "Qinbei power station (Huaneng Qinbei Power Generation Co Ltd), Jiyuan, 4400 MW",
+    "plant_cn": "华能沁北发电有限责任公司 (华能国际沁北发电厂)",
+    "found": "not_searched",
+    "hourly_data_seen": "unknown",
+    "stacks_listed": "unknown"
+   },
+   {
+    "company": "Huaneng Power International 华能国际",
+    "plant_en": "Huaneng Luoyang power station (Huaneng Luoyang Thermal Power Co Ltd), Luoyang, 700 MW",
+    "plant_cn": "华能洛阳热电有限责任公司 (华能洛阳发电厂)",
+    "found": "not_searched",
+    "hourly_data_seen": "unknown",
+    "stacks_listed": "unknown"
+   },
+   {
+    "company": "Huaneng Power International 华能国际",
+    "plant_en": "Huaneng Mianchi power station (Huaneng Mianchi Thermal Power Co Ltd), Sanmenxia, 700 MW",
+    "plant_cn": "华能渑池热电有限责任公司 (华能国际渑池热电)",
+    "found": "not_searched",
+    "hourly_data_seen": "unknown",
+    "stacks_listed": "unknown"
+   },
+   {
+    "company": "China Resources Power 华润电力",
+    "plant_en": "Dengfeng (China Resources Power Dengfeng Co Ltd), Zhengzhou, 1840 MW",
+    "plant_cn": "华润电力登封有限公司 (华润电力登封发电厂)",
+    "found": "not_searched",
+    "hourly_data_seen": "unknown",
+    "stacks_listed": "unknown"
+   },
+   {
+    "company": "China Resources Power 华润电力",
+    "plant_en": "Jiaozuo Longyuan (China Resources Power Jiaozuo Co Ltd), Jiaozuo, 1320 MW",
+    "plant_cn": "华润电力焦作有限公司 (华润电力焦作龙源电厂)",
+    "found": "not_searched",
+    "hourly_data_seen": "unknown",
+    "stacks_listed": "unknown"
+   },
+   {
+    "company": "China Resources Power 华润电力",
+    "plant_en": "Shouyangshan (Henan China Resources Power Shouyangshan Co Ltd), Luoyang, 1200 MW",
+    "plant_cn": "河南华润电力首阳山有限公司 (华润电力洛阳首阳山电厂)",
+    "found": "not_searched",
+    "hourly_data_seen": "unknown",
+    "stacks_listed": "unknown"
+   },
+   {
+    "company": "China Resources Power 华润电力",
+    "plant_en": "Gucheng (Henan China Resources Power Gucheng Co Ltd), Zhumadian, 600 MW",
+    "plant_cn": "河南华润电力古城有限公司 (华润电力河南古城发电厂)",
+    "found": "not_searched",
+    "hourly_data_seen": "unknown",
+    "stacks_listed": "unknown"
+   }
+  ],
+  "stopped": true,
+  "stop_reason": "Block page (stop rule applied) on two Henan government web hosts: https://sthjt.henan.gov.cn/ (provincial agency, saved 001_369e623a.html) and https://sthj.nanyang.gov.cn/2022/12-27/335627.html (Nanyang bureau, saved 005_c6fb6ef5.html) both returned HTTP 403 '抱歉，您的请求被阻断了 / Sorry, you have been blocked' from the same CDN address. Both were declared stopped with probe.py --stop and the request log shows no later request to either; nothing was worked around. Separately, the data platform server itself (222.143.24.250) showed no wall: it never answered (8 connection timeouts on 5 ports within 35 minutes), so testing ended because nothing could be reached. 19 of 80 requests used.",
+  "requests_used": 19,
+  "open_questions": [
+   "Is server 222.143.24.250 (Henan self-monitoring disclosure platform, port 8215) filtering overseas addresses, or was it down on 2026-11-18? All eight timeouts fall between 17:39 and 18:13 Beijing time and it was not retested later. This cannot be told from Singapore; a single retest on another day, or a check by someone on a mainland connection, would settle it.",
+   "Is :8215 still the current address? It is published on a Jiyuan bureau page that is live in November 2026, but the same page still lists a link on the old domain www.hnep.gov.cn, which no longer resolves from here, so that link block may be out of date.",
+   "Does Henan have a separate public website for automatic/online monitoring (自动监控) data of key polluters? None was found on the saved pages (Jiyuan home page and disclosure index, Zhengzhou home page and data-publication page). The provincial agency site, where such a link would normally be, is blocked from here. A third-party table (unverified, not saved) says Henan shows only manual results on the web and 'more data through an APP', without naming the APP or saying the data are hourly.",
+   "Even if the platform were reachable it may hold only manual (手工) spot results rather than hourly CEMS readings; this rests on the unverified third-party lead and is not proven by the Jiyuan news item (016), which only mentions a manual-monitoring system.",
+   "The national platform (wryjc.cnemc.cn) was stopped by the agent testing it (anti-bot signed-token protection, logs/stops/wryjc.cnemc.cn.txt) and IPE was stopped for a sign-in wall (logs/stops/www.ipe.org.cn.txt), so neither currently offers a fallback for the seven Henan plants; see those agents' records.",
+   "The real web addresses of the Luoyang, Jiaozuo, Sanmenxia and Zhumadian municipal bureaus were not established (one guessed Luoyang host name, sthjj.ly.gov.cn, did not resolve). The testing agent reported that its web-search allowance ran out; this cannot be confirmed from the saved files."
+  ],
+  "summary_plain_english": "Checked against the saved files; the original record holds up, with small corrections. Henan's official site for companies' own monitoring results (河南省排污单位自行监测信息公开 / Henan polluter self-monitoring disclosure platform, http://222.143.24.250:8215/, address taken from the Jiyuan city agency page saved as data/raw/platforms/henan/phase2/008_7f870a92.html) does not load from this Singapore connection: all eight attempts to reach that server, on five ports, timed out with nothing coming back (requests 2-4, 6, 7, 9-11 in data/raw/platforms/henan/phase2/requests.jsonl). All eight attempts were within one 35-minute window on 2026-11-18, so 'down that evening' and 'closed to overseas addresses' cannot be told apart. The provincial environment agency's own website answered with a block page ('Sorry, you have been blocked', saved 001_369e623a.html), as did one city agency site on the same network (005_c6fb6ef5.html); the stop rule was followed, the two hosts were not contacted again, and I found no rule breach in the request log. No separate Henan website for hourly automatic-monitoring data was found on the pages that did load. None of the seven Henan plants (four China Resources Power 华润电力, three Huaneng 华能国际) could be looked up, no data fields, time resolution or history were seen, and there is no request recipe for Phase 3. Corrections made: the original summary said outside information points to 'hourly data through a phone app', but the lead only says 'more monitoring data through an APP' and is unverified; the old :98 address came from the testing agent's memory, not from a saved source; the :8215 link may be out of date because the same page carries another dead link; and the national platform, listed as untested, has since been recorded as stopped by the agent that tested it. Henan should be treated as not collectable from here. No follow-up pass is worthwhile unless the owner wants a single retest of :8215 on another day. Notes: C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/henan/phase2/NOTES.md"
+ }
+}

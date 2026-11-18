@@ -1,0 +1,17 @@
+HTTP/1.1 200 OK
+Date: Wed, 18 Nov 2026 09:44:13 GMT
+Content-Type: text/html
+Transfer-Encoding: chunked
+Connection: keep-alive
+Vary: Accept-Encoding
+Set-Cookie: HttpOnly
+X-Frame-Options: SAMEORIGIN
+Referrer-Policy: origin-when-cross-origin
+X-Permitted-Cross-Domain-Policies: master-only
+X-Xss-Protection: 1;mode=block
+X-Via: SR-CNCT-FJFZ-200-60:1
+Set-Cookie: Secure
+Ipv6_Server: wwel
+Content-Encoding: gzip
+WZWS-RAY: 1129-1795023853.616-waf01zzst
+

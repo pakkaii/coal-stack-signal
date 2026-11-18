@@ -1,0 +1,197 @@
+{
+ "issues": [
+  {
+   "claim": "Platform 1 (云南省排污单位污染源自动监控信息公开平台, Yunnan polluting-unit pollution-source automatic monitoring information disclosure platform) is linked by name from the Yunnan agency home page, its 污染源监测 (pollution source monitoring) column, and its 环境质量 (environment quality) page, at http://183.224.17.39:19268 and http://183.224.17.39:19268/#/station, link date 2024.07.26",
+   "verdict": "supported",
+   "evidence": "001_74a00b35.html line 482 (home page, inside the 污染源监测 list); 004_2af5d7a9.html lines 237-238 (link plus date 2024.07.26); 008_84b12afd.html lines 305-306 (link plus date 2024.07.26) and line 386 (the /#/station form). Small correction: the date also appears on 004, not only on 008."
+  },
+  {
+   "claim": "Platform 1 loads: no. Two attempts both ended in a 15 s TCP connection timeout (curl exit 28), second with --retry-failed",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 2 (17:38:15+08:00) and seq 3 (17:38:51+08:00): status 0, bytes 0, error 'curl exit 28: Connection timed out after 15001 / 15017 milliseconds', no body saved. Same URL tried exactly twice, as the rules allow."
+  },
+  {
+   "claim": "The timeout text is shown in 002_490284f0.headers.txt, 003_490284f0.headers.txt and 005_1d248686.headers.txt",
+   "verdict": "contradicted",
+   "evidence": "Those three files exist but are 0 bytes (empty). The error text is recorded only in data/raw/platforms/yunnan/phase2/requests.jsonl (seq 2, 3, 5). The fact is right; the file cited as showing it is wrong. Corrected in the record below."
+  },
+  {
+   "claim": "A different service on the same IP, http://183.224.17.39:19292/home, also timed out; two other Yunnan-hosted addresses linked from the agency site (www.ynsem.com.cn and 220.163.62.151:10085) timed out too",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 5, 6, 7: all status 0, curl exit 28 after about 15 s. The links are on 001_74a00b35.html lines 1558, 1612 and 1508."
+  },
+  {
+   "claim": "access_barrier = timeout; no CAPTCHA, sign-in, phone request or block page was seen because no page was received",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 2 and 3 show zero bytes received from 183.224.17.39:19268. The saved agency pages (001, 004, 008, 013) contain no 登录 (sign-in), 验证码 (CAPTCHA) or login text (grep returned nothing)."
+  },
+  {
+   "claim": "registration_needed, all data fields (flue gas flow, oxygen, SO2, NOx, PM, temperature, moisture, emission limits), time resolution: unknown; history: not tested; request recipe: none",
+   "verdict": "supported",
+   "evidence": "No response from the platform exists on disk, so 'unknown' / 'not tested' is the only defensible value. Nothing was overstated."
+  },
+  {
+   "claim": "Third-party lead (epmap.org table dated 2025-10-20): Yunnan platform publishes only real-time automatic monitoring data with about one day of history; manual self-monitoring data is on the national permit platform",
+   "verdict": "unsupported",
+   "evidence": "No saved copy of the epmap.org page exists on disk (it was read via WebFetch, which is not saved). It appears only as a hand-written line in NOTES.md. The record already labels it an untested lead, which is the right treatment; it must not be read as a finding."
+  },
+  {
+   "claim": "Agency pages 001, 004, 008, 013 contain no link to any 自行监测 (self-monitoring) platform",
+   "verdict": "supported",
+   "evidence": "Grep for 自行监测 across the four saved pages returns no match. 004 lists 11 items and 013 lists 12 items, none of them a self-monitoring platform (013 line 242 is only a 2012 form, 云南省重点污染源自动监控系统企业联网申请表 = application form for enterprises to connect to the key pollution source automatic monitoring system)."
+  },
+  {
+   "claim": "Agency pages contain no link to cnemc.cn for pollution sources",
+   "verdict": "unsupported",
+   "evidence": "No link to wryjc.cnemc.cn exists (supported). But 001_74a00b35.html line 1482 has an unlabeled picture link to https://batb.cnemc.cn:8081/?province=530000 (530000 is Yunnan's province code; image file name 2025-12-gjhjjc-5.jpg). The saved page does not say what it is and it was never requested, so it cannot be ruled out as a pollution-source page. The record and NOTES.md do not mention this link. The other cnemc.cn links (air.cnemc.cn and szzdjc.cnemc.cn) are air and water quality, as the record implies."
+  },
+  {
+   "claim": "Older agency-hosted pages for key-enterprise waste gas / waste water automatic monitoring data are commented out on 008, and the waste-gas one returns HTTP 404",
+   "verdict": "supported",
+   "evidence": "008_84b12afd.html lines 388-389 show partial/fs.aspx and partial/fq.aspx inside an HTML comment. requests.jsonl seq 9 and 009_312f5652.html / .headers.txt show HTTP 404 for partial/fq.aspx. Note: NOTES.md conclusion says both pages 'return 404', but fs.aspx (waste water) was never requested; the record itself correctly claims only the waste-gas one."
+  },
+  {
+   "claim": "Platform 2 kind = uses_national_platform (Yunnan self-monitoring data is on the national permit platform / national sharing system)",
+   "verdict": "unsupported",
+   "evidence": "No saved response says Yunnan uses the national platform; the agency pages are silent and the only source is the unsaved epmap.org lead. The national hosts were not contacted (confirmed: no such URLs in requests.jsonl). Downgraded to kind 'other' with the lead described in words."
+  },
+  {
+   "claim": "Qujing municipal bureau site sthjj.qj.gov.cn does not resolve in DNS (two attempts)",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 10 and 11: curl exit 6 'Could not resolve host: sthjj.qj.gov.cn'. The statement that the address was 'confirmed as official by web search' has no saved evidence (WebSearch results are not on disk)."
+  },
+  {
+   "claim": "Qujing city portal page returned 404",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 12 and 012_2d4f333a.html: HTTP 404, 138 bytes, server header sheca_ssl_vpn/1.10.1."
+  },
+  {
+   "claim": "Both target plants (Diandong 滇东电厂 2400 MW and Yuwang 雨汪电厂 1200 MW, both Huaneng, Qujing) were not searched; China Resources Power has no Yunnan rows",
+   "verdict": "supported",
+   "evidence": "plants.csv has exactly two rows with province 'Yunnan 云南', both Huaneng Power International 华能国际, Qujing, 4x600 and 2x600 MW. No platform response exists in which they could have been searched. (The record's sentence 'Only China Resources Power has no Yunnan rows' is awkwardly worded but the fact is right.)"
+  },
+  {
+   "claim": "13 of 80 requests used; stopped = false; no stop rule triggered",
+   "verdict": "supported",
+   "evidence": "requests.jsonl has 13 rows (seq 1-13) and 'python src/probe.py --tag yunnan --log' reports requests: 13. No stop marker file exists under data/raw/platforms/yunnan/. The cap of 80 is the helper's enforced budget (not re-derived here)."
+  },
+  {
+   "claim": "The shared WebSearch budget ran out, ending discovery",
+   "verdict": "unsupported",
+   "evidence": "Nothing on disk records WebSearch calls or a refusal; only the agent's own line in NOTES.md. Harmless, but unverifiable."
+  },
+  {
+   "claim": "Agency website sthjt.yn.gov.cn loads fine from Singapore",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 1, 4, 8, 13: HTTP 200 with 124 KB, 28 KB, 42 KB, 29 KB of real page content. Response headers show a Singapore CDN node (Ctl-Cache-Status ... sg-singapore) and a Huawei WAF session cookie (HWWAFSESID) that did not block anything."
+  }
+ ],
+ "rule_breaches": [],
+ "corrected": {
+  "province": "Yunnan 云南",
+  "platforms": [
+   {
+    "name_cn": "云南省排污单位污染源自动监控信息公开平台",
+    "name_en": "Yunnan polluting-unit pollution-source automatic monitoring information disclosure platform",
+    "url": "http://183.224.17.39:19268 (agency also links the in-app route http://183.224.17.39:19268/#/station)",
+    "kind": "automatic_monitoring_disclosure",
+    "how_found": "Linked by name on the home page of 云南省生态环境厅 (Yunnan Department of Ecology and Environment), https://sthjt.yn.gov.cn/ (data/raw/platforms/yunnan/phase2/001_74a00b35.html line 482), again in its 污染源监测 (pollution source monitoring) column with link date 2024.07.26 (004_2af5d7a9.html lines 237-238), and on its 环境质量 (environment quality) page with the same date and the /#/station form of the address (008_84b12afd.html lines 305-306 and 386).",
+    "loads": "no",
+    "load_detail": "No HTTP response at all. Two attempts (the second with --retry-failed) both ended 'curl exit 28: Connection timed out' after 15 s at TCP connect. The proof is in data/raw/platforms/yunnan/phase2/requests.jsonl, seq 2 and seq 3; the matching files 002_490284f0.headers.txt and 003_490284f0.headers.txt exist but are empty (0 bytes) because nothing came back. A different service on the same IP, http://183.224.17.39:19292/home, also timed out (requests.jsonl seq 5), as did two other Yunnan-hosted addresses linked from the agency home page, http://www.ynsem.com.cn/ (seq 6) and http://220.163.62.151:10085/... (seq 7). It cannot be told from here whether the server was down or does not answer addresses outside mainland China.",
+    "access_barrier": "timeout",
+    "barrier_detail": "TCP connection timeout (15 s) on both attempts on 2026-11-18 (17:38 China/Singapore time) from the Singapore connection. No CAPTCHA, sign-in, or block page was seen because no page was received.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "fields_detail": "Not observed: the platform never answered. Unverified third-party lead only (epmap.org status table said to be dated 2025-10-20; read through WebFetch, no copy saved on disk, not from this connection): Yunnan's provincial platform is said to publish 仅公开自动监测实时数据，无历史数据 (only real-time automatic monitoring data, no historical data).",
+    "time_resolution": "unknown (not observed)",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "Could not be tested (platform unreachable). Unverified third-party lead (epmap.org table, no saved copy) gives the Yunnan platform's history limit as 1天 (one day); if correct the platform could not supply 2023-2025 history even from a connection that reaches it.",
+    "request_recipe": "None: no endpoint could be observed because the entry page never loaded. The only reproducible command is the failing probe: python src/probe.py --tag yunnan --url \"http://183.224.17.39:19268\" (answers from the saved timeout record; add --retry-failed to try again in a later phase).",
+    "requests_per_plant_month": "unknown",
+    "evidence_files": [
+     "data/raw/platforms/yunnan/phase2/requests.jsonl",
+     "data/raw/platforms/yunnan/phase2/001_74a00b35.html",
+     "data/raw/platforms/yunnan/phase2/004_2af5d7a9.html",
+     "data/raw/platforms/yunnan/phase2/008_84b12afd.html",
+     "data/raw/platforms/yunnan/phase2/NOTES.md"
+    ]
+   },
+   {
+    "name_cn": "(未找到云南省级企业自行监测信息公开平台)",
+    "name_en": "(No separate Yunnan enterprise self-monitoring disclosure platform found on the agency's pages)",
+    "url": "none found (unconfirmed lead only: national hosts https://permit.mee.gov.cn/ and wryjc.cnemc.cn, not contacted under this tag)",
+    "kind": "other",
+    "how_found": "Nothing found. The four agency pages saved (001_74a00b35.html home, 004_2af5d7a9.html pollution source monitoring column, 008_84b12afd.html environment quality page, 013_dd625e56.html monitoring management column) contain no occurrence of 自行监测 (self-monitoring) and no link to wryjc.cnemc.cn. The home page does carry one unlabeled picture link to https://batb.cnemc.cn:8081/?province=530000 (001_74a00b35.html line 1482; 530000 is Yunnan's province code); the saved page does not say what it is and it was not requested, so its purpose is unknown. The older agency-hosted pages 云南省国家重点监控企业废气/废水自动监控数据 (automatic monitoring data, waste gas / waste water, national key monitored enterprises) are commented out on 008_84b12afd.html lines 388-389; the waste-gas one returns HTTP 404 (009_312f5652.html); the waste-water one was not requested. That Yunnan plants' self-monitoring data sit on the national permit platform is an unverified third-party lead (epmap.org, no saved copy), not something the Yunnan agency's pages state.",
+    "loads": "not_tested",
+    "load_detail": "Not tested under this tag; the national hosts are covered by the 'national' tag.",
+    "access_barrier": "other",
+    "barrier_detail": "Not tested here (no Yunnan self-monitoring platform address was found to test).",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "fields_detail": "Not tested.",
+    "time_resolution": "unknown",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "Not tested.",
+    "request_recipe": "None (nothing to request; see the national-platform record).",
+    "requests_per_plant_month": "unknown",
+    "evidence_files": [
+     "data/raw/platforms/yunnan/phase2/001_74a00b35.html",
+     "data/raw/platforms/yunnan/phase2/004_2af5d7a9.html",
+     "data/raw/platforms/yunnan/phase2/008_84b12afd.html",
+     "data/raw/platforms/yunnan/phase2/009_312f5652.html",
+     "data/raw/platforms/yunnan/phase2/013_dd625e56.html"
+    ]
+   }
+  ],
+  "usable_for_collection": "no",
+  "best_platform_url": "http://183.224.17.39:19268",
+  "plants_checked": [
+   {
+    "company": "Huaneng Power International 华能国际",
+    "plant_en": "Diandong power station (2400 MW, 4x600, Qujing); operating subsidiary Huaneng Yunnan Diandong Energy Co Ltd",
+    "plant_cn": "华能云南滇东能源公司滇东电厂 (华能云南滇东能源有限责任公司)",
+    "found": "not_searched",
+    "hourly_data_seen": "unknown",
+    "stacks_listed": "unknown (platform did not load)",
+    "evidence_file": "data/raw/platforms/yunnan/phase2/requests.jsonl"
+   },
+   {
+    "company": "Huaneng Power International 华能国际",
+    "plant_en": "Diandong Yuwang power station (1200 MW, 2x600, Qujing); operating subsidiary Yunnan Diandong Yuwang Energy Co Ltd",
+    "plant_cn": "华能云南滇东雨汪能源公司雨汪电厂 (云南滇东雨汪能源有限公司)",
+    "found": "not_searched",
+    "hourly_data_seen": "unknown",
+    "stacks_listed": "unknown (platform did not load)",
+    "evidence_file": "data/raw/platforms/yunnan/phase2/requests.jsonl"
+   }
+  ],
+  "stopped": false,
+  "stop_reason": "No stop rule triggered (no CAPTCHA, sign-in wall, phone request, block page or anti-bot challenge was seen). Work ended because the only provincial platform never answered (plain connection timeouts, recorded as results) and no other candidate platform was found. 13 of 80 requests used.",
+  "requests_used": 13,
+  "open_questions": [
+   "Is http://183.224.17.39:19268 unreachable only from outside mainland China, or was the server simply down on 2026-11-18 (about 17:38 China time)? Both attempts timed out at TCP connect, and three other Yunnan-hosted addresses timed out the same way, which hints at a network-level cause but does not prove one. A re-test on another day (python src/probe.py --tag yunnan --url \"http://183.224.17.39:19268\" --retry-failed) is the only permitted check; testing from another connection is the project owner's decision.",
+   "Unverified third-party lead (epmap.org table said to be dated 2025-10-20; no copy saved): the Yunnan platform is said to show only real-time automatic monitoring data with about one day of history. If true, Yunnan cannot supply 2023-2025 hourly history from this platform even where it loads, and the two Yunnan plants would need another source (national platform or IPE, tested under other tags).",
+   "The agency home page has an unlabeled picture link to https://batb.cnemc.cn:8081/?province=530000 (001_74a00b35.html line 1482) that the first pass did not notice or test. It is on a national host (China National Environmental Monitoring Centre, 中国环境监测总站), so whether to look at it belongs with the national-platform check, not this province.",
+   "No separate Yunnan enterprise self-monitoring (企业自行监测) disclosure platform was found on the agency's pages; whether Yunnan plants' data appear on the national platform is for the national-platform results to show.",
+   "The Qujing municipal bureau site sthjj.qj.gov.cn (曲靖市生态环境局, Qujing Municipal Ecology and Environment Bureau) does not resolve in DNS from this machine (requests.jsonl seq 10 and 11), so any municipal-level disclosure could not be checked. That this is the bureau's official address rests on an unsaved web search.",
+   "plants.csv has two Yunnan rows, both Huaneng (3600 MW in total); China Resources Power has none. The owner may want to decide whether Yunnan is worth further effort given its small share."
+  ],
+  "summary_plain_english": "Checked against the saved files, the first pass's main finding holds. The website of Yunnan's environment agency (云南省生态环境厅, Yunnan Department of Ecology and Environment) loads from Singapore and points to one public platform for automatic (continuous) stack monitoring data, 云南省排污单位污染源自动监控信息公开平台 (Yunnan polluting-unit automatic monitoring disclosure platform) at http://183.224.17.39:19268. That platform did not answer from this machine: two attempts both timed out after 15 seconds, and three other Yunnan-hosted addresses linked from the agency site timed out the same way (request log data/raw/platforms/yunnan/phase2/requests.jsonl, seq 2, 3, 5, 6, 7). So nothing about its data fields, hourly readings, history or company list is known, and the two target plants, both Huaneng (Diandong 滇东电厂 2400 MW and Yuwang 雨汪电厂 1200 MW), were not searched. Three corrections: (1) the 'headers' files cited as proof of the timeouts are empty; the proof is in the request log; (2) the statement that Yunnan relies on the national platform for self-monitoring data is not shown by anything saved, so it is now recorded only as an unverified lead; (3) the home page has one unlabeled link to a national monitoring-centre address (batb.cnemc.cn) that the first pass overlooked and whose purpose is unknown. The claim that the platform keeps only one day of history comes from an outside web page of which no copy was saved, and stays a lead. No stop rule was broken: 13 plain requests, no altered headers, no sign-in attempts, no workaround. As tested, Yunnan is not usable for collection from this connection."
+ },
+ "worth_followup": false,
+ "followup_tasks": []
+}

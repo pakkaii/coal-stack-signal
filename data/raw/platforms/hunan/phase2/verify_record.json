@@ -1,0 +1,347 @@
+{
+ "issues": [
+  {
+   "claim": "Platform found via a link on the Hunan Department of Ecology and Environment (湖南省生态环境厅) home page, saved 001_c187dbbe.html line 557; self-monitoring link at line 575 points to the national platform",
+   "verdict": "supported",
+   "evidence": "001_c187dbbe.html line 557: title 湖南省重点污染源监测数据公开平台 (Hunan key pollution source monitoring data disclosure platform) -> https://hunan.jointsky.com:9029/emphasis/index.html#/ ; line 575: 企业自行监测平台 (enterprise self-monitoring platform) -> https://wryjc.cnemc.cn/gkpt/mainZxjc/430000. Request log seq 1: HTTP 200, 72,928 bytes."
+  },
+  {
+   "claim": "The platform's config file names the agency as operator (003_6597b0ca.js)",
+   "verdict": "supported",
+   "evidence": "003_6597b0ca.js: zbdw (主办单位 = sponsoring body) and bqsy (版权所有 = copyright) are both '湖南省生态环境厅' (Hunan Department of Ecology and Environment)."
+  },
+  {
+   "claim": "loads = yes; entry page HTTP 200, 1,659 bytes, JavaScript single-page app, title 湖南省数据公开平台",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 2: status 200, bytes 1659, title 湖南省数据公开平台 (Hunan Province data disclosure platform); 002_9001f846.html is a Vue shell with <div id=app> and script tags only."
+  },
+  {
+   "claim": "All 27 requests returned HTTP 200 from server 218.76.24.159; typical response 1-4 s, slowest 9.9 s",
+   "verdict": "contradicted",
+   "evidence": "requests.jsonl: all 27 are HTTP 200, but seq 1 went to the agency site sthjt.hunan.gov.cn at 113.246.57.9; only the 26 platform requests (seq 2-27) came from 218.76.24.159. Times range 1.15-9.88 s, median about 3.7 s, 11 of 27 took longer than 4 s. Slowest 9.88 s is correct."
+  },
+  {
+   "claim": "Company list, stack lists, emission limits and hourly data all came back with application code 200",
+   "verdict": "supported",
+   "evidence": "Raw files 008-026 all carry code 200 / msg 调用成功 (call succeeded); only 027 carries code 1406. Checked by reading every raw .json."
+  },
+  {
+   "claim": "Every data response is an encoded block decoded by the site's own public script with a key shipped to every visitor; saved responses were decoded offline and stored as *.decoded.json",
+   "verdict": "supported",
+   "evidence": "004_55fb82ba.js module 8334 holds an RSA private key string and function s(e){new JSEncrypt; setPrivateKey(i); decryptLong(e)}; the response handler concatenates the decoded pieces and JSON-parses them. I re-derived all 20 decoded files in memory from the raw files (no network, nothing written) and each one matches its saved .decoded.json exactly, so the decoded copies are faithful."
+  },
+  {
+   "claim": "access_barrier = none: no sign-in, registration, phone request, block page or CAPTCHA met",
+   "verdict": "supported",
+   "evidence": "All 26 platform responses are HTTP 200 with real content; no Set-Cookie in saved headers; 004_55fb82ba.js contains no login/token/Authorization code (0 matches) and the request hook only adds _t=Date.now(). The count should read 26 platform requests, not 27."
+  },
+  {
+   "claim": "The script contains a click-the-characters CAPTCHA page that appears when the server answers code 1220; never seen in this test",
+   "verdict": "supported",
+   "evidence": "004_55fb82ba.js response handler: '1220===t.code ? ... push(\"/err\")'; Err route component calls /emphasis/api/gv/getClickImage, getImage and POST checkCode ('验证码正确！' = CAPTCHA correct). No saved response has code 1220, and the log shows no request to any /api/gv/ endpoint."
+  },
+  {
+   "claim": "Server refuses data newer than 2 days: code 1406 '大行业监测数据仅公开2026-11-16 22前数据！' (027)",
+   "verdict": "supported",
+   "evidence": "027_6a7ab6be.json = {\"code\":1406,\"msg\":\"大行业监测数据仅公开2026-11-16 22前数据！\",\"data\":null} (major-industry monitoring data is public only for before 2026-11-16 22:00), sent 2026-11-18 22:46 +08, i.e. a 48-hour cut-off to the hour. Nuance: the request asked for the whole of 2026-11-16 and was refused entirely; whether hours 00-21 of that day come back with an earlier endTime was not tested."
+  },
+  {
+   "claim": "registration_needed = no",
+   "verdict": "supported",
+   "evidence": "Hourly data for four companies was returned to plain GET requests with only a Referer header (requests.jsonl extra_headers), no account, no cookie."
+  },
+  {
+   "claim": "so2 = yes, nox = yes, pm = yes (hourly, real plants)",
+   "verdict": "supported",
+   "evidence": "012/013/014/015/022/023/024/025/026 .decoded.json: every one of 216 hourly rows has non-empty avg_value_001/002/003 with pollutant_name 颗粒物 (particulate), 二氧化硫 (SO2), 氮氧化物 (NOx)."
+  },
+  {
+   "claim": "Both raw (实测) and oxygen-corrected (折算) concentrations are returned; use_zs equals the corrected value",
+   "verdict": "supported",
+   "evidence": "Rows carry avg_value_NNN and avg_zs_NNN (24 of 24 non-empty in all nine files); 005_f60c12bb.js labels avg_value as 浓度 (concentration) and avg_zs as 折算 (corrected); 011 gives unit 毫克/立方米 (mg/m3). use_zs_NNN == avg_zs_NNN in all 216 rows (checked). Caveat: the word 实测 itself does not appear; 'raw' is the reading of the unlabelled 浓度 column."
+  },
+  {
+   "claim": "cou_value_NNN = 排放量 (mass emitted in the hour, kg)",
+   "verdict": "supported",
+   "evidence": "011_3b622b8a.decoded.json: cou_unit 千克 (kilogram); 005 label 排放量 (emission amount); rows non-empty in all files."
+  },
+  {
+   "claim": "emission_limits = yes (PM 30, SO2 200, NOx 100 or 200 mg/m3)",
+   "verdict": "supported",
+   "evidence": "outlet_standard_001/002/003 in every hourly row: Yueyang boiler 5 = 30/200/100; Liyujiang B, Liyujiang A, Lianyuan boiler 1 = 30/200/200. 021_f360a591.decoded.json (Yueyang, 54 rows): NOx 200 for boilers 1-4, 100 for boilers 5-6."
+  },
+  {
+   "claim": "flue_gas_flow = no, oxygen = no, temperature = no, moisture = no as hourly fields",
+   "verdict": "supported",
+   "evidence": "None of the nine hourly responses has any flow/oxygen/temperature/moisture key; 011 lists only items 001-003 for Yueyang boiler 5; 021 names 流量 (flow), 氧含量 (oxygen), 烟气流速 (velocity), 烟气温度 (temperature), 烟气湿度 (moisture), 烟气压力 (pressure) as outlet items without values. Scope caveat: only the findThreeMpMonitorData call was tested; the page script also has a list separatelyPollutant with these six names, so they may be shown somewhere else on the page - not tested."
+  },
+  {
+   "claim": "Flow can be inferred as kg / raw concentration: about 1.165 million m3/h for Yueyang boiler 5 on 2026-11-10 23h from each of the three pollutants",
+   "verdict": "supported",
+   "evidence": "012 row '2026-11-10 23': 2.352/2.019, 20.465/17.569, 36.736/31.537 = 1.1649, 1.1648, 1.1649 million m3/h. Across all nine files the three pollutants agree within 0.02-0.09% (Yueyang, Liyujiang B) and within 3-3.6% (Liyujiang A, Lianyuan). It remains an inference: no response states that kg = concentration x flow, or which flow basis is used."
+  },
+  {
+   "claim": "Flag fields: zd_flag_NNN / rg_flag_NNN (CEMS maintenance flag auto/manual) and zd_workcordSc / rg_workcordSc (operating-condition flag), empty in all samples",
+   "verdict": "contradicted",
+   "evidence": "Partly wrong on names and coverage. zd_flag_NNN is present (always 数据有效 = data valid) only in the 2023-11-20 and later samples; it is absent from the 2023-01-01 (022) and 2022-12-31 (024) rows. rg_flag_NNN appears in the item list (011) and page template but in no saved hourly row. Operating-condition keys actually returned are rg_workcordSc, rg_workcordSc_<n>, zd_workcordSc_<n> (n = boiler number: _5 for Yueyang boiler 5, _1 for the others), their _code twins, and workcordNh; there is no plain zd_workcordSc key. All are empty in all 216 rows (that part is correct)."
+  },
+  {
+   "claim": "time_resolution: hourly, 24 rows per stack per day",
+   "verdict": "supported",
+   "evidence": "Each of the nine hourly responses has total=24 and 24 distinct dataTime values of the form 'YYYY-MM-DD HH' from hour 23 down to hour 00."
+  },
+  {
+   "claim": "history_earliest_confirmed = 2022-12-31; 24 hourly rows each for 2026-11-10, 2025-11-10, 2024-11-10, 2023-11-20, 2023-01-01, 2022-12-31 (Yueyang boiler 5)",
+   "verdict": "supported",
+   "evidence": "012, 013, 014, 015, 022, 024 .decoded.json each hold 24 hour-stamped rows with readings for exactly those dates. History is confirmed for Huaneng Yueyang boiler 5 only; the three China Resources plants were sampled for 2026-11-10 only."
+  },
+  {
+   "claim": "2022-12-31 is the earliest date the page's date picker allows",
+   "verdict": "contradicted",
+   "evidence": "005_f60c12bb.js: disabledDate uses cut-off new Date('2022-12-31T12:00:00.000Z') and disables cells whose time is earlier. A calendar cell is local midnight, so in a UTC+8 browser 2022-12-31 (= 2022-12-30T16:00Z) is disabled and the first selectable day is 2023-01-01. Request 024 (2022-12-31) was therefore one day before what the picker offers; the server answered with data anyway, which also shows the server does not enforce that lower bound at least for that day."
+  },
+  {
+   "claim": "The page allows only a single-day range for thermal power (one stack and ONE DAY per request)",
+   "verdict": "contradicted",
+   "evidence": "Half right. The manual picker shows '只能选择同一天的时间范围' (only a range within one day can be chosen). But 005 initTime() for gas stacks (mpType 2) sets the page's default query to startTime = (now-3 days-1 h) 'YYYY-MM-DD 00:59:59' and endTime = (now-2 days-1 h) 'YYYY-MM-DD HH:59:59', a window that spans two calendar days (up to about 47 hours). So the page itself sends a multi-day request on load. No saved response tests any span longer than one day, so the per-request maximum is unknown, not 'one day'."
+  },
+  {
+   "claim": "Latest selectable date = today minus 3 days; latest available = now minus 2 days",
+   "verdict": "supported",
+   "evidence": "005 pickerOption1 disables dates later than now minus 3 days; default gas window ends at now-2 days-1 hour; 027 shows the server cut-off at 48 hours. No saved response contains data newer than 2026-11-10, so 'now minus 2 days' is read from the server message and script, not from returned rows."
+  },
+  {
+   "claim": "Request recipe: endpoints, parameters, 30 thermal companies in one page, 24 rows newest first, data.total = row count, working probe command",
+   "verdict": "supported",
+   "evidence": "URLs in requests.jsonl seq 9, 10, 16-18, 21, 12 match the recipe exactly; 009 total=30 with 30 rows; hourly files total=24, first row hour 23. The working command is the exact URL of seq 12. Endpoint names match the API class in 004_55fb82ba.js. The 'one day per request' part is untested (see above)."
+  },
+  {
+   "claim": "Referer was sent each time; no cookie needed",
+   "verdict": "supported",
+   "evidence": "requests.jsonl extra_headers = ['Referer: https://hunan.jointsky.com:9029/emphasis/index.html'] for seq 3-27 (seq 1-2, the two entry pages, had none); no Set-Cookie in any saved headers file. Whether the Referer is required was not tested, as the record says."
+  },
+  {
+   "claim": "requests_per_plant_month and the 17,000-request / 33-hour total",
+   "verdict": "supported",
+   "evidence": "Arithmetic is right (12 boilers x 1,416 days = 16,992; x 7 s = 33 h) but it rests on the untested one-day-per-request assumption, so it is an upper bound, not a measured figure."
+  },
+  {
+   "claim": "Huaneng Yueyang (华能湖南岳阳发电有限责任公司) found, psId 430000000022, six boilers with the listed stack IDs, hourly data seen",
+   "verdict": "supported",
+   "evidence": "009 row psId 430000000022, 岳阳市-岳阳楼区; 010 lists 1号炉 43000000002225, 2号炉 4300000000222015, 3号炉 4300000000222025, 4号炉 4300000000222035, 5号炉 4300000000222385, 6号炉 4300000000222395 (号炉 = boiler number), all mp_type 2 (gas); 012 has 24 hourly rows for boiler 5. Hourly data was seen for boiler 5 only, not boilers 1-4 or 6."
+  },
+  {
+   "claim": "Huaneng International Yueyang Power Plant branch (华能国际电力股份有限公司岳阳电厂) has no separate entry; name search for 华能 returns only the Hunan Yueyang company",
+   "verdict": "supported",
+   "evidence": "020_342982a0.decoded.json: total 2 - 华能湖南岳阳发电有限责任公司 and 湖南冷水江新华能源发展有限公司 (an unrelated firm whose name happens to contain the same two characters). Not in the 30-row thermal list either. That its 2x300 MW units are among the six boilers is an inference, not shown on the platform. A lead the record missed: 021 gives permit outlet numbers DA001 for boilers 1-2, DA002 for boilers 3-4, DA003 for boilers 5-6, i.e. three boiler pairs, which fits three unit pairs (2x362.5, 2x300, 2x600) but does not say which pair is which."
+  },
+  {
+   "claim": "Liyujiang B (2x650 MW) found as 华润电力湖南有限公司 (China Resources Power Hunan Co Ltd), psId 430000000031, two boilers, hourly data seen",
+   "verdict": "supported",
+   "evidence": "009 row psId 430000000031, 郴州市-苏仙区 (Chenzhou-Suxian); 017 lists 1号炉 43000000003115 and 2号炉 43000000003125; 019 gives shortName 华润电力B厂 (CR Power B plant), manufactureDate 2007-08-19, latitude 25.94056, longitude 113.19278; 023 has 24 hourly rows for boiler 1. Strongest match the record did not cite: plants.csv gives Liyujiang B at 25.9404, 113.1925, within about 50 m of the platform's coordinates. The '2007 commissioning' criterion cannot be checked against plants.csv (it has no commissioning date) and the platform does not state capacity, so the match is very likely but still an inference."
+  },
+  {
+   "claim": "Liyujiang A (2x315 MW) found as 湖南华润电力鲤鱼江有限公司, psId 430000000028, two gas stacks plus one cooling-water outlet, hourly data seen",
+   "verdict": "supported",
+   "evidence": "009 row psId 430000000028, 郴州市-资兴市 (Chenzhou-Zixing), name identical to plants.csv operating_subsidiary_cn; 016 lists 1号炉 43000000002825, 2号炉 4300000000282015 and a water outlet '#1、2机组直流冷却水排口'; 025 has 24 hourly rows for boiler 1."
+  },
+  {
+   "claim": "Lianyuan (2x300 MW) found as 华润电力（涟源）有限公司, psId 430000000049, two boilers, hourly data seen",
+   "verdict": "supported",
+   "evidence": "009 row psId 430000000049, 娄底市-涟源市 (Loudi-Lianyuan), name identical to plants.csv; 018 lists 1号炉 430000000049115 and 2号炉 430000000049125; 026 has 24 hourly rows for boiler 1."
+  },
+  {
+   "claim": "National self-monitoring platform not tested because the helper refuses that host for this tag",
+   "verdict": "supported",
+   "evidence": "No request to cnemc.cn in requests.jsonl; src/probe.py line 50 reserves cnemc.cn for the 'national' tag."
+  },
+  {
+   "claim": "A second web search for an older provincial self-monitoring site could not be run because the shared web-search allowance was used up",
+   "verdict": "unsupported",
+   "evidence": "Nothing saved on disk shows this; it is only a statement in NOTES.md. Treat as: no search for an older separate Hunan self-monitoring site is on record."
+  },
+  {
+   "claim": "requests_used = 27",
+   "verdict": "supported",
+   "evidence": "requests.jsonl has 27 lines, seq 1-27: 1 to the agency site, 26 to the platform host."
+  }
+ ],
+ "rule_breaches": [
+  "No breach of the listed stop rules is visible in requests.jsonl: 27 GET requests, no wall met, nothing sent after a wall, no sign-in or registration attempt, no request to any CAPTCHA endpoint (/emphasis/api/gv/...), no changed User-Agent or forged header or cookie (the only added header is the Referer the page itself sends), no POST, largest file 73 KB. The item below is a borderline matter for the owner, not a listed-rule breach.",
+  "Borderline, for the owner's decision: the platform encrypts every data response and the earlier agent decrypted the saved responses offline with the RSA private key that the site ships to every visitor inside its public script (004_55fb82ba.js, used by hunan_decode.py). This is not a CAPTCHA, sign-in wall, block page, phone request or script challenge - the data is delivered to any anonymous plain GET - but it is a deliberate anti-copying measure, and all field, history and plant findings for Hunan depend on it. I repeated the decoding in memory only to confirm the saved decoded copies are faithful.",
+  "Minor, not a stop-rule breach: two requests asked for dates one day outside what the page's own date picker offers - seq 24 (2022-12-31; the picker's first selectable day in a UTC+8 browser is 2023-01-01) and seq 27 (2026-11-16; the picker's last selectable day was 2026-11-15). The server returned data for the first and a plain 'not yet public' message (code 1406) for the second."
+ ],
+ "corrected": {
+  "province": "Hunan 湖南",
+  "platforms": [
+   {
+    "name_cn": "湖南省重点污染源监测数据公开平台 (page title: 湖南省数据公开平台)",
+    "name_en": "Hunan Province key pollution source monitoring data disclosure platform (page title: Hunan Province data disclosure platform)",
+    "url": "https://hunan.jointsky.com:9029/emphasis/index.html#/",
+    "kind": "automatic_monitoring_disclosure",
+    "how_found": "Linked from the home page of 湖南省生态环境厅 (Hunan Department of Ecology and Environment), https://sthjt.hunan.gov.cn/, fetched from this machine (001_c187dbbe.html line 557). The platform's config file names the agency as sponsor and copyright holder (003_6597b0ca.js).",
+    "loads": "yes",
+    "load_detail": "Entry page HTTP 200, 1,659 bytes, a JavaScript single-page app (002_9001f846.html). All 26 requests to the platform host returned HTTP 200 from 218.76.24.159 (the 27th logged request is the agency home page, 113.246.57.9). Response times 1.2-9.9 s, median about 3.7 s (requests.jsonl). Region list, company list, stack lists, company details, emission limits and hourly data all came back with application code 200 (008-026); one request returned code 1406 'not yet public' (027). Every data response is encrypted; the site's own public script decrypts it in the browser with a key shipped to every visitor (004_55fb82ba.js). Saved responses were decrypted offline the same way (*.decoded.json); the checker re-derived all 20 decoded files from the raw files and they match.",
+    "access_barrier": "none",
+    "barrier_detail": "No sign-in, registration, phone request, block page or CAPTCHA was met in 26 platform requests, and no cookie is set. Three things to know: (1) responses are encrypted and decrypted by the page's own public script - an anti-copying hurdle, not a wall; the owner should decide whether to rely on it; (2) the script contains a click-the-characters CAPTCHA page shown when the server answers code 1220 (004_55fb82ba.js) - never seen here, trigger volume unknown; (3) the server refuses any request whose time window reaches into the last 48 hours: code 1406 '大行业监测数据仅公开2026-11-16 22前数据！' (major-industry monitoring data is public only for before 2026-11-16 22:00), received at 22:46 on 2026-11-18 (027_6a7ab6be.json).",
+    "registration_needed": "no",
+    "flue_gas_flow": "no",
+    "oxygen": "no",
+    "so2": "yes",
+    "nox": "yes",
+    "pm": "yes",
+    "temperature": "no",
+    "moisture": "no",
+    "emission_limits": "yes",
+    "fields_detail": "Seen in saved hourly DATA rows for real plants (012, 013, 014, 015, 022, 023, 024, 025, 026 .decoded.json; 216 rows, 5 stacks at 4 companies), per pollutant code NNN = 001 颗粒物 (particulate), 002 二氧化硫 (SO2), 003 氮氧化物 (NOx): avg_value_NNN = 浓度 (concentration as measured, i.e. raw; 毫克/立方米 mg/m3); avg_zs_NNN = 折算 (oxygen-corrected concentration, mg/m3); use_zs_NNN = 浓度值 (the value the page displays; identical to avg_zs in all 216 rows); cou_value_NNN = 排放量 (mass emitted in the hour, 千克 kg); outlet_standard_NNN = 标准值 (limit, mg/m3: PM 30, SO2 200, NOx 100 for Yueyang boiler 5 and 200 for the three China Resources stacks sampled); dataTime = 监测时间 (monitoring time, 'YYYY-MM-DD HH'). So both raw and oxygen-corrected concentrations are returned (labels and units from 005_f60c12bb.js and 011_3b622b8a.decoded.json; the page does not use the word 实测). Flags: zd_flag_NNN = 自动监测设备维护标记(自动) (CEMS maintenance flag, automatic) is present with value 数据有效 (data valid) in samples from 2023-11-20 onward but ABSENT in the 2023-01-01 and 2022-12-31 rows; rg_flag_NNN (the manual version) is named in the item list but appears in no saved row. Operating-condition flag 生产设施工况标记 (production-facility operating-condition flag): keys rg_workcordSc, rg_workcordSc_<boiler no.>, zd_workcordSc_<boiler no.>, their _code twins and workcordNh are returned but empty in every row, so what a shutdown hour looks like is unknown. NOT returned as hourly fields: 流量 (flow), 氧含量 (oxygen), 烟气温度 (temperature), 烟气湿度 (moisture) - they are only named as outlet items, without values, in the discharge-information list (021_f360a591.decoded.json), and the item list for Yueyang boiler 5 has only the three pollutants (011). Only the thermal-power data call was tested. Inference, unverified: kg emitted / raw concentration gives one consistent hourly gas volume (about 1.165 million m3/h for Yueyang boiler 5 at 2026-11-10 23h; the three pollutants agree within 0.1% at Yueyang and Liyujiang B and within about 3.6% at Liyujiang A and Lianyuan); corrected/raw ratio implies oxygen.",
+    "time_resolution": "Hourly: 24 hour-stamped rows per stack per day in every saved data response. Published with a 48-hour delay enforced by the server (027_6a7ab6be.json); no saved response contains data newer than 2026-11-10.",
+    "history_earliest_confirmed": "2022-12-31",
+    "history_detail": "Huaneng Yueyang boiler 5 returned 24 hourly rows for each of 2026-11-10 (012), 2025-11-10 (013), 2024-11-10 (014), 2023-11-20 (015), 2023-01-01 (022) and 2022-12-31 (024). History is confirmed for that one stack only; the three China Resources plants were sampled for 2026-11-10 only. Correction: the page's date picker cut-off is 2022-12-31 12:00 UTC (005_f60c12bb.js), which makes 2023-01-01 the first selectable day in a China/Singapore browser; the 2022-12-31 request was one day earlier than the page offers and the server answered anyway. Dates before 2022-12-31 were not requested, so whether older data exists is not tested. No retention rule is stated on the page.",
+    "request_recipe": "All GET, no sign-in, no cookie; Referer https://hunan.jointsky.com:9029/emphasis/index.html was sent on every data call (not tested without); _t is a cache-buster the page adds. (1) Company list: /emphasis/basic/info/psinfoPsBase?indurstyType=火电&pageNo=1&pageSize=40&region=430000000&psName= (30 thermal companies, one page). (2) Stacks: /emphasis/basic/info/findMpInfoByPsId?psId=<psId>. (3) Limits: /emphasis/basic/info/findOutletInfo?psId=<psId>. (4) Hourly data, one stack per request: /emphasis/onlineMonitor/info/findThreeMpMonitorData?dataType=0&startTime=YYYY-MM-DD%2000%3A00%3A00&endTime=YYYY-MM-DD%2023%3A59%3A59&mpId=<mp_id>&mpType=2&pageNo=1&pageSize=30&industryType=04 -> for a one-day window, 24 rows in one page, newest first, data.total = row count. Maximum date span per request: NOT TESTED. Only one-day windows were sent. The page's manual picker allows only a same-day range, but the page's own default query for a gas stack spans two calendar days (start = now-3 days-1 h at 00:59:59, end = now-2 days-1 h at HH:59:59; 005_f60c12bb.js), and page sizes offered are 10/20/30/40. The window must end before now minus 48 hours or the server answers code 1406. Each response must be decrypted offline with data/raw/platforms/hunan/phase2/hunan_decode.py (reads the key from saved 004_55fb82ba.js) - subject to the owner's approval. Stop if code 1220 (CAPTCHA) appears. Working command (answered from the saved copy): python src/probe.py --tag hunan --url \"https://hunan.jointsky.com:9029/emphasis/onlineMonitor/info/findThreeMpMonitorData?dataType=0&endTime=2026-11-10%2023%3A59%3A59&mpId=4300000000222385&mpType=2&pageNo=1&pageSize=30&startTime=2026-11-10%2000%3A00%3A00&industryType=04&_t=1795000000004\" --referer \"https://hunan.jointsky.com:9029/emphasis/index.html\"",
+    "requests_per_plant_month": "Upper bound, assuming one stack-day per request (the only pattern tested): boilers x days in the month - Huaneng Yueyang (6 boilers) about 180; Liyujiang A, Liyujiang B and Lianyuan (2 boilers each) about 60 each. All 12 target boilers from 2023-01-01 to 2026-11-16 would be about 17,000 requests (about 33 hours at one request per 7 s). Could be lower if the server accepts the two-day window the page itself uses by default, or longer ones - not tested.",
+    "evidence_files": [
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hunan/phase2/NOTES.md",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hunan/phase2/requests.jsonl",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hunan/phase2/001_c187dbbe.html",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hunan/phase2/002_9001f846.html",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hunan/phase2/003_6597b0ca.js",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hunan/phase2/004_55fb82ba.js",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hunan/phase2/005_f60c12bb.js",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hunan/phase2/009_76358314.decoded.json",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hunan/phase2/010_8991bb13.decoded.json",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hunan/phase2/011_3b622b8a.decoded.json",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hunan/phase2/012_8f363ea0.decoded.json",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hunan/phase2/013_eb491f71.decoded.json",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hunan/phase2/014_f1a2558d.decoded.json",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hunan/phase2/015_d8b3ac4f.decoded.json",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hunan/phase2/021_f360a591.decoded.json",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hunan/phase2/022_b56e30c7.decoded.json",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hunan/phase2/023_dc68dff1.decoded.json",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hunan/phase2/024_ecc68bc6.decoded.json",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hunan/phase2/025_674bc2d5.decoded.json",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hunan/phase2/026_861e9733.decoded.json",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hunan/phase2/027_6a7ab6be.json",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hunan/phase2/hunan_decode.py"
+    ]
+   },
+   {
+    "name_cn": "企业自行监测平台 (全国污染源监测数据管理与共享系统 湖南页面)",
+    "name_en": "Enterprise self-monitoring platform (the national pollution source monitoring data management and sharing system, Hunan page)",
+    "url": "https://wryjc.cnemc.cn/gkpt/mainZxjc/430000",
+    "kind": "uses_national_platform",
+    "how_found": "The Hunan agency home page links its '企业自行监测平台' (enterprise self-monitoring platform) button to the national platform (001_c187dbbe.html line 575).",
+    "loads": "not_tested",
+    "load_detail": "Not requested under this tag: no request to this host is in the Hunan request log; src/probe.py reserves cnemc.cn for the national tag.",
+    "access_barrier": "other",
+    "barrier_detail": "Not tested here; no barrier information either way.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "fields_detail": "Not tested.",
+    "time_resolution": "unknown",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "Not tested.",
+    "request_recipe": "Not tested (national host is handled under the national tag).",
+    "requests_per_plant_month": "unknown",
+    "evidence_files": [
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hunan/phase2/001_c187dbbe.html"
+    ]
+   }
+  ],
+  "best_platform_url": "https://hunan.jointsky.com:9029/emphasis/index.html#/",
+  "usable_for_collection": "probably",
+  "plants_checked": [
+   {
+    "company": "Huaneng Power International 华能国际",
+    "plant_en": "Huaneng Yueyang power station (Huaneng Hunan Yueyang Power Generation Co Ltd; 2x600 + 2x362.5 MW)",
+    "plant_cn": "华能岳阳发电厂 (华能湖南岳阳发电有限责任公司)",
+    "found": "yes",
+    "platform_enterprise_name": "华能湖南岳阳发电有限责任公司 (Huaneng Hunan Yueyang Power Generation Co Ltd)",
+    "platform_enterprise_id": "430000000022",
+    "stacks_listed": "6 gas monitoring points, one per boiler (号炉 = boiler number): 1号炉 43000000002225; 2号炉 4300000000222015; 3号炉 4300000000222025; 4号炉 4300000000222035; 5号炉 4300000000222385; 6号炉 4300000000222395. Permit outlet numbers pair them: DA001 = boilers 1-2, DA002 = boilers 3-4, DA003 = boilers 5-6 (021).",
+    "hourly_data_seen": "yes",
+    "evidence_file": "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hunan/phase2/012_8f363ea0.decoded.json (boiler 5 only; stack list: 010_8991bb13.decoded.json)"
+   },
+   {
+    "company": "Huaneng Power International 华能国际",
+    "plant_en": "Huaneng Yueyang power station (Huaneng Power International Yueyang Power Plant branch; 2x300 MW, same site)",
+    "plant_cn": "华能岳阳发电厂 (华能国际电力股份有限公司岳阳电厂)",
+    "found": "no",
+    "platform_enterprise_name": "No separate entry under this name. A name search for 华能 (Huaneng) across all industries returns only 华能湖南岳阳发电有限责任公司 plus one unrelated firm. Its units are presumably among the six boilers of that entry - an inference, not shown on the platform.",
+    "platform_enterprise_id": "none of its own (presumably within 430000000022)",
+    "stacks_listed": "Not listed separately; which boilers belong to this legal entity is not stated on the platform",
+    "hourly_data_seen": "unknown",
+    "evidence_file": "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hunan/phase2/020_342982a0.decoded.json"
+   },
+   {
+    "company": "China Resources Power 华润电力",
+    "plant_en": "Hunan (Liyujiang B), 2x650 MW",
+    "plant_cn": "湖南 (华润电力湖南鲤鱼江电厂) - on the platform as 华润电力湖南有限公司, short name 华润电力B厂 (CR Power B plant)",
+    "found": "yes",
+    "platform_enterprise_name": "华润电力湖南有限公司 (China Resources Power Hunan Co Ltd). plants.csv names 湖南华润电力鲤鱼江有限公司 as the subsidiary; matched by short name 'B厂' (B plant), two boilers, Chenzhou-Suxian address and platform coordinates 25.94056, 113.19278 against plants.csv 25.9404, 113.1925 (about 50 m apart). The platform does not state capacity, so the match is very likely but inferred.",
+    "platform_enterprise_id": "430000000031",
+    "stacks_listed": "2 gas monitoring points: 1号炉 (boiler 1) 43000000003115; 2号炉 (boiler 2) 43000000003125",
+    "hourly_data_seen": "yes",
+    "evidence_file": "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hunan/phase2/023_dc68dff1.decoded.json (boiler 1 only; stacks: 017_b5e5997a.decoded.json; details: 019_8a7aa8ea.decoded.json)"
+   },
+   {
+    "company": "China Resources Power 华润电力",
+    "plant_en": "Liyujiang (A), 2x315 MW",
+    "plant_cn": "鯉魚江 (华润电力湖南鲤鱼江电厂)",
+    "found": "yes",
+    "platform_enterprise_name": "湖南华润电力鲤鱼江有限公司 (China Resources Power Hunan Liyujiang Co Ltd), Chenzhou-Zixing; name identical to plants.csv",
+    "platform_enterprise_id": "430000000028",
+    "stacks_listed": "2 gas monitoring points: 1号炉 (boiler 1) 43000000002825; 2号炉 (boiler 2) 4300000000282015; plus 1 cooling-water outlet (not relevant)",
+    "hourly_data_seen": "yes",
+    "evidence_file": "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hunan/phase2/025_674bc2d5.decoded.json (boiler 1 only; stacks: 016_afb5d5c7.decoded.json)"
+   },
+   {
+    "company": "China Resources Power 华润电力",
+    "plant_en": "Lianyuan, 2x300 MW",
+    "plant_cn": "漣源 (华润电力涟源发电厂)",
+    "found": "yes",
+    "platform_enterprise_name": "华润电力（涟源）有限公司 (China Resources Power (Lianyuan) Co Ltd), Loudi-Lianyuan; name identical to plants.csv",
+    "platform_enterprise_id": "430000000049",
+    "stacks_listed": "2 gas monitoring points: 1号炉 (boiler 1) 430000000049115; 2号炉 (boiler 2) 430000000049125",
+    "hourly_data_seen": "yes",
+    "evidence_file": "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hunan/phase2/026_861e9733.decoded.json (boiler 1 only; stacks: 018_a30f64ea.decoded.json)"
+   }
+  ],
+  "stopped": false,
+  "stop_reason": "",
+  "requests_used": 27,
+  "open_questions": [
+   "Owner decision needed: the Hunan platform encrypts every data response, and its own public script decrypts it in the visitor's browser with a key shipped to every visitor (004_55fb82ba.js). The saved responses were decrypted offline the same way. It is not a CAPTCHA, sign-in or block page, but it is a deliberate hurdle against bulk copying, and everything known about Hunan's data depends on it. May Phase 3 rely on it?",
+   "The site contains a click-the-characters CAPTCHA shown when the server answers code 1220 (004_55fb82ba.js). Not seen in 26 platform requests; the volume that triggers it is unknown. If it appears, collection must stop.",
+   "Maximum time span per request is untested. Only one-day windows were sent. The page's manual picker enforces a same-day range, but the page's own default query for a gas stack covers two calendar days. Testing that default-shaped window is ordinary use; testing spans longer than the page ever sends (a week, a month) is a judgement call for the owner.",
+   "Flue-gas flow and oxygen are not published as hourly fields for thermal power. Flow can only be inferred (kg emitted / raw concentration; the three pollutants give the same volume within 0.1-3.6% in every sampled hour) and oxygen from the corrected/raw ratio. Is an inferred flow acceptable as the output proxy? Which flow basis the platform uses is not stated.",
+   "History is confirmed back to 2022-12-31 for Huaneng Yueyang boiler 5 only. The page's picker starts at 2023-01-01 (China time); the server still answered for 2022-12-31, so older data may exist, but asking for it goes beyond what the page offers. History for the three China Resources plants is untested.",
+   "Hourly data was seen for one boiler per company only (5 of 12 target stacks). Boilers 1-4 and 6 at Yueyang and boiler 2 at each China Resources plant are untested.",
+   "plants.csv mismatch: Liyujiang B (2x650 MW) is on the platform under 华润电力湖南有限公司 (China Resources Power Hunan Co Ltd, short name 'B plant'), not 湖南华润电力鲤鱼江有限公司. Coordinates agree within about 50 m. This should go into ASSUMPTIONS.md.",
+   "Huaneng Yueyang: six boilers under one company on the platform; plants.csv splits the site between two legal entities (2x600 + 2x362.5 MW and 2x300 MW). The platform pairs the boilers by permit outlet (DA001 = 1-2, DA002 = 3-4, DA003 = 5-6, with a tighter NOx limit on 5-6) but does not say which pair belongs to which entity. plants.csv also records one 362.5 MW unit retired on 30 Dec 2025; whether the platform still returns data for it is untested.",
+   "The operating-condition flag fields (生产设施工况标记) were empty in all 216 sampled hours, and the data-validity flag is missing in the earliest samples (2022-12-31, 2023-01-01), so what a shutdown or maintenance hour looks like is unknown.",
+   "Whether the Referer header is required was not tested.",
+   "The self-monitoring link for Hunan points to the national platform (wryjc.cnemc.cn), not tested under this tag. No search for an older, separate Hunan self-monitoring site is on record."
+  ],
+  "summary_plain_english": "Hunan's environment agency runs one public website for automatic stack-monitor data, and it loads from this Singapore connection: 26 requests, all answered, with no sign-in, CAPTCHA or block page (requests.jsonl). I checked every saved response against the earlier report. The main findings hold. All four company entries were found - Huaneng Yueyang with six boilers, and China Resources' Liyujiang A, Liyujiang B (under a different company name than plants.csv, but at the same coordinates) and Lianyuan with two boilers each - and a full day of 24 hourly rows was retrieved for one boiler at each. Each hourly row gives SO2, NOx and particulate as raw and oxygen-corrected concentrations, kilograms emitted in the hour and the legal limit. Flue-gas flow, oxygen, temperature and moisture are not given; flow can be inferred by dividing kilograms by concentration, and the three pollutants agree closely, but that is an inference. Hourly data is confirmed back to 2022-12-31 for one Yueyang boiler only, and the newest data is 48 hours old by a server rule. Four corrections: (1) the claim that only one day per request is possible is untested - the page itself asks for a two-day window by default, so the 17,000-request estimate is an upper bound; (2) the page's date picker actually starts at 2023-01-01, not 2022-12-31; (3) the data-validity flag is missing in the oldest samples and the manual flag never appears; (4) only 5 of the 12 target stacks have been sampled. One caution needs the owner's decision: the site encrypts its responses and its own public script decrypts them; the saved files were decrypted offline the same way. A short follow-up of about 20 requests would close the remaining gaps."
+ },
+ "worth_followup": true,
+ "followup_tasks": [
+  "Before anything else, confirm the owner accepts offline decoding of saved responses with the key in the site's public script (hunan_decode.py); every task below depends on it. Stop at once if any response carries code 1220 (CAPTCHA trigger).",
+  "Span test, shaped like the page's own default query (2 requests): GET /emphasis/onlineMonitor/info/findThreeMpMonitorData?dataType=0&startTime=2026-11-09%2000%3A59%3A59&endTime=2026-11-10%2021%3A59%3A59&mpId=4300000000222385&mpType=2&pageNo=1&pageSize=40&industryType=04, then the same with pageNo=2. Record data.total, how many rows come back per page and whether both days are covered. This settles whether more than one day per request works and how paging behaves.",
+  "Remaining target stacks, one day each for 2026-11-10 (7 requests, same hourly call as the saved recipe): Yueyang 1号炉 43000000002225, 3号炉 4300000000222025, 4号炉 4300000000222035, 6号炉 4300000000222395; Liyujiang A 2号炉 4300000000282015; Liyujiang B 2号炉 43000000003125; Lianyuan 2号炉 430000000049125. Confirm each returns 24 hourly rows with the same fields.",
+  "Retired-unit and shutdown check (2 requests): Yueyang 2号炉 4300000000222015 for 2026-11-10 and for 2025-11-10. plants.csv says one 362.5 MW unit retired on 30 Dec 2025; see whether rows are empty, zero or flagged, and whether the operating-condition fields (workcordSc / workcordNh) are filled. This shows what an offline hour looks like.",
+  "History for the China Resources plants (3 requests): the hourly call for 2023-01-01 for Liyujiang A 1号炉 43000000002825, Liyujiang B 1号炉 43000000003115 and Lianyuan 1号炉 430000000049115. Record whether 24 rows come back and whether zd_flag is present.",
+  "Latest-data check (1 request): Yueyang 5号炉 with startTime = (today minus 3 days) 00:59:59 and endTime = (now minus 2 days minus 1 hour) HH:59:59, exactly as the page's default does, to confirm the newest hours actually returned.",
+  "Company details for matching to plants.csv (3 requests): /emphasis/basic/info/psinfoDetails?psId=430000000022, 430000000028 and 430000000049 - record shortName, latitude, longitude, manufactureDate and compare coordinates with plants.csv.",
+  "Outlet lists for the China Resources companies (3 requests): /emphasis/basic/info/findOutletInfo?psId=430000000028, 430000000031 and 430000000049 - record limits and permit outlet numbers (flagNum) to see which boilers share a stack.",
+  "Optional (1 request): repeat one new hourly call without the Referer header to learn whether it is required; record the result either way.",
+  "Do not request dates before 2022-12-31 or spans longer than the page's two-day default unless the owner says so; list both as open questions."
+ ]
+}

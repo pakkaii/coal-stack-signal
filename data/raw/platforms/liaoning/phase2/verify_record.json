@@ -1,0 +1,283 @@
+{
+ "issues": [
+  {
+   "claim": "Candidate A (https://zxjc.ywzh.lnsthj.cn:18188/zxjc-main-pub/) does not load: status 0, curl exit 28 connection timed out after 15 s, same on the one retry (seq 2, 3); header files empty",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 2 and 3: status 0, bytes 0, error 'curl exit 28: Connection timed out after 15004 / 15006 milliseconds', saved_as null. 002_0844153e.headers.txt and 003_0844153e.headers.txt are 0 bytes."
+  },
+  {
+   "claim": "Candidate B (https://www.lnsthj.cn/hepbase/) does not load: connection timeout twice (seq 4, 5); header files empty",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 4 and 5: status 0, curl exit 28 after 15005 / 15007 ms. 004_196f9f63.headers.txt and 005_196f9f63.headers.txt are 0 bytes."
+  },
+  {
+   "claim": "Sibling service qyxxpl.ywzh.lnsthj.cn:8802 also times out (seq 7) while sthj.ln.gov.cn loads normally",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 7: status 0, curl exit 28 after 15003 ms. Seq 1, 6, 11 (sthj.ln.gov.cn) and seq 9 (www.ln.gov.cn) all HTTP 200 from 61.183.52.213."
+  },
+  {
+   "claim": "Host names resolve to 120.201.111.215 / 218.60.154.215 (candidate A) and 120.201.111.214 / 218.60.154.214 (candidate B), 'mainland addresses' (local nslookup)",
+   "verdict": "unsupported",
+   "evidence": "No saved response or log row shows these addresses: remote_ip is null in seq 2-5 and 7, and no nslookup output is saved; the addresses appear only in NOTES.md. What the log does support is weaker: curl reported 'Connection timed out' (exit 28) rather than 'Could not resolve host' (exit 6, as in seq 8 and 10), so name resolution evidently succeeded and the failure was at the connection stage."
+  },
+  {
+   "claim": "Barrier is a plain timeout; no block page, CAPTCHA, sign-in page or anti-bot challenge was received",
+   "verdict": "supported",
+   "evidence": "All five requests to lnsthj.cn hosts returned 0 bytes with curl exit 28; no body files exist for seq 2, 3, 4, 5, 7. No --stop entry exists in the log."
+  },
+  {
+   "claim": "lnsthj.cn servers may not answer overseas connections (stated as inference)",
+   "verdict": "unsupported",
+   "evidence": "Nothing received states a reason. The record already labels this as inference; it stays an open question, not a finding. A fourth lnsthj.cn host on the home page (fqgk.lnsthj.cn:8801, an unrelated zoning data system) was not tried."
+  },
+  {
+   "claim": "Candidate A link found in the 'data services' (数据服务) box of the agency home page, 001_893c874e.html lines 2022-2030",
+   "verdict": "supported",
+   "evidence": "001_893c874e.html line 2022 heading 数据服务 (data services); line 2025 href https://zxjc.ywzh.lnsthj.cn:18188/zxjc-main-pub/#/home labelled 重点排污单位自行监测信息发布平台 (key polluters' self-monitoring information release platform)."
+  },
+  {
+   "claim": "Candidate B link titled 污染源自动监控 (pollution source automatic monitoring) at line 1305 of the home page",
+   "verdict": "supported",
+   "evidence": "001_893c874e.html line 1305: href https://www.lnsthj.cn/hepbase/ title 污染源自动监控. Its classification as a public 'automatic monitoring disclosure' platform rests on the link title alone; nothing loaded, and it may be a staff/company system."
+  },
+  {
+   "claim": "Home page carries a commented-out link to https://wryjc.cnemc.cn/gkpt/mainJdxjc/210000 labelled 重点排污单位监督性监测信息公开平台 (lines 2026-2028)",
+   "verdict": "supported",
+   "evidence": "001_893c874e.html lines 2026-2028 inside an HTML comment <!-- ... -->."
+  },
+  {
+   "claim": "2019 notice (006_9587077e.html) names the provincial platform, requires data entry the day after obtaining it, companies keep original records at least 3 years, and gives no platform address",
+   "verdict": "supported",
+   "evidence": "006_9587077e.html line 543 names 辽宁省重点排污单位自行监测信息发布平台 and 在获得监测数据次日 (the day after obtaining data); line 541 至少保存三年 (keep at least three years). No occurrence of 'lnsthj' or '18188' in the file."
+  },
+  {
+   "claim": "2020 exposure list (011_d1cc11ab.html) confirms the platform name, lists 55 key polluters, gives no address, and contains none of the eight target plants",
+   "verdict": "supported",
+   "evidence": "011_d1cc11ab.html line 529: 全省共55家重点排污单位仍未在省平台公开 (55 key polluters had not disclosed on the provincial platform), dated 2020年7月16日 (16 July 2020) at line 541. Zero occurrences of 华能 (Huaneng) or 华润 (China Resources); zero occurrences of 'lnsthj'. Note this only shows the plants were not on a non-disclosure list in 2020; it does not show they are on the platform."
+  },
+  {
+   "claim": "2023 Liaoning Measures (009_3b07f7f7.html, Notice 2023 No. 12, 28 Nov 2023): Art. 16 requires disclosure through the national permit platform; Art. 17(1) requires daily publication of the previous day's 1-hour averages; Art. 12 ledgers kept at least 5 years",
+   "verdict": "supported",
+   "evidence": "009_3b07f7f7.html line 816: 第十六条 排污单位应通过全国排污许可证管理信息平台公开自行监测信息; 第十七条(一) 每日公布前一日各监测指标的每1小时均值; 第十二条 保存期限不得少于5年. Lines 808/813: 第12号, 2023年11月28日. This is a rule about what companies must do, not evidence that hourly data is actually visible anywhere."
+  },
+  {
+   "claim": "All data fields (flow, oxygen, SO2, NOx, PM, temperature, moisture, limits), registration, time resolution, history and request recipe are unknown / not tested for every platform",
+   "verdict": "supported",
+   "evidence": "No data response of any kind exists in data/raw/platforms/liaoning/phase2/; the only saved bodies are four government web pages (001, 006, 009, 011)."
+  },
+  {
+   "claim": "All eight Liaoning plants marked not_searched; names match plants.csv",
+   "verdict": "supported",
+   "evidence": "plants.csv rows 26, 27, 37, 46, 47, 64, 90, 91 carry province 'Liaoning 辽宁' with the same subsidiary names and capacities (700, 700, 700, 1400, 800, 700, 100, 1840 MW). No plant search request appears in requests.jsonl."
+  },
+  {
+   "claim": "The 8 Liaoning plants total 7,040 MW of coal capacity (open question 5)",
+   "verdict": "contradicted",
+   "evidence": "plants.csv coal_capacity_mw for the eight rows sums to 700+700+700+1400+800+700+100+1840 = 6,940 MW, not 7,040."
+  },
+  {
+   "claim": "epb.dl.gov.cn (seq 8) and sthj.dl.gov.cn (seq 10) do not resolve in DNS; the second was the agent's own guess",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 8 and 10: curl exit 6 'Could not resolve host'. Seq 10 note says 'current domain guess from naming pattern'. Supports only 'these two addresses do not resolve', not that Dalian has no municipal site."
+  },
+  {
+   "claim": "WebSearch allowance ran out; three searches were refused; no municipal platform found",
+   "verdict": "unsupported",
+   "evidence": "Search activity is not recorded in requests.jsonl or any saved file; this appears only in NOTES.md (lines 86-88). Municipal platforms are therefore unchecked, not ruled out, as the record itself says."
+  },
+  {
+   "claim": "requests_used = 11; no stop declared",
+   "verdict": "supported",
+   "evidence": "'python src/probe.py --tag liaoning --log' reports requests: 11; requests.jsonl has 11 rows, none with a stop marker. The '80' budget figure is not shown in the log output and was not verified."
+  },
+  {
+   "claim": "National platforms (permit.mee.gov.cn, wryjc.cnemc.cn) not tested under this tag",
+   "verdict": "supported",
+   "evidence": "No request to permit.mee.gov.cn or wryjc.cnemc.cn appears in requests.jsonl for tag liaoning."
+  }
+ ],
+ "rule_breaches": [],
+ "corrected": {
+  "province": "Liaoning 辽宁",
+  "platforms": [
+   {
+    "name_cn": "辽宁省重点排污单位自行监测信息发布平台",
+    "name_en": "Liaoning key polluters' self-monitoring information release platform (provincial, candidate A)",
+    "url": "https://zxjc.ywzh.lnsthj.cn:18188/zxjc-main-pub/#/home",
+    "kind": "self_monitoring_disclosure",
+    "how_found": "Linked from the 'data services' (数据服务) box on the Liaoning Department of Ecology and Environment home page https://sthj.ln.gov.cn/sthj/index/ (saved data/raw/platforms/liaoning/phase2/001_893c874e.html, lines 2022-2030; link at line 2025). Platform name confirmed by the agency's 2019 notice (006_9587077e.html, line 543) and 2020 exposure list (011_d1cc11ab.html, line 529); neither gives an address.",
+    "loads": "no",
+    "load_detail": "No HTTP response at all. GET https://zxjc.ywzh.lnsthj.cn:18188/zxjc-main-pub/ -> status 0, curl exit 28 'Connection timed out after 15004 milliseconds' (seq 2); the one permitted retry gave the same timeout (seq 3). Recorded in data/raw/platforms/liaoning/phase2/requests.jsonl; header files 002_0844153e.headers.txt and 003_0844153e.headers.txt are empty (0 bytes). curl reported a connection timeout rather than 'could not resolve host', so the name evidently resolved and the connection was never answered. The specific IP addresses quoted in NOTES.md (120.201.111.215, 218.60.154.215, from a local nslookup) are not backed by any saved output.",
+    "access_barrier": "timeout",
+    "barrier_detail": "TCP connection timeout on port 18188, twice. No block page, CAPTCHA or sign-in page was received, because nothing was received. A sibling service on the same domain (qyxxpl.ywzh.lnsthj.cn:8802, seq 7) and www.lnsthj.cn (seq 4, 5) also time out, while the agency's ordinary website sthj.ln.gov.cn loads normally (seq 1, 6, 11). Why the lnsthj.cn hosts do not answer (overseas connections refused, or an outage) is unknown; nothing received states a reason.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "fields_detail": "Not tested: no page or data ever loaded, so no field labels were seen. Unknown whether concentrations are raw (实测, measured) or oxygen-corrected (折算, converted).",
+    "time_resolution": "unknown (not tested). The 2023 provincial rule requires plants with automatic monitors to publish the previous day's 1-hour averages daily (009_3b07f7f7.html, Art. 17(1)), but that rule names the national permit platform, not this one, and is a rule, not observed data.",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "No data response was obtained for any date. No platform retention rule found; the 2019 notice and 2023 measures only require companies to keep their own records for at least 3 years (006_9587077e.html, line 541) / ledgers for at least 5 years (009_3b07f7f7.html, Art. 12).",
+    "request_recipe": "None: the platform does not answer from this connection, so no endpoint, parameters or paging could be observed. Command that reproduces the result (answers from the saved record): python src/probe.py --tag liaoning --url \"https://zxjc.ywzh.lnsthj.cn:18188/zxjc-main-pub/\" --referer \"https://sthj.ln.gov.cn/sthj/index/\"",
+    "requests_per_plant_month": "unknown (not collectable from this connection)",
+    "evidence_files": [
+     "data/raw/platforms/liaoning/phase2/001_893c874e.html",
+     "data/raw/platforms/liaoning/phase2/requests.jsonl",
+     "data/raw/platforms/liaoning/phase2/002_0844153e.headers.txt",
+     "data/raw/platforms/liaoning/phase2/003_0844153e.headers.txt",
+     "data/raw/platforms/liaoning/phase2/006_9587077e.html",
+     "data/raw/platforms/liaoning/phase2/011_d1cc11ab.html",
+     "data/raw/platforms/liaoning/phase2/NOTES.md"
+    ]
+   },
+   {
+    "name_cn": "污染源自动监控 (hepbase)",
+    "name_en": "Pollution source automatic monitoring system (provincial, candidate B; path 'hepbase')",
+    "url": "https://www.lnsthj.cn/hepbase/",
+    "kind": "automatic_monitoring_disclosure",
+    "how_found": "Link titled 污染源自动监控 (pollution source automatic monitoring) in the systems list on the agency home page (001_893c874e.html, line 1305). The 'kind' is taken from the link title only: whether it is a public data page or a sign-in system for staff/companies is unknown, since nothing loaded.",
+    "loads": "no",
+    "load_detail": "No HTTP response. GET https://www.lnsthj.cn/hepbase/ -> status 0, curl exit 28 connection timed out after 15 s (seq 4); the one permitted retry gave the same (seq 5). Recorded in requests.jsonl; 004_196f9f63.headers.txt and 005_196f9f63.headers.txt are empty (0 bytes). The IP addresses quoted in NOTES.md (120.201.111.214, 218.60.154.214) are not backed by any saved output.",
+    "access_barrier": "timeout",
+    "barrier_detail": "TCP connection timeout on port 443, twice. No page of any kind received.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "fields_detail": "Not tested: nothing loaded.",
+    "time_resolution": "unknown",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "Not tested: nothing loaded.",
+    "request_recipe": "None. Reproduce with: python src/probe.py --tag liaoning --url \"https://www.lnsthj.cn/hepbase/\" --referer \"https://sthj.ln.gov.cn/sthj/index/\"",
+    "requests_per_plant_month": "unknown (not collectable from this connection)",
+    "evidence_files": [
+     "data/raw/platforms/liaoning/phase2/001_893c874e.html",
+     "data/raw/platforms/liaoning/phase2/requests.jsonl",
+     "data/raw/platforms/liaoning/phase2/004_196f9f63.headers.txt",
+     "data/raw/platforms/liaoning/phase2/005_196f9f63.headers.txt"
+    ]
+   },
+   {
+    "name_cn": "全国排污许可证管理信息平台 / 全国污染源监测数据管理与共享系统（重点排污单位监督性监测信息公开平台，辽宁 210000）",
+    "name_en": "National Pollutant Discharge Permit Management Information Platform (permit.mee.gov.cn) / National Pollution Source Monitoring Data Management and Sharing System, Liaoning supervisory-monitoring page (wryjc.cnemc.cn)",
+    "url": "https://wryjc.cnemc.cn/gkpt/mainJdxjc/210000",
+    "kind": "uses_national_platform",
+    "how_found": "Art. 16 of the 2023 Liaoning Measures for Self-Monitoring by Polluting Units (辽宁省排污单位自行监测管理办法, Notice 2023 No. 12, 28 Nov 2023) says units must disclose self-monitoring information through the national permit platform (009_3b07f7f7.html, line 816). The agency home page also carries a link to wryjc.cnemc.cn/gkpt/mainJdxjc/210000 labelled 重点排污单位监督性监测信息公开平台 (key polluters' supervisory monitoring disclosure platform), commented out of the visible page (001_893c874e.html lines 2026-2028).",
+    "loads": "not_tested",
+    "load_detail": "Not tested under this tag (no request to these hosts in data/raw/platforms/liaoning/phase2/requests.jsonl); the national hosts belong to the 'national' agent (data/raw/platforms/national/phase2/).",
+    "access_barrier": "other",
+    "barrier_detail": "Not tested here by design; no barrier was observed or ruled out.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "fields_detail": "Not tested here.",
+    "time_resolution": "unknown here; the 2023 rule requires daily publication of the previous day's 1-hour averages for plants with automatic monitors (009_3b07f7f7.html, Art. 17(1)), which is a legal requirement, not observed data.",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "Not tested here.",
+    "request_recipe": "Not tested here; see the national agent's notes.",
+    "requests_per_plant_month": "unknown",
+    "evidence_files": [
+     "data/raw/platforms/liaoning/phase2/009_3b07f7f7.html",
+     "data/raw/platforms/liaoning/phase2/001_893c874e.html"
+    ]
+   }
+  ],
+  "usable_for_collection": "no",
+  "best_platform_url": "https://zxjc.ywzh.lnsthj.cn:18188/zxjc-main-pub/#/home",
+  "plants_checked": [
+   {
+    "company": "Huaneng Power International 华能国际",
+    "plant_en": "Yingkou power station (1840 MW)",
+    "plant_cn": "华能国际电力股份有限公司营口电厂",
+    "found": "not_searched",
+    "hourly_data_seen": "unknown",
+    "stacks_listed": "unknown"
+   },
+   {
+    "company": "Huaneng Power International 华能国际",
+    "plant_en": "Huaneng Dalian power station (1400 MW)",
+    "plant_cn": "华能国际电力股份有限公司大连电厂",
+    "found": "not_searched",
+    "hourly_data_seen": "unknown",
+    "stacks_listed": "unknown"
+   },
+   {
+    "company": "Huaneng Power International 华能国际",
+    "plant_en": "Huaneng Dalian-2 power station (800 MW)",
+    "plant_cn": "华能（大连）热电有限责任公司",
+    "found": "not_searched",
+    "hourly_data_seen": "unknown",
+    "stacks_listed": "unknown"
+   },
+   {
+    "company": "Huaneng Power International 华能国际",
+    "plant_en": "Dandong power station (700 MW)",
+    "plant_cn": "华能国际电力股份有限公司丹东电厂",
+    "found": "not_searched",
+    "hourly_data_seen": "unknown",
+    "stacks_listed": "unknown"
+   },
+   {
+    "company": "Huaneng Power International 华能国际",
+    "plant_en": "Huaneng Yingkou cogen power station (700 MW)",
+    "plant_cn": "华能营口热电有限责任公司",
+    "found": "not_searched",
+    "hourly_data_seen": "unknown",
+    "stacks_listed": "unknown"
+   },
+   {
+    "company": "Huaneng Power International 华能国际",
+    "plant_en": "Yingkou Xianrendao power station (100 MW)",
+    "plant_cn": "华能营口仙人岛热电有限责任公司",
+    "found": "not_searched",
+    "hourly_data_seen": "unknown",
+    "stacks_listed": "unknown"
+   },
+   {
+    "company": "China Resources Power 华润电力",
+    "plant_en": "Panjin (Panjin Xinli power station, 700 MW)",
+    "plant_cn": "华润电力（盘锦）有限公司",
+    "found": "not_searched",
+    "hourly_data_seen": "unknown",
+    "stacks_listed": "unknown"
+   },
+   {
+    "company": "China Resources Power 华润电力",
+    "plant_en": "Shenyang (Shenhai New power station, 700 MW)",
+    "plant_cn": "沈阳华润热电有限公司",
+    "found": "not_searched",
+    "hourly_data_seen": "unknown",
+    "stacks_listed": "unknown"
+   }
+  ],
+  "stopped": false,
+  "stop_reason": "No stop rule was triggered: no CAPTCHA, sign-in wall, phone-number request, block page or anti-bot challenge was received (nothing at all was received from lnsthj.cn hosts). Work ended because both provincial candidates gave plain connection timeouts (each tried once plus the one permitted retry) and no other official address was found. The request log shows nothing done to get around the timeouts.",
+  "requests_used": 11,
+  "open_questions": [
+   "None of the three lnsthj.cn hosts tried (zxjc.ywzh.lnsthj.cn:18188, www.lnsthj.cn, qyxxpl.ywzh.lnsthj.cn:8802) answered from Singapore, while the agency's ordinary website sthj.ln.gov.cn loads fine. Whether this is a deliberate refusal of overseas connections or a temporary outage is unknown; nothing received states the reason. A single re-test on another day would tell the two apart.",
+   "The 2023 provincial rule (Art. 16, data/raw/platforms/liaoning/phase2/009_3b07f7f7.html) sends companies to the national permit platform (permit.mee.gov.cn) for self-monitoring disclosure. Whether Liaoning plants' hourly readings are actually visible there, or on wryjc.cnemc.cn, depends on the national agent's results.",
+   "No municipal platform (Dalian 大连, Shenyang 沈阳, Yingkou 营口, Dandong 丹东, Panjin 盘锦) was found; per NOTES.md the web-search allowance ran out first (not verifiable from saved files), so municipal platforms are unchecked, not ruled out. epb.dl.gov.cn (seq 8) and sthj.dl.gov.cn (seq 10, the earlier agent's own guess) do not resolve in DNS from here; that says nothing about whether Dalian has a site at another address.",
+   "Whether candidate B (www.lnsthj.cn/hepbase/, 'pollution source automatic monitoring' 污染源自动监控) is a public data page or a staff/company sign-in system is unknown, since it never loaded.",
+   "If Liaoning's own platforms stay unreachable, the 8 Liaoning plants (6,940 MW of coal capacity in plants.csv; the earlier record's 7,040 MW was an arithmetic slip) would have to come from a national platform or IPE, or be dropped from the sample."
+  ],
+  "summary_plain_english": "Checked against the saved files, the earlier Liaoning record holds up, with one number corrected and two details downgraded. Liaoning's environment agency website loads normally from Singapore and links to two provincial systems: a self-monitoring release platform where companies publish their own stack readings (https://zxjc.ywzh.lnsthj.cn:18188/zxjc-main-pub/) and a 'pollution source automatic monitoring' system (https://www.lnsthj.cn/hepbase/); see data/raw/platforms/liaoning/phase2/001_893c874e.html. Neither answered at all from this machine: each connection timed out twice, and a third service on the same domain timed out too (data/raw/platforms/liaoning/phase2/requests.jsonl, seq 2-5 and 7). Because no page ever loaded, nothing is known about sign-in requirements, published fields, history depth, or whether any of the eight Liaoning plants of Huaneng 华能国际 and China Resources Power 华润电力 are listed; all of that is correctly marked unknown. No CAPTCHA, sign-in wall or block page was seen, and the request log shows no attempt to get around the timeouts and no rule breach. Corrections: the eight plants total 6,940 MW, not 7,040 MW; the server IP addresses and the 'mainland address' remark come only from the notes, not from any saved output; and the claim that searching was cut short cannot be verified from disk. A 2023 provincial rule (009_3b07f7f7.html) tells companies to publish self-monitoring results, including the previous day's hourly averages, through the national permit platform, which is being tested separately; so for Liaoning the realistic routes are the national platforms or IPE. No follow-up pass is worthwhile here because the provincial platforms are unreachable from this connection."
+ },
+ "worth_followup": false,
+ "followup_tasks": []
+}

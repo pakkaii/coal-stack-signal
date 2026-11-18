@@ -1,0 +1,472 @@
+
+
+
+
+<meta charset="UTF-8"/>
+<meta name="renderer" content="webkit"/>
+<meta name="force-rendering" content="webkit"/>
+<meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1"/>
+
+
+
+
+
+
+
+<script type="text/javascript">
+    var csrfToken="402861b5a1ed124301a1ee2662d14791";
+    document.onreadystatechange = function () {
+        if (document.readyState == "interactive") {
+            console.log('window.onload')
+            var myElement = document.createElement('input');
+            myElement.type = "hidden";
+            myElement.value = "402861b5a1ed124301a1ee2662d14791";
+            myElement.id = "csrfToken";
+            document.body.prepend(myElement);
+
+
+
+        }
+    }
+
+
+</script>
+<meta name="format-detection" content="telephone=no"/>
+<script>
+    function basePath() {
+        //获取当前网址，如： http://localhost:8080/ems/Pages/Basic/Person.jsp
+        var curWwwPath = window.document.location.href;
+        //获取主机地址之后的目录，如： /ems/Pages/Basic/Person.jsp
+        var pathName = window.document.location.pathname;
+        var pos = curWwwPath.indexOf(pathName);
+        //获取主机地址，如： http://localhost:8080
+        var localhostPath = curWwwPath.substring(0, pos);
+        //获取带"/"的项目名，如：/ems
+        var projectName = pathName.substring(0, pathName.substr(1).indexOf('/') + 1);
+        //获取项目的basePath   http://localhost:8080/ems/
+        var basePath = localhostPath + projectName + "/";
+
+        basePath = basePath.replace('qyzxjc/','qyzxjc/PollutionMonitor/');
+
+        return basePath;
+    }
+
+</script>
+
+<!DOCTYP  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>内蒙古自治区污染源监测数据管理与信息共享平台</title>
+<script type="text/javascript" src="static/plugins/jquery/jquery.min.js?version=3.7.2"></script>                      <script type="text/javascript" src="res/tools/valid.1.2.js?version=3.7.2"></script><script type="text/javascript" src="static/plugins/jquery/jquery.table2excel.js?version=3.7.2"></script>   <script src="res/tools/area150000.js?version=3.7.2"></script><script src="res/tools/tool.1.0.1.js?v=1794996855513"></script><link href="static/plugins/zui-1.7.0-dist/dist/lib/datetimepicker/datetimepicker.min.css?version=3.7.2" rel="stylesheet"><script type="text/javascript" src="static/plugins/zui-1.7.0-dist/dist/lib/datetimepicker/datetimepicker.min.js?version=3.7.2"></script><link href="static/plugins/zui-1.7.0-dist/dist/lib/chosen/chosen.min.css?version=3.7.2" rel="stylesheet"><script src="static/plugins/zui-1.7.0-dist/dist/lib/chosen/chosen.min.js?version=3.7.2"></script><link type="text/css" href="res/public/public.css?version=3.7.2" rel="stylesheet"/>    <script type="text/javascript" src="res/datagrid/js/topjui.core.min.js?version=3.7.2"></script><link type="text/css" href="res/datagrid/css/topjui.core.min.css?version=3.7.2" rel="stylesheet"/>    <link type="text/css" href="res/datagrid/themes/default/topjui.blue.css?version=3.7.2" rel="stylesheet"/>    <script type="text/javascript" src="res/tools/topui-extends.js?version=3.7.2"></script>          <!-- TopJUI中文支持 -->                                                                                 <script type="text/javascript" src="res/datagrid/locale/topjui.lang.zh_CN.js?version=3.7.2"></script>                    <link href="static/plugins/zui-1.7.0-dist/dist/css/zui.min.css?version=3.7.2" rel="stylesheet"><script src="static/plugins/zui-1.7.0-dist/dist/js/zui.min2018-12-27.js?version=3.7.2"></script><!-- frame工具js -->   <script type="text/javascript" src="static/plugins/zui-1.7.0-dist/frame.1.0.4.js?version=3.7.2"></script>  <!-- echarts -->      <script type="text/javascript" src="static/plugins/echarts/echarts.min.js?version=3.7.2"></script>  
+<link rel="shortcut icon" href="res/favicon.ico">
+<link href="res/publish/css/base.css?version=3.7.2" rel="stylesheet" type="text/css">
+<link href="res/publish/css/pub_style.css?version=3.7.2" rel="stylesheet" type="text/css">
+<script src="res/publish/js/publish.js?version=3.7.2"></script>
+<script id="_jiucuo_" sitecode="1500000028" src="https://sthjt.nmg.gov.cn/material/js/jiucuo.js"></script>
+<style type="text/css">
+	/* 列表填满内容区剩余高度，分页栏保持在内容区底部。 */
+	.publish-home{
+		display: flex;
+		flex-direction: column;
+	}
+	.publish-home > ul.tab{
+		margin-top: 0;
+	}
+	.publish-home > ul.tab,
+	.publish-home > #wcl_chart{
+		flex-shrink: 0;
+	}
+	.publish-home > .center{
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+	}
+	.publish-home .cen_1,
+	.publish-home .cen_2,
+	.publish-home .paging{
+		flex-shrink: 0;
+	}
+	.publish-home .cen_2{
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		margin: 18px 0 6px;
+	}
+	.publish-home .tab-list{
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+		border: 1px solid #d1d9e4;
+	}
+	.publish-home .tab-list table{
+		border: 0;
+	}
+	.publish-home .tab-list.is-empty:after{
+		content: '暂无数据';
+		display: flex;
+		flex: 1;
+		align-items: center;
+		justify-content: center;
+		min-height: 80px;
+		color: #909ead;
+	}
+	.publish-home .paging{
+		padding: 12px 0;
+	}
+
+	.chosen-container-single .chosen-single{
+		height: 28px !important;
+	}
+	ul.tab{
+		padding: 0;
+		margin: 10px 0;
+		border-bottom: 4px solid #2b89f2;
+		border-radius: 0 0 5px 5px;
+	}
+	ul.tab li{
+		display: inline-block;
+		font-size: 16px;
+		padding: 5px 20px;
+		cursor: pointer;
+		margin: 0;
+	}
+	ul.tab li.active{
+		background: #2b89f2;
+		color: #fff;
+		border-radius: 5px 5px 0 0;
+	}
+	.logo-content{
+		width: 100%;
+		padding-left: 50px;
+		padding-top: 10px
+	}
+	.logo-lf{
+		width: 300px;
+		float: left;
+	}
+	.foot-cont{
+		width: 910px;
+		height: 130px;
+		position: relative;
+		left: 13%;
+	}
+	.foot-center{
+		width: 660px;
+		height: 130px;
+		float: left;
+		text-align: left;
+	}
+	.foot-left{
+		width: 100px;
+		height: 130px;
+		float: left;
+		padding-top: 5px;
+	}
+	.foot-right{
+		width: 150px;
+		height: 130px;
+		float: left;
+		padding-top: 15px;
+	}
+	#_span_jiucuo{
+		display: none;
+	}
+</style>
+</head>
+<body>
+	<div class="box">
+		<div class="logo-content">
+			<div class="logo-lf">
+				<img class="plus" src="res/t_logo.png"/>
+			</div>
+			<div class="logo">
+				<span onClick="window.location.href='index.do'" class="login">用户登录<i class="icon icon-user"></i></span>
+				<span class="title">内蒙古自治区污染源监测数据管理与信息共享平台</span>
+			</div>
+		</div>
+
+		<div class="notice">
+			<i><img src="res/publish/images/notice_ico.png"></i>
+			<span>按照《关于印发&lt;国家重点监控企业自行监测及信息公开办法（试行）&gt;和&lt;国家重点监控企业污染源监督性监测及信息公开办法（试行）&gt;的通知》（环发[2013]81号）中的相关规定, 国家重点监控企业对本单位的污染物排放状况及其对周边环境质量的影响等情况开展自行监测活动,其自行监测的信息通过发布平台向公众发布，监测结果及信息公开内容的真实性、准确性、完整性由企业负责。</span>
+		</div>
+		<div class="cent publish-home">
+			<ul class="tab">
+				<li class="active">自行监测</li>
+				<li onClick="window.location.href='publishSupervisory.action'">执法监测</li>
+			</ul>
+			<div id="wcl_chart" style="width: 100%;height: 300px;"></div>
+			<div class="center">
+				<div class="cen_1">
+				</div>
+				<div class="cen_2 " >
+					<div class="pic toolbar">
+						<span>行政区:
+						<input style="display: none;" type="text" class="form-control" id="JBXX_SHENG_NAME" disabled="disabled">
+						<input type="hidden" class="form-control" name="JBXX_SHENG" id="JBXX_SHENG_CODE" value="">
+							<select  id="JBXX_SHI" name="JBXX_SHI"></select>
+							<select  id="JBXX_XIAN" name="JBXX_XIAN"></select>
+						</span>
+						<!-- <span>企业类别:
+							<select><option>请选择类别</option></select>
+						</span> -->
+						<span>企业名称:
+							<input type="text" class="text" id="QYMC" placeholder="请填写企业名称"/>
+						</span>
+					</div>
+					<div class="pac">
+						<a class="s_1" onClick="getData()"><span>网页搜索</span></a>
+						<a class="s_2" onClick="window.open('publishmap.action')" ><span>地图搜索</span></a>
+					</div>
+				</div>
+				<div class="tab-list">
+					<table id="dataTable">
+
+					</table>
+				</div>
+				<div class="paging">
+					<div class="paging_l">
+						<!-- 每页条数:<select><option>30</option></select> -->
+						<span class="1"><img src="res/publish/images/pl_1.png"></span>
+						<span class="2"><img src="res/publish/images/pl_2.png"></span>
+						<input  type="text" class="3 text" />
+						<span class="4"><img src="res/publish/images/pl_3.png"></span>
+						<span class="5"><img src="res/publish/images/pl_4.png"></span>
+						<span class="6"><img src="res/publish/images/pl_5.png"></span><span id="totalPage">共-页</span>
+					</div>
+					<div class="paging_r">
+						显示<span id="start">1</span>到<span id="end">10</span>，共<span id="total">-</span>记录 耗时<span id="useTime">-</span>秒
+					</div>
+				</div>
+			</div>
+			<!-- <div  class="mask"></div> -->
+		</div>
+		<div class="footer">
+			<div class="foot-cont">
+				<div class="foot-left">
+					<div style="height: 75px; width: 100px;">
+						<a target="_blank" href="https://bszs.conac.cn/sitename?method=show&amp;id=06A07BA5787608E9E053022819AC272C">
+							<img class="plus" src="res/red.png"/>
+						</a>
+					</div>
+					<div style="height: 35px; width: 100px;">
+						<a target="_blank" href="https://sthjt.nmg.gov.cn/wzdt/" style="color: #000;text-decoration: underline;">
+							网站地图
+						</a>
+					</div>
+				</div>
+				<div class="foot-center">
+					主办单位：内蒙古自治区生态环境厅 <br>
+					联系方式：0471-4632025 &emsp;地址：呼和浩特市赛罕区腾飞路39号<br>
+					版权所有：内蒙古自治区生态环境厅 &emsp;技术支持QQ：893463175&emsp;技术支持电话：010-82461977<br>
+					<img src="res/beian.png" style="float:left;width: 20px;margin-top: 1%">
+					<p style="float:left;height:30px;line-height:30px;margin: 0px 0px 0px 5px;font-size:14px;color:#000;">
+						<a target="_blank" style="text-decoration: underline;" href="https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=15010502000975">
+							蒙公网安备15010502000975号</a>&emsp;政府网站标识码：1500000028
+						<a target="_blank" style="text-decoration: underline;" href="https://beian.miit.gov.cn/#/Integrated/index"> 蒙ICP备2021003411号-1</a>
+					</p><br>
+				</div>
+				<div class="foot-right">
+					<img onclick="Link('1500000028')" class="plus" src="res/jiucuo.png">
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+<script type="text/javascript">
+var shengpid="150000";
+var shengName="内蒙古自治区";
+$(function () {
+	var wcl_chart=echarts.init(document.getElementById('wcl_chart'));
+	var date=new Date;
+	var year=date.getFullYear();
+	var preMonth=date.getMonth()+1-1;
+	if(preMonth!='1'&&preMonth!='0'){
+		preMonth='1至'+preMonth;
+	}
+	var title=year+'年'+preMonth+'月';
+	if(date.getMonth()+1==1){
+		title=(year-1)+'年1-12月';
+	}
+	$.ajax({
+		type: "post",
+		url: "publishWclArray.action"+'?csrfToken='+$('#csrfToken').val(),
+		dataType: "json",
+		success: function (data) {
+			var areas=[],lwlValues=[],zxjcwclValues=[];
+			console.log(JSON.stringify(data))
+			var provinceObj = data[0];
+			var totalLwl = $Upenv.fixedNumber( provinceObj.zdglFzQylrSJount/ provinceObj.zdglFzQyCount*100,2);
+			var totalGbl = provinceObj.zxjcgbll;
+
+			$.each(data,function(i,row){
+				if(i!=0){
+					areas.push(row.areaName);
+					//lwlValues.push($Upenv.fixedNumber( row.fzQylrSJount/ row.fzQyCount*100,2));
+					//zxjcwclValues.push(row.zxjcgbl);
+
+
+					//2022-05-30 要求改成重点管理企业的公布率和联网率
+					lwlValues.push($Upenv.fixedNumber( row.zdglFzQylrSJount/ row.zdglFzQyCount*100,2));
+					zxjcwclValues.push(row.zxjcgbll);
+				}
+			});
+
+			var option_wclChart={
+
+				legend:{
+					show:true,
+					right: '5',
+					top: '10',
+					data: ['发证企业联网率', '自行监测公布率']
+				},
+				tooltip: {
+					trigger: "axis"
+				},
+				title: {
+					text: "许可证重点管理企业联网率、自行监测公布率",
+					subtext: '许可证重点管理企业联网率不包含3个月内发证企业,自行监测公布率为'+title
+				},
+				calculable: true,
+				xAxis: [
+					{
+						type: "category",
+						data: areas,
+						position: "bottom",
+						axisLabel: {
+							show: true,
+							rotate: 32
+						},
+						axisLine: {
+							lineStyle: {
+								width: 1
+							},
+							show: true
+						},
+						splitLine: {
+							show: false
+						}
+					}
+				],
+				yAxis: [
+					{
+						type: "value",
+						axisLine: {
+							show: true,
+							lineStyle: {
+								type: "dashed",
+								width: 1
+							}
+						},
+						splitLine: {
+							show: false
+						},
+						max:110,
+						axisLabel: {
+							show: true,
+							formatter: function (value, index){
+								if(value==110){
+									return '(%)';
+								}else{
+									return value;
+								}
+							}
+						}
+					}
+				],
+				series: [
+					{
+						name: "发证企业联网率",
+						type: "bar",
+						data: lwlValues,
+						markLine: {
+							data: [{
+								yAxis:totalLwl
+							}],
+						},
+						barCategoryGap: "53%",
+						barMinHeight: 0,
+						itemStyle: {
+							normal: {
+								color: "rgb(139, 195, 74)",
+								borderWidth: 0,
+								borderColor: "rgb(2, 255, 74)",
+								borderRadius: 2,
+								label: {
+									show: true,
+									position: "top",
+									textStyle: {
+										color: "rgb(0, 10, 15)",
+										fontSize: 10
+									},
+									formatter: "{c}"
+								}
+							}
+						}
+					},
+					{
+						name: "自行监测公布率",
+						type: "bar",
+						data: zxjcwclValues,
+						markLine: {
+							data: [{
+								yAxis:totalGbl
+							}],
+						},
+						barCategoryGap: "40%",
+						barGap:'60%',
+						barMinHeight: 0,
+						itemStyle: {
+							normal: {
+								color: "rgb(0, 147, 196)",
+								borderWidth: 0,
+								borderColor: "rgb(2, 255, 74)",
+								borderRadius: 2,
+								label: {
+									show: true,
+									position: "top",
+									textStyle: {
+										color: "rgb(0, 10, 15)",
+										fontSize: 10
+									},
+									formatter: "{c}"
+								}
+							}
+						}
+					}
+				],
+				animationEasing: "QuadraticOut",
+				backgroundColor: "rgb(255, 255, 255)",
+				animation: true,
+				grid: {
+					x: 50,
+					y: 80,
+					x2: 50,
+					y2: 50
+				}
+			};
+			wcl_chart.setOption(option_wclChart);
+		}
+	});
+})
+
+function addMarkLine(){
+	var markLineData = {};
+	markLineData.data=[
+		[
+			{
+				name: '标准限值',
+				label:{
+					color:'#FFF',
+				},
+				lineStyle :{color :"#fe9700"},
+				coord: [55, 22]
+			},
+			{
+				coord: [11, 30]
+			}
+		]
+	]
+	return markLineData;
+}
+</script>
+</html>

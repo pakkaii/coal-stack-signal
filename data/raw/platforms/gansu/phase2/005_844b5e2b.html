@@ -1,0 +1,605 @@
+
+
+
+
+<meta charset="UTF-8"/>
+<meta name="renderer" content="webkit"/>
+<meta name="force-rendering" content="webkit"/>
+<meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1"/>
+
+
+
+
+
+
+
+<script type="text/javascript">
+    var csrfToken="8a2886eba1ed6bf301a1ef0e0d303c3d";
+    document.onreadystatechange = function () {
+        if (document.readyState == "interactive") {
+            console.log('window.onload')
+            var myElement = document.createElement('input');
+            myElement.type = "hidden";
+            myElement.value = "8a2886eba1ed6bf301a1ef0e0d303c3d";
+            myElement.id = "csrfToken";
+            document.body.prepend(myElement);
+
+
+
+        }
+    }
+
+
+</script>
+<meta name="format-detection" content="telephone=no"/>
+<script>
+    function basePath() {
+        //获取当前网址，如： http://localhost:8080/ems/Pages/Basic/Person.jsp
+        var curWwwPath = window.document.location.href;
+        //获取主机地址之后的目录，如： /ems/Pages/Basic/Person.jsp
+        var pathName = window.document.location.pathname;
+        var pos = curWwwPath.indexOf(pathName);
+        //获取主机地址，如： http://localhost:8080
+        var localhostPath = curWwwPath.substring(0, pos);
+        //获取带"/"的项目名，如：/ems
+        var projectName = pathName.substring(0, pathName.substr(1).indexOf('/') + 1);
+        //获取项目的basePath   http://localhost:8080/ems/
+        var basePath = localhostPath + projectName + "/";
+		
+		basePath = basePath.replace('zxjc/','zxjc/pollutionMonitor/');
+		
+        return basePath;
+    };
+
+</script>
+
+<!DOCTYPE   PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+    <title>甘肃省重点排污单位监测数据管理与信息公开系统</title>
+    <!-- 天地图 -->      <script type="text/javascript" src="https://api.tianditu.gov.cn/api?v=4.0&tk=40557d5bcb27d8ba1638725321d4256e"></script>  <script type="text/javascript" src="static/plugins/jquery/jqmin.js?version=2.0.12"></script>                      <script type="text/javascript" src="res/tools/valid.1.2.js?version=2.0.12"></script><script type="text/javascript" src="static/plugins/jquery/jquery.table2excel.js?version=2.0.12"></script>   <script src="res/tools/area620000.js?version=2.0.12"></script><script src="res/tools/tool.1.0.1.js?v=1795012037941"></script><link href="static/plugins/zui-1.7.0-dist/dist/lib/datetimepicker/datetimepicker.min.css?version=2.0.12" rel="stylesheet"><script type="text/javascript" src="static/plugins/zui-1.7.0-dist/dist/lib/datetimepicker/datetimepicker.min.js?version=2.0.12"></script><link href="static/plugins/zui-1.7.0-dist/dist/lib/chosen/chosen.min.css?version=2.0.12" rel="stylesheet"><script src="static/plugins/zui-1.7.0-dist/dist/lib/chosen/chosen.min.js?version=2.0.12"></script><link type="text/css" href="res/public/public.css?version=2.0.12" rel="stylesheet"/>    <script type="text/javascript" src="res/datagrid/js/topjui.core.min.js?version=2.0.12"></script><link type="text/css" href="res/datagrid/css/topjui.core.min.css?version=2.0.12" rel="stylesheet"/>    <link type="text/css" href="res/datagrid/themes/default/topjui.blue.css?version=2.0.12" rel="stylesheet"/>    <script type="text/javascript" src="res/tools/topui-extends.js?version=2.0.12"></script>          <!-- TopJUI中文支持 -->                                                                                 <script type="text/javascript" src="res/datagrid/locale/topjui.lang.zh_CN.js?version=2.0.12"></script>                    <link href="static/plugins/zui-1.7.0-dist/dist/css/zui.min.css?version=2.0.12" rel="stylesheet"><script src="static/plugins/zui-1.7.0-dist/dist/js/zui.min2018-12-27.js?version=2.0.12"></script><!-- frame工具js -->   <script type="text/javascript" src="static/plugins/zui-1.7.0-dist/frame.1.0.4.js?version=2.0.12"></script>  <link type="text/css" href="res/public/gs620000.css?version=2.0.12" rel="stylesheet"/>    
+    <link rel="shortcut icon" href="res/favicon.ico">
+    <style type="text/css">
+        body {
+            background: url(res/publish/images/bg.jpg);
+            background-position-y: -630px;
+        }
+
+        .header {
+            height: 65px;
+            line-height: 65px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .header .login-title {
+            height: 100%;
+            line-height: 100%;
+            border-bottom: 1px solid #e8e7e7;
+        }
+
+        .header .login-title img {
+            margin-top: 7px;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 0;
+            text-align: center;
+            height: 31px;
+            line-height: 31px;
+            width: 100%;
+        }
+
+        .footer p {
+            margin: 0;
+        }
+
+        .content {
+            position: absolute;
+            top: 65px;
+            width: 100%;
+            bottom: 31px;
+            left: 0px;
+        }
+
+        .left {
+            position: absolute;
+            width: 400px;
+            height: 100%;
+            border-right: 1px #ddd solid;
+        }
+
+        .left #leftheader {
+            position: absolute;
+            width: 100%;
+            left: 0px;
+        }
+
+        .left #items {
+            position: absolute;
+            top: 115px;
+            width: 100%;
+            bottom: 0;
+            left: 0px;
+        }
+
+        .right {
+            position: absolute;
+            left: 401px;
+            bottom: 0;
+            top: 0;
+            right: 0;
+        }
+
+        .listEntrance {
+            position: absolute;
+            right: 200px;
+            top: 20px;
+            height: 30px;
+            width: 65px;
+            line-height: 30px;
+            border-radius: 3px;
+        }
+
+        .listEntrance a {
+            text-decoration: none
+        }
+
+        .login {
+            font-size: 18px;
+            position: absolute;
+            top: 25px;
+            right: 23px;
+            cursor: pointer;
+            border-radius: 12px;
+            border: 1px solid #f5f5f5;
+            padding: 3px;
+        }
+
+        .login i {
+            font-size: 18px;
+        }
+
+        .title {
+
+            font-weight: bold;
+            font-size: 40px;
+            margin-top: 20px;
+            display: inline-block;
+            color: #0056c6;
+            text-shadow: 2px 2px 2px #f1f1f1;
+        }
+
+        .map_tip {
+            position: absolute;
+            bottom: 40px;
+            background: #fff;
+            right: 10px;
+            z-index: 9999;
+            padding: 10px;
+            border-radius: 5px
+        }
+
+        .map_tip table {
+            width: 100%;
+            font-family: "Microsoft Yahei";
+            font-size: 12px;
+        }
+
+        .map_tip td, .map_tip th {
+            border: 1px solid #daf5fc;
+            text-align: center;
+            height: 26px;
+        }
+        .chosen-container-single{
+            margin-right: 10px !important;
+        }
+        .tdt-control-copyright{
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <div class="listEntrance" style="background-color:#3280fc;">
+        <a href="javaScript:void(0)" target="_blank" onclick="window.open('publish.action')">
+            <span style="color:white;vertical-align: middle;display: table-cell;">列表模式</span>
+        </a>
+    </div>
+    <div class="login-title">
+        <span onClick="window.location.href='index.do'" class="login">用户登录 <i class="icon icon-user"></i></span>
+
+        <span class="title">甘肃省重点排污单位监测数据管理与信息公开系统</span>
+    </div>
+</div>
+<div id="content" class="content">
+
+    <div class="left">
+        <div class="list list-condensed">
+            <header id="leftheader">
+                <h3>
+                    <i class="icon-list-ul"></i> 企业列表
+                    <small id="total">共0条</small>
+                </h3>
+                <div class="search">
+                    <input style="display: none;" type="text" class="form-control" id="JBXX_SHENG_NAME" disabled="disabled">
+                    <input type="hidden" class="form-control" name="JBXX_SHENG" id="JBXX_SHENG_CODE" value="">
+                    <select class="form-control" style="width: 160px; display: inline;" id="JBXX_SHI" name="JBXX_SHI"></select>
+                    <select class="form-control" style="width: 140px; display: inline;margin-right: 10px;" id="JBXX_XIAN" name="JBXX_XIAN"></select>
+                    <input type="text" class="form-control" style="width: 295px; display: inline;margin-top: 10px;" id="QYMC" placeholder="请输入企业名称搜索"/>
+                    <button class="btn btn-primary  btn-mini" type="button" name="button"
+                            style="height: 30px;min-width: 70px !important;display: inline;margin-top: 10px;" id="btn_search" onclick="initMethod()">查询
+                    </button>
+                </div>
+            </header>
+            <div class="items items-hover" id="items" style="overflow-y: auto;padding-top: 20px;"></div>
+        </div>
+    </div>
+    <div class="right"></div>
+</div>
+<div class="footer">
+    <p>技术支持：北京中联普瑞科技有限公司  技术支持QQ群：712727794</p>
+</div>
+<div class="map_tip">
+    <table>
+        <thead>
+            <tr>
+                <th>市州</th>
+                <th>企业总数</th>
+            </tr>
+        </thead>
+        <tbody id="map_tip_area">
+
+        </tbody>
+    </table>
+    <span style="position: relative;top: 2px;">图中数字表示该区域内污染源企业数</span>
+
+
+</div>
+
+<script type="application/javascript">
+    var map;
+    var markers = [];
+    var newControl;
+    var data = {};
+    var datas;
+    var lay;
+    $(function () {
+        $Upenv.ComboBoxArea('JBXX_SHENG_CODE', 'JBXX_SHENG_NAME', 'JBXX_SHI', 'JBXX_XIAN', '', '');
+
+        initMethod();
+    })
+    var onlyMapLay;
+    var centerPoint = '103.25,36.73';
+    var zoom = 6;
+    var administrative;
+
+    function initMethod() {
+        $.ajax({
+            type: "post",
+            url: "publishEnterpriseList.action"+'?csrfToken='+$('#csrfToken').val(),
+            data: {
+                QYMC: $("#QYMC").val(),
+                SHI: $("#JBXX_SHI").val(),
+                XIAN: $("#JBXX_XIAN").val()
+            },
+            dataType: "json",
+            async: false,
+            success: function (data) {
+                datas = data;
+            }
+        });
+        countQy(datas);
+        loadMap(false);
+        $("#items").on('click', '.item', function (ev) {
+            var o = data[$(this).attr('qyid')];
+            var lnglat = convert3to10({
+                lng1: o.QYZXJDDU,
+                lng2: o.QYZXJDFEN,
+                lng3: o.QYZXJDMIAO,
+                lat1: o.QYZXWDDU,
+                lat2: o.QYZXWDFEN,
+                lat3: o.QYZXWDMIAO
+            });
+            var zoom = 12;
+            map.centerAndZoom(new T.LngLat(lnglat.split(",")[0], lnglat.split(",")[1]), zoom);
+            if (lnglat != '') {
+                var lng = lnglat.split(",")[0];
+                var lat = lnglat.split(",")[1];
+                var qymc = '<a href="javascript:void(0)" onclick="addGeneral(this)" value="' + o.ID + '" >' + o.QYMC + '</a>';
+                qymc += '<br/>' + o.QYXXDZ;
+                var marker = new T.Marker(new T.LngLat(lng, lat)); // 创建标注
+                var content = qymc;
+                map.addOverLay(marker); // 将标注添加到地图中
+                addClickHandler(content, marker);
+                markers.push(marker);
+            }
+            $(".tdt-marker-icon").click();
+        });
+    }
+
+    function loadMap(flag) {
+        try {
+            centerPoint = map.getCenter().getLng() + "," + map.getCenter().getLat();
+            zoom = map.getZoom();
+        } catch (e) {
+
+        }
+        markers = [];
+        $(".right").html('<div id="mapDiv" style=" width:100%; height:100%"> </div>');
+        var imageURL = "http://t0.tianditu.cn/img_w/wmts?" + "SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=img&STYLE=default&TILEMATRIXSET=w&FORMAT=tiles" + "&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&tk=40557d5bcb27d8ba1638725321d4256e";
+        administrative = new T.AdministrativeDivision();
+        var config = {
+            needSubInfo: true,
+            needAll: false,
+            needPolygon: true,
+            needPre: true,
+            searchType: 1,
+            searchWord: '甘肃省'
+        };
+        administrative.search(config, searchResult);
+        /* var areaArray=
+
+
+        [{"children":[{"children":[],"attributes":{"text":"城关区","parentAreaCode":"620100","parentAreaName":"兰州市"},"id":"620102","text":"620102|城关区","state":"open"},{"children":[],"attributes":{"text":"七里河区","parentAreaCode":"620100","parentAreaName":"兰州市"},"id":"620103","text":"620103|七里河区","state":"open"},{"children":[],"attributes":{"text":"西固区","parentAreaCode":"620100","parentAreaName":"兰州市"},"id":"620104","text":"620104|西固区","state":"open"},{"children":[],"attributes":{"text":"安宁区","parentAreaCode":"620100","parentAreaName":"兰州市"},"id":"620105","text":"620105|安宁区","state":"open"},{"children":[],"attributes":{"text":"红古区","parentAreaCode":"620100","parentAreaName":"兰州市"},"id":"620111","text":"620111|红古区","state":"open"},{"children":[],"attributes":{"text":"永登县","parentAreaCode":"620100","parentAreaName":"兰州市"},"id":"620121","text":"620121|永登县","state":"open"},{"children":[],"attributes":{"text":"皋兰县","parentAreaCode":"620100","parentAreaName":"兰州市"},"id":"620122","text":"620122|皋兰县","state":"open"},{"children":[],"attributes":{"text":"榆中县","parentAreaCode":"620100","parentAreaName":"兰州市"},"id":"620123","text":"620123|榆中县","state":"open"},{"children":[],"attributes":{"text":"高新区","parentAreaCode":"620100","parentAreaName":"兰州市"},"id":"620160","text":"620160|高新区","state":"open"}],"attributes":{"text":"兰州市","parentAreaCode":"620000","parentAreaName":""},"id":"620100","text":"620100|兰州市","state":"closed"},{"children":[{"children":[],"attributes":{"text":"嘉峪关市区","parentAreaCode":"620200","parentAreaName":"嘉峪关市"},"id":"620201","text":"620201|嘉峪关市区","state":"open"}],"attributes":{"text":"嘉峪关市","parentAreaCode":"620000","parentAreaName":""},"id":"620200","text":"620200|嘉峪关市","state":"closed"},{"children":[{"children":[],"attributes":{"text":"金川区","parentAreaCode":"620300","parentAreaName":"金昌市"},"id":"620302","text":"620302|金川区","state":"open"},{"children":[],"attributes":{"text":"永昌县","parentAreaCode":"620300","parentAreaName":"金昌市"},"id":"620321","text":"620321|永昌县","state":"open"}],"attributes":{"text":"金昌市","parentAreaCode":"620000","parentAreaName":""},"id":"620300","text":"620300|金昌市","state":"closed"},{"children":[{"children":[],"attributes":{"text":"白银区","parentAreaCode":"620400","parentAreaName":"白银市"},"id":"620402","text":"620402|白银区","state":"open"},{"children":[],"attributes":{"text":"平川区","parentAreaCode":"620400","parentAreaName":"白银市"},"id":"620403","text":"620403|平川区","state":"open"},{"children":[],"attributes":{"text":"靖远县","parentAreaCode":"620400","parentAreaName":"白银市"},"id":"620421","text":"620421|靖远县","state":"open"},{"children":[],"attributes":{"text":"会宁县","parentAreaCode":"620400","parentAreaName":"白银市"},"id":"620422","text":"620422|会宁县","state":"open"},{"children":[],"attributes":{"text":"景泰县","parentAreaCode":"620400","parentAreaName":"白银市"},"id":"620423","text":"620423|景泰县","state":"open"},{"children":[],"attributes":{"text":"高新技术产业开发区","parentAreaCode":"620400","parentAreaName":"白银市"},"id":"620490","text":"620490|高新技术产业开发区","state":"open"}],"attributes":{"text":"白银市","parentAreaCode":"620000","parentAreaName":""},"id":"620400","text":"620400|白银市","state":"closed"},{"children":[{"children":[],"attributes":{"text":"秦州区","parentAreaCode":"620500","parentAreaName":"天水市"},"id":"620502","text":"620502|秦州区","state":"open"},{"children":[],"attributes":{"text":"麦积区","parentAreaCode":"620500","parentAreaName":"天水市"},"id":"620503","text":"620503|麦积区","state":"open"},{"children":[],"attributes":{"text":"清水县","parentAreaCode":"620500","parentAreaName":"天水市"},"id":"620521","text":"620521|清水县","state":"open"},{"children":[],"attributes":{"text":"秦安县","parentAreaCode":"620500","parentAreaName":"天水市"},"id":"620522","text":"620522|秦安县","state":"open"},{"children":[],"attributes":{"text":"甘谷县","parentAreaCode":"620500","parentAreaName":"天水市"},"id":"620523","text":"620523|甘谷县","state":"open"},{"children":[],"attributes":{"text":"武山县","parentAreaCode":"620500","parentAreaName":"天水市"},"id":"620524","text":"620524|武山县","state":"open"},{"children":[],"attributes":{"text":"张家川回族自治县","parentAreaCode":"620500","parentAreaName":"天水市"},"id":"620525","text":"620525|张家川回族自治县","state":"open"},{"children":[],"attributes":{"text":"开发区","parentAreaCode":"620500","parentAreaName":"天水市"},"id":"620599","text":"620599|开发区","state":"open"}],"attributes":{"text":"天水市","parentAreaCode":"620000","parentAreaName":""},"id":"620500","text":"620500|天水市","state":"closed"},{"children":[{"children":[],"attributes":{"text":"凉州区","parentAreaCode":"620600","parentAreaName":"武威市"},"id":"620602","text":"620602|凉州区","state":"open"},{"children":[],"attributes":{"text":"民勤县","parentAreaCode":"620600","parentAreaName":"武威市"},"id":"620621","text":"620621|民勤县","state":"open"},{"children":[],"attributes":{"text":"古浪县","parentAreaCode":"620600","parentAreaName":"武威市"},"id":"620622","text":"620622|古浪县","state":"open"},{"children":[],"attributes":{"text":"天祝藏族自治县","parentAreaCode":"620600","parentAreaName":"武威市"},"id":"620623","text":"620623|天祝藏族自治县","state":"open"}],"attributes":{"text":"武威市","parentAreaCode":"620000","parentAreaName":""},"id":"620600","text":"620600|武威市","state":"closed"},{"children":[{"children":[],"attributes":{"text":"甘州区","parentAreaCode":"620700","parentAreaName":"张掖市"},"id":"620702","text":"620702|甘州区","state":"open"},{"children":[],"attributes":{"text":"肃南裕固族自治县","parentAreaCode":"620700","parentAreaName":"张掖市"},"id":"620721","text":"620721|肃南裕固族自治县","state":"open"},{"children":[],"attributes":{"text":"民乐县","parentAreaCode":"620700","parentAreaName":"张掖市"},"id":"620722","text":"620722|民乐县","state":"open"},{"children":[],"attributes":{"text":"临泽县","parentAreaCode":"620700","parentAreaName":"张掖市"},"id":"620723","text":"620723|临泽县","state":"open"},{"children":[],"attributes":{"text":"高台县","parentAreaCode":"620700","parentAreaName":"张掖市"},"id":"620724","text":"620724|高台县","state":"open"},{"children":[],"attributes":{"text":"山丹县","parentAreaCode":"620700","parentAreaName":"张掖市"},"id":"620725","text":"620725|山丹县","state":"open"},{"children":[],"attributes":{"text":"张掖市经济技术开发区","parentAreaCode":"620700","parentAreaName":"张掖市"},"id":"620790","text":"620790|张掖市经济技术开发区","state":"open"}],"attributes":{"text":"张掖市","parentAreaCode":"620000","parentAreaName":""},"id":"620700","text":"620700|张掖市","state":"closed"},{"children":[{"children":[],"attributes":{"text":"崆峒区","parentAreaCode":"620800","parentAreaName":"平凉市"},"id":"620802","text":"620802|崆峒区","state":"open"},{"children":[],"attributes":{"text":"泾川县","parentAreaCode":"620800","parentAreaName":"平凉市"},"id":"620821","text":"620821|泾川县","state":"open"},{"children":[],"attributes":{"text":"灵台县","parentAreaCode":"620800","parentAreaName":"平凉市"},"id":"620822","text":"620822|灵台县","state":"open"},{"children":[],"attributes":{"text":"崇信县","parentAreaCode":"620800","parentAreaName":"平凉市"},"id":"620823","text":"620823|崇信县","state":"open"},{"children":[],"attributes":{"text":"华亭县","parentAreaCode":"620800","parentAreaName":"平凉市"},"id":"620824","text":"620824|华亭县","state":"open"},{"children":[],"attributes":{"text":"庄浪县","parentAreaCode":"620800","parentAreaName":"平凉市"},"id":"620825","text":"620825|庄浪县","state":"open"},{"children":[],"attributes":{"text":"静宁县","parentAreaCode":"620800","parentAreaName":"平凉市"},"id":"620826","text":"620826|静宁县","state":"open"}],"attributes":{"text":"平凉市","parentAreaCode":"620000","parentAreaName":""},"id":"620800","text":"620800|平凉市","state":"closed"},{"children":[{"children":[],"attributes":{"text":"肃州区","parentAreaCode":"620900","parentAreaName":"酒泉市"},"id":"620902","text":"620902|肃州区","state":"open"},{"children":[],"attributes":{"text":"金塔县","parentAreaCode":"620900","parentAreaName":"酒泉市"},"id":"620921","text":"620921|金塔县","state":"open"},{"children":[],"attributes":{"text":"瓜州县","parentAreaCode":"620900","parentAreaName":"酒泉市"},"id":"620922","text":"620922|瓜州县","state":"open"},{"children":[],"attributes":{"text":"肃北蒙古族自治县","parentAreaCode":"620900","parentAreaName":"酒泉市"},"id":"620923","text":"620923|肃北蒙古族自治县","state":"open"},{"children":[],"attributes":{"text":"阿克塞哈萨克族自治县","parentAreaCode":"620900","parentAreaName":"酒泉市"},"id":"620924","text":"620924|阿克塞哈萨克族自治县","state":"open"},{"children":[],"attributes":{"text":"玉门市","parentAreaCode":"620900","parentAreaName":"酒泉市"},"id":"620981","text":"620981|玉门市","state":"open"},{"children":[],"attributes":{"text":"敦煌市","parentAreaCode":"620900","parentAreaName":"酒泉市"},"id":"620982","text":"620982|敦煌市","state":"open"}],"attributes":{"text":"酒泉市","parentAreaCode":"620000","parentAreaName":""},"id":"620900","text":"620900|酒泉市","state":"closed"},{"children":[{"children":[],"attributes":{"text":"西峰区","parentAreaCode":"621000","parentAreaName":"庆阳市"},"id":"621002","text":"621002|西峰区","state":"open"},{"children":[],"attributes":{"text":"庆城县","parentAreaCode":"621000","parentAreaName":"庆阳市"},"id":"621021","text":"621021|庆城县","state":"open"},{"children":[],"attributes":{"text":"环县","parentAreaCode":"621000","parentAreaName":"庆阳市"},"id":"621022","text":"621022|环县","state":"open"},{"children":[],"attributes":{"text":"华池县","parentAreaCode":"621000","parentAreaName":"庆阳市"},"id":"621023","text":"621023|华池县","state":"open"},{"children":[],"attributes":{"text":"合水县","parentAreaCode":"621000","parentAreaName":"庆阳市"},"id":"621024","text":"621024|合水县","state":"open"},{"children":[],"attributes":{"text":"正宁县","parentAreaCode":"621000","parentAreaName":"庆阳市"},"id":"621025","text":"621025|正宁县","state":"open"},{"children":[],"attributes":{"text":"宁县","parentAreaCode":"621000","parentAreaName":"庆阳市"},"id":"621026","text":"621026|宁县","state":"open"},{"children":[],"attributes":{"text":"镇原县","parentAreaCode":"621000","parentAreaName":"庆阳市"},"id":"621027","text":"621027|镇原县","state":"open"}],"attributes":{"text":"庆阳市","parentAreaCode":"620000","parentAreaName":""},"id":"621000","text":"621000|庆阳市","state":"closed"},{"children":[{"children":[],"attributes":{"text":"安定区","parentAreaCode":"621100","parentAreaName":"定西市"},"id":"621102","text":"621102|安定区","state":"open"},{"children":[],"attributes":{"text":"通渭县","parentAreaCode":"621100","parentAreaName":"定西市"},"id":"621121","text":"621121|通渭县","state":"open"},{"children":[],"attributes":{"text":"陇西县","parentAreaCode":"621100","parentAreaName":"定西市"},"id":"621122","text":"621122|陇西县","state":"open"},{"children":[],"attributes":{"text":"渭源县","parentAreaCode":"621100","parentAreaName":"定西市"},"id":"621123","text":"621123|渭源县","state":"open"},{"children":[],"attributes":{"text":"临洮县","parentAreaCode":"621100","parentAreaName":"定西市"},"id":"621124","text":"621124|临洮县","state":"open"},{"children":[],"attributes":{"text":"漳县","parentAreaCode":"621100","parentAreaName":"定西市"},"id":"621125","text":"621125|漳县","state":"open"},{"children":[],"attributes":{"text":"岷县","parentAreaCode":"621100","parentAreaName":"定西市"},"id":"621126","text":"621126|岷县","state":"open"},{"children":[],"attributes":{"text":"定西经济开发区","parentAreaCode":"621100","parentAreaName":"定西市"},"id":"621190","text":"621190|定西经济开发区","state":"open"}],"attributes":{"text":"定西市","parentAreaCode":"620000","parentAreaName":""},"id":"621100","text":"621100|定西市","state":"closed"},{"children":[{"children":[],"attributes":{"text":"武都区","parentAreaCode":"621200","parentAreaName":"陇南市"},"id":"621202","text":"621202|武都区","state":"open"},{"children":[],"attributes":{"text":"成县","parentAreaCode":"621200","parentAreaName":"陇南市"},"id":"621221","text":"621221|成县","state":"open"},{"children":[],"attributes":{"text":"文县","parentAreaCode":"621200","parentAreaName":"陇南市"},"id":"621222","text":"621222|文县","state":"open"},{"children":[],"attributes":{"text":"宕昌县","parentAreaCode":"621200","parentAreaName":"陇南市"},"id":"621223","text":"621223|宕昌县","state":"open"},{"children":[],"attributes":{"text":"康县","parentAreaCode":"621200","parentAreaName":"陇南市"},"id":"621224","text":"621224|康县","state":"open"},{"children":[],"attributes":{"text":"西和县","parentAreaCode":"621200","parentAreaName":"陇南市"},"id":"621225","text":"621225|西和县","state":"open"},{"children":[],"attributes":{"text":"礼县","parentAreaCode":"621200","parentAreaName":"陇南市"},"id":"621226","text":"621226|礼县","state":"open"},{"children":[],"attributes":{"text":"徽县","parentAreaCode":"621200","parentAreaName":"陇南市"},"id":"621227","text":"621227|徽县","state":"open"},{"children":[],"attributes":{"text":"两当县","parentAreaCode":"621200","parentAreaName":"陇南市"},"id":"621228","text":"621228|两当县","state":"open"}],"attributes":{"text":"陇南市","parentAreaCode":"620000","parentAreaName":""},"id":"621200","text":"621200|陇南市","state":"closed"},{"children":[{"children":[],"attributes":{"text":"临夏市","parentAreaCode":"622900","parentAreaName":"临夏回族自治州"},"id":"622901","text":"622901|临夏市","state":"open"},{"children":[],"attributes":{"text":"临夏县","parentAreaCode":"622900","parentAreaName":"临夏回族自治州"},"id":"622921","text":"622921|临夏县","state":"open"},{"children":[],"attributes":{"text":"康乐县","parentAreaCode":"622900","parentAreaName":"临夏回族自治州"},"id":"622922","text":"622922|康乐县","state":"open"},{"children":[],"attributes":{"text":"永靖县","parentAreaCode":"622900","parentAreaName":"临夏回族自治州"},"id":"622923","text":"622923|永靖县","state":"open"},{"children":[],"attributes":{"text":"广河县","parentAreaCode":"622900","parentAreaName":"临夏回族自治州"},"id":"622924","text":"622924|广河县","state":"open"},{"children":[],"attributes":{"text":"和政县","parentAreaCode":"622900","parentAreaName":"临夏回族自治州"},"id":"622925","text":"622925|和政县","state":"open"},{"children":[],"attributes":{"text":"东乡族自治县","parentAreaCode":"622900","parentAreaName":"临夏回族自治州"},"id":"622926","text":"622926|东乡族自治县","state":"open"},{"children":[],"attributes":{"text":"积石山保安族东乡族撒拉族自治县","parentAreaCode":"622900","parentAreaName":"临夏回族自治州"},"id":"622927","text":"622927|积石山保安族东乡族撒拉族自治县","state":"open"}],"attributes":{"text":"临夏回族自治州","parentAreaCode":"620000","parentAreaName":""},"id":"622900","text":"622900|临夏回族自治州","state":"closed"},{"children":[{"children":[],"attributes":{"text":"合作市","parentAreaCode":"623000","parentAreaName":"甘南藏族自治州"},"id":"623001","text":"623001|合作市","state":"open"},{"children":[],"attributes":{"text":"临潭县","parentAreaCode":"623000","parentAreaName":"甘南藏族自治州"},"id":"623021","text":"623021|临潭县","state":"open"},{"children":[],"attributes":{"text":"卓尼县","parentAreaCode":"623000","parentAreaName":"甘南藏族自治州"},"id":"623022","text":"623022|卓尼县","state":"open"},{"children":[],"attributes":{"text":"舟曲县","parentAreaCode":"623000","parentAreaName":"甘南藏族自治州"},"id":"623023","text":"623023|舟曲县","state":"open"},{"children":[],"attributes":{"text":"迭部县","parentAreaCode":"623000","parentAreaName":"甘南藏族自治州"},"id":"623024","text":"623024|迭部县","state":"open"},{"children":[],"attributes":{"text":"玛曲县","parentAreaCode":"623000","parentAreaName":"甘南藏族自治州"},"id":"623025","text":"623025|玛曲县","state":"open"},{"children":[],"attributes":{"text":"碌曲县","parentAreaCode":"623000","parentAreaName":"甘南藏族自治州"},"id":"623026","text":"623026|碌曲县","state":"open"},{"children":[],"attributes":{"text":"夏河县","parentAreaCode":"623000","parentAreaName":"甘南藏族自治州"},"id":"623027","text":"623027|夏河县","state":"open"}],"attributes":{"text":"甘南藏族自治州","parentAreaCode":"620000","parentAreaName":""},"id":"623000","text":"623000|甘南藏族自治州","state":"closed"},{"children":[{"children":[],"attributes":{"text":"兰州新区","parentAreaCode":"625000","parentAreaName":"兰州新区"},"id":"625001","text":"625001|兰州新区","state":"open"}],"attributes":{"text":"兰州新区","parentAreaCode":"620000","parentAreaName":""},"id":"625000","text":"625000|兰州新区","state":"closed"},{"children":[{"children":[],"attributes":{"text":"甘肃矿区城区","parentAreaCode":"628100","parentAreaName":"甘肃矿区"},"id":"628101","text":"628101|甘肃矿区城区","state":"open"}],"attributes":{"text":"甘肃矿区","parentAreaCode":"620000","parentAreaName":""},"id":"628100","text":"628100|甘肃矿区","state":"closed"}];
+    		 for(var i=0;i<areaArray.length;i++){
+    		    if(areaArray[i].C_NAME=='甘肃矿区'){
+    		        continue;
+    		    }
+    		    administrative = new T.AdministrativeDivision();
+        		var config = {
+        			needSubInfo: false,
+        			needAll: false,
+        			needPolygon: true,
+        			needPre: true,
+        			searchType: 1,
+        			searchWord: areaArray[i].C_NAME
+        		};
+        		 administrative.search(config, searchResult);
+    		}    */
+        //创建自定义图层对象
+        map = {};
+        lay = {};
+        lay = new T.TileLayer(imageURL, {
+            minZoom: 1,
+            maxZoom: 10
+        });
+        var config = {
+            layers: [lay]
+        };
+
+        if (flag) {
+            map = new T.Map('mapDiv', config);
+        } else {
+            map = new T.Map('mapDiv');
+
+        }
+        map.centerAndZoom(new T.LngLat(centerPoint.split(",")[0], centerPoint.split(",")[1]), zoom);
+        /*     map.enableScrollWheelZoom();
+            map.enableDrag(); */
+        var scale = new T.Control.Scale();
+        //添加比例尺控件
+        map.addControl(scale);
+        /* newControl = new T.Control({
+            position : T_ANCHOR_TOP_RIGHT
+        });
+        newControl.onAdd = function (map) {
+            var container = document.createElement("div");
+            var className = "btn btn-primary  btn-mini";
+            this.shiliang = createButton('shiliang', "矢量", "矢量", container, className);
+            this.yingxiang = createButton('yingxiang', "影像", "影像", container, className);
+            this.shiliang.onclick = shiliang;
+            this.yingxiang.onclick = yingxiang;
+            return container;
+        };
+        newControl.onRemove = function (map) {
+            //移除控件时要释放
+            delete this.zoomInButton;
+            delete this.zoomOutButton;
+        }
+        map.addControl(newControl); */
+        $("#total").html('共<span style="color: #0a67fb;">' + datas.total + '</span>家企业');
+        $("#items").empty();
+        var rows = datas.rows;
+        for (var i = 0; i < rows.length; i++) {
+            var item = '<div style="height: 36px;padding: 6px 0 15px 16px;" class="item" qyid=\'' + rows[i].ID + '\' >   ' + '  <div class="item-heading" > ';
+            item += '    <h4><a href="javascript:void(0)" onclick="addGeneral(this)" value="' + rows[i].ID + '" >' + rows[i].QYMC + '</a></h4> ';
+            $("#items").append(item);
+
+            var lnglat = convert3to10({
+                lng1: rows[i].QYZXJDDU,
+                lng2: rows[i].QYZXJDFEN,
+                lng3: rows[i].QYZXJDMIAO,
+                lat1: rows[i].QYZXWDDU,
+                lat2: rows[i].QYZXWDFEN,
+                lat3: rows[i].QYZXWDMIAO
+            });
+            if (lnglat != '') {
+                var lng = lnglat.split(",")[0];
+                var lat = lnglat.split(",")[1];
+                var qymc = '<a href="javascript:void(0)" onclick="addGeneral(this)" value="' + rows[i].ID + '">' + rows[i].QYMC + '</a>';
+                qymc += '<br/>' + rows[i].QYXXDZ;
+                var marker = new T.Marker(new T.LngLat(lng, lat)); // 创建标注
+                var content = qymc;
+                // map.addOverLay(marker); // 将标注添加到地图中
+                addClickHandler(content, marker);
+                markers.push(marker);
+                // new T.MarkerClusterer(map, {markers: markers});
+            }
+
+            data[rows[i].ID] = rows[i];
+        }
+        var markers = new T.MarkerClusterer(map, {markers: markers});
+        if (flag) {
+            $("#shiliang").removeAttr('disabled');
+            $("#yingxiang").attr('disabled', 'disabled');
+        } else {
+            $("#yingxiang").removeAttr('disabled');
+            $("#shiliang").attr('disabled', 'disabled');
+        }
+        //$(".tdt-marker-icon").click();
+
+    }
+
+    function addClickHandler(content, marker) {
+        marker.addEventListener("mouseover", function (e) {
+            openInfo(content, e)
+        });
+    }
+
+    function openInfo(content, e) {
+        var point = e.lnglat;
+        marker = new T.Marker(point);// 创建标注
+        var markerInfoWin = new T.InfoWindow(content, {
+            offset: new T.Point(0, -30)
+        }); // 创建信息窗口对象
+        map.openInfoWindow(markerInfoWin, point); //开启信息窗口
+    }
+
+    function shiliang() {
+        loadMap(false);
+
+    }
+
+    function yingxiang() {
+        loadMap(true);
+
+    }
+
+    function createButton(id, html, title, container, className) {
+        var link = document.createElement("button");
+        if (container) {
+            container.appendChild(link);
+        }
+        link.innerHTML = html;
+        link.title = title;
+        link.className = className;
+        link.id = id;
+        return link;
+    }
+
+    function findPoint(ID) {
+
+    }
+
+    $(document).keydown(function (event) {
+        if (event.keyCode == 13) { //绑定回车
+            $("#btn_search").click();
+        }
+    });
+
+    function search() {
+        var rows = datas.rows;
+        var sea = $("#QYMC").val();
+        var qymc;
+        var num = 0;
+
+        $("#items").empty();
+        $.each(rows, function (key, item1) {
+            qymc = item1.QYMC;
+            if (qymc.indexOf(sea) > -1) {
+                var items = '<div class="item" qyid=\'' + item1.ID + '\' >   ' + '  <div class="item-heading" >                                   ';
+                /* if (item1.ENTERID != '') {
+                    items += '    <div class="pull-right label label-primary">排污许可</div> ';
+                } */
+                items += '    <h4><a href="javascript:void(0)" onclick="addGeneral(this)"  value="' + item1.ID + '">' + item1.QYMC + '</a></h4>                                ' + '  </div>                                                       ' + '  <div class="item-content">                                   ' + '    <div class="text">' + item1.area + '</div>                                   ' + '  </div>                                                       '
+                    + '  <div class="item-footer">                                    ' + '    <span class="text-muted">' + item1.QYXXDZ, +'</span>             ' + '  </div>        ' + '</div>															';
+                $("#items").append(items);
+                num++;
+            }
+            $("#total").html('共' + num + '家企业');
+        });
+    }
+
+    function searchResult(result) {
+        if (result.getStatus() == 100) {
+            var data = result.getData();
+            showMsg(data[0].child);
+        } else {
+            result.getMsg();
+        }
+    }
+
+    function showMsg(data) {
+        for (var i = 0; i < data.length; i++) {
+            if (data[i].points) {
+                //绘制行政区划
+                polygon(data[i].points);
+            }
+            //解释下级行政区划
+            if (data[i].child) {
+                showMsg(data[i].child);
+                if (data[i].child.points) {
+                    //绘制行政区划
+                    polygon(data[i].child.points);
+                }
+            }
+        }
+    }
+
+    var count = 0;
+    var colors = ['#FBE2BA', '#ECF2C6', '#FFF894', '#F8D3E4'];
+
+    function polygon(points) {
+        var pointsArr = [];
+        for (var i = 0; i < points.length; i++) {
+            var regionLngLats = [];
+            var regionArr = points[i].region.split(",");
+            for (var m = 0; m < regionArr.length; m++) {
+                var lnglatArr = regionArr[m].split(" ");
+                var lnglat = new T.LngLat(lnglatArr[0], lnglatArr[1]);
+                regionLngLats.push(lnglat);
+                pointsArr.push(lnglat);
+            }
+            //创建面对象
+            var polygon = new T.Polygon(regionLngLats, {
+                color: "blue",
+                weight: 1,
+                opacity: 1,
+                fillColor: colors[count % 4],
+                fillOpacity: 0.3
+            });
+            count++;
+            //向地图上添加行政区划面
+            map.addOverLay(polygon);
+        }
+        //显示最佳比例尺
+        //map.setViewport(pointsArr);
+    }
+
+    //跳转查询企业信息详情
+    function addGeneral(obj) {
+        var ID = $(obj).attr("value");
+        //打开新窗口
+        window.open('publishEnterpriseInfo.action?back=list&ID=' + ID, '_blank');
+        //window.location.href='publishEnterpriseInfo.action?back=list&ID='+ID;
+    }
+
+    function countQy(datas) {
+
+        var shiCount = {};
+        $.each(datas.rows, function (i, row) {
+            var SHI = row.SHI;
+            var count = shiCount[SHI];
+            if (count == null) {
+                count = 1;
+            } else {
+                count++;
+            }
+            shiCount[SHI] = count;
+        });
+        $("#map_tip_area").html('');
+        $.each(shiCount, function (k, v) {
+            var html=[];
+            html.push('<tr><td>');
+            html.push(k);
+            html.push('</td><td>');
+            html.push(v);
+            html.push('</td></tr>');
+            $("#map_tip_area").append(html.join(''));
+        });
+    }
+</script>
+</body>
+</html>

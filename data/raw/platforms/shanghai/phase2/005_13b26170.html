@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<title>企业环境信息依法披露系统（上海）</title>
+	<!--自定义样式-->
+	<link href="css/main.css" rel="stylesheet">
+	<link rel="stylesheet" href="/plugins/font-awesome/css/all.min.css" />
+	<link href="/plugins/slidercaptcha/slidercaptcha.min.css" rel="stylesheet">
+	<script src="/plugins/js/jquery-3.3.1.min.js"></script>
+	<!--<script src="/plugins/slidercaptcha/longbow.slidercaptcha.min.js"></script>-->
+	<style>
+        .slidercaptcha {
+            margin: 0 auto;
+            width: 314px;
+            height: 286px;
+            border-radius: 4px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.125);
+            margin-top: 40px;
+        }
+		.slidercaptcha .card-body {
+			padding: 1rem;
+			background: white;
+		}
+		.slidercaptcha canvas:first-child {
+			border-radius: 4px;
+			border: 1px solid #e6e8eb;
+		}
+		.slidercaptcha.card .card-header {
+			background-image: none;
+			background-color: rgba(0, 0, 0, 0.03);
+		}
+        .refreshIcon {
+            top: -50px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="toper-main">
+	<!--div class="head">
+    	<div>
+        	<span class="el-link">导航</span>
+            <span class="el-link">登录</span>
+        </div>
+    </div -->
+	<div class="logo-container">
+		<div class="left"><img width="94px" src="images/logo.png" alt=""></div>
+        <div class="right"><div class="title1"><span >企业环境信息依法披露系统（上海）</span></div><div class="title2"><span>System on Corporate Environmental Information Disclosed in accordance with the Law</span></div></div>
+	</div>
+    <div class="nav">
+		<div class="content navContent">
+			<ul role="menubar" class="el-menu-demo el-menu--horizontal el-menu">
+				<li role="menuitem" tabindex="0" class="el-menu-item is-active">
+					<a href="javascript:void(0);" onclick="selectMenu('sy')"><img src="images/nav-icon01.png" alt=""><span>首页</span></a>
+				</li>
+				<li role="menuitem" tabindex="0" class="el-menu-item">
+					<a href="https://zwdt.sh.gov.cn/govPortals/bsfw/item/ac901f3a-cbfc-4b7a-bbfe-0b690856ab8c" target='_blank'><img src="images/nav-icon02.png" alt=""><span>企业填报</span></a>
+				</li>
+				<li role="menuitem" tabindex="0" class="el-menu-item">
+					<a href="javascript:void(0);"  onclick="selectMenu('plmd')"><img src="images/nav-icon03.png" alt=""><span>披露名单</span></a>
+				</li>
+				<li role="menuitem" tabindex="0" class="el-menu-item">
+					<a href="/fwpt/jsp/view/fwpt/lskt.jsp" target='_blank'><img src="images/nav-icon04.png" alt=""><span>使用帮助</span></a>
+				</li>
+				<!--<li role="menuitem" tabindex="0" class="el-menu-item">
+					<a href="javascript:void(0);"  onclick="selectMenu('gsgg')"><img src="images/nav-icon04.png" alt=""><span>公示公告</span></a>
+				</li>-->
+			</ul>
+			<div style="right:300px;" class="time">
+				<span>2026-11-18</span>&nbsp;&nbsp;<span>星期三</span>
+			</div>
+        </div>
+     </div>
+</div>
+
+<iframe id="mainFrame" name="mainFrame" src="home_page.jsp" style="width:100%" border="0" frameborder="0"></iframe>
+<div id="yz" style="display:none;position:absolute;top:200px;width:100%;z-index:999;opacity:1;">
+	<div class="container-fluid">
+		<div class="form-row">
+			<div class="col-12">
+				<div class="slidercaptcha card">
+					<div class="card-header">
+						<span>请完成安全验证</span>
+					</div>
+					<div class="card-body">
+						<div id="captcha"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<form name="form1" method="post">
+	<input type="hidden" name="yzhurl" id="yzhurl">
+	<input type="hidden" name="searchName" id="searchName">
+	<input type="hidden" name="district" id="district">
+</form>
+</body>
+<script language="javascript">
+$(document).ready(function (){
+	//initSliderCaptcha();
+});
+var captcha;
+function initSliderCaptcha(){
+	captcha = parent.sliderCaptcha({
+        id: 'captcha',
+        width: 280,
+        height: 150,
+        sliderL: 42,
+        sliderR: 9,
+        offset: 5,
+        loadingText: '正在加载中...',
+        failedText: '再试一次',
+        barText: '向右滑动填充拼图',
+        repeatIcon: 'fa fa-redo-alt',
+		/**remoteUrl: "/qygkzxjc/jsp/view/sliderCaptcha/isVerify.do",
+		verify: function (arr, url) {
+			var ret = false;
+			$.ajax({
+				url: url,
+				data: JSON.stringify(arr),
+				async: false,
+				cache: false,
+				type: 'POST',
+				contentType: 'application/json',
+				dataType: 'json',
+				success: function (result) {
+					ret = result.success;
+				}
+			});
+			return ret;
+		},**/
+        setSrc: function () {
+            //return '/plugins/slidercaptcha/images/301-200x300.webp';
+			return '';
+        },
+        onSuccess: function () {
+            //alert('验证通过!');
+			 var handler = setTimeout(function () {
+				window.clearTimeout(handler);
+				$('#yz').css('display','none');
+				form1.target='mainFrame';
+				form1.action=$('#yzhurl').val();
+				form1.submit();
+				captcha.reset();
+				//$('#captcha').sliderCaptcha('reset');	
+			}, 500);
+			
+        },
+        onFail: function () {
+        },
+        onRefresh: function () {
+        }
+    });
+}
+function query(){
+	form1.target='mainFrame';
+	form1.action=$('#yzhurl').val();
+	form1.submit();
+}
+function selectMenu(name){
+	parent.$('.el-menu-item').each(function(){
+		$(this).removeClass('is-active');
+	});
+	var url='';
+	var flag=1;
+	if(name=='sy'){
+		url='home_page.jsp';
+		$(".el-menu-item").eq(0).addClass("is-active");
+		//$('#mainFrame').css("height","780");
+	}else if(name=='plmd'){
+		url='company_list.jsp';
+		$(".el-menu-item").eq(2).addClass("is-active");
+		//$('#mainFrame').css("height","1000");
+	}else if(name=='gsgg'){
+		url='/envex/#/publicity';
+		$(".el-menu-item").eq(4).addClass("is-active");
+		//$('#mainFrame').css("height","800");
+		$('#mainFrame').attr("src",url);
+		flag=2;
+	}
+	if(flag==1){
+		form1.target='mainFrame';
+		$('#searchName').val('');
+		form1.action=url;
+		form1.submit();
+	}
+}
+</script>
+</html>

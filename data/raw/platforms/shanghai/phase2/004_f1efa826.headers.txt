@@ -1,0 +1,16 @@
+HTTP/1.1 200 
+Server: trp/1.13.6.2[f7c2ed4:1029:3f0a7ab:1032:20220223]
+Date: Wed, 18 Nov 2026 09:37:23 GMT
+Content-Type: text/html;charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+x-frame-options: SAMEORIGIN
+Set-Cookie: JSESSIONID=72694FB2DA99464AFFAA7AE45BAE52DD;path=/qygk;HttpOnly; HttpOnly; secure
+X-XSS-Protection: 1; mode=block
+Strict-Transport-Security: max-age=63072000; includeSubdomains; preload
+Referrer-Policy: origin
+X-Permitted-Cross-Domain-Policies: master-only
+X-Download-Options: noopen
+Content-Encoding: gzip
+Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+

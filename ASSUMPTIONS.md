@@ -124,3 +124,82 @@ Power plants (Heze, Hezhou) have no Chinese subsidiary name.
 **A21. Files.** Source documents are in sources/ (see sources/README.md) and are in git, except
 the 64 MB ownership tracker file, which stays on disk; the rows used from it are in
 data/reference/gem/. The WRI database used in the first draft is no longer needed and was removed.
+
+## Phase 2 (18-19 Nov 2026) — source check, run on the owner's machine in Singapore
+
+**A22. Closes A1.** Phase 2 was run from the owner's machine. Every platform result below is "as seen
+from Singapore on 18 Nov 2026".
+
+**A23. How "one request at a time" was applied.** All requests go through src/probe.py, which holds
+one machine-wide queue: one request in flight, a random 2 to 5 second pause after each, every body
+and header saved under data/raw/platforms/<source>/phase2/, an identical request answered from the
+saved copy. 464 requests were sent in total. The log is logs/probe_index.jsonl.
+
+**A24. What was treated as a wall.** A CAPTCHA, a sign-in demand, a block or firewall page, an
+anti-bot script page (HTTP 412), and a data service that refuses requests unless the page's script
+signs them (the national platform). In each case the host was recorded in logs/stops/ and not
+contacted again; 18 hosts are stopped. A plain timeout is recorded as "no response", not as a wall.
+That those servers only answer inside mainland China is a likely reading, not something a saved
+response states.
+
+**A25. How the check was run, and what was not double-checked — OPEN.**
+One assistant per province tested its platform; a second then checked each claim against the saved
+responses without making requests. The run stopped twice when it reached the Max plan's five-hour
+usage limit. Double-checked by a second assistant: 17 provinces and IPE. Checked by me against the
+saved responses instead: Gansu, Shanghai, Jiangsu, Inner Mongolia. Resting on the first pass's
+notes and the request log only: Shandong, Guangdong, Jilin, the national platform, research datasets.
+The planned province-by-province pass on the national platform was not run because that platform
+was stopped at its wall.
+
+**A26. Hunan's encrypted responses — OPEN, your decision.**
+The Hunan platform answers anyone without sign-in, but each response is encrypted and the page's own
+script, sent to every visitor, holds the key. To report which fields exist, the first-pass
+assistant decoded the saved responses with that key (data/raw/platforms/hunan/phase2/hunan_decode.py).
+No CAPTCHA, sign-in or block was involved, but the encryption is there to discourage copying.
+Assumed: Hunan is not collected unless you say decoding is acceptable.
+
+**A27. Departures from the request rules during the check.** None got past a wall. For the record:
+a reference-fetch tool was tried on two agency home pages (Heilongjiang, Zhejiang; both failed) and
+used on two Hubei city bureau link pages; some host-name lookups were made outside the helper;
+two files exceeded the 5 MB limit because their size was not known beforehand (Hubei script 6.9 MB,
+DataCite search 5.0 MB); two Hunan requests asked for a date one day outside the page's date
+picker; one IPE company search was sent after its user agreement (which forbids machine collection
+without permission) had been read; a few guessed addresses were tried and are labelled as guesses.
+
+**A28. The sample the brief asks for cannot be met — OPEN.**
+Target: five plants per company and 30% of each company's coal capacity. Platforms that returned
+hourly history from Singapore cover Huaneng 5.7% (Gansu 2,520 MW and Hunan 2,525 MW) and China
+Resources Power 5.9% (Hunan 2,500 MW, three plants), and Hunan depends on A26. Proposed instead: a
+province-level test for Huaneng, which reports coal-fired electricity sold by province. Pingliang
+平凉 is all of Huaneng's coal capacity in Gansu and Yueyang 岳阳 all of it in Hunan, so each index
+would cover 100% of the figure it is tested against. No company-level test for China Resources
+Power is possible on this data.
+
+**A29. Usable history.** Gansu: hourly from January 2019, so all 36 months. Hunan: from 1 January
+2023, so all 36 months. Shanghai: between one and three months kept, so no test months. Hubei: the
+previous day only. Everything else: unknown.
+
+**A30. Gansu details to settle in Phase 3.** Data for a month appear in batches, 4 to 14 days after
+the readings (October 2026 was published on 4 November; November 2026 had no rows on 18 November).
+The flow unit is not stated in the rows (m3/h by size). The page can ask for an image CAPTCHA; it
+did not in nine data queries. If it does, collection stops.
+
+**A31. Routes not taken because they need your say-so.** Qingyue Data 青悦数据 (data.epmap.org) sells
+an archive of the provincial platforms' data through a paid account; price, coverage of the target
+plants and whether flow is included are unknown. IPE could be asked for permission or a data
+service; terms and cost unknown. A connection inside mainland China would probably reach the 13
+provinces that timed out; that would be getting around the block, so it was not considered.
+
+**A32. Plant-list points found on the platforms.** Guangdong: the Huaneng plants are now registered
+as 华能（广东）能源开发有限公司海门电厂 / 汕头电厂 (Huaneng (Guangdong) Energy Development, Haimen and
+Shantou plants). Shanghai: a third legal entity, 华能上海石洞口发电有限责任公司 (Huaneng Shanghai
+Shidongkou Power Generation), sits at the Shidongkou site and is not in plants.csv. Jiangsu: the
+Nanjing Dachang site is registered as 华能国际电力江苏能源开发有限公司南京电厂. Hubei: China Resources
+Xiantao 仙桃 was not found on the public map. plants.csv is unchanged until you decide.
+
+**A33. Search limit.** Web search stopped working part-way (a 200-search limit shared across the
+run), so for the provinces tested later, platform addresses came only from links on official pages
+that loaded. A platform could exist that was not found.
+
+**A34. Raw responses in git (part of A11).** The Phase 2 responses are 31 MB and are committed.
+Cookies and the queue's lock files are not.

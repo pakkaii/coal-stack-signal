@@ -1,0 +1,13 @@
+HTTP/1.1 200 OK
+Date: Wed, 18 Nov 2026 09:47:22 GMT
+Content-Type: text/html; charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Vary: Accept-Encoding
+Last-Modified: Wed, 18 Nov 2026 08:56:52 GMT
+Vary: Accept-Encoding
+ETag: W/"6afd6854-5376"
+Content-Encoding: gzip
+X-Via-JSL: f2ecc47,-
+X-Cache: bypass
+

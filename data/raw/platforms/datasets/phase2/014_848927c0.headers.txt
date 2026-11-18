@@ -1,0 +1,12 @@
+HTTP/1.1 200 OK
+Date: Wed, 18 Nov 2026 10:01:41 GMT
+Content-Type: application/json
+Content-Length: 2
+Connection: keep-alive
+Server: nginx
+Access-Control-Allow-Credentials: true
+Vary: Origin
+Access-Control-Allow-Methods: GET, POST, OPTIONS, DELETE, PUT, PATCH
+Access-Control-Allow-Headers: Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Authorization,X-API-Revision
+Access-Control-Expose-Headers: Location
+

@@ -1,0 +1,528 @@
+{
+ "code": 200,
+ "msg": "调用成功",
+ "data": [
+  {
+   "num": 1,
+   "outlutStandard": "30",
+   "type": 2,
+   "pollutantName": "颗粒物",
+   "mpId": "4300000000222025",
+   "outletName": "3号炉",
+   "flagNum": "DA002",
+   "position": ""
+  },
+  {
+   "num": 1,
+   "outlutStandard": "200",
+   "type": 2,
+   "pollutantName": "二氧化硫",
+   "mpId": "4300000000222025",
+   "outletName": "3号炉",
+   "flagNum": "DA002",
+   "position": ""
+  },
+  {
+   "num": 1,
+   "outlutStandard": "200",
+   "type": 2,
+   "pollutantName": "氮氧化物",
+   "mpId": "4300000000222025",
+   "outletName": "3号炉",
+   "flagNum": "DA002",
+   "position": ""
+  },
+  {
+   "num": 1,
+   "type": 2,
+   "pollutantName": "流量",
+   "mpId": "4300000000222025",
+   "outletName": "3号炉",
+   "flagNum": "DA002",
+   "position": ""
+  },
+  {
+   "num": 1,
+   "type": 2,
+   "pollutantName": "氧含量",
+   "mpId": "4300000000222025",
+   "outletName": "3号炉",
+   "flagNum": "DA002",
+   "position": ""
+  },
+  {
+   "num": 1,
+   "type": 2,
+   "pollutantName": "烟气流速",
+   "mpId": "4300000000222025",
+   "outletName": "3号炉",
+   "flagNum": "DA002",
+   "position": ""
+  },
+  {
+   "num": 1,
+   "outlutStandard": "",
+   "type": 2,
+   "pollutantName": "烟气温度",
+   "mpId": "4300000000222025",
+   "outletName": "3号炉",
+   "flagNum": "DA002",
+   "position": ""
+  },
+  {
+   "num": 1,
+   "outlutStandard": "",
+   "type": 2,
+   "pollutantName": "烟气湿度",
+   "mpId": "4300000000222025",
+   "outletName": "3号炉",
+   "flagNum": "DA002",
+   "position": ""
+  },
+  {
+   "num": 1,
+   "outlutStandard": "",
+   "type": 2,
+   "pollutantName": "烟气压力",
+   "mpId": "4300000000222025",
+   "outletName": "3号炉",
+   "flagNum": "DA002",
+   "position": ""
+  },
+  {
+   "num": 2,
+   "outlutStandard": "30",
+   "type": 2,
+   "pollutantName": "颗粒物",
+   "mpId": "4300000000222015",
+   "outletName": "2号炉",
+   "flagNum": "DA001",
+   "position": "主厂房东北侧"
+  },
+  {
+   "num": 2,
+   "outlutStandard": "200",
+   "type": 2,
+   "pollutantName": "二氧化硫",
+   "mpId": "4300000000222015",
+   "outletName": "2号炉",
+   "flagNum": "DA001",
+   "position": "主厂房东北侧"
+  },
+  {
+   "num": 2,
+   "outlutStandard": "200",
+   "type": 2,
+   "pollutantName": "氮氧化物",
+   "mpId": "4300000000222015",
+   "outletName": "2号炉",
+   "flagNum": "DA001",
+   "position": "主厂房东北侧"
+  },
+  {
+   "num": 2,
+   "type": 2,
+   "pollutantName": "流量",
+   "mpId": "4300000000222015",
+   "outletName": "2号炉",
+   "flagNum": "DA001",
+   "position": "主厂房东北侧"
+  },
+  {
+   "num": 2,
+   "type": 2,
+   "pollutantName": "氧含量",
+   "mpId": "4300000000222015",
+   "outletName": "2号炉",
+   "flagNum": "DA001",
+   "position": "主厂房东北侧"
+  },
+  {
+   "num": 2,
+   "type": 2,
+   "pollutantName": "烟气流速",
+   "mpId": "4300000000222015",
+   "outletName": "2号炉",
+   "flagNum": "DA001",
+   "position": "主厂房东北侧"
+  },
+  {
+   "num": 2,
+   "outlutStandard": "",
+   "type": 2,
+   "pollutantName": "烟气温度",
+   "mpId": "4300000000222015",
+   "outletName": "2号炉",
+   "flagNum": "DA001",
+   "position": "主厂房东北侧"
+  },
+  {
+   "num": 2,
+   "outlutStandard": "",
+   "type": 2,
+   "pollutantName": "烟气湿度",
+   "mpId": "4300000000222015",
+   "outletName": "2号炉",
+   "flagNum": "DA001",
+   "position": "主厂房东北侧"
+  },
+  {
+   "num": 2,
+   "outlutStandard": "",
+   "type": 2,
+   "pollutantName": "烟气压力",
+   "mpId": "4300000000222015",
+   "outletName": "2号炉",
+   "flagNum": "DA001",
+   "position": "主厂房东北侧"
+  },
+  {
+   "num": 3,
+   "outlutStandard": "30",
+   "type": 2,
+   "pollutantName": "颗粒物",
+   "mpId": "4300000000222035",
+   "outletName": "4号炉",
+   "flagNum": "DA002",
+   "position": ""
+  },
+  {
+   "num": 3,
+   "outlutStandard": "200",
+   "type": 2,
+   "pollutantName": "二氧化硫",
+   "mpId": "4300000000222035",
+   "outletName": "4号炉",
+   "flagNum": "DA002",
+   "position": ""
+  },
+  {
+   "num": 3,
+   "outlutStandard": "200",
+   "type": 2,
+   "pollutantName": "氮氧化物",
+   "mpId": "4300000000222035",
+   "outletName": "4号炉",
+   "flagNum": "DA002",
+   "position": ""
+  },
+  {
+   "num": 3,
+   "type": 2,
+   "pollutantName": "流量",
+   "mpId": "4300000000222035",
+   "outletName": "4号炉",
+   "flagNum": "DA002",
+   "position": ""
+  },
+  {
+   "num": 3,
+   "type": 2,
+   "pollutantName": "氧含量",
+   "mpId": "4300000000222035",
+   "outletName": "4号炉",
+   "flagNum": "DA002",
+   "position": ""
+  },
+  {
+   "num": 3,
+   "type": 2,
+   "pollutantName": "烟气流速",
+   "mpId": "4300000000222035",
+   "outletName": "4号炉",
+   "flagNum": "DA002",
+   "position": ""
+  },
+  {
+   "num": 3,
+   "outlutStandard": "",
+   "type": 2,
+   "pollutantName": "烟气温度",
+   "mpId": "4300000000222035",
+   "outletName": "4号炉",
+   "flagNum": "DA002",
+   "position": ""
+  },
+  {
+   "num": 3,
+   "outlutStandard": "",
+   "type": 2,
+   "pollutantName": "烟气湿度",
+   "mpId": "4300000000222035",
+   "outletName": "4号炉",
+   "flagNum": "DA002",
+   "position": ""
+  },
+  {
+   "num": 3,
+   "outlutStandard": "",
+   "type": 2,
+   "pollutantName": "烟气压力",
+   "mpId": "4300000000222035",
+   "outletName": "4号炉",
+   "flagNum": "DA002",
+   "position": ""
+  },
+  {
+   "num": 4,
+   "outlutStandard": "30",
+   "type": 2,
+   "pollutantName": "颗粒物",
+   "mpId": "4300000000222395",
+   "outletName": "6号炉",
+   "flagNum": "DA003",
+   "position": ""
+  },
+  {
+   "num": 4,
+   "outlutStandard": "200",
+   "type": 2,
+   "pollutantName": "二氧化硫",
+   "mpId": "4300000000222395",
+   "outletName": "6号炉",
+   "flagNum": "DA003",
+   "position": ""
+  },
+  {
+   "num": 4,
+   "outlutStandard": "100",
+   "type": 2,
+   "pollutantName": "氮氧化物",
+   "mpId": "4300000000222395",
+   "outletName": "6号炉",
+   "flagNum": "DA003",
+   "position": ""
+  },
+  {
+   "num": 4,
+   "type": 2,
+   "pollutantName": "流量",
+   "mpId": "4300000000222395",
+   "outletName": "6号炉",
+   "flagNum": "DA003",
+   "position": ""
+  },
+  {
+   "num": 4,
+   "type": 2,
+   "pollutantName": "氧含量",
+   "mpId": "4300000000222395",
+   "outletName": "6号炉",
+   "flagNum": "DA003",
+   "position": ""
+  },
+  {
+   "num": 4,
+   "type": 2,
+   "pollutantName": "烟气流速",
+   "mpId": "4300000000222395",
+   "outletName": "6号炉",
+   "flagNum": "DA003",
+   "position": ""
+  },
+  {
+   "num": 4,
+   "outlutStandard": "",
+   "type": 2,
+   "pollutantName": "烟气温度",
+   "mpId": "4300000000222395",
+   "outletName": "6号炉",
+   "flagNum": "DA003",
+   "position": ""
+  },
+  {
+   "num": 4,
+   "outlutStandard": "",
+   "type": 2,
+   "pollutantName": "烟气湿度",
+   "mpId": "4300000000222395",
+   "outletName": "6号炉",
+   "flagNum": "DA003",
+   "position": ""
+  },
+  {
+   "num": 4,
+   "outlutStandard": "",
+   "type": 2,
+   "pollutantName": "烟气压力",
+   "mpId": "4300000000222395",
+   "outletName": "6号炉",
+   "flagNum": "DA003",
+   "position": ""
+  },
+  {
+   "num": 5,
+   "outlutStandard": "30",
+   "type": 2,
+   "pollutantName": "颗粒物",
+   "mpId": "4300000000222385",
+   "outletName": "5号炉",
+   "flagNum": "DA003",
+   "position": ""
+  },
+  {
+   "num": 5,
+   "outlutStandard": "200",
+   "type": 2,
+   "pollutantName": "二氧化硫",
+   "mpId": "4300000000222385",
+   "outletName": "5号炉",
+   "flagNum": "DA003",
+   "position": ""
+  },
+  {
+   "num": 5,
+   "outlutStandard": "100",
+   "type": 2,
+   "pollutantName": "氮氧化物",
+   "mpId": "4300000000222385",
+   "outletName": "5号炉",
+   "flagNum": "DA003",
+   "position": ""
+  },
+  {
+   "num": 5,
+   "type": 2,
+   "pollutantName": "流量",
+   "mpId": "4300000000222385",
+   "outletName": "5号炉",
+   "flagNum": "DA003",
+   "position": ""
+  },
+  {
+   "num": 5,
+   "type": 2,
+   "pollutantName": "氧含量",
+   "mpId": "4300000000222385",
+   "outletName": "5号炉",
+   "flagNum": "DA003",
+   "position": ""
+  },
+  {
+   "num": 5,
+   "type": 2,
+   "pollutantName": "烟气流速",
+   "mpId": "4300000000222385",
+   "outletName": "5号炉",
+   "flagNum": "DA003",
+   "position": ""
+  },
+  {
+   "num": 5,
+   "outlutStandard": "",
+   "type": 2,
+   "pollutantName": "烟气温度",
+   "mpId": "4300000000222385",
+   "outletName": "5号炉",
+   "flagNum": "DA003",
+   "position": ""
+  },
+  {
+   "num": 5,
+   "outlutStandard": "",
+   "type": 2,
+   "pollutantName": "烟气湿度",
+   "mpId": "4300000000222385",
+   "outletName": "5号炉",
+   "flagNum": "DA003",
+   "position": ""
+  },
+  {
+   "num": 5,
+   "outlutStandard": "",
+   "type": 2,
+   "pollutantName": "烟气压力",
+   "mpId": "4300000000222385",
+   "outletName": "5号炉",
+   "flagNum": "DA003",
+   "position": ""
+  },
+  {
+   "num": 6,
+   "outlutStandard": "30",
+   "type": 2,
+   "pollutantName": "颗粒物",
+   "mpId": "43000000002225",
+   "outletName": "1号炉",
+   "flagNum": "DA001",
+   "position": "主厂房东北侧"
+  },
+  {
+   "num": 6,
+   "outlutStandard": "200",
+   "type": 2,
+   "pollutantName": "二氧化硫",
+   "mpId": "43000000002225",
+   "outletName": "1号炉",
+   "flagNum": "DA001",
+   "position": "主厂房东北侧"
+  },
+  {
+   "num": 6,
+   "outlutStandard": "200",
+   "type": 2,
+   "pollutantName": "氮氧化物",
+   "mpId": "43000000002225",
+   "outletName": "1号炉",
+   "flagNum": "DA001",
+   "position": "主厂房东北侧"
+  },
+  {
+   "num": 6,
+   "type": 2,
+   "pollutantName": "流量",
+   "mpId": "43000000002225",
+   "outletName": "1号炉",
+   "flagNum": "DA001",
+   "position": "主厂房东北侧"
+  },
+  {
+   "num": 6,
+   "type": 2,
+   "pollutantName": "氧含量",
+   "mpId": "43000000002225",
+   "outletName": "1号炉",
+   "flagNum": "DA001",
+   "position": "主厂房东北侧"
+  },
+  {
+   "num": 6,
+   "type": 2,
+   "pollutantName": "烟气流速",
+   "mpId": "43000000002225",
+   "outletName": "1号炉",
+   "flagNum": "DA001",
+   "position": "主厂房东北侧"
+  },
+  {
+   "num": 6,
+   "outlutStandard": "",
+   "type": 2,
+   "pollutantName": "烟气温度",
+   "mpId": "43000000002225",
+   "outletName": "1号炉",
+   "flagNum": "DA001",
+   "position": "主厂房东北侧"
+  },
+  {
+   "num": 6,
+   "outlutStandard": "",
+   "type": 2,
+   "pollutantName": "烟气湿度",
+   "mpId": "43000000002225",
+   "outletName": "1号炉",
+   "flagNum": "DA001",
+   "position": "主厂房东北侧"
+  },
+  {
+   "num": 6,
+   "outlutStandard": "",
+   "type": 2,
+   "pollutantName": "烟气压力",
+   "mpId": "43000000002225",
+   "outletName": "1号炉",
+   "flagNum": "DA001",
+   "position": "主厂房东北侧"
+  }
+ ]
+}

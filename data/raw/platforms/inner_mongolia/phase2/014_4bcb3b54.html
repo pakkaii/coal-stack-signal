@@ -1,0 +1,1350 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <meta charset="utf-8"/>
+    <meta charset="utf-8"/><meta name="viewport" content="width=device-width,intial-scale=1,maximum-scale=0,user-scalable=yes,shrink-to-fit=no">
+    <meta name="SiteName" content="巴彦淖尔市生态环境局" />
+    <meta name="SiteDomain" content="http://sthjj.bynr.gov.cn" />
+    <meta name="SiteIDCode" content="1508000011">
+    <title>巴彦淖尔市生态环境局</title>
+    <link rel="stylesheet" type="text/css" href="./material/src/css/font-awesome_e866877.css" />
+    <link rel="stylesheet" type="text/css" href="./material/src/css/less/index_8129c7b.css?t=1" />
+    <link rel="stylesheet" type="text/css" href="./material/src/css/demo_e2c866f.css" />
+    <script type="text/javascript" src="./material/src/js/lib/jquery_1c8a502.js"></script>
+    <script type="text/javascript" src="./material/src/js/lib/jquery.SuperSlide.2.1.3_4b4b358.js"></script>
+    <script type="text/javascript" src="./material/src/js/plugin/plugin_ef612f1.js"></script>
+    <script id="bjxToolsbar" type="text/javascript" src="./material/slh/load.js"></script>
+    <script type="text/javascript" src="./material/src/js/tppf.js"></script>
+
+</head>
+
+<script type="text/javascript">
+    // 异步加载国务院信息
+    $(function(){
+        $.ajax({
+            url : 'https://www.gov.cn/pushinfo/v150203/pushinfo.jsonp',
+            dataType : "jsonp",
+            jsonp : "pushInfoJsonpCallBack",
+            jsonpCallback:"pushInfoJsonpCallBack",
+            success : function(data) {
+                $.each(data,function(i,json){
+                    if(i>5) return false;
+                    $("#news1").append('<a class="item"href="'+json.link+'" target="_blank"><span class="icon-c"></span><span class="rt">'+json.pubDate.replace("2018-","").replace("2017-","")+'</span>'+json.title+'</a>')
+                })
+            },
+            error:function(){
+                alert('fail');
+            }
+        });
+    });
+</script>
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+/>
+    <script>
+    jQuery.support.cors = true;
+        var statekeeping = window.sessionStorage.getItem('statekeeping')
+        if (statekeeping != null) {
+            $('meta[name=viewport]').attr('content', 'width=100%, initial-scale=0, maximum-scale=1.0, user-scalable=yes')
+        }
+
+      if ($(window).width() <= 750 && statekeeping == null) {
+        window.open("./index_6144.html", "_self");
+      }
+    </script>
+<body>
+
+<div id="bjxToolsbar_container">
+<!--头部开始 -->
+<script type="text/javascript" src="./material/zzms_src/js/cookie.min.js"></script>
+<div
+    align="center"
+    id="wza_div"
+    style="
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        margin-right: auto;
+        margin-left: auto;
+        background-color: #015293;
+    "
+></div>
+<style>
+    .navs_parent,
+    .elder,
+    #Mouse {
+        display: none !important;
+    }
+
+    #pageSet {
+        background: none !important;
+    }
+</style>
+<script>
+    if ($(window).width() > 750) {
+        $("#wza_div").load("/wza/");
+    }
+</script>
+
+<script>
+    $(function () {
+        $("#zbb_btn").click(function () {
+            Cookies.set("Elders", "Elders");
+            $("#navs").click();
+            location.reload();
+        });
+        $("#wza_btn").click(function () {
+            $("#navs").click();
+            location.reload();
+        });
+        $(function () {
+            $("#bnt7_1").removeAttr("onclick");
+            $("#bnt7_1").click(function () {
+                Cookies.set("Elders", "");
+                nav_tool_exit();
+                location.reload();
+            });
+        });
+    });
+</script>
+<script>
+  const SITE_CONFIG = {
+    siteId: parseInt("44"),
+    appId: 46,
+    pageSize: 15,
+    latestPageSize: 6,
+    orgId:1127,
+    OPEN_API: '/byneopinion/open/api',
+    searchApi: '/trs-search/nmsearch/trssearch/searchAll.do',
+    searchUrl: '/index_4279.html',
+    latestApi: '/trs-search/nmsearch/trssearch/findMessage',
+    hotApi: '/trs-search/nmsearch/trssearch/gethotSearch.do',
+    codeUrl: "/IGI/appadmin/image?randName=iview&",
+    mailListUrl: '/IGI/nbhd/openGovmsgbox.do?method=listGovmsgboxs',
+    mailQueryUrl: '/IGI/nbhd/openGovmsgbox.do?method=queryResult',
+    mailDetailUrl: '/IGI/nbhd/openGovmsgbox.do?method=viewGovmsgbox',
+    mailCountUrl: '/IGI/nbhd/openGovmsgbox.do?method=countGovmsgboxs',
+    mailSubmitUrl: '/IGI/nbhd/openGovmsgbox.do?method=openSaveGovmsgbox',
+    mailWriteUrl: "./zmhd/zxjy/index_4523.html",
+    mailSaveCodeUrl: "./zmhd/zxjy/index_4524.html?userName={userName}&queryPwd={queryPwd}",
+    mailListUrlTemplate: './zmhd/dflb/',
+    mailDetailUrlTemplate: "./zmhd/dflb/index_4522.html?metadataid={ID}",
+    opinionListUrl: "/IGI/opinion/web/list",
+    opinionDetailUrl: '/IGI/opinion/web/view',
+    opinionPostUrl: '/IGI/opinion/web/asave',
+    opinionListUrlTemplate: '',
+    opinionDetailUrlTemplate: "index_4525.html?bizNo={bizNo}"
+  };
+</script>
+<script>
+  window.NMG_APP = window.NMG_APP || {};
+  const SSO_CONFIG = {
+    clientId: "A7E91JSPV",
+    loginUrl: "https://zwfw.nmg.gov.cn/sso/sso/login",
+    profileUrl: "https://zwfw.nmg.gov.cn/personal_center_profile"
+  };
+  (function () {
+    let userInfoCache = null;
+    let isRequesting = false;
+    let callbacks = [];
+    NMG_APP.getUserInfoSync = function () {
+      return userInfoCache;
+    };
+
+    NMG_APP.getUserInfo = function (callback) {
+      if (userInfoCache !== null) {
+        return Promise.resolve(userInfoCache);
+      }
+
+      if (isRequesting) {
+        return new Promise(resolve => {
+          callbacks.push(resolve);
+        });
+      }
+
+      isRequesting = true;
+
+      return fetch('/bynrpersonal/validate/getUserInfo', {
+        method: 'GET',
+        credentials: 'include'
+      })
+        .then(res => res.json())
+        .then(data => {
+          console.log("用户信息:", data);
+
+          if (!data?.data?.isLogin) {
+            const gotoUrl = window.location.href;
+            const loginUrl =
+              SSO_CONFIG.loginUrl + "?utype=0&redirect=istrue&client_id=" + SSO_CONFIG.clientId + "&goto=" +
+              encodeURIComponent(gotoUrl);
+
+            const userInfoEl = document.querySelector('.userInfo');
+            if (userInfoEl) {
+              userInfoEl.setAttribute('href', loginUrl);
+              userInfoEl.textContent = '登录/注册';
+            }
+
+            userInfoCache = null;
+          } else {
+            const userInfoEl = document.querySelector('.userInfo');
+            if (userInfoEl) {
+              userInfoEl.setAttribute('href', SSO_CONFIG.profileUrl);
+              userInfoEl.textContent = '用户中心';
+              userInfoEl.setAttribute('target', '_blank');
+            }
+            userInfoCache = data;
+          }
+
+          callbacks.forEach(cb => cb && cb(userInfoCache));
+          callbacks = [];
+          isRequesting = false;
+          return userInfoCache;
+        })
+        .catch(err => {
+          console.error("获取用户信息失败:", err);
+          userInfoCache = null;
+          callbacks.forEach(cb => cb && cb(null));
+          callbacks = [];
+          isRequesting = false;
+          return null;
+        });
+    };
+
+    NMG_APP.getUserInfo();
+    NMG_APP.userInfoData = null;
+    NMG_APP.updateUserInfoData = function () {
+      NMG_APP.userInfoData = userInfoCache;
+    };
+
+  })();
+</script>
+<script type="text/javascript" src="./material/src/js/datefunction.js"></script>
+<div class="full-container logo-section">
+  <div id="top-head">
+    <div class="container cft pd02">
+   <span class="lft" style="padding-right:50px;">
+        <img class="notSelectable" src="./material/src/img/Emblem.png" title="巴彦淖尔市人民政府网站" style="float:left;padding-top: 8px;" />
+        <a href="https://www.bynr.gov.cn/" class="emblem" style="color:#fff;">
+          巴彦淖尔市人民政府网站</a>
+      </span>
+   
+      
+<span class="lft" style="margin-right: 45px;" id="date">
+      </span>
+      <span class="rt">
+        <!-- <a onclick="toggleToolBar()" style="color:#fff">无障碍浏览</a> -->
+        <a href="javascript:void(0)" class="userInfo" style="color:#fff">登录/注册</a>
+        |<a href="javascript:void(0)" id="wza_btn" style="color:#fff">无障碍浏览</a>
+        |<a href="./index_3986.html" style="color:#fff">长者模式</a>
+        |
+        <div class="GatherNav">
+          <span>集约化站群导航</span>
+          <div class="GatherNavContent">
+            
+              <h3>
+                旗县区导航
+              </h3>
+              <ul class="clearfix">
+                
+                  <li>
+                    <a href='http://www.linhe.gov.cn/' target="_blank"
+                      title='临河区'>
+                      临河区
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='http://www.wuyuan.gov.cn/' target="_blank"
+                      title='五原县'>
+                      五原县
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='http://www.nmgdk.gov.cn/' target="_blank"
+                      title='磴口县'>
+                      磴口县
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='https://www.wltqq.gov.cn/' target="_blank"
+                      title='乌拉特前旗'>
+                      乌拉特前旗
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='http://www.wlthq.gov.cn/' target="_blank"
+                      title='乌拉特后旗'>
+                      乌拉特后旗
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='https://www.wltzq.gov.cn/' target="_blank"
+                      title='乌拉特中旗'>
+                      乌拉特中旗
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='http://www.hjhq.gov.cn/' target="_blank"
+                      title='杭锦后旗'>
+                      杭锦后旗
+                    </a>
+                  </li>
+                
+              </ul>
+            
+              <h3>
+                部门导航
+              </h3>
+              <ul class="clearfix">
+                
+                  <li>
+                    <a href='http://fgw.bynr.gov.cn/' target="_blank"
+                      title='发展和改革委员会'>
+                      发展和改革委员会
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='https://jyj.bynr.gov.cn/' target="_blank"
+                      title='教育局'>
+                      教育局
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='http://kjj.bynr.gov.cn/' target="_blank"
+                      title='科学技术局'>
+                      科学技术局
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='http://gxj.bynr.gov.cn/' target="_blank"
+                      title='工业和信息化局'>
+                      工业和信息化局
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='https://gaj.bynr.gov.cn/' target="_blank"
+                      title='公安局'>
+                      公安局
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='http://mzj.bynr.gov.cn/' target="_blank"
+                      title='民政局'>
+                      民政局
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='http://sfj.bynr.gov.cn/' target="_blank"
+                      title='司法局'>
+                      司法局
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='http://czj.bynr.gov.cn/' target="_blank"
+                      title='财政局'>
+                      财政局
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='http://rsj.bynr.gov.cn/' target="_blank"
+                      title='人力资源和社会保障局'>
+                      人力资源和社会保障局
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='http://zrzy.bynr.gov.cn/' target="_blank"
+                      title='自然资源局'>
+                      自然资源局
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='http://scjgj.bynr.gov.cn/' target="_blank"
+                      title='市场监督管理局'>
+                      市场监督管理局
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='http://zjj.bynr.gov.cn/' target="_blank"
+                      title='住房和城乡建设局'>
+                      住房和城乡建设局
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='http://jtj.bynr.gov.cn/' target="_blank"
+                      title='交通运输局'>
+                      交通运输局
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='http://slj.bynr.gov.cn/' target="_blank"
+                      title='水利局'>
+                      水利局
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='http://nmj.bynr.gov.cn/' target="_blank"
+                      title='农牧局'>
+                      农牧局
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='http://swj.bynr.gov.cn/' target="_blank"
+                      title='商务局'>
+                      商务局
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='http://wlgdj.bynr.gov.cn/' target="_blank"
+                      title='文化旅游广电局'>
+                      文化旅游广电局
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='https://wjw.bynr.gov.cn/' target="_blank"
+                      title='卫生健康委员会'>
+                      卫生健康委员会
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='http://yjglj.bynr.gov.cn/' target="_blank"
+                      title='应急管理局'>
+                      应急管理局
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='http://sjj.bynr.gov.cn/' target="_blank"
+                      title='审计局'>
+                      审计局
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='http://lcj.bynr.gov.cn/' target="_blank"
+                      title='林业和草原局'>
+                      林业和草原局
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='http://tyj.bynr.gov.cn/' target="_blank"
+                      title='体育局'>
+                      体育局
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='http://tjj.bynr.gov.cn/' target="_blank"
+                      title='统计局'>
+                      统计局
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='http://zwzx.bynr.gov.cn/' target="_blank"
+                      title='政务服务与数据管理局'>
+                      政务服务与数据管理局
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='http://tyjrswj.bynr.gov.cn/' target="_blank"
+                      title='退役军人事务局'>
+                      退役军人事务局
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='http://xfj.bynr.gov.cn/' target="_blank"
+                      title='信访局'>
+                      信访局
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a href='http://gzw.bynr.gov.cn/' target="_blank"
+                      title='国有资产监督管理委员会'>
+                      国有资产监督管理委员会
+                    </a>
+                  </li>
+                
+              </ul>
+            
+              <h3>
+                开发区导航
+              </h3>
+              <ul class="clearfix">
+                
+                  <li>
+                    <a href='http://www.bynrkfq.gov.cn/' target="_blank"
+                      title='经济技术开发区'>
+                      经济技术开发区
+                    </a>
+                  </li>
+                
+              </ul>
+            
+          </div>
+        </div>
+      </span>
+    </div>
+  </div>
+  <div class="container cft">
+    <a class="logo-link"><img src="./material/src/images/icon-logo.png" alt="" class="logo" /></a>
+
+
+    <form id="searchform" class="search" name="searchform" target="_blank">
+      <input type="text" name="content" id="searchipt" placeholder="请输入搜索内容" onkeydown="if(event.keyCode==13){ myCheck(); return false; }" />
+      <button onclick="myCheck();"></button>
+    </form>
+
+
+
+  </div>
+</div>
+<div id="nav" class="full-container detail-nav ld-nav" style="border-top:none !important;">
+  <div class="container">
+    <div class=" span-24 span-lg-24 nav-bd nav-btm-bd  hd-sm">
+      <a href="./" class="item">
+        首页
+      </a>
+      <a href="./zwgk/" class="item">
+        政务公开
+      </a>
+      <a href="./sjkf/" class="item">
+        数据开放
+      </a>
+      <a href="https://zwfw.nmg.gov.cn/OrgItem_index?regionCode=150800000000&orgCode=11152800MB1804211M&record=istru"
+        target="_blank" class="item">
+        政务服务
+      </a>
+      <a href="./zmhd/" class="item">
+        政民互动
+      </a>
+    </div>
+  </div>
+</div>
+
+
+<style>
+  :root {
+    --primary-color: #1764C2
+  }
+
+  .GatherNav {
+    cursor: pointer;
+    position: relative;
+    float: right;
+    padding-left: 10px;
+  }
+
+  .GatherNav span {
+    color: #fff;
+  }
+
+  .GatherNavContent {
+    display: none;
+    padding: 15px 34px 26px;
+    position: absolute;
+    right: 0;
+    top: 35px;
+    width: 669px;
+    background-color: #fff;
+    border: 2px solid #4177da;
+    z-index: 9999;
+  }
+
+  .GatherNavContent h3 {
+    font-size: 16px;
+    color: #4177da;
+    margin-bottom: 10px;
+    margin-top: 15px;
+    font-weight: 900;
+  }
+
+  .GatherNavContent ul {
+    padding: 0;
+  }
+
+  .GatherNavContent li {
+    float: left;
+    height: 28px;
+    line-height: 28px;
+    width: 33.3333%;
+    list-style-type: none;
+  }
+
+  .GatherNavContent li a {
+    display: block !important;
+    font-size: 14px !important;
+    color: #666 !important;
+  }
+
+  .GatherNavContent li a:hover {
+    color: red;
+  }
+</style>
+
+<script>
+  $(function () {
+    $(".GatherNav").hover(function () {
+      $(this).find("div").show();
+    }, function () {
+      $(this).find("div").hide();
+    });
+  });
+  function myCheck() {
+    var input = document.getElementById("searchipt");
+    var keyword = input.value.trim();
+
+    if (!keyword) {
+      alert("请输入搜索关键词");
+      input.focus();
+      return false;
+    }
+    window.location.href = SITE_CONFIG.searchUrl + "?allKeywords=" + encodeURIComponent(keyword);
+  }
+
+</script>
+<!--头部结束 -->
+<!-- 头条-->
+<div class="container mt6" >
+    <div class="span-24 hvsc" id="top-news">
+                     
+           <h4 class="oh">市生态环境局召开党组（扩大）会议</h4>
+           <p class="oh">近日，巴彦淖尔市生态环境局召开党组（扩大）会议，传达学习党的二十届五中全会精神，安排部署贯彻落实工作。市生态环境局党组书记、局长石旺青主持会议。会议指出，党的二十届五中全会，是在中国共产党成立105周年重要节点、中华民族伟大复兴关键时期召开的一次重要会议。全会审议通过了《中共中央关于持之以恒推进全面从严治党若干重大问题的决定》。充分肯定党的二十届四中全会以来中央政治局的工作，高度评价新时代全面从严治党取得的伟大成就，深刻阐明习近平党建思想的重大意义，对持之以恒推进全面从严治党作出系统部署。全市生态环境系统要深刻认识全会的重大政治意义、理论意义和实践意义，切实把思想和行动统一到党中央决策部署上来，以实际行动坚定拥护“两个确立”、坚决做到“两个维护”。会议要求，全市生态环境系统要把学习贯彻二十届中央五中全会精神作为当前首要政治任务，要入脑入心、见行见效，切实领会全会精神的核心要义，将学习贯彻全会精神与深入践行习近平党建思想有机结合，把全面从严治党要求贯穿生态环境保护各个环节，要强化学习宣传，营造浓厚的学习氛围，推动全会精神落地生根、取得实效；要紧扣重点任务，持续提升管党治党质量与水平，抓牢党员党性锤炼，锻造过硬干部队伍，夯实制度建设根基，健全监督约束体系，把权力运行纳入规范轨道。要结合生态环境保护工作实际，着力解决群众身边的突出生态环境问题，推动全面从严治党成果转化为生态环境保护实效。同时，持续深入推进污染防治攻坚，落实生态环境保护相关任务，持续改善生态环境质量，为筑牢我国北方重要生态安全屏障做出新的贡献。<a href="./hjzx/tt/202611/t20261111_616011.html" class="more">[详细]</a></p>
+        
+    </div>
+</div>
+<!-- 头条-->
+<!--start 要闻 -->
+<div class="container cft mt6 ">
+    <!--轮播 -->
+    <div class="span-12 pull-left h43">
+        <div id="slideBox" class="slideBox h43">
+            <div class="hd">
+                <ul>
+                                  
+                          <li>
+                          </li>
+                     
+                </ul>
+            </div>
+            <div class="bd">
+                <ul>
+                                  
+                          <li>
+                             <a  href="./hjzx/gzdt/202506/t20250606_512232.html">
+                                <img id="pic_preview_box_id" src="./hjzx/gzdt/202506/W020260817542104368949.jpg"/>
+                                <span class="text">牢记嘱托 感恩奋进 巴彦淖尔新变化 | “海”的光彩不断焕发</span>
+                             </a>
+                          </li>
+                    
+                </ul>
+            </div>
+            <!-- 下面是前/后按钮代码，如果不需要删除即可 -->
+            <a class="prev" href="javascript:void(0)"></a>
+            <a class="next" href="javascript:void(0)"></a>
+        </div>
+    </div>
+    <!--政协要闻 -->
+    <div class="span-12 pull-right  h43 pd54 new1 ">
+        <div class="cft news-tab mt1">
+            <a><span class="item on" data-id="news1" data-href="https://www.gov.cn/pushinfo/v150203/" target="_blank">国务院要闻</span></a>
+            <a><span class="item" data-id="news2" data-href="./hjzx/tzgg/">通知公告</span></a>
+            <a><span class="item" data-id="news3" data-href="./hjzx/gzdt/">工作动态</span></a>
+        </div>
+        <div class="text-list text-list-r  home-tab-text-list mt2 pd10">
+            <div id="news1" class="news" style="display:none;">              
+                
+            </div>
+
+            <div id="news2" class="news" style="display:none;">               
+                
+                    <a class="item" href="./hjzx/tzgg/202611/t20261118_618045.html">               
+                     <span class="icon-c"></span>
+                     <span class="rt">[2026-11-09]</span>
+                     关于送达《巴彦淖尔市生态环境局生态环境损害赔偿...
+                    </a>
+                
+                    <a class="item" href="./hjzx/tzgg/202611/t20261118_618040.html">               
+                     <span class="icon-c"></span>
+                     <span class="rt">[2026-11-09]</span>
+                     关于送达《巴彦淖尔市生态环境局生态环境损害赔偿...
+                    </a>
+                
+                    <a class="item" href="./hjzx/tzgg/202611/t20261101_614049.html">               
+                     <span class="icon-c"></span>
+                     <span class="rt">[2026-11-01]</span>
+                     关于征集全市农村牧区生态环境问题线索的公告
+                    </a>
+                
+                    <a class="item" href="./hjzx/tzgg/202610/t20261021_611581.html">               
+                     <span class="icon-c"></span>
+                     <span class="rt">[2026-10-21]</span>
+                     巴彦淖尔市气溶胶激光雷达走航监测服务项目竞争性...
+                    </a>
+                
+                    <a class="item" href="./hjzx/tzgg/202610/t20261009_607936.html">               
+                     <span class="icon-c"></span>
+                     <span class="rt">[2026-10-09]</span>
+                     巴彦淖尔市气溶胶激光雷达走航监测服务项目竞争性...
+                    </a>
+                
+                    <a class="item" href="./hjzx/tzgg/202608/t20260826_586167.html">               
+                     <span class="icon-c"></span>
+                     <span class="rt">[2026-08-26]</span>
+                     公开征集生态环境领域涉h涉e问题线索的公告
+                    </a>
+                
+            </div>
+            <div id="news3" class="news" style="display:none;">
+                
+                    <a class="item" href="./hjzx/gzdt/202611/t20261111_616010.html">               
+                     <span class="icon-c"></span>
+                     <span class="rt">[2026-11-11]</span>
+                     市生态环境局召开党组（扩大）会议
+                    </a>
+                
+                    <a class="item" href="./hjzx/gzdt/202610/t20261008_607655.html">               
+                     <span class="icon-c"></span>
+                     <span class="rt">[2026-10-08]</span>
+                     “同心筑梦迎华诞·凝心聚力谱新篇”——市生态环...
+                    </a>
+                
+                    <a class="item" href="./hjzx/gzdt/202609/t20260914_596079.html">               
+                     <span class="icon-c"></span>
+                     <span class="rt">[2026-09-14]</span>
+                     三级联动严监管 帮扶普法促提升
+                    </a>
+                
+                    <a class="item" href="./hjzx/gzdt/202609/t20260917_596711.html">               
+                     <span class="icon-c"></span>
+                     <span class="rt">[2026-09-07]</span>
+                     统一大市场 公平竟未来
+                    </a>
+                
+                    <a class="item" href="./hjzx/gzdt/202608/t20260824_556802.html">               
+                     <span class="icon-c"></span>
+                     <span class="rt">[2026-08-24]</span>
+                     巴彦淖尔市生态环境局开展全国生态日主题宣传活动
+                    </a>
+                
+                    <a class="item" href="./hjzx/gzdt/202608/t20260803_493627.html">               
+                     <span class="icon-c"></span>
+                     <span class="rt">[2026-08-03]</span>
+                     巴彦淖尔市生态环境局举办生态文明示范创建巩固提...
+                    </a>
+                
+            </div>
+        </div>
+    </div>
+</div>
+<!--end 要闻 -->
+<!-- 轮播广告 -->
+<div class="container mt6">
+    <div id="slideBox3" class="span-24 slideBox h14" style="width:1310px;">
+            <div class="hd">
+                <ul>
+                                
+                      <li>
+                         
+                      </li>
+                    
+                </ul>
+            </div>
+            <div class="bd">
+                <ul>
+                                
+                      <li>
+                          <a target="_blank" href="https://www.gov.cn/hudong/"><img src="./xczl/10303/images/P020260703402483837150.jpg" /></a>
+                      </li>
+                    
+                </ul>
+            </div>
+        </div>
+</div>
+<!--start 公开 -->
+<div class="container cft mt6 ">
+    <!-- 政务公开 -->
+    <div class="pull-left h64 w515" style="padding-right:10px;margin-left:5px;">
+        <h4 class="page-title page-title1 pg1">
+            <span class="title">
+                政务<b>公开</b>
+            </span>
+            <span class="more"></span>
+        </h4>
+        
+        <div class="bd1 h31 mt2 cft" id="zwgk">
+            <a href="./zwgk/gkzn/" class="item hvsc">
+                <img src="./material/src/images/icon-gk2.jpg" alt="" />
+                <span class="text">政府信息公开指南</span>
+            </a>
+            <a href="./zwgk/gkzd/" class="item hvsc">
+                <img src="./material/src/images/icon-gk1.jpg" alt="" />
+                <span class="text">政府信息公开制度</span>
+            </a>
+            <a href="./zwgk/gknr/" class="item hvsc">
+                <img src="./material/src/images/icon-gk3.jpg" alt="" />
+                <span class="text">法定主动公开内容</span>
+            </a>            
+            <a href="./zwgk/gknb/" class="item hvsc">
+                <img src="./material/src/images/icon-gk4.jpg" alt="" />
+                <span class="text">政府信息公开年报</span>
+            </a>
+            <a href="./zwgk/ysqgk/" class="item hvsc">
+                <img src="./material/src/images/icon-gk5.jpg" alt="" />
+                <span class="text">依申请公开</span>
+            </a>
+            <a href="./zwgk/gzbb/" class="item hvsc">
+                <img src="./material/src/images/icon-gk6.jpg" alt="" />
+                <span class="text">政府网站工作报表</span>
+            </a>
+        </div>        
+        <h4 class="page-title page-title1 pg1 mt5">
+            <span class="title">
+                政民<b>互动</b>
+            </span>
+            <span class="more"></span>
+        </h4>        
+        <div class="bd1 mt2 pd44 cft" id="zmhd">
+            <a href="./zmhd/zxjy/" class="item"><img src="./material/src/images/icon-hd1.jpg" alt="" />咨询建议</a>
+            <a href="" class="item"><img src="./material/src/images/icon-hd2.jpg" style="top:6px;" alt="" />民意征集</a>
+            <a href="http://1.202.247.200/netreport/netreport/index" class="item"><img src="./material/src/images/icon-hd3.jpg" alt="" />生态环境举报</a>
+        </div>
+    </div>
+    <!-- 数据开放 -->
+    <div class="pull-right w755 bg-white" style="margin-right:10px;">      
+        <h4 class="page-title page-title1 pg1 ">
+            <span class="title">
+                数据<b>开放</b>
+            </span>
+            <span class="more"></span>
+        </h4>     
+        <div class="bd1 mt2 pd04" style="height:568px;">            
+            <h4 id="sjkf-title">数据开放专栏</h4>
+            <div class="cft news-tab mt3" id="open-tab">
+                <a><span style="width:160px" class="item on" data-id="news11" data-href="./sjkf/kqzlyb/kqzlyb1/">空气质量预报</span></a>
+                <a><span style="width:130px" class="item" data-id="news21" data-href="./sjkf/dbszl/yys/">地表水质量</span></a>
+                <a><span style="width:220px" class="item" data-id="news31" data-href="./sjkf/sgnhjzl/">声功能区环境质量状况</span></a>
+                <a><span style="width:200px" class="item" data-id="news41" data-href="./sjkf/hjzlzkgb/2024/">环境质量状况公报</span></a>
+            </div>
+            <div class="text-list text-list-r  home-tab-text-list mt2 pd10">
+                <div id="news11" class="news" style="display:none;">
+                    
+                       <a class="item" href="./sjkf/kqzlyb/kqzlyb1/202611/t20261116_616740.html">               
+                          <span class="icon-c"></span>
+                          <span class="rt">[2026-11-16]</span>
+                          2026年11月16日空气质量预报
+                       </a>
+                    
+                       <a class="item" href="./sjkf/kqzlyb/kqzlyb1/202611/t20261116_616739.html">               
+                          <span class="icon-c"></span>
+                          <span class="rt">[2026-11-15]</span>
+                          2026年11月15日空气质量预报
+                       </a>
+                    
+                       <a class="item" href="./sjkf/kqzlyb/kqzlyb1/202611/t20261116_616738.html">               
+                          <span class="icon-c"></span>
+                          <span class="rt">[2026-11-14]</span>
+                          2026年11月14日空气质量预报
+                       </a>
+                    
+                       <a class="item" href="./sjkf/kqzlyb/kqzlyb1/202611/t20261116_616737.html">               
+                          <span class="icon-c"></span>
+                          <span class="rt">[2026-11-13]</span>
+                          2026年11月13日空气质量预报
+                       </a>
+                    
+                       <a class="item" href="./sjkf/kqzlyb/kqzlyb1/202611/t20261116_616735.html">               
+                          <span class="icon-c"></span>
+                          <span class="rt">[2026-11-12]</span>
+                          2026年11月12日空气质量预报
+                       </a>
+                    
+                       <a class="item" href="./sjkf/kqzlyb/kqzlyb1/202611/t20261116_616733.html">               
+                          <span class="icon-c"></span>
+                          <span class="rt">[2026-11-11]</span>
+                          2026年11月11日空气质量预报
+                       </a>
+                    
+                       <a class="item" href="./sjkf/kqzlyb/kqzlyb1/202611/t20261116_616731.html">               
+                          <span class="icon-c"></span>
+                          <span class="rt">[2026-11-10]</span>
+                          2026年11月10日空气质量预报
+                       </a>
+                    
+                       <a class="item" href="./sjkf/kqzlyb/kqzlyb1/202611/t20261109_615590.html">               
+                          <span class="icon-c"></span>
+                          <span class="rt">[2026-11-09]</span>
+                          2026年11月09日空气质量预报
+                       </a>
+                    
+                </div>
+                <div id="news21" class="news" style="display:none;">
+                    
+                       <a class="item" href="./sjkf/dbszl/yys/202611/t20261102_614104.html">               
+                          <span class="icon-c"></span>
+                          <span class="rt">[2026-11-02]</span>
+                          巴彦淖尔市临河城区集中式生活饮用水水源水质监测...
+                       </a>
+                    
+                       <a class="item" href="./sjkf/dbszl/yys/202610/t20261020_611064.html">               
+                          <span class="icon-c"></span>
+                          <span class="rt">[2026-10-20]</span>
+                          巴彦淖尔市临河城区集中式生活饮用水水源水质监测...
+                       </a>
+                    
+                       <a class="item" href="./sjkf/dbszl/yys/202608/t20260818_513827.html">               
+                          <span class="icon-c"></span>
+                          <span class="rt">[2026-08-18]</span>
+                          巴彦淖尔市临河城区集中式生活饮用水水源水质监测...
+                       </a>
+                    
+                       <a class="item" href="./sjkf/dbszl/yys/202608/t20260805_505081.html">               
+                          <span class="icon-c"></span>
+                          <span class="rt">[2026-08-05]</span>
+                          巴彦淖尔市临河城区集中式生活饮用水水源水质监测...
+                       </a>
+                    
+                       <a class="item" href="./sjkf/dbszl/yys/202607/t20260706_330460.html">               
+                          <span class="icon-c"></span>
+                          <span class="rt">[2026-07-06]</span>
+                          巴彦淖尔市临河城区集中式生活饮用水水源 水质监测...
+                       </a>
+                    
+                       <a class="item" href="./sjkf/dbszl/yys/202606/t20260601_288617.html">               
+                          <span class="icon-c"></span>
+                          <span class="rt">[2026-06-01]</span>
+                          巴彦淖尔市临河城区集中式生活饮用水水源 水质监测...
+                       </a>
+                    
+                       <a class="item" href="./sjkf/dbszl/yys/202604/t20260424_288615.html">               
+                          <span class="icon-c"></span>
+                          <span class="rt">[2026-04-24]</span>
+                          巴彦淖尔市临河城区集中式生活饮用水水源 水质监测...
+                       </a>
+                    
+                       <a class="item" href="./sjkf/dbszl/yys/202603/t20260317_288614.html">               
+                          <span class="icon-c"></span>
+                          <span class="rt">[2026-03-17]</span>
+                          巴彦淖尔市临河城区集中式生活饮用水水源 水质监测...
+                       </a>
+                    
+                </div>
+                <div id="news31" class="news" style="display:none;">
+                    
+                       <a class="item" href="./sjkf/sgnhjzl/202610/t20261010_608003.html">               
+                          <span class="icon-c"></span>
+                          <span class="rt">[2026-10-10]</span>
+                          巴彦淖尔市声功能区环境质量月报（2026年9月）
+                       </a>
+                    
+                       <a class="item" href="./sjkf/sgnhjzl/202610/t20261010_608493.html">               
+                          <span class="icon-c"></span>
+                          <span class="rt">[2026-09-10]</span>
+                          巴彦淖尔市声功能区环境质量月报（2026年8月）
+                       </a>
+                    
+                       <a class="item" href="./sjkf/sgnhjzl/202610/t20261010_608471.html">               
+                          <span class="icon-c"></span>
+                          <span class="rt">[2026-08-11]</span>
+                          巴彦淖尔市声功能区环境质量月报（2026年7月）
+                       </a>
+                    
+                       <a class="item" href="./sjkf/sgnhjzl/202607/t20260723_459365.html">               
+                          <span class="icon-c"></span>
+                          <span class="rt">[2026-07-23]</span>
+                          巴彦淖尔市声功能区环境质量月报（2026年6月）
+                       </a>
+                    
+                       <a class="item" href="./sjkf/sgnhjzl/202607/t20260723_459363.html">               
+                          <span class="icon-c"></span>
+                          <span class="rt">[2026-06-18]</span>
+                          巴彦淖尔市声功能区环境质量月报（2026年5月）
+                       </a>
+                    
+                       <a class="item" href="./sjkf/sgnhjzl/202607/t20260723_459362.html">               
+                          <span class="icon-c"></span>
+                          <span class="rt">[2026-05-13]</span>
+                          巴彦淖尔市声功能区环境质量月报（2026年4月）
+                       </a>
+                    
+                       <a class="item" href="./sjkf/sgnhjzl/202607/t20260723_459360.html">               
+                          <span class="icon-c"></span>
+                          <span class="rt">[2026-04-16]</span>
+                          巴彦淖尔市声功能区环境质量月报（2026年3月）
+                       </a>
+                    
+                       <a class="item" href="./sjkf/sgnhjzl/202603/t20260310_289166.html">               
+                          <span class="icon-c"></span>
+                          <span class="rt">[2026-03-10]</span>
+                          巴彦淖尔市声功能区环境质量月报（2026年2月）
+                       </a>
+                    
+                </div>
+                <div id="news41" class="news" style="display:none;">
+                    
+                       <a class="item" href="./sjkf/hjzlzkgb/2024/202608/t20260827_586517.html">               
+                          <span class="icon-c"></span>
+                          <span class="rt">[2026-08-27]</span>
+                          巴彦淖尔市2025年环境质量状况公报
+                       </a>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--end 公开 -->
+<!--start 专题专栏 -->
+<div class="container cft mt6" >
+   
+    <div class="span-24" id="ztzl">
+        <h4 class="page-title page-title1 pg1 ">
+            <span class="title">
+                专题<b>专栏</b>
+            </span>
+            <span class="more"></span>
+        </h4>       
+        <div class="picScroll-left mt4" style="left:-10px;">
+            <div class="hd">
+                <a class="next"></a>
+                <a class="prev"></a>
+            </div>
+            <div class="bd">
+                <ul class="picList">
+                                
+                      <li>
+                          <div class="pic"><a href="./ztzl/yfpl/" target="_blank"><img src="./ztzl/yfpl/images/P020260703405967459857.jpg" /></a></div>
+                      </li>
+                                
+                      <li>
+                          <div class="pic"><a href="./ztzl/bgt/" target="_blank"><img src="./ztzl/bgt/images/P020260703408973619064.jpg" /></a></div>
+                      </li>
+                                
+                      <li>
+                          <div class="pic"><a href="./ztzl/gd/" target="_blank"><img src="./ztzl/gd/images/P020260703408869351979.png" /></a></div>
+                      </li>
+                                
+                      <li>
+                          <div class="pic"><a href="./ztzl/dlb/" target="_blank"><img src="./ztzl/dlb/images/P020260703408695060810.jpg" /></a></div>
+                      </li>
+                                
+                      <li>
+                          <div class="pic"><a href="./ztzl/yhyshj/" target="_blank"><img src="./ztzl/yhyshj/images/P020260703408591770175.jpg" /></a></div>
+                      </li>
+                                
+                      <li>
+                          <div class="pic"><a href="./ztzl/cxgcjs/" target="_blank"><img src="./ztzl/cxgcjs/images/P020260703408481262028.jpg" /></a></div>
+                      </li>
+                                
+                      <li>
+                          <div class="pic"><a href="https://mw.nmg.gov.cn/zt/zlzhmzgttys/" target="_blank"><img src="./ztzl/10316/images/P020260703408382649224.jpg" /></a></div>
+                      </li>
+                                
+                      <li>
+                          <div class="pic"><a href="https://www.gov.cn/zhengce/zczhjd/" target="_blank"><img src="./ztzl/10317/images/P020260703408268441412.jpg" /></a></div>
+                      </li>
+                                
+                      <li>
+                          <div class="pic"><a href="./ztzl/bhdc/" target="_blank"><img src="./ztzl/bhdc/images/P020260703408157546114.jpg" /></a></div>
+                      </li>
+                    
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+</div>
+<!--end 专题专栏 -->
+<!--底部开始-->
+<div class="full-container " id="fd-link">
+    <div class="container">
+        <a class="item" href="https://www.mee.gov.cn/" target="_blank">生态环境部</a>
+        <a class="item" href="https://sthjt.nmg.gov.cn/" target="_blank">自治区生态环境厅</a>
+        <a class="item" href="http://www.bynr.gov.cn" target="_blank">巴彦淖尔市人民政府网</a>
+        <a class="item item2" style="margin-right:0;" data-id="link-1">盟市生态环境局</a>        
+        <div id="link-1" class="link-list" style="display:none;">
+            <a href="http://sthjj.als.gov.cn/" target="_blank" class="link-item">阿拉善盟生态环境局</a>
+            <a href="http://sthjj.wuhai.gov.cn/" target="_blank" class="link-item">乌海市生态环境局</a>
+            <a href="http://sthjj.wulanchabu.gov.cn/" target="_blank" class="link-item">乌兰察布市生态环境局</a>
+            <a href="http://sthjj.xlgl.gov.cn/" target="_blank" class="link-item">锡林郭勒盟生态环境局</a>
+            <a href="https://sthjj.tongliao.gov.cn/" target="_blank" class="link-item">通辽市生态环境局</a>
+            <a href="http://sthjj.xam.gov.cn/" target="_blank" class="link-item">兴安盟生态环境局</a>
+            <a href="http://sthjj.hlbe.gov.cn/" target="_blank" class="link-item">呼伦贝尔市生态环境局</a>
+            <a href="http://sthjj.ordos.gov.cn/" target="_blank" class="link-item">鄂尔多斯市生态环境局</a>
+            <a href="http://sthjj.chifeng.gov.cn/" target="_blank" class="link-item">赤峰市生态环境局</a>
+            <a href="http://sthjj.baotou.gov.cn/" target="_blank" class="link-item">包头市生态环境局</a>
+        </div>
+    </div>
+</div>
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<body>
+
+
+  <!-- 点击量埋点开始,可将如下代码添加到公共嵌套模板中 -->
+  <script id="_trs_ta_js" src=".//midc_ta/ta.js?mpid=7048&cPrefix=ta.trs.cn/c" async="async" defer="defer"></script>
+  <!-- 引入trs_report_sdk.js文件 -->
+  <script type="text/javascript" src="./material/trs_report_sdk.js"></script>
+  <script type="text/javascript">
+    //上传点击数据
+    let eventReport = new EventReport("/hx-api/receive/receiveData")
+    let siteName = "巴彦淖尔市生态环境局"
+    let chnlRelation = "巴彦淖尔市生态环境局"
+    chnlRelation = chnlRelation.replace(siteName + ">", "")
+    let docid = ""
+    let doc_id = 0
+    if (docid.length > 0) {
+      doc_id = parseInt(docid)
+    }
+    let url = "####"
+    let title = '';
+    var reg = /<[^<>]+>/g;
+    title = title.replace(reg, "");
+    let docpubtime = ""
+
+    if (doc_id == 0) {
+      doc_id = 0;
+      url = document.URL
+      title = document.title
+      docpubtime = ""
+    }
+    let doc_channel = ""
+    let siteid = parseInt("44")
+    if (siteid.length == 0) {
+      siteid = 0
+    }
+
+    let channel_id = parseInt("")
+
+    if (channel_id.length == 0) {
+      channel_id = 0
+    }
+    //appkey
+    let appKey = "dda1bee997e29182febbe848dd3b313a"
+
+    let myParam = {
+      title: title,
+      url: url,
+      doc_id: doc_id,
+      siteid: siteid,
+      site_name: siteName,
+      doc_channel: doc_channel,
+      channel_relation: chnlRelation,
+      channel_id: channel_id,
+      doc_pub_time: docpubtime,
+      app_key: appKey
+    }
+    //统计外链
+    InitExternalLinks("/hx-api/receive/receiveLink", myParam, "sthjj.bynr.gov.cn/")
+    eventReport.trackUserData(myParam)
+    // 点击量埋点结束
+  </script>
+
+
+  <script>
+    // 文章详情页，添加如下代码获取点击量
+    let docid_text = "";
+    if (docid_text.length > 0) {
+      docid_text = parseInt(docid_text);
+      $.ajax({
+        url: '/hx-api/trsHxOpenApi/getDocPVCountById?docId=' + docid_text + '&appKey=' + appKey,
+        dataType: "jsonp",
+        jsonp: 'callback',
+        jsonpCallback: "callback",
+        success: function (data) {
+          //回显点击量	
+          $('#clickcounts').html('浏览次数：' + data);
+        },
+        error: function (err) {
+          console.log(err)
+        }
+      })
+    }
+
+  </script>
+</body>
+
+</html>
+<div class="full-container" id="footer">
+    <div class="container">
+        <p>主办单位：巴彦淖尔市生态环境局    &nbsp;&nbsp;&nbsp;网站支持IPV6</p>
+        <p> <a href="https://beian.miit.gov.cn/" target="_blank" style="color:#fff">蒙ICP备19002345号-1</a> <span class="ga"><a style="color:#fff" href="https://beian.mps.gov.cn/#/query/webSearch?code=15080202000226" rel="noreferrer" target="_blank">蒙公网安备15080202000226号</a></span> &nbsp;&nbsp;政府网站标识码：1508000011</p>
+        <p>地址：巴彦淖尔市临河区新华西街环保大楼 &nbsp;&nbsp;&nbsp;联系电话：0478-8987893</p>
+        <p><a style="color:#fff" href="./fzlm/wzdt/">网站地图</a></p>
+        <span class="jc sydw">
+             <a href="https://bszs.conac.cn/sitename?method=show&amp;id=15A5A8BE7E102274E06310291AAC81F5" target="_blank" role="imagelink" aria-label="党政机关图片" class="ariaskiptheme">
+                <img src="./material/src/images/icon-dzjg.jpg" />
+             </a>
+        </span>
+        <span class="jc zfwz">
+                <script id="_jiucuo_" sitecode='1508000011' src='http://pucha.kaipuyun.cn/exposure/jiucuo.js'></script>
+        </span>
+        <span class="jc slh">
+                <img src="./material/src/images/icon-sl.jpg" />
+        </span>
+        <span class="jc erweima">
+                <img src="./material/src/images/icon-erweima.jpg" />
+                <span class="text">微信公众号</span>
+        </span>
+    </div>
+</div>
+
+<script>
+$(function(){
+    function updateMinWidth() {
+        var topHeadScrollWidth = $('#top-head')[0].scrollWidth;
+        $('.logo-section').css('min-width', topHeadScrollWidth + 'px');
+        $('#nav').css('min-width', topHeadScrollWidth + 'px');
+        $('#footer').css('min-width', topHeadScrollWidth + 'px');
+        $('#fd-link').css('width', topHeadScrollWidth + 'px');
+        $('#top-head').css('width', topHeadScrollWidth + 'px');
+        
+        // 宽度小于1200时隐藏#searchform
+        if ($(window).width() < 1200) {
+            $('#searchform').hide();
+        } else {
+            $('#searchform').show();
+        }
+    }
+    
+    // 页面加载时执行
+    updateMinWidth();
+    
+    // 窗口大小改变时重新计算
+    $(window).resize(function() {
+        updateMinWidth();
+    });
+});
+</script>
+<!--底部结束-->
+<script type="text/javascript">
+    $(function () {        
+        $("#fd-link .item").mouseenter(function(){
+            $(".link-list").hide();
+            $("#fd-link .item").removeClass("on");
+            $(this).addClass("on");
+            
+            $("#" + $(this).attr("data-id")).show();
+        })
+        
+        $("#fd-link").mouseleave(function(){
+            $(".link-list").hide();
+            $("#fd-link .item").removeClass("on");
+        })
+        
+        $("#fd-link .item").click(function(){
+            var href = $(this).attr("data-href");
+            if(href){
+                window.open(href);
+            }
+        })
+
+
+        $("#slideBoxH").slide({
+            mainCell: ".bd ul",
+            autoPlay: false
+        });
+
+        $("#slideBox").slide({
+            mainCell: ".bd ul",
+            autoPlay: false
+        });
+        
+        $("#slideBox3").slide({
+            mainCell: ".bd ul",
+            autoPlay: false
+        });
+        //slideBox2
+        $("#slideBox2").slide({
+            mainCell: ".bd ul",
+            autoPlay: true
+        });
+        
+        
+        $(".picScroll-left").slide({
+            titCell: ".hd ul",
+            mainCell: ".bd ul",
+            autoPage: true,
+            effect: "left",
+            autoPlay: true,
+            vis: 4,
+            trigger: "click"
+        });
+
+        $("#adv-slide").slide({
+            mainCell: ".bd ul",
+            autoPlay: true
+        })
+
+
+        $(".news-tab .item").click(function () {
+            window.location.href=$(this).attr("data-href");
+        });
+
+        $(".news-tab .item").hover(function () {
+            var wrap = $(this).closest(".news-tab");
+            wrap.find(".on").removeClass("on");
+            $(this).addClass("on");
+            wrap.parent().find(".news").hide();
+            $("#" + $(this).attr("data-id")).show();
+
+            wrap.find(".more").attr("href", $(this).attr("data-href"));
+        });
+
+        for (let i = 0; i < $(".news-tab").length; i++) {
+            var item = $(".news-tab").eq(i).find(".item").eq(0);
+            var wrap = item.closest(".news-tab");
+            wrap.find(".on").removeClass("on");
+            item.addClass("on");
+            wrap.parent().find(".news").hide();
+            $("#" + item.attr("data-id")).show();
+
+            wrap.find(".more").attr("href", item.attr("data-href"));
+        }
+
+               
+    jQuery(".txtMarquee-left").slide({mainCell:".bd ul",autoPlay:true,effect:"leftMarquee",vis:2,interTime:50});
+
+    })
+
+</script>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?08c3c806f88ed75247ce3b301b602538";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+</div>
+</body>
+</html>

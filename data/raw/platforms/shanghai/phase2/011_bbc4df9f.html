@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+
+
+<html>
+<head>
+	<meta charset="utf-8" />
+	<!--使用Edge引擎渲染网页，同时启用Google Chrome Frame-->
+	<!--X-UA-Compatible 浏览器采取何种版本渲染当前页面       指定IE和Chrome使用最新版本渲染当前页面-->
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+	<meta name="author" content="作者">
+	<meta name="keywords" content="关键字" />
+	<meta name="description" content="描述" />
+	<title>上海企事业单位环境信息公开平台</title>
+	<!--重置样式-->
+	<link href="hjxxgk/css/reset.css" rel="stylesheet">
+	<!--自定义样式-->
+	<link href="hjxxgk/css/main.css" rel="stylesheet">
+	<script src="/plugins/js/jquery-3.3.1.min.js"></script>
+	<!--只对IE有用  ie9及一下兼容H5-->
+	<!--[if lt IE 9]>
+	<script src="/plugins/js/html5shiv.3.7.3.min.js"></script>
+	<![endif]-->
+	<script>
+		window.location.href='/jsp/view/hjxxgk/index.jsp';
+		$(function() {
+
+			var myDate = new Date;
+			var year = myDate.getFullYear(); //获取当前年
+			var mon = myDate.getMonth() + 1; //获取当前月
+			var date = myDate.getDate(); //获取当前日
+			// var h = myDate.getHours();//获取当前小时数(0-23)
+			// var m = myDate.getMinutes();//获取当前分钟数(0-59)
+			// var s = myDate.getSeconds();//获取当前秒
+
+			$("#time").html(year + "年" + mon + "月" + date + "日");
+		})
+	</script>
+</head>
+
+<body style="background: white;">
+	<div class="index-box xxgk-index">
+	    <div class="before-top clear">
+		        <span id="time"></span> &nbsp;&nbsp;
+				
+				<a href="/xhyf/login.jsp">请登录</a>
+				
+		</div>
+		<div class="index-txt">
+			<img class="index-bg" src="hjxxgk/images/xxgk-index-pic.png" alt="" />
+			
+			<div class="xxgk-txt">
+				<div class="index-head">
+					<img src="hjxxgk/images/xxgk-index-logo.png" alt="" />
+				</div>
+				<div class="index-type clear">
+					<a href="hjxxgk/zdpwdw_index.jsp">
+						<div class="i-item fl">
+							<div class="i-img">
+								<img src="hjxxgk/images/xxgk-index-icon06.png" alt="" />
+							</div>
+							<div class="i-name">
+								环境信息依法披露
+							</div>
+						</div>
+					</a>
+					<a href="hjxxgk/jsxmhp_index.jsp">
+						<div class="i-item fl">
+							<div class="i-img">
+								<img src="hjxxgk/images/xxgk-index-icon02.png" alt="" />
+							</div>
+							<div class="i-name">
+								建设项目环评
+							</div>
+						</div>
+					</a>
+					<a href="hjxxgk/qjsc_index.jsp">
+						<div class="i-item fl">
+							<div class="i-img">
+								<img src="hjxxgk/images/xxgk-index-icon03.png" alt="" />
+							</div>
+							<div class="i-name">
+								清洁生产
+							</div>
+						</div>
+					</a>
+					<a href="https://ljgk.envsc.cn/index.html?rg=F3AB5916A417E48E5C888BAB2D33354A" target="_blank">
+						<div class="i-item fl">
+							<div class="i-img">
+								<img src="hjxxgk/images/xxgk-index-icon04.png" alt="" />
+							</div>
+							<div class="i-name">
+								垃圾焚烧厂自动监测
+							</div>
+
+						</div>
+					</a>
+				</div>
+				<a class="tzgg" href="hjxxgk/tzgg_index.jsp">
+					<img src="hjxxgk/images/xxgk-index-icon05.png" alt="" />通知公告
+				</a>
+			</div>
+		</div>
+	</div>
+	<div class="index-foot clear">
+		<div class="footer_txt">
+			<div class="f-name1">
+				上海市生态环境局主办&nbsp;&nbsp;上海市大数据中心制作
+			</div>
+			<div class="f-address">
+				联系电话：24011579&nbsp;&nbsp;办公时间：周一至周五&nbsp;&nbsp;9：00--17：30(节假日除外)
+			</div>
+		</div>
+	</div>	
+</body>
+</html>

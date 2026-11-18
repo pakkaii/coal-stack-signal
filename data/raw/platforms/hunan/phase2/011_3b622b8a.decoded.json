@@ -1,0 +1,48 @@
+{
+ "code": 200,
+ "msg": "调用成功",
+ "data": [
+  {
+   "cou_value": "cou_value_001",
+   "rg_flag": "rg_flag_001",
+   "code": "001",
+   "zd_flag": "zd_flag_001",
+   "avg_value": "avg_value_001",
+   "type": "气",
+   "avg_zs": "avg_zs_001",
+   "avg_unit": "毫克/立方米",
+   "name": "颗粒物",
+   "cou_unit": "千克",
+   "outlet_standard": "outlet_standard_001",
+   "order": "001"
+  },
+  {
+   "cou_value": "cou_value_002",
+   "rg_flag": "rg_flag_002",
+   "code": "002",
+   "zd_flag": "zd_flag_002",
+   "avg_value": "avg_value_002",
+   "type": "气",
+   "avg_zs": "avg_zs_002",
+   "avg_unit": "毫克/立方米",
+   "name": "二氧化硫",
+   "cou_unit": "千克",
+   "outlet_standard": "outlet_standard_002",
+   "order": "002"
+  },
+  {
+   "cou_value": "cou_value_003",
+   "rg_flag": "rg_flag_003",
+   "code": "003",
+   "zd_flag": "zd_flag_003",
+   "avg_value": "avg_value_003",
+   "type": "气",
+   "avg_zs": "avg_zs_003",
+   "avg_unit": "毫克/立方米",
+   "name": "氮氧化物",
+   "cou_unit": "千克",
+   "outlet_standard": "outlet_standard_003",
+   "order": "003"
+  }
+ ]
+}

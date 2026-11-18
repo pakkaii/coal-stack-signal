@@ -1,0 +1,35 @@
+HTTP/1.1 301 Moved Permanently
+Server: nginx
+Date: Wed, 18 Nov 2026 09:57:22 GMT
+Content-Type: text/html
+Transfer-Encoding: chunked
+Location: https://www.fuzhou.gov.cn/zgfzzt/shbj/
+Cache-Control: no-cache, no-store, must-revalidate
+Content-Security-Policy: default-src * 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; img-src * 'self' data: blob:; script-src * 'self' 'unsafe-inline' 'unsafe-eval'; style-src * 'self' 'unsafe-inline'; font-src * 'self' data:; connect-src * 'self'; frame-src * 'self'; object-src 'none';
+Referrer-Policy: strict-origin-when-cross-origin
+X-XSS-Protection: 1; mode=block
+Content-Security-Policy: frame-ancestors 'self' file.so-gov.cn
+Set-Cookie: HttpOnly
+Set-Cookie: Secure
+X-XSS-Protection: 1;mode=block
+X-Frame-Options: SAMEORIGIN
+Connection: Keep-alive
+Via: 1.1 ID-5301755310443766 uproxy-7
+
+HTTP/1.1 200 OK
+Server: nginx
+Date: Wed, 18 Nov 2026 09:57:22 GMT
+Content-Type: text/html
+Transfer-Encoding: chunked
+Connection: keep-alive
+Cache-Control: no-cache, no-store, must-revalidate
+Content-Security-Policy: default-src * 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; img-src * 'self' data: blob:; script-src * 'self' 'unsafe-inline' 'unsafe-eval'; style-src * 'self' 'unsafe-inline'; font-src * 'self' data:; connect-src * 'self'; frame-src * 'self'; object-src 'none';
+Referrer-Policy: strict-origin-when-cross-origin
+X-XSS-Protection: 1; mode=block
+Content-Security-Policy: frame-ancestors 'self' file.so-gov.cn
+Set-Cookie: HttpOnly
+Set-Cookie: Secure
+X-XSS-Protection: 1;mode=block
+X-Frame-Options: SAMEORIGIN
+Content-Encoding: gzip
+

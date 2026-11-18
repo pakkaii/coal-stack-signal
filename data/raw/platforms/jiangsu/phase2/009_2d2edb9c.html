@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="robots" content="noindex,nofollow" />    <title></title>
+    <style type="text/css">
+        html, body {
+            margin: 0px auto;
+            padding: 0px 0px;
+        }
+    </style>
+   <!-- <script type="text/javascript"  src="https://s4.cnzz.com/z_stat.php?id=1279665911&web_id=1279665911"></script> -->
+    <script>
+      document.write('<script src="' + location.origin + '/shencai-csp-parse-web/web/csp/comjs/comjsBoot.js"></sc' + 'ript>');
+    </script>
+</head>
+<body>
+<script type="text/javascript">
+    (function () {
+        var viewId, viewPath, viewSettings, viewParams;
+
+        var fw = Comjs.fw;
+        var UrlUtils = fw.core.util.UrlUtils;
+        var ObjectUtils = fw.core.util.ObjectUtils;
+        var JsonUtils = fw.core.util.JsonUtils;
+
+        var urlParams = UrlUtils.getParams();
+        viewId = urlParams.viewId;
+        viewPath = urlParams.viewPath;
+        if (ObjectUtils.hasValue(urlParams.viewSettings)) {
+            viewSettings = JsonUtils.deserialize(urlParams.viewSettings);
+        }
+        ;
+        if (ObjectUtils.hasValue(urlParams.viewParams)) {
+            viewParams = JsonUtils.deserialize(urlParams.viewParams);
+        }
+        ;
+
+        ObjectUtils.del(urlParams, ["viewId", "viewPath", "viewSettings", "viewParams"]);
+        for (var key in viewParams) {
+            urlParams[key] = viewParams[key];
+        }
+        ;
+        viewParams = urlParams;
+
+        //Comjs.use(viewId, function (View) {
+        //    View = ObjectUtils.get(View, viewPath);
+        //    var view = new View();
+        //    view.set(viewSettings);
+        //    view.setParams(viewParams);
+        //    var element = $("body").get(0);
+        //    view.appendTo(element);
+        //});
+
+        Comjs.runView({
+            viewId: viewId
+            , viewPath: viewPath
+            , viewSettings: viewSettings
+            , viewParams: viewParams
+            , callback: function (view) {
+            }
+        });
+
+    })();
+</script>
+
+</body>
+</html>

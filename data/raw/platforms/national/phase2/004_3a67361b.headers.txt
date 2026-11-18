@@ -1,0 +1,14 @@
+HTTP/1.1 200 OK
+Server: nginx
+Date: Wed, 18 Nov 2026 09:39:31 GMT
+Content-Type: application/javascript; charset=utf-8
+Content-Length: 39024
+Last-Modified: Tue, 14 Jul 2026 03:53:23 GMT
+Connection: keep-alive
+Vary: Accept-Encoding
+ETag: "6a55b2b3-9870"
+Expires: Wed, 25 Nov 2026 09:39:31 GMT
+Cache-Control: max-age=604800
+Cache-Control: public, immutable
+Accept-Ranges: bytes
+

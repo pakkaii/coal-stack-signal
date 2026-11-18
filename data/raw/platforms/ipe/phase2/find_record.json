@@ -1,0 +1,111 @@
+{
+ "sources": [
+  {
+   "name": "IPE Blue Map website - company search and company pages (企业表现 corporate performance / 环境监管记录 environmental supervision records)",
+   "url": "https://www.ipe.org.cn/IndustryRecord/Regulatory.html",
+   "what_it_is": "The public-facing search box on IPE's website where you type a company name or unified social credit code (统一社会信用代码) and get its page of environmental records. The page shell loads without sign-in, but the list is fetched by script from https://www.ipe.org.cn/data_ashx/GetAirData.ashx?xx=getRecords.",
+   "loads_from_here": "partly",
+   "access": "Sign-in required. The static pages load from Singapore (HTTP 200, server 47.93.95.224), but the site's own company search, sent exactly as its page script sends it for Huaneng Dezhou power plant (华能国际电力股份有限公司德州电厂), answered {isSuccess:'201',msg:'本栏目需要登录才能访问'} = 'This section requires sign-in to access'. What the sign-in asks for (email, mainland phone, WeChat) was NOT examined: the sign-in form is drawn by script and I stopped at the wall. The page also loads a Dingxiang (顶象) slider-CAPTCHA library and its script has branches for a check code and a '/yuyincheck.aspx' redirect, so further checks may sit behind the sign-in.",
+   "hourly_plant_level": "unknown",
+   "period_covered": "Unknown for any plant. No company page was reached.",
+   "usable": "no",
+   "why": "Company pages cannot be reached without signing in, and the project rules say stop at a sign-in wall. Separately, IPE's User Agreement forbids machine scraping without IPE's permission, so even with an account, automated collection would need IPE's written consent. The second test plant, China Resources Power Changshu 华润电力（常熟）有限公司, was not searched because the host was declared stopped after the first wall response.",
+   "how_obtained": "8 requests through src/probe.py (budget 70): home page, Regulatory page, its script Regulatory2023.js, then one POST of the page's own public query with Referer, X-Requested-With and form Content-Type headers and the helper's session cookie. Then probe.py --stop on www.ipe.org.cn.",
+   "flue_gas_flow": "unknown",
+   "oxygen": "unknown",
+   "covers_nov2023_to_nov2026": "unknown",
+   "costs_money": "unknown",
+   "licence_or_terms": "User Agreement (用户使用协议) II.5: without IPE's permission nobody may obtain website/app data by any means including machine scraping (机器抓取), copying or mirroring; IV.6: no copying, resale or other commercial use; I.1: quoted data must credit 蔚蓝地图 (Blue Map), and changing its form or content needs IPE's prior written consent. Agreement takes effect on browsing.",
+   "size": "n/a",
+   "evidence_files": [
+    "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/ipe/phase2/008_2fdb44f8.txt",
+    "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/ipe/phase2/002_d3f7bd5e.html",
+    "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/ipe/phase2/003_600f601e.js",
+    "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/ipe/phase2/005_1fff9315.html",
+    "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/ipe/phase2/req_bodies/getRecords_dezhou.txt",
+    "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/ipe/phase2/NOTES.md"
+   ]
+  },
+  {
+   "name": "IPE Blue Map website - online / automatic monitoring data (自行监测 self-monitoring tab; 重点监控企业在线监测数据 online monitoring data of key monitored enterprises)",
+   "url": "https://www.ipe.org.cn/MapPollution/Pollution.aspx?q=7&type=1",
+   "what_it_is": "The part of IPE's site that republishes government-sourced stack and wastewater monitoring readings per enterprise. IPE's own data catalogue describes it as hourly discharge data for nationally- and provincially-controlled waste-gas and wastewater enterprises since 2014 ('2014年起国控和省控废水废气企业每小时排放数据'). It is reached either from the 自行监测 (self-monitoring) tab of the company search (detail page regulatoryrecord.aspx?companyId=..&type=21) or from the map link above.",
+   "loads_from_here": "not_tested",
+   "access": "Not tested. The company-search route to it is in the section that returned the sign-in wall. The map route (/MapPollution/Pollution.aspx and /IndustryMap/IndustryMap.html) was not requested, because the stop rule forbids further requests to the host after a wall. Whether the readings themselves need sign-in, and what kind, is unknown.",
+   "hourly_plant_level": "unknown",
+   "period_covered": "IPE's catalogue page claims 'since 2014', hourly. Not verified for any plant; no reading was seen.",
+   "usable": "unknown",
+   "why": "The only evidence is IPE's own one-line description. I saw no actual reading, no field list, and no date range for either test plant. Whether flue gas flow (烟气流量) or oxygen (氧含量) is shown is unknown. Even if it is all there, the terms forbid machine collection without IPE's permission.",
+   "how_obtained": "Read from the saved data-catalogue page (数据服务) and data-introduction page (数据介绍), plus the detail-page URL pattern in the saved page script. No data request was sent to this section.",
+   "flue_gas_flow": "unknown",
+   "oxygen": "unknown",
+   "covers_nov2023_to_nov2026": "unknown",
+   "costs_money": "unknown",
+   "licence_or_terms": "Same User Agreement as above: no machine scraping, copying or mirroring without IPE's permission; no commercial use; credit 蔚蓝地图 (Blue Map). The catalogue page adds that all data come from government departments and the original publisher is responsible for accuracy.",
+   "size": "unknown",
+   "evidence_files": [
+    "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/ipe/phase2/004_c1a0c285.html",
+    "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/ipe/phase2/007_eeecf1aa.html",
+    "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/ipe/phase2/003_600f601e.js"
+   ]
+  },
+  {
+   "name": "Blue Map mobile app (蔚蓝地图 APP)",
+   "url": "https://itunes.apple.com/cn/app/wu-ran-de-tu/id838211758?mt=8",
+   "what_it_is": "IPE's phone app (iOS link above; Android file IPE_BlueMap.apk offered from the home page). The data-introduction page says the database can be used from both the PC browser and the app. A web search result (third-party lead, not verified) cited a 2019 IPE document saying online monitoring data for 18,000+ key polluters is shown in real time in the app; a separate business app '蔚蓝企业版 Blue Map Enterprise' also appeared in search results.",
+   "loads_from_here": "not_tested",
+   "access": "Not tested. I did not download or open the app (no app download was authorised, and it would not go through the project's request helper). Its sign-in requirements are unknown.",
+   "hourly_plant_level": "unknown",
+   "period_covered": "Unknown.",
+   "usable": "no",
+   "why": "An app is not a practical or permitted route here: it cannot be tested through the project's saved-request helper, the same User Agreement covers the app and forbids machine collection without permission, and nothing about its history depth or fields was seen.",
+   "how_obtained": "Links read from the saved home page; one web-search lead. Nothing was fetched.",
+   "flue_gas_flow": "unknown",
+   "oxygen": "unknown",
+   "covers_nov2023_to_nov2026": "unknown",
+   "costs_money": "unknown",
+   "licence_or_terms": "The User Agreement names both the website and the app (蔚蓝地图网站、APP): no machine scraping, copying or mirroring without IPE's permission.",
+   "size": "unknown",
+   "evidence_files": [
+    "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/ipe/phase2/001_e120410e.html",
+    "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/ipe/phase2/007_eeecf1aa.html"
+   ]
+  },
+  {
+   "name": "IPE data service / API / bulk data request (数据服务 data services; 定制服务 customised services)",
+   "url": "https://www.ipe.org.cn/about/DataServices.html",
+   "what_it_is": "The footer link 数据服务 (data services). It turned out to be only a data catalogue (数据目录): nine tiles that link back into sections of the website (air, water, enterprise records, online monitoring, weather). The data-introduction page separately mentions 检索、关注、定制服务 (search, follow, customised services) with no detail.",
+   "loads_from_here": "yes",
+   "access": "The page is open (HTTP 200 from Singapore, no sign-in). But it offers no API, no bulk download, no request form, no price list and no contact of its own. Any bulk or research access would have to be requested from IPE directly: ipe@ipe.org.cn, tel 010 6718 9470 (from the saved legal pages).",
+   "hourly_plant_level": "unknown",
+   "period_covered": "Catalogue claims hourly enterprise waste-gas/wastewater data since 2014; unverified.",
+   "usable": "unknown",
+   "why": "No published data service exists in the pages I saved, so there is nothing to use yet. The only legitimate route to IPE data in bulk is to write to IPE and ask for permission and terms. Whether that costs money, how long it takes and whether they would give hourly plant data with flow and oxygen are all unknown. The owner must decide whether to send that request (it is a message on the owner's behalf, and may involve a fee).",
+   "how_obtained": "Two GET requests through src/probe.py (DataServices.html, DataIntro.aspx) plus the user agreement and legal statement pages. Five web searches found no third-party description of an IPE API or price list; the run's shared web-search budget then ran out.",
+   "flue_gas_flow": "unknown",
+   "oxygen": "unknown",
+   "covers_nov2023_to_nov2026": "unknown",
+   "costs_money": "unknown",
+   "licence_or_terms": "User Agreement II.5 (no machine scraping/copying/mirroring without IPE's permission), IV.6 (no commercial use or resale), I.1 (credit 蔚蓝地图 Blue Map; written consent needed to alter quoted data), IX (PRC law, Beijing courts). The 2008 legal statement says IPE is a public-interest body and does not charge companies for publishing information on its site; it says nothing about charging data users.",
+   "size": "n/a",
+   "evidence_files": [
+    "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/ipe/phase2/004_c1a0c285.html",
+    "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/ipe/phase2/007_eeecf1aa.html",
+    "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/ipe/phase2/005_1fff9315.html",
+    "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/ipe/phase2/006_4c2de31e.html"
+   ]
+  }
+ ],
+ "stopped": true,
+ "stop_reason": "Sign-in wall on www.ipe.org.cn. The site's own public company search (POST /data_ashx/GetAirData.ashx?xx=getRecords, keyword 华能国际电力股份有限公司德州电厂 = Huaneng Dezhou power plant) returned {isSuccess:'201',msg:'本栏目需要登录才能访问'} = 'This section requires sign-in to access'. Saved at C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/ipe/phase2/008_2fdb44f8.txt. Host declared stopped with probe.py --stop after 8 of 70 requests; no attempt was made to register, sign in, open the sign-in form, try other endpoints, or use the English mirror wwwen.ipe.org.cn.",
+ "summary_plain_english": "IPE (公众环境研究中心, Institute of Public and Environmental Affairs) runs the Blue Map (蔚蓝地图) database. From this Singapore connection its website loads normally: the home page, the company-search page, the data-catalogue page and the terms pages all came back HTTP 200. But the first real data query hit a sign-in wall. I sent the site's own company search for Huaneng Dezhou power plant (华能国际电力股份有限公司德州电厂) exactly as its page does, and the answer was \"本栏目需要登录才能访问\" (\"This section requires sign-in to access\"). Under the project's stop rules I recorded that, declared the host stopped, and made no further requests (8 of 70 used). I did not search for China Resources Power Changshu (华润电力（常熟）有限公司), did not open the sign-in form, and did not try any other route.\n\nWhat this means for the four questions:\n1. A company page cannot be found without signing in (evidence: saved response 008).\n2. IPE's own catalogue says it holds hourly discharge data for nationally- and provincially-controlled waste-gas and wastewater enterprises since 2014, and lists \"automatic monitoring of discharging units\" (排污单位自动监测) as a data category. That is IPE's description only. I saw no actual reading, so the time resolution for our plants, the field list (flue gas flow 烟气流量, oxygen 氧含量) and the history depth are all unknown.\n3. What kind of sign-in is needed (email, mainland phone, WeChat) is unknown; the form is drawn by script and I stopped before it. The search page also loads a slider-CAPTCHA library, so a CAPTCHA may follow sign-in.\n4. There is no published API, bulk download or price list. The \"data services\" (数据服务) page is just a list of links into the website. Cost is unknown. Importantly, IPE's User Agreement (clause II.5) forbids obtaining its data by machine scraping, copying or mirroring without IPE's permission, and forbids commercial use; quoted data must credit Blue Map.\n\nBottom line: IPE is not usable as an automated second-choice source as things stand. The only proper route is for the owner to write to IPE (ipe@ipe.org.cn) asking for research access and terms. Notes and the request recipe are in C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/ipe/phase2/NOTES.md. The shared web-search budget ran out after five searches, which found no third-party description of IPE's registration, API or pricing.",
+ "open_questions": [
+  "What does IPE's sign-in/registration ask for (email, mainland Chinese phone number with SMS code, WeChat)? Not examined because the stop rule applied at the wall. The owner would need to say whether simply viewing the sign-in form (without registering) is allowed.",
+  "Is the online-monitoring map section (/MapPollution/Pollution.aspx?q=7&type=1, /IndustryMap/IndustryMap.html) viewable without sign-in? Not requested after the wall; the wall message refers to 'this section' (本栏目), so other sections might behave differently, but that is untested.",
+  "Does IPE actually show hourly readings for Huaneng Dezhou and China Resources Power Changshu, with flue gas flow (烟气流量) and oxygen (氧含量), and does the history cover November 2023 to November 2026? Only IPE's own catalogue line ('hourly since 2014') was seen.",
+  "Would IPE grant research access or a data export, on what terms, and at what cost? No API, price list or request form is published. This needs an email from the owner to ipe@ipe.org.cn (tel 010 6718 9470); the owner must approve sending any message and anything paid.",
+  "IPE's User Agreement II.5 forbids machine scraping without permission. Does the owner want IPE dropped as the second-choice source, or kept only as a permission-based option?",
+  "The 201 'requires sign-in' answer came from a request that carried the helper's session cookie and the page's normal headers but not the extra 'headers[Cookie]' form field the page script adds from the browser's cookie jar, nor any cookie set by the site's fingerprint script. I took the server's message at face value and did not experiment further, since that would be working around the wall.",
+  "The China Resources Power Changshu search was prepared (req_bodies/getRecords_changshu.txt) but never sent."
+ ]
+}

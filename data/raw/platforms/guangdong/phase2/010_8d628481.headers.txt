@@ -1,0 +1,18 @@
+HTTP/1.1 200 OK
+Content-Encoding: gzip
+Server: nginx
+Date: Wed, 18 Nov 2026 09:56:44 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Vary: Accept-Encoding
+Vary: Accept-Encoding
+Content-Security-Policy: manifest-src 'self';
+X-Xss-Protection: 1;mode=block
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Set-Cookie: Path=/; HttpOnly; Secure SameSite=Lax
+Referrer-Policy: origin
+X-Download-Options: noopen
+X-Permitted-Cross-Domain-Policies: none
+

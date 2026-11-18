@@ -1,0 +1,261 @@
+{
+ "issues": [
+  {
+   "claim": "requests_used = 24 (of a budget of 80)",
+   "verdict": "supported",
+   "evidence": "data/raw/platforms/jiangxi/phase2/requests.jsonl has exactly 24 rows (seq 1-24); 'python src/probe.py --tag jiangxi --log' reports requests: 24; src/probe.py line 52 DEFAULT_CAP = 80."
+  },
+  {
+   "claim": "Platform 1 (national system wryjc.cnemc.cn): loads = not_tested under this tag; the helper reserves that host for the 'national' tag",
+   "verdict": "supported",
+   "evidence": "No row in requests.jsonl targets cnemc.cn. src/probe.py line 50: RESERVED = {\"cnemc.cn\": \"national\", ...}."
+  },
+  {
+   "claim": "logs/stops/wryjc.cnemc.cn.txt records that the national agent stopped because the data API needs a script-computed signature",
+   "verdict": "supported",
+   "evidence": "logs/stops/wryjc.cnemc.cn.txt (2026-11-18T17:48:09, tag national): data API /api/v1 answers HTTP 400 'missing signature'; page script computes X-Timestamp/X-Nonce/X-Sign; home page is a sign-in wall with image CAPTCHA and SMS code. (That is the national agent's finding, not re-checked here.)"
+  },
+  {
+   "claim": "Jiangxi companies report into the national system through the Jiangxi enterprise self-monitoring management system 江西省企业自行监测管理系统 (so kind = uses_national_platform)",
+   "verdict": "unsupported",
+   "evidence": "No saved response shows this. It exists only as web-search leads in NOTES.md lines 12-17 (ifeng news, epmap.org table). The record itself labels it a lead; it must stay a lead, not a finding."
+  },
+  {
+   "claim": "Platform 2 (Jiangxi Department of Ecology and Environment site sthjt.jiangxi.gov.cn): loads = no, barrier = timeout; http home timed out twice, https business-systems page 业务系统 timed out at 17:47 and again at 22:28",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 1, 2 (http://sthjt.jiangxi.gov.cn/), seq 3 (17:47:28) and seq 23 (22:28:05) (https://sthjt.jiangxi.gov.cn/col/col42223/index.html): all status 0, 'curl exit 28: Connection timed out after ~15000 milliseconds'. Header files 001, 002, 003, 023 are 0 bytes; no body saved."
+  },
+  {
+   "claim": "https://www.jiangxi.gov.cn/ and https://data.jiangxi.gov.cn/ also timed out",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 21 and seq 20: status 0, curl exit 28. Note the log's own remark: these host names 'follow the usual pattern, not confirmed by search' (data.jiangxi.gov.cn is a guessed name)."
+  },
+  {
+   "claim": "'The earlier session noted DNS resolves, so this is a connection timeout' (NOTES.md gives the address 59.63.125.18)",
+   "verdict": "unsupported",
+   "evidence": "remote_ip is null in every Jiangxi provincial row and no saved file contains 59.63.125.18. What the log does show is the curl wording 'Connection timed out' (connect phase) rather than 'Could not resolve host' (as in seq 18), which is consistent with the name resolving, but the IP address and the DNS lookup itself are not in the saved evidence."
+  },
+  {
+   "claim": "Other Chinese hosts answered from this machine at the same time, so the failure is specific to Jiangxi's provincial network",
+   "verdict": "supported",
+   "evidence": "logs/probe_index.jsonl shows HTTP 200 from many Chinese hosts in the same hours (17:xx, 18:xx, 22:xx), e.g. sthjt.jiangsu.gov.cn, gdee.gd.gov.cn, permit.mee.gov.cn, sthjt.fujian.gov.cn, www.shandong.gov.cn, sthjt.nmg.gov.cn. So it is not a local network fault. 'Provincial network drops overseas connections' is an inference, not something observed; the corrected record words it as such."
+  },
+  {
+   "claim": "Platform 3: http://111.75.227.203:15000/ timed out twice; http://111.75.227.203:8000/jxout/ timed out once; http://111.75.227.207:19500/ timed out twice hours apart; https://111.75.255.25:8000/eipp/ timed out",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 4, 5 (:15000), seq 6 (/jxout/), seq 7 at 17:54 and seq 24 at 22:30 (:19500), seq 13 (/eipp/): all status 0, curl exit 28. Header files 004-007, 013, 024 are 0 bytes."
+  },
+  {
+   "claim": "The /eipp/ address is linked from the Ganzhou bureau site map (009_26766ed8.html)",
+   "verdict": "supported",
+   "evidence": "009_26766ed8.html contains the link 生态环境质量信息发布系统 (ecological environment quality information release system) -> https://111.75.255.25:8000/eipp/."
+  },
+  {
+   "claim": "Platform 3 kind = self_monitoring_disclosure",
+   "verdict": "unsupported",
+   "evidence": "Nothing loaded from any of these addresses, so their nature was never seen. The record's own barrier_detail says the :15000 system is described by a third-party list as annual statutory disclosure, not self-monitoring or CEMS, and the :19500 address is an unverified recollection (request log seq 7 note: 'older address recalled'). Corrected to kind = other."
+  },
+  {
+   "claim": "All fields (flow, oxygen, SO2, NOx, PM, temperature, moisture, limits) unknown; time resolution unknown; history not tested; no request recipe; registration unknown",
+   "verdict": "supported",
+   "evidence": "No saved response in data/raw/platforms/jiangxi/phase2/ is a data response. The only bodies saved are Ganzhou bureau HTML pages (008-012, 014-017, 022) and the Pingxiang script-loader page (019). None contains 华能 (Huaneng), 瑞金 (Ruijin), 折算 (oxygen-corrected), 烟气 (flue gas) or hourly rows."
+  },
+  {
+   "claim": "Ganzhou municipal bureau site 赣州市生态环境局 loads (008, 012, 022) but only carries notices on government enforcement monitoring 执法监测, with no hourly stack data and no link to a stack-data platform",
+   "verdict": "supported",
+   "evidence": "seq 8-12, 14-17, 22 all HTTP 200. 012_41a3de64.html and 022_dde42c65.html list only monthly/half-yearly 执法监测情况说明 (enforcement monitoring statements). External links found in all saved Ganzhou pages: the /eipp/ ambient-quality system, ljgk.envsc.cn (waste incinerators 生活垃圾焚烧发电厂信息), mee.gov.cn standards page, service portals. No 自动监控/在线监测 platform link, no 华能 mention."
+  },
+  {
+   "claim": "Press-conference transcript (017_a6ce61f2.html) describes one province-wide automatic monitoring platform 全省统一自动监控平台 and gives no public address",
+   "verdict": "supported",
+   "evidence": "017_a6ce61f2.html text contains '依托全省统一的自动监控平台' (relying on the province-wide unified automatic monitoring platform); the body text has no URL, no 网址 (web address) and no 查询 (query) reference; 社会监督 (social supervision) appears once in general terms."
+  },
+  {
+   "claim": "Pingxiang municipal bureau https://sthjj.pingxiang.gov.cn/ returned HTTP 200 with only an anti-bot script loader (/ob_k8D2mP7sV4nQ9/js/index-*.js, token meta tag, ob_sid cookie); host declared stopped; no further request sent",
+   "verdict": "supported",
+   "evidence": "019_9b047580.html (1,766 bytes): body is a single <script src=\"/ob_k8D2mP7sV4nQ9/js/index-DbPzg5Bs.js\"> plus a long token in a meta tag, no content. 019_9b047580.headers.txt: Set-Cookie ob_sid=...; Path=/ob_k8D2mP7sV4nQ9/. logs/stops/sthjj.pingxiang.gov.cn.txt exists (written 22:22:43, about four hours after the request at 18:10:58). logs/probe_index.jsonl has exactly one request to that host from any tag."
+  },
+  {
+   "claim": "Guessed Ji'an bureau host sthjj.jian.gov.cn does not resolve (018)",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 18: 'curl exit 6: Could not resolve host: sthjj.jian.gov.cn'."
+  },
+  {
+   "claim": "All three plants: found = not_searched, no hourly data seen; three Huaneng plants totalling 5,940 MW, no China Resources Power plant in Jiangxi",
+   "verdict": "supported",
+   "evidence": "No saved response is a company list or search result. plants.csv has three 'Jiangxi 江西' rows, all Huaneng Power International 华能国际: Ruijin 2700 MW (2x1000, 2x350), Jinggangshan 1920 MW (2x660, 2x300), Anyuan 1320 MW (2x660); sum 5,940."
+  },
+  {
+   "claim": "Web search was unavailable (shared budget of 200 searches used up; both queries refused)",
+   "verdict": "unsupported",
+   "evidence": "Not checkable from saved responses. NOTES.md lines 49-50 state the tool refused both queries; the figure 200 appears nowhere on disk. Kept as the earlier agent's statement only."
+  },
+  {
+   "claim": "usable_for_collection = no",
+   "verdict": "supported",
+   "evidence": "No Jiangxi platform returned any data; 14 of 24 requests got no HTTP response, 9 returned municipal news pages without stack data, 1 returned an anti-bot script page."
+  },
+  {
+   "claim": "Nothing was bypassed",
+   "verdict": "supported",
+   "evidence": "All 24 rows are plain GETs with extra_headers null and insecure_tls null; the helper's fixed User-Agent (src/probe.py line 42) was used; no POST, no form submission, no sign-in or registration URL; no request to the Pingxiang host after seq 19; each failing URL was tried at most twice."
+  }
+ ],
+ "rule_breaches": [
+  "No stop-rule breach found in the request log: 24 plain GET requests, no altered User-Agent, no extra headers, no --insecure, no POST or form submission, no sign-in or registration attempt, no request to sthjj.pingxiang.gov.cn after the anti-bot page at seq 19, and no failing URL tried more than twice.",
+  "Process deviation outside the request log (not a stop-rule breach, nothing was sent): NOTES.md line 24 says a WebFetch of the provincial agency page was attempted and refused by the tool permission system. WebFetch was not allowed on platform or agency hosts; it was blocked and not retried.",
+  "Unlogged detail: NOTES.md line 22 quotes an IP address (59.63.125.18) for sthjt.jiangxi.gov.cn that does not appear in requests.jsonl or any saved file, so it came from somewhere other than the helper (probably a DNS lookup). A DNS lookup is not a page request, but the figure is not backed by saved evidence.",
+  "Minor: seq 7/24 tested an address 'recalled' from memory (111.75.227.207:19500) and seq 18-21 tested guessed host names. They were labelled as unverified and are ordinary public home-page probes, not hidden endpoints behind a wall, so no breach; but they are guesses, not leads from an official page."
+ ],
+ "corrected": {
+  "province": "Jiangxi 江西",
+  "platforms": [
+   {
+    "name_cn": "全国污染源监测数据管理与共享系统 (线索: 经 江西省企业自行监测管理系统 上报; 未经证实)",
+    "name_en": "National pollution source monitoring data management and sharing system (lead only, not confirmed: Jiangxi companies are said to report into it through the Jiangxi enterprise self-monitoring management system)",
+    "url": "https://wryjc.cnemc.cn/",
+    "kind": "uses_national_platform",
+    "loads": "not_tested",
+    "load_detail": "Not requested under this tag: src/probe.py reserves cnemc.cn for the 'national' tag (line 50). That Jiangxi uses the national system is a web-search lead only (NOTES.md lines 12-17); no saved response shows it. logs/stops/wryjc.cnemc.cn.txt records that the national agent stopped on that host (data API needs a script-computed signature; home page is a sign-in wall with CAPTCHA and SMS code).",
+    "access_barrier": "other",
+    "barrier_detail": "Not tested under this tag. See the 'national' tag result; logs/stops/wryjc.cnemc.cn.txt records an anti-bot signed-token protection and a sign-in wall found by the national agent.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "fields_detail": "Not tested.",
+    "time_resolution": "unknown",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "Not tested.",
+    "request_recipe": "None. Not tested under this tag.",
+    "requests_per_plant_month": "unknown",
+    "how_found": "Web-search leads recorded in data/raw/platforms/jiangxi/phase2/NOTES.md (lines 12-17). Not confirmed on any official page because the Jiangxi agency site does not load.",
+    "evidence_files": [
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/jiangxi/phase2/NOTES.md",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/logs/stops/wryjc.cnemc.cn.txt"
+    ]
+   },
+   {
+    "name_cn": "江西省生态环境厅 网站 / 业务系统 页面",
+    "name_en": "Jiangxi Department of Ecology and Environment website and its 'business systems' page (the official place where links to monitoring platforms would be published)",
+    "url": "https://sthjt.jiangxi.gov.cn/col/col42223/index.html",
+    "kind": "other",
+    "loads": "no",
+    "load_detail": "No HTTP response at all (status 0, curl exit 28 'Connection timed out' after 15 s). http://sthjt.jiangxi.gov.cn/ timed out twice (seq 1, 2: 001_4c320d91.headers.txt, 002_4c320d91.headers.txt, both empty); the business-systems page over https timed out at 17:47 and again at 22:28 (seq 3, 23: 003_a3f29014.headers.txt, 023_a3f29014.headers.txt). https://www.jiangxi.gov.cn/ (seq 21) and the guessed name https://data.jiangxi.gov.cn/ (seq 20) also timed out. The curl wording points to a connection-stage timeout rather than a name-lookup failure, but no resolved IP address is saved in the log.",
+    "access_barrier": "timeout",
+    "barrier_detail": "Connection timed out on every attempt, about 4.7 hours apart. Many other Chinese government hosts returned HTTP 200 from this machine in the same hours (logs/probe_index.jsonl), so it is not a local network fault. That the provincial network drops overseas connections is a plausible reading, not something observed.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "fields_detail": "Nothing returned.",
+    "time_resolution": "unknown",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "Could not be tested: nothing loads.",
+    "request_recipe": "None. Example of the failing probe: python src/probe.py --tag jiangxi --url \"https://sthjt.jiangxi.gov.cn/col/col42223/index.html\" (answers from the saved timeout).",
+    "requests_per_plant_month": "unknown",
+    "how_found": "Web search by the earlier session (agency business-systems page 业务系统). The Ganzhou bureau home page (008_2d522d2a.html) also links to this host under a /jxssthjt/ path.",
+    "evidence_files": [
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/jiangxi/phase2/requests.jsonl",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/jiangxi/phase2/001_4c320d91.headers.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/jiangxi/phase2/002_4c320d91.headers.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/jiangxi/phase2/003_a3f29014.headers.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/jiangxi/phase2/023_a3f29014.headers.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/jiangxi/phase2/020_baf40086.headers.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/jiangxi/phase2/021_9826345b.headers.txt"
+    ]
+   },
+   {
+    "name_cn": "江西省企业环境信息依法披露系统 (111.75.227.203:15000, 第三方线索) 及同网段其他地址 (111.75.227.203:8000/jxout/; 111.75.227.207:19500 未经证实)",
+    "name_en": "Jiangxi enterprise environmental information statutory disclosure system (111.75.227.203:15000, per a third-party list), plus two other bare-IP addresses on the same network: the agency's external web application /jxout/ and an unverified, recalled older address. What these systems actually are was never seen.",
+    "url": "http://111.75.227.203:15000/",
+    "kind": "other",
+    "loads": "no",
+    "load_detail": "No HTTP response (status 0, curl exit 28). http://111.75.227.203:15000/ timed out twice (seq 4, 5); http://111.75.227.203:8000/jxout/ timed out once (seq 6); http://111.75.227.207:19500/ timed out at 17:54 and again at 22:30 (seq 7, 24). The provincial ambient-quality system https://111.75.255.25:8000/eipp/ (linked from the Ganzhou bureau site map, 009_26766ed8.html) also timed out (seq 13). All header files are empty.",
+    "access_barrier": "timeout",
+    "barrier_detail": "Connection timed out on all bare-IP provincial addresses. Whether any of them holds hourly stack data is unknown; the :15000 system is described by the third-party list as annual statutory disclosure, not CEMS, and the :19500 address was recalled from memory, not taken from any page.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "fields_detail": "Nothing returned.",
+    "time_resolution": "unknown",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "Could not be tested: nothing loads.",
+    "request_recipe": "None. Example of the failing probe: python src/probe.py --tag jiangxi --url \"http://111.75.227.203:15000/\" (answers from the saved timeout).",
+    "requests_per_plant_month": "unknown",
+    "how_found": "Third-party list (zhihu.com/p/617954552) for :15000; a Nanchang government notice link for /jxout/; the :19500 address was an unverified recollection. None confirmed on an agency page because the agency site does not load.",
+    "evidence_files": [
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/jiangxi/phase2/requests.jsonl",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/jiangxi/phase2/004_9b98a67b.headers.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/jiangxi/phase2/005_9b98a67b.headers.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/jiangxi/phase2/006_e174f07f.headers.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/jiangxi/phase2/007_b174aecc.headers.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/jiangxi/phase2/024_b174aecc.headers.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/jiangxi/phase2/013_c1fcf285.headers.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/jiangxi/phase2/009_26766ed8.html"
+    ]
+   }
+  ],
+  "usable_for_collection": "no",
+  "best_platform_url": "",
+  "plants_checked": [
+   {
+    "company": "Huaneng Power International 华能国际",
+    "plant_en": "Ruijin power station (Ganzhou, 2700 MW: 2x1000, 2x350)",
+    "plant_cn": "华能瑞金发电厂 (华能秦煤瑞金发电有限责任公司 / Huaneng Ruijin Power Generation Co Ltd)",
+    "found": "not_searched",
+    "hourly_data_seen": "no",
+    "stacks_listed": "unknown",
+    "evidence_file": "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/jiangxi/phase2/requests.jsonl"
+   },
+   {
+    "company": "Huaneng Power International 华能国际",
+    "plant_en": "Jinggangshan power station (Ji'an, 1920 MW: 2x660, 2x300)",
+    "plant_cn": "华能井冈山发电厂 (华能国际电力股份有限公司井冈山电厂 / Huaneng Power International Inc Jinggangshan Power Plant)",
+    "found": "not_searched",
+    "hourly_data_seen": "no",
+    "stacks_listed": "unknown",
+    "evidence_file": "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/jiangxi/phase2/requests.jsonl"
+   },
+   {
+    "company": "Huaneng Power International 华能国际",
+    "plant_en": "Anyuan power station (Pingxiang, 1320 MW: 2x660)",
+    "plant_cn": "华能安源发电厂 (华能安源发电有限责任公司 / Huaneng Anyuan Power Generation Co Ltd)",
+    "found": "not_searched",
+    "hourly_data_seen": "no",
+    "stacks_listed": "unknown",
+    "evidence_file": "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/jiangxi/phase2/requests.jsonl"
+   }
+  ],
+  "stopped": true,
+  "stop_reason": "Two separate things. (1) Stop rule applied to one host: https://sthjj.pingxiang.gov.cn/ (Pingxiang municipal ecology bureau 萍乡市生态环境局, the city of the Anyuan plant) returned HTTP 200 with a body that is only an anti-bot script loader (/ob_k8D2mP7sV4nQ9/js/index-DbPzg5Bs.js, a token meta tag, an ob_sid cookie) and no content; saved as data/raw/platforms/jiangxi/phase2/019_9b047580.html. The stop was recorded in logs/stops/sthjj.pingxiang.gov.cn.txt (about four hours after the request; no request went to that host in between or afterwards). (2) Work ended at 24 of 80 requests because every Jiangxi provincial host tried timed out from this connection and, according to the earlier agent's notes, web search was not available to find further addresses. The request log shows nothing bypassed.",
+  "open_questions": [
+   "Does Jiangxi have a public page for automatic (CEMS) monitoring data at all? The press-conference transcript on the 2025 Jiangxi Regulation on Pollution Source Automatic Monitoring Data Management 江西省污染源自动监测数据管理条例 (saved as 017_a6ce61f2.html) mentions a province-wide unified automatic monitoring platform 全省统一的自动监控平台 but gives no public address.",
+   "Do the Jiangxi provincial hosts (sthjt.jiangxi.gov.cn, www.jiangxi.gov.cn, 111.75.227.203, 111.75.227.207, 111.75.255.25) answer from a mainland China connection? From Singapore all of them timed out; this cannot be tested from here and must not be worked around.",
+   "Whether Jiangxi really sends company self-monitoring data to the national platform, and whether the provincial release site is discontinued, are web-search leads only (NOTES.md lines 12-17); no saved response confirms either.",
+   "The earlier agent's notes say web search was unavailable in its session, so the platform leads are those of the first session only. This statement cannot be checked from saved files.",
+   "The real host name of the Ji'an 吉安 municipal ecology bureau site is unknown: the guessed name sthjj.jian.gov.cn does not resolve (seq 18).",
+   "The three Jiangxi plants (all Huaneng, 5,940 MW together; China Resources Power has none in Jiangxi) therefore depend on the national platform result (tag 'national') or on a non-platform source."
+  ],
+  "summary_plain_english": "Jiangxi has three target plants, all Huaneng (Ruijin 华能瑞金, Jinggangshan 华能井冈山, Anyuan 华能安源). None could be looked up, because no Jiangxi monitoring platform answered from this Singapore connection. The saved request log (24 requests) shows the provincial environment agency's website, the provincial government portal and every bare-IP provincial address we had as a lead timing out with no response at all, including retries more than four hours apart, while many other Chinese government sites answered in the same hours. That makes a local network fault unlikely; the idea that Jiangxi's provincial network drops overseas connections is a reasonable guess, not an observation. The Ganzhou city bureau site did load, but its saved pages only carry notices about government spot-check monitoring 执法监测, with no hourly stack data, no mention of Huaneng and no link to a stack-data platform. The Pingxiang city bureau site returned an anti-bot script page, so work on that host stopped, as the rules require. The suggestion that Jiangxi sends company data to the national platform comes from web-search leads only and is not confirmed by anything saved here. So for Jiangxi there is no field list, no time resolution, no history test and no request recipe: everything about data content is unknown, and the province is not usable for collection from this machine as things stand. The checker found no stop-rule breach in the request log and corrected one label (the bare-IP systems were listed as a self-monitoring platform although nothing shows what they are).",
+  "requests_used": 24
+ },
+ "worth_followup": false,
+ "followup_tasks": []
+}

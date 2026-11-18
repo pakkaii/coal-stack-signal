@@ -1,0 +1,1 @@
+2026-11-18T22:22:43+08:00 | jiangxi | Anti-bot script challenge on Pingxiang municipal ecology bureau home page: HTTP 200 but body is only a script loader (/ob_k8D2mP7sV4nQ9/js/index-*.js) with a token meta tag and an ob_sid cookie, no page content; saved data/raw/platforms/jiangxi/phase2/019_9b047580.html. Script not fetched, not run.

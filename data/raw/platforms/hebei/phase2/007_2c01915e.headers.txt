@@ -1,0 +1,7 @@
+HTTP/1.1 405 Not Allowed
+Server: CT2-WAAP
+Date: Wed, 18 Nov 2026 09:59:58 GMT
+Content-Type: text/html
+Transfer-Encoding: chunked
+Connection: keep-alive
+

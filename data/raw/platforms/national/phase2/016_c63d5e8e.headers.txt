@@ -1,0 +1,14 @@
+HTTP/1.1 200 OK
+Server: nginx
+Date: Wed, 18 Nov 2026 10:07:22 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 585
+Last-Modified: Sat, 09 May 2026 02:00:06 GMT
+Connection: keep-alive
+ETag: "69fe9526-249"
+Expires: Wed, 18 Nov 2026 10:07:21 GMT
+Cache-Control: no-cache
+Cache-Control: no-cache, no-store, must-revalidate
+Pragma: no-cache
+Accept-Ranges: bytes
+

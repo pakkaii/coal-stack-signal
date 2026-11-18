@@ -1,0 +1,1 @@
+cmd=GetCommonTab&keycode=4543j9f9ri334233r3rixxxyyo12&pageSize=15&pageIndex=1&countryId=0&provinceId=0&cityId=0&professionId=-1&TypeId=21&indusName=%E5%8D%8E%E6%B6%A6%E7%94%B5%E5%8A%9B%EF%BC%88%E5%B8%B8%E7%86%9F%EF%BC%89%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8&startYear=0&endYear=0&startMonth=0&endMonth=0&type=0

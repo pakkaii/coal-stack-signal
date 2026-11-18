@@ -1,0 +1,274 @@
+
+
+
+
+<meta charset="UTF-8"/>
+<meta name="renderer" content="webkit"/>
+<meta name="force-rendering" content="webkit"/>
+<meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1"/>
+
+
+
+
+
+
+
+<script type="text/javascript">
+    var csrfToken="402861b5a1ed124301a1ef141d58409f";
+    document.onreadystatechange = function () {
+        if (document.readyState == "interactive") {
+            console.log('window.onload')
+            var myElement = document.createElement('input');
+            myElement.type = "hidden";
+            myElement.value = "402861b5a1ed124301a1ef141d58409f";
+            myElement.id = "csrfToken";
+            document.body.prepend(myElement);
+
+
+
+        }
+    }
+
+
+</script>
+<meta name="format-detection" content="telephone=no"/>
+<script>
+    function basePath() {
+        //获取当前网址，如： http://localhost:8080/ems/Pages/Basic/Person.jsp
+        var curWwwPath = window.document.location.href;
+        //获取主机地址之后的目录，如： /ems/Pages/Basic/Person.jsp
+        var pathName = window.document.location.pathname;
+        var pos = curWwwPath.indexOf(pathName);
+        //获取主机地址，如： http://localhost:8080
+        var localhostPath = curWwwPath.substring(0, pos);
+        //获取带"/"的项目名，如：/ems
+        var projectName = pathName.substring(0, pathName.substr(1).indexOf('/') + 1);
+        //获取项目的basePath   http://localhost:8080/ems/
+        var basePath = localhostPath + projectName + "/";
+
+        basePath = basePath.replace('qyzxjc/','qyzxjc/PollutionMonitor/');
+
+        return basePath;
+    }
+
+</script>
+
+<!DOCTYPE   PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>内蒙古自治区污染源监测数据管理与信息共享平台</title>
+<link rel="shortcut icon" href="res/favicon.ico">
+<link href="res/publish/css/base.css?version=3.7.2" rel="stylesheet" type="text/css">
+<link href="res/publish/css/style.css?version=3.7.2" rel="stylesheet" type="text/css">
+<link href="static/plugins/zui-1.7.0-dist/dist/lib/lightbox/lightbox.css?version=3.7.2" rel="stylesheet">
+<script type="text/javascript" src="static/plugins/jquery/jquery.min.js?version=3.7.2"></script>
+<script type="text/javascript" src="static/plugins/zui-1.7.0-dist/dist/js/zui.min2018-12-27.js?version=3.7.2"></script>
+<script type="text/javascript" src="static/plugins/zui-1.7.0-dist/dist/lib/lightbox/lightbox.js?version=3.7.2"></script>
+<script id="_jiucuo_" sitecode="1500000028" src="https://sthjt.nmg.gov.cn/material/js/jiucuo.js"></script>
+	<script type="text/javascript">
+		$(function(){
+			$('[data-toggle="lightbox"]').lightbox();
+		})
+
+	</script>
+	<style type="text/css">
+		.pmt{
+			padding: 10px 0;
+			overflow-x: auto;
+		}
+		.pmt img{
+			height: 100px;
+		}
+		.logo-content{
+			width: 100%;
+			padding-left: 50px;
+			padding-top: 10px
+		}
+		.logo-lf{
+			width: 300px;
+			float: left;
+		}
+		.foot-cont{
+			width: 910px;
+			height: 130px;
+			position: relative;
+			left: 13%;
+		}
+		.foot-center{
+			width: 660px;
+			height: 130px;
+			float: left;
+			text-align: left;
+		}
+		.foot-left{
+			width: 100px;
+			height: 130px;
+			float: left;
+			padding-top: 5px;
+		}
+		.foot-right{
+			width: 150px;
+			height: 130px;
+			float: left;
+			padding-top: 15px;
+		}
+		#_span_jiucuo{
+			display: none;
+		}
+	</style>
+</head>
+<body>
+	<div class="box_cc">
+
+
+
+		<div class="logo-content">
+			<div class="logo-lf">
+				<img class="plus" src="res/t_logo.png"/>
+			</div>
+			<div class="logo">
+				<span class="login"><a href="publish.action" target="_self">返回首页</a></span>
+				<span class="title">内蒙古自治区污染源监测数据管理与信息共享平台</span>
+			</div>
+		</div>
+		<div class="tie">华润电力（锡林郭勒）有限公司</div>
+		<div class="page">
+			<div class="page_box">
+				<div class="page_tab">
+					<a href="publishEnterpriseInfo.action?back=list&ID=E442CD3D6F4546A28662031FDEFCC0D7" class="cur" target="_self">企业信息</a>
+					<a href="publishEnterpriseInfo.action?back=list&ID=E442CD3D6F4546A28662031FDEFCC0D7&type=20" target="_self">监测方案</a>
+					<a href="publishEnterpriseInfo.action?back=list&ID=E442CD3D6F4546A28662031FDEFCC0D7&type=30" target="_self">自动监测数据</a>
+					<a href="publishEnterpriseInfo.action?back=list&ID=E442CD3D6F4546A28662031FDEFCC0D7&type=40" target="_self">手工监测数据</a>
+					<a href="publishEnterpriseInfo.action?back=list&ID=E442CD3D6F4546A28662031FDEFCC0D7&type=50" target="_self">未开展监测情况</a>
+					<a href="publishEnterpriseInfo.action?back=list&ID=E442CD3D6F4546A28662031FDEFCC0D7&type=60" target="_self">年度报告</a>
+					
+
+				</div>
+				<div class="xx_box">
+					<div class="tab-last">
+						<table>
+							<tbody>
+								<tr>
+									<th width="190">企业名称</th>
+									<td colspan="3">华润电力（锡林郭勒）有限公司</td>
+								</tr>
+								<tr>
+									<th width="190">企业类型</th>
+									<td width="257">工业企业</td>
+									<th width="190">经纬度</th>
+									<td>116°41'50.496''   44°36'50.496''</td>
+								</tr>
+								<tr>
+									<th width="190">法人代表</th>
+									<td width="257">尹立国</td>
+									<th width="190">社会信用代码</th>
+									<td>91152500MA0MYWLM3X</td>
+								</tr>
+								
+								<tr>
+									<th width="190">排污许可证编号</th>
+									<td width="257">91152500MA0MYWLM3X001P</td>
+									<th width="190">排污许可证发证日期</th>
+									<td>2018-11-07</td>
+								</tr>
+								
+								
+									<tr>
+										<th width="190">污染物排放去向</th>
+									<td colspan="3">废气无组织:[厂界,大气,无]；周边环境质量:[无]；厂界噪声:[/]</td>
+									</tr>
+								
+
+							</tbody>
+						</table>
+					</div>
+					<div class="tab-last">
+						<table>
+							<tbody>
+								<tr>
+									<th width="190">联系人</th>
+									<td width="257">王彦彬</td>
+									<th width="190">联系电话</th>
+									<td>13847460205</td>
+								</tr>
+								<tr>
+									<th width="190">电子邮箱</th>
+									<td width="257">wangyanbin29@crpower.com.cn</td>
+									<th width="190">建成投产年月</th>
+									<td>2019-12</td>
+								</tr>
+								<tr>
+									<th width="190">企业地址</th>
+									<td colspan="3">内蒙古自治区锡林郭勒盟西乌珠穆沁旗吉仁高勒镇五间房产业园区</td>
+								</tr>
+
+
+							</tbody>
+						</table>
+					</div>
+					<div class="tab-last">
+						<table>
+							<tbody>
+							<tr>
+								<th width="190">单位平面图</th>
+								<td class="pmt">
+									
+										
+											<a href="publishDownFile.action?fileId=402875b5998e1f3b0199949599352e69" data-toggle="lightbox" data-group="image-group-1">
+												<img src="publishDownFile.action?fileId=402875b5998e1f3b0199949599352e69" class="img-rounded" alt="华润电力（锡林郭勒）有限公司生产厂区总平面布置图.jpg">
+											</a>
+										
+									
+										
+									
+										
+									
+										
+									
+								</td>
+							</tr>
+							</tbody>
+						</table>
+					</div>
+					<div   style="height: 110px;text-overflow: ellipsis;
+    font-size: 14px;
+    overflow: auto;
+    text-indent: 2em;">
+						华润电力（锡林郭勒）有限公司成立于2016年9月21日，法定代表人为尹立国，注册资本20.65亿元，注册地址位于内蒙古锡林郭勒盟西乌珠穆沁旗吉仁高勒镇。公司由华润电力投资有限公司（持股70%）和北京京能电力股份有限公司（持股30%）共同出资设立，主要从事电力项目开发与建设、电力热力生产销售及燃料、粉煤灰等副产品经营，拥有2&amp;amp;times;660MW火电机组。
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="footer">
+			<div class="foot-cont">
+				<div class="foot-left">
+					<div style="height: 75px; width: 100px;">
+						<a target="_blank" href="https://bszs.conac.cn/sitename?method=show&amp;id=06A07BA5787608E9E053022819AC272C">
+							<img class="plus" src="res/red.png"/>
+						</a>
+					</div>
+					<div style="height: 35px; width: 100px;">
+						<a target="_blank" href="https://sthjt.nmg.gov.cn/wzdt/" style="color: #000000;text-decoration: underline;">
+							网站地图
+						</a>
+					</div>
+				</div>
+				<div class="foot-center">
+					主办单位：内蒙古自治区生态环境厅 <br>
+					联系方式：0471-4632025 &emsp;地址：呼和浩特市赛罕区腾飞路39号<br>
+					版权所有：内蒙古自治区生态环境厅 &emsp;技术支持QQ：893463175&emsp;技术支持电话：010-82461977<br>
+					<img src="res/beian.png" style="float:left;width: 20px;margin-top: 1%">
+					<p style="float:left;height:30px;line-height:30px;margin: 0px 0px 0px 5px;font-size:14px;color:#000;">
+						<a target="_blank" style="text-decoration: underline;" href="https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=15010502000975">
+							蒙公网安备15010502000975号</a>&emsp;政府网站标识码：1500000028
+						<a target="_blank" style="text-decoration: underline;" href="https://beian.miit.gov.cn/#/Integrated/index"> 蒙ICP备2021003411号-1</a>
+					</p><br>
+				</div>
+				<div class="foot-right">
+					<img onclick="Link('1500000028')" class="plus" src="res/jiucuo.png">
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

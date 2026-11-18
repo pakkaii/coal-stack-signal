@@ -1,0 +1,10 @@
+HTTP/1.1 403 Forbidden
+Date: Wed, 18 Nov 2026 14:36:17 GMT
+Content-Type: text/html
+Transfer-Encoding: chunked
+Connection: keep-alive
+X-XSS-Protection: 1; mode=block
+X-Frame-Options: sameorigin
+X-Content-Type-Options: nosniff
+WZWS-RAY: 1249-1795041377.235-s4zzuc
+

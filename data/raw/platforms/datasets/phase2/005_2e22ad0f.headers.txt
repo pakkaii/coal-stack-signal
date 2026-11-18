@@ -1,0 +1,37 @@
+HTTP/1.1 302 Found
+Date: Wed, 18 Nov 2026 09:43:45 GMT
+Content-Type: text/csv
+Content-Length: 0
+Connection: keep-alive
+Server: nginx
+X-Storage-File: 24198353/CEAPStackgasconcentrations20142017.csv
+Location: https://44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com/figshare-com-storage/24198353/CEAPStackgasconcentrations20142017.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ff06dacca0bd4b78c42274ace031d878/20261118/auto/s3/aws4_request&X-Amz-Date=20261118T094345Z&X-Amz-Expires=10&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22CEAP-Stack%2520gas%2520concentrations%252C%25202014-2017.csv%22&response-content-type=text%2Fcsv&X-Amz-Signature=8c1cbc07da80b63a5cc529a80bd52e72133fe0fe6ca8babff8e7dea50cf3b34d
+X-Filename: 24198353/CEAPStackgasconcentrations20142017.csv
+X-Storage-Host: 44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com
+X-Storage-Bucket: figshare-com-storage
+X-Storage-Protocol: https
+Content-Disposition: attachment;filename=CEAP-Stack%20gas%20concentrations%2C%202014-2017.csv
+Cache-Control: no-cache, no-store
+Set-Cookie: fig_tracker_client=f56540d7-14cc-41af-af9e-1b39683ecb68; Max-Age=31536000; Path=/; expires=Thu, 18-Nov-2027 09:43:45 GMT; secure; HttpOnly
+X-Frame-Options: SAMEORIGIN
+X-XSS-Protection: 1; mode=block
+Strict-Transport-Security: max-age=31536000; includeSubDomains;
+Cache-Control: public, must-revalidate, proxy-revalidate
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Methods: GET, OPTIONS
+Access-Control-Allow-Headers: Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Authorization,Range,X-API-Revision
+Access-Control-Expose-Headers: Location,Accept-Ranges,Content-Encoding,Content-Length,Content-Range
+
+HTTP/1.1 200 OK
+Date: Wed, 18 Nov 2026 09:43:45 GMT
+Content-Type: text/csv
+Content-Length: 42547
+Connection: keep-alive
+Accept-Ranges: bytes
+Content-Disposition: attachment; filename="CEAP-Stack%20gas%20concentrations%2C%202014-2017.csv"
+ETag: "4211adf2b8c70feb2c7928c72f5df7c9"
+Last-Modified: Fri, 06 Nov 2026 11:01:26 GMT
+Vary: Origin
+Server: cloudflare
+CF-RAY: a5c6085beb9f4b69-SIN
+

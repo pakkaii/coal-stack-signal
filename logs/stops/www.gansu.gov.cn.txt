@@ -1,0 +1,1 @@
+2026-11-18T18:13:29+08:00 | gansu | HTTP 412 anti-bot script challenge (same obfuscated $_ts JavaScript page as sthj.gansu.gov.cn); saved 003_bb5da51b.html

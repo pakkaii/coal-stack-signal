@@ -1,0 +1,237 @@
+{
+ "issues": [
+  {
+   "claim": "Platform 1 (http://119.84.149.34:20003/publish2/dataSearchPub/entList.aspx) does not load: connection timed out on 4 of 4 attempts (seq 4, 5, 9, 10), no body saved",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 4 and 5 (root path, 18:09:55 and 18:11:09 +08:00) and seq 9 and 10 (exact path, 22:23:39 and 22:26:53): all status 0, bytes 0, remote_ip null, error 'curl exit 28: Connection timed out after ~15000 ms'. Header files 004_0c376192, 005_0c376192, 009_2823f7a3, 010_2823f7a3 are 0 bytes; no body files exist. src/probe.py sets CONNECT_TIMEOUT_S = 15, so the failure is in the connection phase."
+  },
+  {
+   "claim": "The Chongqing address comes from the ministry's own page script (national/phase2/018_a4c88f29.js), province code 500000, under the button 自行监测数据 (self-monitoring data), and Chongqing is not in the history-only list",
+   "verdict": "supported",
+   "evidence": "018_a4c88f29.js contains the map entry 5e5:`http://119.84.149.34:20003/publish2/dataSearchPub/entList.aspx` (5e5 = 500000) and the label logic j=[110000,210000,340000,370000,510000,610000,420000] ? 历史自行监测数据 (historical self-monitoring data) : 自行监测数据 (self-monitoring data); 500000 is not in j. National request log seq 18 shows the file was fetched from https://wryjc.mee.gov.cn/gkpt/assets/enterprise-ChkzX5am.js with HTTP 200."
+  },
+  {
+   "claim": "Platform 1 name is 重庆市污染源监测数据发布平台 (Chongqing pollution source monitoring data publishing platform)",
+   "verdict": "unsupported",
+   "evidence": "The record itself flags the name as from memory. A search of everything under data/raw/platforms/ finds this name only in the Chongqing agent's own NOTES.md; no saved page or script shows it. The ministry script gives the address only, with no site name."
+  },
+  {
+   "claim": "Platform 1 is of kind self_monitoring_disclosure",
+   "verdict": "supported",
+   "evidence": "Supported only by the ministry script's button label 自行监测数据 (self-monitoring data) for this address; the site itself never loaded, so its real content is unseen."
+  },
+  {
+   "claim": "Platform 1 barrier is a plain timeout; no block page, CAPTCHA, sign-in or anti-bot page was seen; stop rule not invoked",
+   "verdict": "supported",
+   "evidence": "All four log rows have status 0 and no bytes; nothing was returned that could be a wall. No stop declaration exists for any Chongqing host (data/logs/stops is empty or absent)."
+  },
+  {
+   "claim": "Platform 1: registration, all data fields, time resolution, history, request recipe and requests per plant-month are unknown / not tested",
+   "verdict": "supported",
+   "evidence": "No data response exists in data/raw/platforms/chongqing/phase2/ (the only saved body is 007_0a3f1df9.html, a domain-for-sale page). The record correctly reports nothing as tested."
+  },
+  {
+   "claim": "Agency site sthjj.cq.gov.cn does not load: timed out 4 of 4 (http twice, https twice, about 4 hours apart; seq 1, 2, 3, 11)",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 1 and 2 (http, 18:04 and 18:05), seq 3 (https, 18:09) and seq 11 (https, 22:28): all 'curl exit 28: Connection timed out after ~15000 ms', status 0, 0 bytes; header files 001, 002, 003, 011 are empty."
+  },
+  {
+   "claim": "City government portal https://www.cq.gov.cn/ timed out twice (seq 6 and 12)",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 6 (18:12:07) and seq 12 (22:33:29): curl exit 28 connection timed out, 0 bytes; header files 006_456e98e8 and 012_456e98e8 are empty."
+  },
+  {
+   "claim": "The agency address sthjj.cq.gov.cn 'appears 12 times in saved pages under data/raw/platforms/'",
+   "verdict": "contradicted",
+   "evidence": "The address does appear on other provinces' saved agency pages (for example fujian/phase2/003_3f1a9101.html, guangdong/phase2/001_1bb882c8.html), so the source of the address is sound, but the count is wrong as of now: 21 saved files outside the chongqing folder contain it (other agents may have added files since the count was made)."
+  },
+  {
+   "claim": "The national public page does not accept province code 500000 (Chongqing); it accepts 23 codes",
+   "verdict": "supported",
+   "evidence": "national/phase2/003_b74c80c4.js (router of wryjc.cnemc.cn) holds a Set of exactly 23 codes: 110000, 130000, 210000, 220000, 230000, 310000, 330000, 340000, 360000, 370000, 410000, 420000, 430000, 440000, 450000, 510000, 520000, 530000, 540000, 610000, 630000, 640000, 660000. 500000 is absent. national/phase2/NOTES.md lines 23-29 say the same and list Chongqing as not accepted."
+  },
+  {
+   "claim": "National platform entry: loads 'not_tested' by this agent; both national hosts recorded as stopped (signed requests plus CAPTCHA)",
+   "verdict": "supported",
+   "evidence": "No national host appears in the Chongqing request log. national/phase2/NOTES.md lines 59-61 and 166-173 record wryjc.cnemc.cn and wryjc.mee.gov.cn as stopped (HTTP 400 'missing signature', CAPTCHA dialog in page code)."
+  },
+  {
+   "claim": "www.cqemc.cn is a parked domain for sale (seq 7, 007_0a3f1df9.html)",
+   "verdict": "supported",
+   "evidence": "007_0a3f1df9.html (HTTP 200, 4,660 bytes, served from 208.98.40.37) reads 'This domain name is for sale', listing price CNY 16897.00. Not a monitoring site."
+  },
+  {
+   "claim": "www.cepb.gov.cn no longer resolves (seq 13); 222.177.117.35:800 failed to connect (seq 8)",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 13: 'curl exit 6: Could not resolve host: www.cepb.gov.cn' in 0.15 s. Seq 8: 'curl exit 7: Failed to connect to 222.177.117.35 port 800 after 10963 ms'."
+  },
+  {
+   "claim": "The two memory leads were dead 'for reasons unrelated to location', and www.cepb.gov.cn was the former domain of the Chongqing Environmental Protection Bureau",
+   "verdict": "unsupported",
+   "evidence": "The parked-domain page is location-independent on its face, but a DNS failure seen from one resolver in Singapore does not by itself prove the name is gone everywhere, and nothing saved shows that cepb.gov.cn ever belonged to the Chongqing bureau (the log note itself says 'from memory, unverified'). Likewise nothing saved ties 222.177.117.35:800 to any Chongqing platform."
+  },
+  {
+   "claim": "Only one target plant is in Chongqing: Huaneng Luohuang 华能珞璜发电厂 (Luohuang power station), subsidiary 华能重庆珞璜发电有限责任公司 (Huaneng Chongqing Luohuang Power Generation Co Ltd), 2,640 MW, 6 units (2x600 + 4x360); no China Resources Power plant",
+   "verdict": "supported",
+   "evidence": "plants.csv has exactly one row with province 'Chongqing 重庆': the Huaneng Luohuang row, coal_capacity_mw 2640.0, number_of_units 6, unit_sizes '2x600, 4x360'. data/reference/plants_excluded.csv lists seven China Resources Power plants in Chongqing, all excluded as not consolidated (stake of 50% or less)."
+  },
+  {
+   "claim": "Luohuang is in 'Jiangjin district'",
+   "verdict": "unsupported",
+   "evidence": "The city column of the Luohuang row in plants.csv is blank and no saved response mentions Jiangjin 江津; the detail comes from the earlier agent's general knowledge. Removed from the corrected record."
+  },
+  {
+   "claim": "Luohuang plant: found = not_searched, hourly data unknown, stacks unknown",
+   "verdict": "supported",
+   "evidence": "No platform page loaded, so no search could be made; no saved response names the plant."
+  },
+  {
+   "claim": "stopped = false; testing ended after 13 requests for lack of leads, not because of a wall",
+   "verdict": "supported",
+   "evidence": "python src/probe.py --tag chongqing --log reports requests: 13. Twelve rows are network failures (10 timeouts, 1 failed connect, 1 DNS failure) and one is an HTTP 200 parked-domain page. No wall was met."
+  },
+  {
+   "claim": "Budget was 80 requests ('13 of 80')",
+   "verdict": "unsupported",
+   "evidence": "The count of 13 is confirmed by the log. The figure 80 appears only in NOTES.md; the log output does not print the cap, and I did not find the per-tag cap value in the lines of src/probe.py that I read. Harmless either way."
+  },
+  {
+   "claim": "usable_for_collection = no",
+   "verdict": "supported",
+   "evidence": "Nothing from any Chongqing platform has ever been returned to this machine; with the saved evidence the province cannot be collected from this connection. Whether it could be collected from another connection is unknown."
+  },
+  {
+   "claim": "Web search was unavailable in both sessions",
+   "verdict": "unsupported",
+   "evidence": "Stated in NOTES.md only; web-search attempts leave no trace in the request log, so this cannot be checked from disk. It is not contradicted by anything saved."
+  }
+ ],
+ "rule_breaches": [],
+ "corrected": {
+  "province": "Chongqing 重庆",
+  "platforms": [
+   {
+    "name_cn": "名称未核实 (凭记忆: 重庆市污染源监测数据发布平台)",
+    "name_en": "Name not verified (recalled from memory as 'Chongqing pollution source monitoring data publishing platform'). This is the Chongqing company self-monitoring disclosure site that the national ministry's own page script links to; no saved page shows its real name.",
+    "url": "http://119.84.149.34:20003/publish2/dataSearchPub/entList.aspx",
+    "kind": "self_monitoring_disclosure",
+    "how_found": "Address read from a file already saved by the national-platform agent: data/raw/platforms/national/phase2/018_a4c88f29.js (script of the ministry page wryjc.mee.gov.cn/gkpt/detail), which maps province code 500000 (Chongqing 重庆) to this address under the button 自行监测数据 (self-monitoring data). The same host's root path had been tried earlier as a lead from memory. The kind is taken from that button label only; the site itself was never seen.",
+    "loads": "no",
+    "load_detail": "No HTTP status at all. curl exit 28 'Connection timed out after 15 s' on 4 of 4 attempts: root path at 18:09:55 and 18:11:09, exact official path at 22:23:39 and 22:26:53 (UTC+8, 2026-11-18). Request log rows seq 4, 5, 9, 10 in data/raw/platforms/chongqing/phase2/requests.jsonl; header files 004_0c376192, 005_0c376192, 009_2823f7a3, 010_2823f7a3 are all empty; no body was saved.",
+    "access_barrier": "timeout",
+    "barrier_detail": "The connection never completed (the helper's connection time limit is 15 seconds). Nothing was returned, so no block page, CAPTCHA, sign-in page or anti-bot page was seen and no stop was declared. It cannot be told from here whether overseas traffic is dropped or the server is down.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "fields_detail": "Unknown: no page or data response was ever received, so no field labels were seen.",
+    "time_resolution": "unknown (nothing loaded)",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "No date could be requested because the host never answered. No retention rule seen.",
+    "request_recipe": "No data recipe exists: the host never completed a connection. Reachability re-test only: python src/probe.py --tag chongqing --url \"http://119.84.149.34:20003/publish2/dataSearchPub/entList.aspx\" --retry-failed (already repeated once; last result: timeout).",
+    "requests_per_plant_month": "unknown",
+    "evidence_files": [
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/chongqing/phase2/requests.jsonl",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/chongqing/phase2/009_2823f7a3.headers.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/chongqing/phase2/010_2823f7a3.headers.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/national/phase2/018_a4c88f29.js",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/chongqing/phase2/NOTES.md"
+    ]
+   },
+   {
+    "name_cn": "重庆市生态环境局 网站",
+    "name_en": "Chongqing Municipal Ecology and Environment Bureau website (the official place where a link to any automatic-monitoring disclosure platform would be published)",
+    "url": "http://sthjj.cq.gov.cn/",
+    "kind": "other",
+    "how_found": "Agency address taken from link lists on other provinces' agency pages already saved in this project (it appears in 21 saved files outside the chongqing folder, for example data/raw/platforms/fujian/phase2/003_3f1a9101.html and data/raw/platforms/guangdong/phase2/001_1bb882c8.html). Tested in order to find official links to monitoring platforms.",
+    "loads": "no",
+    "load_detail": "No HTTP status. curl exit 28 'Connection timed out after 15 s' on 4 of 4 attempts: http at 18:04 and 18:05 (seq 1, 2), https at 18:09 and 22:28 (seq 3, 11). Header files 001_6a5adf64, 002_6a5adf64, 003_b3dece07, 011_b3dece07 are empty. The city government portal https://www.cq.gov.cn/ also timed out twice (seq 6 at 18:12 and seq 12 at 22:33; header files 006_456e98e8 and 012_456e98e8 empty).",
+    "access_barrier": "timeout",
+    "barrier_detail": "The connection never completed for sthjj.cq.gov.cn or www.cq.gov.cn. No block page seen. Because this site did not load, no official link to an automatic-monitoring disclosure platform could be read; whether such a platform exists for Chongqing is unknown.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "fields_detail": "Not applicable: nothing loaded.",
+    "time_resolution": "unknown",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "Not testable.",
+    "request_recipe": "None. Reachability re-test: python src/probe.py --tag chongqing --url \"https://sthjj.cq.gov.cn/\" --retry-failed (already repeated once; last result: timeout).",
+    "requests_per_plant_month": "unknown",
+    "evidence_files": [
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/chongqing/phase2/requests.jsonl",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/chongqing/phase2/001_6a5adf64.headers.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/chongqing/phase2/011_b3dece07.headers.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/chongqing/phase2/012_456e98e8.headers.txt"
+    ]
+   },
+   {
+    "name_cn": "全国污染源监测数据管理与共享系统",
+    "name_en": "National pollution source monitoring data management and sharing system (national platform)",
+    "url": "https://wryjc.cnemc.cn/",
+    "kind": "uses_national_platform",
+    "how_found": "Not from a Chongqing source and not tested under the chongqing tag. Recorded only to state what the national agent's saved material shows: the national public page's router (data/raw/platforms/national/phase2/003_b74c80c4.js) accepts exactly 23 province codes and 500000 (Chongqing) is not one of them, and the ministry's script (018_a4c88f29.js) sends Chongqing users to 119.84.149.34:20003 instead. So Chongqing does not appear to publish through the national public page.",
+    "loads": "not_tested",
+    "load_detail": "Not tested by the Chongqing agent. The national agent's notes (data/raw/platforms/national/phase2/NOTES.md) record both national hosts as stopped: data calls need a script-computed signature and may be met with a CAPTCHA.",
+    "access_barrier": "other",
+    "barrier_detail": "Not tested here. Chongqing's code 500000 is absent from the 23 codes in the national router script, so the national public page would not serve Chongqing even if its data calls were open.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "fields_detail": "Not applicable for Chongqing.",
+    "time_resolution": "unknown",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "Not tested.",
+    "request_recipe": "none (not tested under this tag)",
+    "requests_per_plant_month": "unknown",
+    "evidence_files": [
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/national/phase2/NOTES.md",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/national/phase2/003_b74c80c4.js",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/national/phase2/018_a4c88f29.js"
+    ]
+   }
+  ],
+  "usable_for_collection": "no",
+  "best_platform_url": "http://119.84.149.34:20003/publish2/dataSearchPub/entList.aspx",
+  "plants_checked": [
+   {
+    "company": "Huaneng Power International 华能国际",
+    "plant_en": "Luohuang power station (operating subsidiary: Huaneng Chongqing Luohuang Power Generation Co Ltd), 2,640 MW coal, 6 units (2x600 + 4x360), per plants.csv",
+    "plant_cn": "华能珞璜发电厂 (华能重庆珞璜发电有限责任公司)",
+    "found": "not_searched",
+    "hourly_data_seen": "unknown",
+    "stacks_listed": "unknown (platform never loaded)",
+    "evidence_file": "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/chongqing/phase2/requests.jsonl"
+   }
+  ],
+  "stopped": false,
+  "stop_reason": "No stop rule was triggered: no CAPTCHA, sign-in wall, phone request, block page or anti-bot challenge was seen, because no Chongqing host returned anything. Testing ended after 13 requests because every official address timed out twice at two times of day about four hours apart and no further leads were available.",
+  "requests_used": 13,
+  "open_questions": [
+   "The earlier agent reported that web search was not available to it (this cannot be checked from the saved files). A web search should still be run for (i) the current address and real name of Chongqing's self-monitoring platform and (ii) whether a separate Chongqing automatic-monitoring (online monitoring) disclosure platform exists; its existence is unknown.",
+   "Chongqing's official addresses (119.84.149.34:20003, sthjj.cq.gov.cn, www.cq.gov.cn) all time out from this Singapore connection. It cannot be told from here whether overseas traffic is dropped or the servers are down; someone on a mainland connection opening http://119.84.149.34:20003/publish2/dataSearchPub/entList.aspx once would settle that. Proxies, mirrors and archives are not allowed and were not used.",
+   "Only one target plant is in Chongqing (Huaneng Luohuang 华能珞璜发电厂, 2,640 MW; no consolidated China Resources Power plant, the seven China Resources Power plants in Chongqing are in plants_excluded.csv as minority holdings). Decision needed: drop Luohuang from the stack-monitoring sample and record that in ASSUMPTIONS.md, or keep it pending a reachable source.",
+   "The national permit platform permit.mee.gov.cn is recorded as loading from Singapore in data/raw/platforms/national/phase2/NOTES.md and might give Luohuang's stack list and emission limits, but it holds no hourly readings. Not tested under the chongqing tag.",
+   "Three addresses recalled from memory led nowhere and should be discarded: www.cqemc.cn returned a domain-for-sale page (data/raw/platforms/chongqing/phase2/007_0a3f1df9.html), www.cepb.gov.cn did not resolve (seq 13), 222.177.117.35:800 failed to connect (seq 8). Nothing saved shows these addresses ever belonged to a Chongqing monitoring body."
+  ],
+  "summary_plain_english": "Checked against the saved files; the earlier record holds up, with small corrections. Chongqing 重庆 has one target plant, Huaneng's Luohuang power station 华能珞璜发电厂 (2,640 MW, 6 units), and no consolidated China Resources Power plant. The address that the national ministry's own page script gives for Chongqing's company self-monitoring site (http://119.84.149.34:20003/publish2/dataSearchPub/entList.aspx, in data/raw/platforms/national/phase2/018_a4c88f29.js) never answered from this Singapore machine: four attempts at two times of day all ended in a 15-second connection timeout with nothing returned (requests 4, 5, 9, 10). The Chongqing environment bureau's website (sthjj.cq.gov.cn) and the city government portal (www.cq.gov.cn) timed out every time as well (requests 1, 2, 3, 6, 11, 12), so the official link list could not be read. This was plain silence, not a CAPTCHA, sign-in wall or block page; nothing was bypassed, no stop was declared and I found no rule breach in the log (13 plain GET requests, default helper identity, no forms, each address tried at most twice). Corrections: the platform's Chinese name is from memory and no saved page confirms it; the count of saved pages that mention the bureau's address is 21, not 12; the 'Jiangjin district' location detail is not in the project files; and the statement that the dead memory leads failed 'for reasons unrelated to location' goes beyond the evidence. Nothing is known about plant listing, stacks, data fields, hourly readings or history depth for Chongqing, so the province cannot be used for collection from this connection as things stand. A follow-up pass with more requests is not worthwhile because no Chongqing platform loads."
+ },
+ "worth_followup": false,
+ "followup_tasks": []
+}

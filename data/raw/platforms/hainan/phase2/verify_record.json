@@ -1,0 +1,236 @@
+{
+ "issues": [
+  {
+   "claim": "Self-monitoring platform http://218.77.183.189:8989/PollutionMonitor/publish.action does not load (loads = no; timeout twice, 22:23 and 22:26 China time, curl exit 28, no body)",
+   "verdict": "supported",
+   "evidence": "data/raw/platforms/hainan/phase2/requests.jsonl seq 4 (22:23:20+08:00) and seq 5 (22:26:23+08:00): status 0, bytes 0, saved_as null, error 'curl exit 28 ... Connection timed out after 15011 / 15004 milliseconds'. Header files 004_8881d0b9.headers.txt and 005_8881d0b9.headers.txt exist and are 0 bytes."
+  },
+  {
+   "claim": "Platform address came from the ministry's script list saved by the national step (018_a4c88f29.js, entry 46e4 = 460000 Hainan)",
+   "verdict": "supported",
+   "evidence": "data/raw/platforms/national/phase2/018_a4c88f29.js contains '46e4:`http://218.77.183.189:8989/PollutionMonitor/publish.action`'; national NOTES.md line 157 lists the same address for 460000 Hainan 海南."
+  },
+  {
+   "claim": "Platform Chinese name is 海南省企业自行监测信息发布平台 (Hainan enterprise self-monitoring information publishing platform)",
+   "verdict": "unsupported",
+   "evidence": "No Hainan page was ever received, so no title was seen. The name is inferred from the URL path 'PollutionMonitor' and from other provinces running the same software. The record's English name already admits this; the Chinese name should be marked as assumed."
+  },
+  {
+   "claim": "Access barrier for the platform is a plain timeout (silent, no block page or notice)",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 4 and 5: connection-level timeout at 15 s (the helper's connect timeout, src/probe.py line 46), 0 bytes, no headers. No response of any kind exists on disk."
+  },
+  {
+   "claim": "Agency website hnsthb.hainan.gov.cn does not load: timed out on four attempts (https 18:11 and 18:12, http 18:17 and 22:27)",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 1 (18:11:41), 2 (18:12:47) for https://hnsthb.hainan.gov.cn/ and seq 3 (18:17:11), 6 (22:27:31) for http://hnsthb.hainan.gov.cn/ : all status 0, bytes 0, curl exit 28 connection timed out after about 15 s. Header files 001, 002, 003, 006 are 0 bytes."
+  },
+  {
+   "claim": "Provincial government portal http://www.hainan.gov.cn/ tried once as a diagnostic and timed out (22:32)",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 7 (22:32:02+08:00): status 0, bytes 0, curl exit 28. 007_94ece9be.headers.txt is 0 bytes."
+  },
+  {
+   "claim": "Agency address was taken from 'links to other provinces' footers saved for other provinces, e.g. yunnan/phase2/001_74a00b35.html",
+   "verdict": "supported",
+   "evidence": "data/raw/platforms/yunnan/phase2/001_74a00b35.html contains <a href=\"http://hnsthb.hainan.gov.cn/\" target=\"_blank\">海南</a> (Hainan). The same link appears in saved Fujian, Jilin, Shandong, Guangdong and Hunan pages; shandong/phase2/018_044b77de.html labels it 海南省生态环境厅 (Hainan Provincial Department of Ecology and Environment). www.hainan.gov.cn appears in saved Fujian and Heilongjiang footers."
+  },
+  {
+   "claim": "Local name look-up works: hnsthb.hainan.gov.cn -> 218.77.183.197, www.hainan.gov.cn -> 218.77.183.230, Dongfang and Chengmai government sites resolve into the same 218.77.183.x block",
+   "verdict": "unsupported",
+   "evidence": "No saved file shows these addresses: remote_ip is null in every log row and no nslookup output was saved; the figures exist only in NOTES.md. Indirect support only for the weaker statement that the two tested names resolved: curl reported 'Connection timed out' (a connect-phase timeout), not 'Could not resolve host'. The specific IPs, the 'same address block' statement for the named hosts, and the Dongfang/Chengmai look-ups are unverified. (The platform itself being at 218.77.183.189 is supported, since that is the literal URL.)"
+  },
+  {
+   "claim": "Other provinces' platforms answered from this machine in the same hours, so it is not a local outage",
+   "verdict": "supported",
+   "evidence": "Counting HTTP 2xx/3xx rows in other tags' requests.jsonl on 2026-11-18: between 18:00 and 18:30 e.g. hubei 11, hunan 7, jiangxi 7, jiangsu 6, shanghai 6; between 22:10 and 22:45 e.g. hunan 11, shanghai 10, inner_mongolia 10, gansu 7, jiangsu 7, jilin 7."
+  },
+  {
+   "claim": "Hainan does not use the national public page: router script 003_b74c80c4.js accepts 23 province codes and 460000 is not among them",
+   "verdict": "supported",
+   "evidence": "data/raw/platforms/national/phase2/003_b74c80c4.js contains exactly 23 distinct six-digit province codes (110000 ... 660000) and zero occurrences of 460000. National NOTES.md lines 22-29 say the same and list Hainan among the codes not accepted. This is a reading of script code, not a live test for Hainan."
+  },
+  {
+   "claim": "National host wryjc.cnemc.cn: not tested by this step; national step recorded it as stopped for signed-request/CAPTCHA protection",
+   "verdict": "supported",
+   "evidence": "No wryjc.cnemc.cn row in hainan/requests.jsonl. logs/stops/wryjc.cnemc.cn.txt and wryjc.mee.gov.cn.txt exist; national NOTES.md lines 55-66 and 166-173 record 'missing signature' (HTTP 400, 006_46ff28bc.json) and the stop decision."
+  },
+  {
+   "claim": "registration_needed, all data fields, emission limits, time resolution: unknown; history: not tested; no request recipe",
+   "verdict": "supported",
+   "evidence": "No response body exists for any Hainan host (the folder holds only seven 0-byte header files, NOTES.md and requests.jsonl), so 'unknown' / 'not tested' is the only defensible value. Nothing is over-claimed."
+  },
+  {
+   "claim": "Both target plants (Huaneng Dongfang 1,400 MW 4x350; Huaneng Haikou 660 MW 2x330) are 'not_searched'; Hainan has no China Resources Power plant",
+   "verdict": "supported",
+   "evidence": "plants.csv has exactly two rows with province 'Hainan 海南', both Huaneng Power International 华能国际: 华能海南发电股份有限公司东方电厂 (1400 MW, 4x350) and 华能海南发电股份有限公司海口电厂 (660 MW, 2x330). No search request exists in the log. Small correction: the plant_name_cn in plants.csv for the second plant is 华能澄迈马村海口电厂燃气发电项目 (literally 'Huaneng Chengmai Macun Haikou Power Plant gas power project'), which the record shortened; and plants.csv gives the city as 'Haikou' with no county, so 'at Macun, Chengmai county' is read from the Chinese name, not from a column."
+  },
+  {
+   "claim": "Inner Mongolia runs the same software and uses publishEnterpriseList.action with a per-visit csrfToken (analogy only)",
+   "verdict": "supported",
+   "evidence": "data/raw/platforms/inner_mongolia/phase2/NOTES.md lines 30-41. Addition the record omits: that Inner Mongolia host was later declared stopped (logs/stops/sthjt.nmg.gov.cn.txt, 22:38) because the automatic-monitoring data query publishZXJGlist.action demanded an image CAPTCHA (验证码不能为空 = 'verification code must not be empty'). So the analogy suggests a Hainan CAPTCHA risk even if the host becomes reachable. Still an analogy, not a Hainan result."
+  },
+  {
+   "claim": "stopped = false; no stop rule triggered; no host declared stopped; 7 of 80 requests used",
+   "verdict": "supported",
+   "evidence": "logs/stops/ has no file for 218.77.183.189:8989, hnsthb.hainan.gov.cn or www.hainan.gov.cn. requests.jsonl has 7 rows; src/probe.py DEFAULT_CAP = 80 and 'hainan' has no special cap. No page was received, so no wall could have been shown."
+  },
+  {
+   "claim": "WebSearch was unavailable (shared search budget used up)",
+   "verdict": "unsupported",
+   "evidence": "Stated only in NOTES.md; search calls are not logged on disk, so this cannot be checked from saved files. It does not affect any test result, only explains why no kind (b) address was looked up."
+  },
+  {
+   "claim": "The 218.77.183.x block is 'Hainan government hosting' and the cause is 'on the Hainan side or on the route to it'",
+   "verdict": "unsupported",
+   "evidence": "Three hosts timing out while other provinces answered is supported, but ownership of the address block and the location of the fault are inference; no saved file shows either. The record does correctly say it cannot tell whether overseas connections are refused deliberately."
+  }
+ ],
+ "rule_breaches": [],
+ "corrected": {
+  "province": "Hainan 海南",
+  "platforms": [
+   {
+    "name_cn": "(名称未见, name never seen) 推定: 海南省企业自行监测信息发布平台 (PollutionMonitor)",
+    "name_en": "Assumed name: Hainan enterprise self-monitoring information publishing platform (\"PollutionMonitor\" software). The real page title was never seen because the page did not load; the name is inferred from the URL path and from other provinces that run the same software.",
+    "url": "http://218.77.183.189:8989/PollutionMonitor/publish.action",
+    "kind": "self_monitoring_disclosure",
+    "how_found": "Address read from the ministry's own list of provincial self-monitoring sites inside a script saved by the national step: data/raw/platforms/national/phase2/018_a4c88f29.js (entry 46e4 = province code 460000 Hainan 海南). The notes say web search was unavailable to the testing step; that cannot be checked from saved files.",
+    "loads": "no",
+    "load_detail": "No HTTP status. Connection timed out after 15 s on both permitted attempts (curl exit 28) at 22:23:20 and 22:26:23 China time on 2026-11-18; 0 bytes received. Evidence: data/raw/platforms/hainan/phase2/requests.jsonl seq 4 and 5, and the 0-byte header files 004_8881d0b9.headers.txt and 005_8881d0b9.headers.txt.",
+    "access_barrier": "timeout",
+    "barrier_detail": "Silent connection timeout: no reply of any kind, no block page, no notice. The agency website and the provincial government portal also timed out from this Singapore connection, while other provinces' platforms answered in the same hours (their request logs show many HTTP 200 answers between 18:00-18:30 and 22:10-22:45). The notes say all three Hainan hosts sit in one address block 218.77.183.x, but the looked-up addresses were not saved, so only the platform's own address (218.77.183.189, in the URL) is confirmed. Cannot tell from here whether overseas connections are refused on purpose or there is another fault. Nothing was done to get around it.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "fields_detail": "Unknown: no page or data was received, so no field labels were seen.",
+    "time_resolution": "unknown (nothing received)",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "Could not be tested: the entry page never loaded, so no data request was possible.",
+    "request_recipe": "None. Only the entry-page probe exists and it times out: python src/probe.py --tag hainan --url \"http://218.77.183.189:8989/PollutionMonitor/publish.action\" --retry-failed (note: both permitted tries of this URL are already used). Endpoints, parameters, paging and date span are unknown for Hainan. Analogy only, not a Hainan test: the same software on Inner Mongolia's host uses publishEnterpriseList.action with a per-visit csrfToken (data/raw/platforms/inner_mongolia/phase2/NOTES.md), and there the automatic-monitoring data query publishZXJGlist.action demanded an image CAPTCHA (验证码不能为空 = 'verification code must not be empty'), after which that host was declared stopped (logs/stops/sthjt.nmg.gov.cn.txt).",
+    "requests_per_plant_month": "unknown",
+    "evidence_files": [
+     "data/raw/platforms/hainan/phase2/requests.jsonl",
+     "data/raw/platforms/hainan/phase2/004_8881d0b9.headers.txt",
+     "data/raw/platforms/hainan/phase2/005_8881d0b9.headers.txt",
+     "data/raw/platforms/hainan/phase2/NOTES.md",
+     "data/raw/platforms/national/phase2/018_a4c88f29.js"
+    ]
+   },
+   {
+    "name_cn": "海南省生态环境厅 网站 (查找自动监控数据公开入口)",
+    "name_en": "Hainan Provincial Department of Ecology and Environment website (the place to look for a link to any automatic/online monitoring data disclosure page)",
+    "url": "http://hnsthb.hainan.gov.cn/",
+    "kind": "other",
+    "how_found": "Address taken from the 'links to other provinces' footers on pages saved for other provinces, e.g. data/raw/platforms/yunnan/phase2/001_74a00b35.html (link text 海南 = Hainan) and data/raw/platforms/shandong/phase2/018_044b77de.html (link text 海南省生态环境厅). No automatic-monitoring platform address for Hainan was discovered, because this site did not load.",
+    "loads": "no",
+    "load_detail": "No HTTP status. Connection timed out after 15 s on all four attempts: https://hnsthb.hainan.gov.cn/ at 18:11 and 18:12, http://hnsthb.hainan.gov.cn/ at 18:17 and 22:27 China time, 2026-11-18. The provincial government portal http://www.hainan.gov.cn/ was tried once as a diagnostic and also timed out (22:32). Evidence: data/raw/platforms/hainan/phase2/requests.jsonl seq 1, 2, 3, 6, 7 and the 0-byte header files 001, 002, 003, 006, 007.",
+    "access_barrier": "timeout",
+    "barrier_detail": "Silent connection timeout on ports 80 and 443. curl reported a connection timeout rather than a name look-up failure, so the names did resolve; the specific addresses quoted in the notes (218.77.183.197 and 218.77.183.230, and look-ups for the Dongfang city and Chengmai county sites) were not saved anywhere and are unverified.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "fields_detail": "Unknown: nothing received.",
+    "time_resolution": "unknown",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "Not testable; site did not load.",
+    "request_recipe": "None. python src/probe.py --tag hainan --url \"http://hnsthb.hainan.gov.cn/\" --retry-failed (times out; both permitted tries of the http and the https address are already used).",
+    "requests_per_plant_month": "unknown",
+    "evidence_files": [
+     "data/raw/platforms/hainan/phase2/requests.jsonl",
+     "data/raw/platforms/hainan/phase2/001_84eeeef3.headers.txt",
+     "data/raw/platforms/hainan/phase2/002_84eeeef3.headers.txt",
+     "data/raw/platforms/hainan/phase2/003_8394a3e0.headers.txt",
+     "data/raw/platforms/hainan/phase2/006_8394a3e0.headers.txt",
+     "data/raw/platforms/hainan/phase2/007_94ece9be.headers.txt",
+     "data/raw/platforms/hainan/phase2/NOTES.md",
+     "data/raw/platforms/yunnan/phase2/001_74a00b35.html"
+    ]
+   },
+   {
+    "name_cn": "全国污染源监测数据管理与共享系统 / 全国环境监测数据公开平台",
+    "name_en": "National Pollution Source Monitoring Data Management and Sharing System / National Environmental Monitoring Data Disclosure Platform",
+    "url": "https://wryjc.cnemc.cn/",
+    "kind": "uses_national_platform",
+    "how_found": "Checked only in files already saved by the national step; no request made for Hainan. Hainan does not appear to use it for public disclosure: the public router script data/raw/platforms/national/phase2/003_b74c80c4.js lists exactly 23 province codes and 460000 (Hainan) is not among them, and the ministry script 018_a4c88f29.js points Hainan to the provincial address instead. This is a reading of script code, not a live test.",
+    "loads": "not_tested",
+    "load_detail": "Not tested for Hainan. The national step recorded this host as stopped: a plain data request was refused with HTTP 400 'missing signature' (data/raw/platforms/national/phase2/006_46ff28bc.json) and the page script can demand a CAPTCHA (logs/stops/wryjc.cnemc.cn.txt).",
+    "access_barrier": "other",
+    "barrier_detail": "Not tested for Hainan. Per the national step, the public data API requires a script-computed signature and can demand a CAPTCHA (验证码), and Hainan's code is not accepted by the public page's router.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "fields_detail": "Not tested for Hainan.",
+    "time_resolution": "unknown",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "Not tested for Hainan.",
+    "request_recipe": "None for Hainan.",
+    "requests_per_plant_month": "unknown",
+    "evidence_files": [
+     "data/raw/platforms/national/phase2/003_b74c80c4.js",
+     "data/raw/platforms/national/phase2/018_a4c88f29.js",
+     "data/raw/platforms/national/phase2/NOTES.md",
+     "data/raw/platforms/national/phase2/006_46ff28bc.json"
+    ]
+   }
+  ],
+  "usable_for_collection": "no",
+  "best_platform_url": "http://218.77.183.189:8989/PollutionMonitor/publish.action",
+  "plants_checked": [
+   {
+    "company": "Huaneng Power International 华能国际",
+    "plant_en": "Huaneng Hainan Power Generation Co Ltd Dongfang Power Plant (plants.csv plant name: Hainan East power station), 1,400 MW coal (4 x 350 MW)",
+    "plant_cn": "华能海南发电股份有限公司东方电厂 (华能海南东方发电厂)",
+    "found": "not_searched",
+    "hourly_data_seen": "unknown",
+    "platform_enterprise_id": "",
+    "platform_enterprise_name": "",
+    "stacks_listed": "unknown (platform did not load)",
+    "evidence_file": "data/raw/platforms/hainan/phase2/requests.jsonl"
+   },
+   {
+    "company": "Huaneng Power International 华能国际",
+    "plant_en": "Huaneng Hainan Power Generation Co Ltd Haikou Power Plant (plants.csv plant name: Huaneng Haikou power station; city column says Haikou, the Chinese plant name places it at Macun 马村 in Chengmai 澄迈), 660 MW coal (2 x 330 MW)",
+    "plant_cn": "华能海南发电股份有限公司海口电厂 (华能澄迈马村海口电厂燃气发电项目)",
+    "found": "not_searched",
+    "hourly_data_seen": "unknown",
+    "platform_enterprise_id": "",
+    "platform_enterprise_name": "",
+    "stacks_listed": "unknown (platform did not load)",
+    "evidence_file": "data/raw/platforms/hainan/phase2/requests.jsonl"
+   }
+  ],
+  "stopped": false,
+  "stop_reason": "No stop rule was triggered: no CAPTCHA, sign-in wall, phone-number request, block page or script challenge was shown, because no page was ever received. Testing ended after 7 of 80 requests because all three Hainan hosts that were identified (the self-monitoring platform, the agency website, the provincial government portal) timed out at connection level from this Singapore connection, with each address tried at most twice, and no further lead was available. No host was declared stopped. Nothing was done to get around the timeouts.",
+  "requests_used": 7,
+  "open_questions": [
+   "Are the Hainan government hosts deliberately closed to overseas connections, or was this a temporary fault? All 7 attempts (3 hosts; ports 80, 443 and 8989; around 18:11-18:17 and 22:23-22:32 China time on 2026-11-18) timed out silently. A re-test on another day would cost about 2 requests, but would need the project owner's agreement because each address has already had its two permitted tries.",
+   "Is the self-monitoring platform at http://218.77.183.189:8989/PollutionMonitor/publish.action still live at all? The address comes from the ministry's script list (data/raw/platforms/national/phase2/018_a4c88f29.js), which may be out of date. Only someone on a mainland connection could confirm; that is the project owner's decision.",
+   "Does Hainan have a separate automatic/online monitoring (CEMS) data disclosure page? Not found: the agency website did not load and, per the notes, web search was unavailable. A later run with search available could establish whether one exists and on what host.",
+   "Even if the PollutionMonitor platform became reachable, the same software on Inner Mongolia's host demanded an image CAPTCHA before automatic-monitoring data (logs/stops/sthjt.nmg.gov.cn.txt). Whether Hainan's copy does the same is unknown, but it is a real risk.",
+   "Hainan is only 2 plants, 2,060 MW, both Huaneng Power International 华能国际 (no China Resources Power plant). Should Hainan simply be left out of the stack signal and recorded as a coverage gap in ASSUMPTIONS.md?",
+   "The name look-up results quoted in the notes (218.77.183.197, 218.77.183.230, and the Dongfang and Chengmai sites) were not saved, so the statement that all hosts share one address block is unverified."
+  ],
+  "summary_plain_english": "Hainan 海南 has two target plants, both Huaneng Power International 华能国际: the Dongfang plant 华能海南发电股份有限公司东方电厂 (1,400 MW) and the Haikou plant 华能海南发电股份有限公司海口电厂 (660 MW); China Resources Power has none there. Nothing in Hainan could be reached from this Singapore connection. The province's self-monitoring publishing platform (http://218.77.183.189:8989/PollutionMonitor/publish.action, an address taken from the environment ministry's own list saved in data/raw/platforms/national/phase2/018_a4c88f29.js), the environment agency's website 海南省生态环境厅 (hnsthb.hainan.gov.cn) and the provincial government portal all ended in a silent connection timeout: no page, no error, no block notice (data/raw/platforms/hainan/phase2/requests.jsonl, entries 1 to 7; every saved header file is empty). Other provinces' platforms answered from this machine in the same hours, so this is not a local outage; whether Hainan refuses overseas connections on purpose cannot be told from here. Because no page ever loaded, nothing is known about registration, data fields, hourly readings or history, neither plant could be searched for, and there is no request recipe for Phase 3. The platform's Chinese name is assumed, not seen. The checker found the original record accurate and cautious; the only unverifiable details are the looked-up internet addresses quoted in the notes and the statement that web search was unavailable. One added warning: the same software in Inner Mongolia asked for a CAPTCHA before its automatic-monitoring data, so Hainan might too. No stop rule was broken. Treat Hainan as not collectable from this machine. Notes: C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/hainan/phase2/NOTES.md."
+ },
+ "worth_followup": false,
+ "followup_tasks": []
+}

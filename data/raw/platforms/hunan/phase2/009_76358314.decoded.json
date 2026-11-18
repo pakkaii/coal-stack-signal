@@ -1,0 +1,333 @@
+{
+ "code": 200,
+ "msg": "调用成功",
+ "data": {
+  "rows": [
+   {
+    "industryName": "热力生产和供应",
+    "pwxkBh": "914307247073642895001P",
+    "regionName": "常德市-临澧县",
+    "psId": "430724000001",
+    "industryCode": "D443",
+    "regionCode": 430724000,
+    "creditCode": "914307247073642895",
+    "psName": "临澧县华力热电有限公司",
+    "indurstyType": "火电"
+   },
+   {
+    "industryName": "火力发电",
+    "pwxkBh": "91430221MAC0X18X29001P",
+    "regionName": "株洲市-渌口区",
+    "psId": "91468e6a-824f-4005-88f6-ee7dae8022fc",
+    "industryCode": "D4411",
+    "regionCode": 430221000,
+    "creditCode": "91430221MAC0X18X29",
+    "psName": "大唐株洲发电有限责任公司",
+    "indurstyType": "火电"
+   },
+   {
+    "industryName": "热电联产",
+    "pwxkBh": "91430181670787949J001P",
+    "regionName": "长沙市-浏阳市",
+    "psId": "430100000436",
+    "industryCode": "D4412",
+    "regionCode": 430181000,
+    "creditCode": "91430181670787949J",
+    "psName": "浏阳市宏宇热电有限公司",
+    "indurstyType": "火电"
+   },
+   {
+    "industryName": "火力发电",
+    "pwxkBh": "91430223565933553J001P",
+    "regionName": "株洲市-攸县",
+    "psId": "430000000054",
+    "industryCode": "D4411",
+    "regionCode": 430223000,
+    "creditCode": "91430223565933553J",
+    "psName": "大唐华银攸县能源有限公司",
+    "indurstyType": "火电"
+   },
+   {
+    "industryName": "火力发电",
+    "pwxkBh": "91431381763251190H001P",
+    "regionName": "娄底市-冷水江市",
+    "psId": "430000000026",
+    "industryCode": "D4411",
+    "regionCode": 431381000,
+    "creditCode": "91431381763251190H",
+    "psName": "大唐华银电力股份有限公司金竹山火力发电分公司",
+    "indurstyType": "火电"
+   },
+   {
+    "industryName": "水泥制造",
+    "pwxkBh": "91431224189201323N001P",
+    "regionName": "怀化市-溆浦县",
+    "psId": "431200000001",
+    "industryCode": "C3011",
+    "regionCode": 431224000,
+    "creditCode": "91431224189201323N",
+    "psName": "湖南省湘维有限公司",
+    "indurstyType": "火电,水泥"
+   },
+   {
+    "industryName": "火力发电",
+    "pwxkBh": "91430481597589996B001P",
+    "regionName": "衡阳市-耒阳市",
+    "psId": "430400000191",
+    "industryCode": "D4411",
+    "regionCode": 430481000,
+    "creditCode": "91430481597589996B",
+    "psName": "韶能集团耒阳电力实业有限公司耒杨发电厂",
+    "indurstyType": "火电"
+   },
+   {
+    "industryName": "火力发电",
+    "pwxkBh": "91430726750630036T001P",
+    "regionName": "常德市-石门县",
+    "psId": "430000000030",
+    "industryCode": "D4411",
+    "regionCode": 430726000,
+    "creditCode": "91430726750630036T",
+    "psName": "长安石门发电有限公司",
+    "indurstyType": "火电"
+   },
+   {
+    "industryName": "热电联产",
+    "pwxkBh": "91430124668581757F001P",
+    "regionName": "长沙市-宁乡县",
+    "psId": "430100000435",
+    "industryCode": "D4412",
+    "regionCode": 430124000,
+    "creditCode": "91430124668581757F",
+    "psName": "长沙天宁热电有限公司",
+    "indurstyType": "火电"
+   },
+   {
+    "industryName": "生物质能发电",
+    "pwxkBh": "91431121680303514M001P",
+    "regionName": "永州市-祁阳县",
+    "psId": "431100000073",
+    "industryCode": "D4417",
+    "regionCode": 431121000,
+    "creditCode": "91431121680303514M",
+    "psName": "祁阳县凯迪绿色能源开发有限公司",
+    "indurstyType": "火电"
+   },
+   {
+    "industryName": "热电联产",
+    "pwxkBh": "9143000075580332XT001P",
+    "regionName": "长沙市-望城县",
+    "psId": "430000000044",
+    "industryCode": "D4412",
+    "regionCode": 430122000,
+    "creditCode": "9143000075580332XT",
+    "psName": "湖南华电长沙发电有限公司",
+    "indurstyType": "火电"
+   },
+   {
+    "industryName": "火力发电",
+    "pwxkBh": "914310007178615539001P",
+    "regionName": "郴州市-苏仙区",
+    "psId": "430000000031",
+    "industryCode": "D4411",
+    "regionCode": 431003000,
+    "creditCode": "914310007178615539",
+    "psName": "华润电力湖南有限公司",
+    "indurstyType": "火电"
+   },
+   {
+    "industryName": "火力发电",
+    "pwxkBh": "91430500770060667Y001P",
+    "regionName": "邵阳市-大祥区",
+    "psId": "430000000048",
+    "industryCode": "D4411",
+    "regionCode": 430503000,
+    "creditCode": "91430500770060667Y",
+    "psName": "国家能源集团宝庆发电有限公司",
+    "indurstyType": "火电"
+   },
+   {
+    "industryName": "火力发电",
+    "pwxkBh": "91430626MA4L1JB194001P",
+    "regionName": "岳阳市-平江县",
+    "psId": "430600000333",
+    "industryCode": "D4411",
+    "regionCode": 430626000,
+    "creditCode": "91430626MA4L1JB194",
+    "psName": "湖南华电平江发电有限公司",
+    "indurstyType": "火电"
+   },
+   {
+    "industryName": "火力发电",
+    "pwxkBh": "91430700768009686A001P",
+    "regionName": "常德市-经开区",
+    "psId": "430000000053",
+    "industryCode": "D4411",
+    "regionCode": 430705000,
+    "creditCode": "91430700768009686A",
+    "psName": "湖南华电常德发电有限公司",
+    "indurstyType": "火电"
+   },
+   {
+    "industryName": "火力发电",
+    "pwxkBh": "91430481351667608P001P",
+    "regionName": "衡阳市-耒阳市",
+    "psId": "430000000023",
+    "industryCode": "D4411",
+    "regionCode": 430481000,
+    "creditCode": "91430481351667608P",
+    "psName": "大唐华银电力股份有限公司耒阳分公司",
+    "indurstyType": "火电"
+   },
+   {
+    "industryName": "火力发电",
+    "pwxkBh": "914313826685942753001P",
+    "regionName": "娄底市-涟源市",
+    "psId": "430000000049",
+    "industryCode": "D4411",
+    "regionCode": 431382000,
+    "creditCode": "914313826685942753",
+    "psName": "华润电力（涟源）有限公司",
+    "indurstyType": "火电"
+   },
+   {
+    "industryName": "火力发电",
+    "pwxkBh": "9143072672798395XG003P",
+    "regionName": "常德市-石门县",
+    "psId": "6fff17ee-a77d-43cc-8249-55e3ce95810d",
+    "industryCode": "D4411",
+    "regionCode": 430726000,
+    "creditCode": "9143072672798395XG",
+    "psName": "陕煤电力石门有限公司（岩门口电厂）",
+    "indurstyType": "火电"
+   },
+   {
+    "industryName": "火力发电",
+    "pwxkBh": "914307811902429238001P",
+    "regionName": "常德市-津市市",
+    "psId": "430700000006",
+    "industryCode": "D4411",
+    "regionCode": 430781000,
+    "creditCode": "914307811902429238",
+    "psName": "湖南省湘澧盐化有限责任公司",
+    "indurstyType": "火电"
+   },
+   {
+    "industryName": "火力发电",
+    "pwxkBh": "91430623MA4LW3HY2P001P",
+    "regionName": "岳阳市-华容县",
+    "psId": "ff8080818a45b16b018acbbebbef5844",
+    "industryCode": "D4411",
+    "regionCode": 430623000,
+    "creditCode": "91430623MA4LW3HY2P",
+    "psName": "国家能源集团岳阳发电有限公司",
+    "indurstyType": "火电"
+   },
+   {
+    "pwxkBh": "914304007607022080002V",
+    "regionName": "衡阳市-石鼓区",
+    "psId": "f02fca1c-a2df-4d9f-8ef9-da8021398c9a",
+    "regionCode": 430407000,
+    "creditCode": "914304007607022080",
+    "psName": "建滔（衡阳）实业有限公司（热电厂）",
+    "indurstyType": "火电"
+   },
+   {
+    "industryName": "火力发电",
+    "pwxkBh": "914310817744582931001P",
+    "regionName": "郴州市-资兴市",
+    "psId": "431081000002",
+    "industryCode": "D4411",
+    "regionCode": 431081000,
+    "creditCode": "914310817744582931",
+    "psName": "资兴煤矸石发电有限责任公司",
+    "indurstyType": "火电"
+   },
+   {
+    "industryName": "火力发电",
+    "pwxkBh": "91431100064229496R001R",
+    "regionName": "永州市-东安县",
+    "psId": "431100000168",
+    "industryCode": "D4411",
+    "regionCode": 431122000,
+    "creditCode": "91431100064229496R",
+    "psName": "国家能源集团永州发电有限公司",
+    "indurstyType": "火电"
+   },
+   {
+    "pwxkBh": "91430482MA4RG0014X002V",
+    "regionName": "衡阳市-常宁市",
+    "psId": "47065dc5-fe7d-413c-990c-8beaadbd461a",
+    "regionCode": 430482000,
+    "creditCode": "91430482MA4RG0014X",
+    "psName": "衡阳信环环境技术有限公司(热电联产）",
+    "indurstyType": "火电"
+   },
+   {
+    "industryName": "火力发电",
+    "pwxkBh": "914303001847346497001P",
+    "regionName": "湘潭市",
+    "psId": "430000000024",
+    "industryCode": "D4411",
+    "regionCode": 430300000,
+    "creditCode": "914303001847346497",
+    "psName": "大唐湘潭发电有限责任公司",
+    "indurstyType": "火电"
+   },
+   {
+    "industryName": "火力发电",
+    "pwxkBh": "91430600616650239M001V",
+    "regionName": "岳阳市-岳阳楼区",
+    "psId": "430000000022",
+    "industryCode": "D4411",
+    "regionCode": 430602000,
+    "creditCode": "91430600616650239M",
+    "psName": "华能湖南岳阳发电有限责任公司",
+    "indurstyType": "火电"
+   },
+   {
+    "pwxkBh": "91430400MAC8UWGK2H001P",
+    "regionName": "衡阳市-衡东县",
+    "psId": "b1a250ca-0c0b-41ba-b811-f76b02f3fdeb",
+    "regionCode": 430424000,
+    "creditCode": "91430400MAC8UWGK2H",
+    "psName": "湘投国际（衡东）燃气发电有限公司",
+    "indurstyType": "火电"
+   },
+   {
+    "industryName": "火力发电",
+    "pwxkBh": "914309001870928997001P",
+    "regionName": "益阳市-市辖区",
+    "psId": "430000000025",
+    "industryCode": "D4411",
+    "regionCode": 430901000,
+    "creditCode": "914309001870928997",
+    "psName": "长安益阳发电有限公司",
+    "indurstyType": "火电"
+   },
+   {
+    "industryName": "热电联产",
+    "pwxkBh": "91431000743163222U001P",
+    "regionName": "郴州市-资兴市",
+    "psId": "430000000028",
+    "industryCode": "D4412",
+    "regionCode": 431081000,
+    "creditCode": "91431000743163222U",
+    "psName": "湖南华润电力鲤鱼江有限公司",
+    "indurstyType": "火电"
+   },
+   {
+    "industryName": "生物质能发电",
+    "pwxkBh": "91431028661677684F001P",
+    "regionName": "郴州市-安仁县",
+    "psId": "431000000084",
+    "industryCode": "D4417",
+    "regionCode": 431028000,
+    "creditCode": "91431028661677684F",
+    "psName": "安仁县凯迪绿色能源开发有限公司",
+    "indurstyType": "火电"
+   }
+  ],
+  "total": 30
+ }
+}

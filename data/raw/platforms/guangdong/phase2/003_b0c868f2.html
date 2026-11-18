@@ -1,0 +1,494 @@
+    <!DOCTYPE html>
+    <html lang="zh">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="Keywords" content="广东生态环境厅公众网,广东生态环境厅，数据查询"/>
+        <meta name="description" content="广东生态环境厅公众网由广东省生态环境厅主办"/>
+        <meta name="SiteName" content="广东生态环境厅公众网">
+        <meta name="SiteDomain" content="https://gdee.gd.gov.cn">
+        <meta name="SiteIDCode" content="4400000086">
+        <meta name="ColumnName" content="数据查询">
+        <meta name="ColumnDescription" content="广东省机动车检验机构，集中式污水处理厂，危险废物经营许可证信息，环境影响评价机构，
+        广东省生态环境部门信息查询，污染源企业信用管理，环境行政处罚，广东省环境违法企业黑名单，政府购买环境监测服务机构，广东省建设项目环境影响登记表备案信息，
+        国家排污许可信息，电镀企业污染防治，冶炼企业信息、涉重金属采选，铅蓄电池生产，组装及回收企业，皮革鞣制企业，火电企业检查整治信息，全国水泥企业检查整治信息，
+        医药制造企业专项检查信息，医药制造企业专项检查信息，重点企业清洁生产审核，使用消耗臭氧层物质（ODS）企业，机动车环保车型查询，环保达标车型查询(仅限新车)，
+        环境标准查询，环境标准查询，环保知识查询，饮用水源地水质月报，
+        江河水质量周报，江河水质量月报，江河水质量年报，自然生态保护区和广东省环境优美乡镇数据的查询">
+        <meta name="ColumnKeywords" content="广东省机动车检验机构，集中式污水处理厂，危险废物经营许可证信息，环境影响评价机构，
+        广东省生态环境部门信息查询，污染源企业信用管理，环境行政处罚，广东省环境违法企业黑名单，政府购买环境监测服务机构，广东省建设项目环境影响登记表备案信息，
+        国家排污许可信息，电镀企业污染防治，冶炼企业信息、涉重金属采选，铅蓄电池生产，组装及回收企业，皮革鞣制企业，火电企业检查整治信息，全国水泥企业检查整治信息，
+        医药制造企业专项检查信息，医药制造企业专项检查信息，重点企业清洁生产审核，使用消耗臭氧层物质（ODS）企业，机动车环保车型查询，环保达标车型查询(仅限新车)，
+        环境标准查询，环境标准查询，环保知识查询，饮用水源地水质月报，
+        江河水质量周报，江河水质量月报，江河水质量年报，自然生态保护区和广东省环境优美乡镇数据的查询，广东省全口径涉重金属重点行业企业清单">
+        <meta name="ColumnType" content="数据查询">
+        <title>广东省生态环境厅公众网</title>
+        <link rel="shortcut icon" href="/gdeepub/images/favicon.ico" type="image/x-icon"/>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge"/>
+<meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' name='viewport'>
+<link type="text/css" rel="stylesheet" href="/gdeepub/css/global.css?_=001">
+<link type="text/css" rel="stylesheet" href="/gdeepub/css/fxcalandar.css">
+
+<script type="text/javascript" src="/gdeepub/3/jquery/jquery-2.2.3.min.js"></script>
+<script type="text/javascript" src="/gdeepub/3/echart/echarts.min.js"></script>
+<script type="text/javascript" src="/gdeepub/3/bootstrap/4.1.3/js/bootstrap.js"></script>
+<script type="text/javascript" src="/gdeepub/js/jquery/fx.plugins.min.js?v=1609031707"></script>
+<script type="text/javascript" src="/gdeepub/js/jquery/fx.min.js?v=1608121035"></script>
+<script type="text/javascript" src="/gdeepub/js/js.cookie.min.js"></script>    </head>
+    <script>
+        function tyrzLogin(rPath) {
+            if (rPath) {
+                location.href = "https://tyrz.gd.gov.cn/pscp/sso/connect/page/oauth2/authorize?service=initService&response_type=code&scope=all&client_id=gdrz_gdsthjtgzzc&redirect_uri=https://www-app.gdeei.cn/gdeepub/sso/login" + rPath;
+            }
+            location.href = "https://tyrz.gd.gov.cn/pscp/sso/connect/page/oauth2/authorize?service=initService&response_type=code&scope=all&client_id=gdrz_gdsthjtgzzc&redirect_uri=https://www-app.gdeei.cn/gdeepub/sso/login?rPath=L2dkZWVwdWIvZGF0YS9pbmRleA==";
+        }
+
+        function getQueryVariable(variable) {
+            var vars = document.location.search.substring(1).split("&");
+            for (var i = 0; i < vars.length; i++) {
+                var pair = vars[i].split("=");
+                if (pair[0] === variable) {
+                    return pair[1];
+                }
+            }
+            return false;
+        }
+
+
+        function insertParam(key, value) {
+            key = encodeURIComponent(key);
+            value = encodeURIComponent(value);
+
+            var kvp = document.location.search.substr(1).split('&');
+            let i = 0;
+
+            for (; i < kvp.length; i++) {
+                if (kvp[i].startsWith(key + '=')) {
+                    let pair = kvp[i].split('=');
+                    pair[1] = value;
+                    kvp[i] = pair.join('=');
+                    break;
+                }
+            }
+
+            if (i >= kvp.length) {
+                kvp[kvp.length] = [key, value].join('=');
+            }
+            return kvp.join('&');
+        }
+    </script>
+    <body>
+    <style>
+        .header-main{
+            display: flex;
+        }
+
+
+    </style>
+    <script>
+        function format(date, fmt) {
+            var o = {
+                "M+": date.getMonth() + 1,                 //月份
+                "d+": date.getDate(),                    //日
+                "h+": date.getHours(),                   //小时
+                "m+": date.getMinutes(),                 //分
+                "s+": date.getSeconds(),                 //秒
+                "q+": Math.floor((date.getMonth() + 3) / 3), //季度
+                "S": date.getMilliseconds()             //毫秒
+            };
+            if (/(y+)/.test(fmt)) {
+                fmt = fmt.replace(RegExp.$1, (date.getFullYear() + "").substr(4 - RegExp.$1.length));
+            }
+            for (var k in o) {
+                if (new RegExp("(" + k + ")").test(fmt)) {
+                    fmt = fmt.replace(RegExp.$1, (RegExp.$1.length == 1) ? (o[k]) : (("00" + o[k]).substr(("" + o[k]).length)));
+                }
+            }
+            return fmt;
+        }
+
+        //空气质量数据
+        var cityAirStateList;
+
+        $(document).ready(function () {
+            $(window).scroll(function () {
+                var height = $(document).scrollTop();
+                $("#nav li").removeClass("active");
+                if (height <= 480) {
+                    $("#li1").addClass("active");
+                } else if (height <= 910) {
+                    $("#li2").addClass("active");
+                } else if (height <= 1160) {
+
+                    $("#li3").addClass("active");
+                } else if (height <= 1415) {
+                    $("#li4").addClass("active");
+                } else if (height <= 1670) {
+                    $("#li5").addClass("active");
+                }
+            });
+            attachEvent();
+            initPage();
+        });
+
+        function attachEvent() {
+            $("#cityButton").on("click", function () {
+                openCityDialog();
+            });
+
+            $("#closeCityButton").on("click", function () {
+                closeCityDialog();
+            });
+
+            $("#search").bind("input propertychange", function () {
+                var value = $("#search").val();
+                getSearch(value);
+            });
+
+            $("#search_button").on("click", function () {
+                var value = $("#search").val();
+                getSearch(value);
+                return false;
+            });
+
+            $("body").on("click", function () {
+                $("#search_result").html("");
+            })
+        }
+
+        function openCityDialog() {
+            $("#cityDialog").removeClass('hide');
+            $("#cityDialog").addClass('show');
+        }
+
+        function closeCityDialog() {
+            $("#cityDialog").removeClass('show');
+            $("#cityDialog").addClass('hide');
+        }
+
+        function initPage() {
+            $.get("https://app.gdeei.cn/wxaqi/api/rt/get-data/aqi", function (data) {
+                if (data.StatusCode == '0') {
+                    cityAirStateList = data.Data;
+                    var gzCityAirState;
+                    var sb = [];
+                    for (var i = 0; i < cityAirStateList.length; i++) {
+                        var cityAirState = cityAirStateList[i];
+                        sb.push('<a name="cityName" style="margin: 10px;display: inline-block">' + cityAirState.AreaName + '</a >');
+                        if ("广州" == cityAirState.AreaName) {
+                            gzCityAirState = cityAirState;
+                        }
+                    }
+                    $("#cityCondition").html(sb.join(""));
+                    $("[name=cityName]").on("click", function () {
+                        var city = $(this).text();
+                        for (var i = 0; i < cityAirStateList.length; i++) {
+                            var cityAirState = cityAirStateList[i];
+                            if (city == cityAirState.AreaName) {
+                                getAir(cityAirState);
+                                break;
+                            }
+                        }
+                        closeCityDialog();
+                    });
+                    getAir(gzCityAirState);
+                }
+            })
+        }
+
+        function getAir(cityAirState) {
+            if (cityAirState != null) {
+                $("#air_state").removeClass("green");
+                $("#air_state").removeClass("yellow");
+                $("#air_state").removeClass("orange");
+                $("#air_state").removeClass("red");
+                $("#air_state").removeClass("purple");
+                $("#air_state").removeClass("brown");
+
+                var value = cityAirState.Value;
+                var className;
+                if (value <= 50) {
+                    className = "green";
+                } else if (value <= 100) {
+                    className = "yellow";
+                } else if (value <= 150) {
+                    className = "orange";
+                } else if (value <= 200) {
+                    className = "red";
+                } else if (value <= 300) {
+                    className = "purple";
+                } else {
+                    className = "brown";
+                }
+
+                var sourceDate = cityAirState.PubTime;
+                var tempDate = new Date(sourceDate);
+                var showDate = format(tempDate, "yyyy年MM月dd日hh时");
+
+                $("#publish_time").text(showDate);
+                $("#city").text(cityAirState.AreaName);
+                $("#air_value").text(value);
+                $("#air_state").text(cityAirState.Level);
+                $("#air_state").addClass(className);
+            }
+        }
+
+        function getSearch(search) {
+            if (search == "") {
+                $("#search_result").html("");
+                return;
+            }
+            var sb = [];
+            sb.push('<ul>');
+            $(".column-content").find("a").each(function () {
+                var title = $(this).attr("title");
+                var href = $(this).attr("href");
+                if (title.indexOf(search) != -1) {
+                    sb.push('<li><a href="' + href + '">' + title + '</a></li>');
+                }
+            })
+            sb.push('</ul>');
+            if (sb.length > 2) {
+                $("#search_result").html(sb.join(""));
+            }
+        }
+    </script>
+    <div class="sidebar fixed" id="nav">
+        <ul class="list-inline">
+            <li id="li1" class="active">
+                <a href="#anchor_point1">名单名录</a>
+            </li>
+            <li id="li2">
+                <a href="#anchor_point2">污染企业环境信息</a>
+            </li>
+            <li id="li3">
+                <a href="#anchor_point3">机动车信息查询</a>
+            </li>
+        </ul>
+        <div>
+            <a href="https://gddata.gd.gov.cn/data/dataSet/toDataSet/dept/4" target="_blank"><img
+                        src="/gdeepub/images/dataopen/kfgd.gif"></a>
+        </div>
+    </div>
+    <a id="anchor_point1"></a>
+    <div class="index-header">
+        <div class="container">
+            <div class="header-flex">
+                <p class="size8 color-white">广东省生态环境厅公众网</p>
+            </div>
+        </div>
+    </div>
+    <div class="container" style="margin-top: 100px;">
+        <div class="row">
+            <h4 class="column-title">
+                <p>名单名录</p><a id="anchor_point2"></a>
+            </h4>
+            <div class="column-content">
+                <a href="/gdeepub/data/vehicle-org" title="广东省机动车排气检测机构">
+                    <i class="iconfont">&#xe690;</i>
+                    <h5>机动车排气检测机构</h5>
+                </a>
+                <a href="/gdeepub/data/sewage-handle" title="集中式污水处理厂">
+                    <i class="iconfont">&#xe60e;</i>
+                    <h5>集中式污水处理厂</h5>
+                </a>
+                <a href="/gdeepub/data/hazar" title="危险废物经营许可证信息">
+                    <i class="iconfont">&#xe623;</i>
+                    <h5>危险废物经营许可证信息</h5>
+                </a>
+                <a href="/gdeepub/data/org-info" title="生态环境部门信息查询">
+                    <i class="iconfont">&#xe63e;</i>
+                    <h5>生态环境部门信息查询</h5>
+                </a>
+                <a href="/gdeepub/data/industry" title="污染源企业信用管理">
+                    <i class="iconfont">&#xe6b8;</i>
+                    <h5>污染源企业信用管理</h5>
+                </a>
+                </a>
+                <a href="/gdeepub/data/community" title="广东省绿色社区名单">
+                    <i class="iconfont">&#xe613;</i>
+                    <h5>绿色社区名单</h5>
+                </a>
+                <a href="/gdeepub/data/environment" title="广东省环境教育基地">
+                    <i class="iconfont">&#xe691;</i>
+                    <h5>环境教育基地</h5>
+                </a>
+                <a href="/gdeepub/data/facility" title="广东省环保设施和城市污水垃圾处理设施开放单位">
+                    <i class="iconfont">&#xe99d;</i>
+                    <h5>环保设施和城市污水垃圾处理设施开放单位</h5>
+                </a>
+                <a href="/gdeepub/data/construction-land" title="广东省建设用地土壤污染风险管控和修复名录">
+                    <i class="iconfont">&#xe635;</i>
+                    <h5>建设用地土壤污染风险管控和修复名录</h5>
+                </a>
+            </div>
+        </div>
+        <a id="anchor_point3"></a>
+        <div class="row">
+            <h4 class="column-title">
+                <p>污染企业环境信息</p>
+            </h4>
+            <div class="column-content">
+                <a href="https://permit.mee.gov.cn/permitExt/defaults/default-index!getInformation.action" target="view_window" title="国家排污许可信息">
+                    <i class="iconfont">&#xe6c4;</i>
+                    <h5>国家排污许可信息</h5>
+                </a>
+                <a href="/gdeepub/data/ods" title="使用消耗臭氧层物质（ODS）企业">
+                    <i class="iconfont">&#xe633;</i>
+                    <h5>使用消耗臭氧层物质（ODS）企业</h5>
+                </a>
+            </div>
+        </div>
+        <div class="row">
+            <h4 class="column-title">
+                <p>机动车信息查询</p>
+            </h4>
+            <div class="column-content">
+                <a href="https://info.vecc.org.cn/ve/index" target="view_window" title="车辆信息公众查询">
+                    <i class="iconfont">&#xe628;</i>
+                    <h5>车辆信息公众查询</h5>
+                    <p></p>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div id="cityDialog" class="popup fade">
+        <div class="dialog" style="width: 400px;margin-left: -200px">
+            <div class="header">
+                <h4>请选择城市</h4>
+
+                <button id="closeCityButton" class="iconfont">&#xe6a1;</button>
+            </div>
+            <div id="cityCondition" class="body"></div>
+        </div>
+    </div>
+<style>
+    .clear {
+        clear: both;
+    }
+
+    .foot-box {
+        width: 900px;
+        padding-left: 40px;
+        margin: 0 auto;
+        font-size: 13px;
+        line-height: 32px;
+        color: #727171;
+        padding-top: 14px;
+    }
+
+    .foot-box p, .foot-box td, .foot-box span, .foot-box b, .foot-box a {
+        font-size: 13px;
+        color: #727171;
+        line-height: 32px;
+        margin: 0;
+    }
+
+    .foot-left {
+        width: 130px;
+        height: 140px;
+        float: left;
+        border-right: 1px solid #999;
+        margin-right: 18px;
+    }
+
+    .foot-left p {
+        text-align: left;
+    }
+
+    .foot-right {
+        width: 700px;
+        float: left;
+    }
+
+    @media screen and (max-width: 700px) {
+        .foot-box {
+            width: 100%;
+            text-align: center
+        }
+
+        .foot-left p {
+            text-align: center;
+        }
+
+        .foot-left {
+            width: 100%;
+            float: none;
+        }
+
+        .foot-right {
+            width: 100%;
+            float: none
+        }
+    }
+    /*body{*/
+    /*    background-color: #e4e7e6;*/
+    /*}*/
+</style>
+<div class="data-footer">
+    <div class="footer-pc">
+        <div class="foot-box">
+            <div class="foot-left">
+                <div style=" margin-left:20px; width: 80px; height: 70px; z-index: 9999;">
+                    <span id="_ideConac">
+                    <a href="//bszs.conac.cn/sitename?method=show&id=09DA4C0DDCDB534AE053012819AC4BA0" target="_blank">
+                        <img id="imgConac" src="/gdeepub/images/red.png" border="0" vspace="0" hspace="0" data-bd-imgshare-binded="1">
+                    </a>
+                </span>
+                </div>
+                <div style=" margin-top:8px; width: 110px; height: 45px; z-index: 9999;">
+                    <script id="_jiucuo_" sitecode="4400000086"
+                            src="https://zfwzgl.www.gov.cn/exposure/jiucuo.js"></script>
+                </div>
+
+            </div>
+            <div class="foot-right">
+                <table width="100%" border="0" align="center" cellpadding="0" cellspacing="0" style="font-size:13px;">
+                    <tbody>
+                    <tr>
+                        <td height="22">
+                            <a href="http://gdee.gd.gov.cn/about4041/content/post_2353128.html">关于本站</a>&nbsp;|&nbsp;
+                            <a href="http://gdee.gd.gov.cn/location/index.html">地理位置</a> &nbsp;|&nbsp;
+                            <a href="http://gdee.gd.gov.cn/gywm4042/content/post_2353129.html"
+                               target="_blank">隐私声明 </a>&nbsp;&nbsp; 建议使用1024×768分辨率 IE6.0以上版本浏览器
+                        </td>
+                    </tr>
+                    <tr>
+                        <td height="32">主办：<strong>广东省生态环境厅</strong>&nbsp;&nbsp; 运营：<strong><a
+                                        href="http://www.gdaes.com.cn/">广东省环境科学研究院</a></strong>&nbsp;&nbsp;<a
+                                    href="http://gdee.gd.gov.cn/gywm4042/content/post_2353130.html"> 版权所有</a>：广东省生态环境厅&nbsp;<script
+                                    src="http://s22.cnzz.com/stat.php?id=3588456&amp;web_id=3588456&amp;show=pic1"></script>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td height="32" style=" padding-top: 3px;"><span><a href="http://beian.miit.gov.cn"> </a></span><span>地址：<strong>广州市龙口西路213号</strong>&nbsp;&nbsp; 联系方式：020-28368521/85515087（仅受理网站建设维护相关事宜）</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><span><a href="http://beian.miit.gov.cn">粤ICP备05077635号</a>&nbsp;&nbsp; 网站标识码:4400000086 </span>&nbsp;&nbsp;<a
+                                    href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=44010602008136"
+                                    target="_blank"><img src="/gdeepub/images/icon_ga.png" width="20" height="20"
+                                                         border="0">粤公网安备 44010602008136号</a></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="clear"></div>
+        </div>
+        <script>window.NFCMS_SITE_ID = 160;
+            window.NFCMS_PUB_TYPE = "cat";
+            window.NFCMS_CAT_ID = "38801";</script>
+        <script>
+            if (window && window.location && window.location.href && window.location.href.indexOf("front/dal") > -1) {
+                document.body.style.background = '#e4e7e6';
+            } else {
+                document.body.style.background = '#ffffff';
+            }
+        </script>
+        <script src="//statistics.gd.gov.cn/scripts/s.js?t=1697597056" async=""></script>
+        <div class="clear"></div>
+    </div>
+
+</div>
+    </body>
+    </html>

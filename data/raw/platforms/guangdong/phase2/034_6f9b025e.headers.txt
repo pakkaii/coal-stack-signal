@@ -1,0 +1,23 @@
+HTTP/1.1 200 OK
+Date: Wed, 18 Nov 2026 14:57:12 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Set-Cookie: https_waf_cookie=49daa165-9674-4f644d960ca3099a5fe31087cc44de6faddc; Expires=1795021032; Path=/; Secure; HttpOnly
+Set-Cookie: HWWAFSESID=6f1d6b5d579b504f0e; path=/
+Set-Cookie: HWWAFSESTIME=1795013113091; path=/
+Vary: Accept-Encoding
+Vary: Accept-Encoding
+Content-Security-Policy: manifest-src 'self';
+X-Xss-Protection: 1;mode=block
+X-Content-Type-Options: nosniff
+Set-Cookie: Path=/; HttpOnly; Secure
+Referrer-Policy: origin
+X-Download-Options: noopen
+X-Permitted-Cross-Domain-Policies: none
+Content-Encoding: gzip
+Server: WAF
+Strict-Transport-Security: max-age=0; preload
+X-Request-Id: 578dc314b2074a8e2992c336b4cc5659
+X-Cache: BYPASS
+

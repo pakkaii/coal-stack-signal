@@ -1,0 +1,27 @@
+HTTP/1.1 200 OK
+Server: ***
+Date: Wed, 18 Nov 2026 14:31:56 GMT
+Content-Type: text/html
+Content-Length: 18431
+Connection: keep-alive
+X-Frame-Options: SAMEORIGIN
+X-XSS-Protection: 1; mode=block
+X-Content-Type-Options: nosniff
+Referrer-Policy: no-referrer-when-downgrade
+X-Download-Options: noopen
+X-Permitted-Cross-Domain-Policies: master-only
+Permissions-Policy: geolocation=(self), microphone=()
+Content-Security-Policy: default-src 'self' data: blob: *.conac.cn  *.yunmd.net *.mangren.com *.linyi.gov.cn *.shandong.gov.cn *.bdimg.com *.tianditu.gov.cn *.langya.cn *.baidu.com *.gov.cn *.linyi.cn  *.qq.com *.kaipuyun.cn v1.cnzz.com 'unsafe-inline' 'unsafe-eval' http://static/ https://tianqi.com http://voice.yunmd.net http://xxcj.bdb.shandong.gov.cn:81/ http://rz.shandong.gov.cn https://v1.cnzz.com https://www.chromestatus.com http://www.linyi.gov.cn https://www.linyi.gov.cn;
+Strict-Transport-Security: max-age=31536000; includeSubdomains; preload
+Cross-Origin-Resource-Policy: unsafe-none
+Cross-Origin-Opener-Policy: unsafe-none
+Last-Modified: Wed, 18 Nov 2026 01:50:01 GMT
+Accept-Ranges: bytes
+Cache-Control: max-age=600
+Expires: Wed, 18 Nov 2026 14:41:56 GMT
+Vary: Accept-Encoding
+Content-Encoding: gzip
+ETag: "136e0-660833aad60c8-gzip"
+Content-Language: zh-CN
+X-Frame-Options: SAMEORIGIN
+

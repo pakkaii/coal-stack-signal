@@ -1,0 +1,36 @@
+HTTP/1.1 302 Found
+Date: Wed, 18 Nov 2026 09:44:09 GMT
+Content-Type: text/csv
+Content-Length: 0
+Connection: keep-alive
+Server: nginx
+X-Storage-File: 24198359/CEAPAbsoluteemissions20142017.csv
+Location: https://44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com/figshare-com-storage/24198359/CEAPAbsoluteemissions20142017.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ff06dacca0bd4b78c42274ace031d878/20261118/auto/s3/aws4_request&X-Amz-Date=20261118T094409Z&X-Amz-Expires=10&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22CEAP-Absolute%2520emissions%252C%25202014-2017.csv%22&response-content-type=text%2Fcsv&X-Amz-Signature=8884b0b405725df6bcdba308b1b3802be502b707006b105cfdb8db5d64a23811
+X-Filename: 24198359/CEAPAbsoluteemissions20142017.csv
+X-Storage-Host: 44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com
+X-Storage-Bucket: figshare-com-storage
+X-Storage-Protocol: https
+Content-Disposition: attachment;filename=CEAP-Absolute%20emissions%2C%202014-2017.csv
+Cache-Control: no-cache, no-store
+X-Frame-Options: SAMEORIGIN
+X-XSS-Protection: 1; mode=block
+Strict-Transport-Security: max-age=31536000; includeSubDomains;
+Cache-Control: public, must-revalidate, proxy-revalidate
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Methods: GET, OPTIONS
+Access-Control-Allow-Headers: Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Authorization,Range
+Access-Control-Expose-Headers: Location,Accept-Ranges,Content-Encoding,Content-Length,Content-Range
+
+HTTP/1.1 200 OK
+Date: Wed, 18 Nov 2026 09:44:09 GMT
+Content-Type: text/csv
+Content-Length: 749447
+Connection: keep-alive
+Accept-Ranges: bytes
+Content-Disposition: attachment; filename="CEAP-Absolute%20emissions%2C%202014-2017.csv"
+ETag: "2014e6ce962671dc989c8713bcdedd09"
+Last-Modified: Fri, 06 Nov 2026 11:01:27 GMT
+Vary: Origin
+Server: cloudflare
+CF-RAY: a5c608f399d5933e-SIN
+

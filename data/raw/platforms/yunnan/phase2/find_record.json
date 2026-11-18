@@ -1,0 +1,107 @@
+{
+ "province": "Yunnan 云南",
+ "platforms": [
+  {
+   "name_cn": "云南省排污单位污染源自动监控信息公开平台",
+   "name_en": "Yunnan polluting-unit pollution-source automatic monitoring information disclosure platform",
+   "url": "http://183.224.17.39:19268 (agency also links the in-app route http://183.224.17.39:19268/#/station)",
+   "kind": "automatic_monitoring_disclosure",
+   "how_found": "Linked by name on the home page of 云南省生态环境厅 (Yunnan Department of Ecology and Environment), https://sthjt.yn.gov.cn/ (saved data/raw/platforms/yunnan/phase2/001_74a00b35.html), again in its 污染源监测 (pollution source monitoring) column (004_2af5d7a9.html) and on its 环境质量 (environment quality) page with link date 2024.07.26 (008_84b12afd.html).",
+   "loads": "no",
+   "load_detail": "No HTTP response at all. Two attempts (the second with --retry-failed) both ended 'curl exit 28: Connection timed out after 15 s' at TCP connect: data/raw/platforms/yunnan/phase2/002_490284f0.headers.txt and 003_490284f0.headers.txt (no body saved because nothing came back). A different service on the same IP, http://183.224.17.39:19292/home, also timed out (005_1d248686.headers.txt). Cannot tell from here whether the server is down or does not answer non-mainland addresses. No third attempt and no workaround, per the rules.",
+   "access_barrier": "timeout",
+   "barrier_detail": "TCP connection timeout (15 s) on both attempts on 2026-11-18 from the Singapore connection. No CAPTCHA, sign-in, or block page was seen because no page was received.",
+   "registration_needed": "unknown",
+   "flue_gas_flow": "unknown",
+   "oxygen": "unknown",
+   "so2": "unknown",
+   "nox": "unknown",
+   "pm": "unknown",
+   "temperature": "unknown",
+   "moisture": "unknown",
+   "emission_limits": "unknown",
+   "fields_detail": "Not observed: the platform never answered. Untested third-party lead only (epmap.org status table dated 2025-10-20, read via WebFetch, not from this connection): Yunnan's provincial platform is said to publish 仅公开自动监测实时数据，无历史数据 (only real-time automatic monitoring data, no historical data).",
+   "time_resolution": "unknown (not observed)",
+   "history_earliest_confirmed": "not tested",
+   "history_detail": "Could not be tested (platform unreachable). Untested third-party lead (epmap.org table, 2025-10-20) gives the Yunnan platform's history limit as 1天 (one day); if correct the platform could not supply 2023-2025 history even from a connection that reaches it.",
+   "request_recipe": "None: no endpoint could be observed because the entry page never loaded. The only reproducible command is the failing probe: python src/probe.py --tag yunnan --url \"http://183.224.17.39:19268\" (answers from the saved timeout record; add --retry-failed to try again in a later phase or from another connection).",
+   "requests_per_plant_month": "unknown",
+   "evidence_files": [
+    "data/raw/platforms/yunnan/phase2/001_74a00b35.html",
+    "data/raw/platforms/yunnan/phase2/004_2af5d7a9.html",
+    "data/raw/platforms/yunnan/phase2/008_84b12afd.html",
+    "data/raw/platforms/yunnan/phase2/002_490284f0.headers.txt",
+    "data/raw/platforms/yunnan/phase2/003_490284f0.headers.txt",
+    "data/raw/platforms/yunnan/phase2/005_1d248686.headers.txt",
+    "data/raw/platforms/yunnan/phase2/NOTES.md"
+   ]
+  },
+  {
+   "name_cn": "(未找到云南省级企业自行监测信息公开平台) 全国排污许可证管理信息平台 / 全国污染源监测数据管理与共享系统",
+   "name_en": "(No separate Yunnan enterprise self-monitoring disclosure platform found) National pollutant discharge permit information platform / National pollution source monitoring data management and sharing system",
+   "url": "https://permit.mee.gov.cn/ ; wryjc.cnemc.cn (national hosts, not contacted by this agent)",
+   "kind": "uses_national_platform",
+   "how_found": "Lead only, NOT stated on the Yunnan agency's site. The four agency pages fetched (001_74a00b35.html home, 004_2af5d7a9.html pollution source monitoring column, 008_84b12afd.html environment quality page, 013_dd625e56.html monitoring management column) contain no link to any 自行监测 (self-monitoring) platform and no link to cnemc.cn for pollution sources. The older agency-hosted pages 云南省国家重点监控企业废气/废水自动监控数据 (automatic monitoring data, waste gas / waste water, national key monitored enterprises) are commented out on 008_84b12afd.html and the waste-gas one returns HTTP 404 (009_312f5652.html). A third-party status table (epmap.org, dated 2025-10-20, read via WebFetch) says manual self-monitoring data can be looked up on the national permit platform.",
+   "loads": "not_tested",
+   "load_detail": "Not tested by this agent; the national host is tested by another agent for all provinces.",
+   "access_barrier": "other",
+   "barrier_detail": "Not tested here (national host is outside this agent's scope).",
+   "registration_needed": "unknown",
+   "flue_gas_flow": "unknown",
+   "oxygen": "unknown",
+   "so2": "unknown",
+   "nox": "unknown",
+   "pm": "unknown",
+   "temperature": "unknown",
+   "moisture": "unknown",
+   "emission_limits": "unknown",
+   "fields_detail": "Not tested.",
+   "time_resolution": "unknown",
+   "history_earliest_confirmed": "not tested",
+   "history_detail": "Not tested.",
+   "request_recipe": "Not tested by this agent (see the national-platform agent's record).",
+   "requests_per_plant_month": "unknown",
+   "evidence_files": [
+    "data/raw/platforms/yunnan/phase2/001_74a00b35.html",
+    "data/raw/platforms/yunnan/phase2/004_2af5d7a9.html",
+    "data/raw/platforms/yunnan/phase2/008_84b12afd.html",
+    "data/raw/platforms/yunnan/phase2/009_312f5652.html",
+    "data/raw/platforms/yunnan/phase2/013_dd625e56.html"
+   ]
+  }
+ ],
+ "usable_for_collection": "no",
+ "best_platform_url": "http://183.224.17.39:19268",
+ "plants_checked": [
+  {
+   "company": "Huaneng Power International 华能国际",
+   "plant_en": "Diandong power station (2400 MW, 4x600, Qujing); operating subsidiary Huaneng Yunnan Diandong Energy Co Ltd",
+   "plant_cn": "华能云南滇东能源公司滇东电厂 (华能云南滇东能源有限责任公司)",
+   "found": "not_searched",
+   "hourly_data_seen": "unknown",
+   "stacks_listed": "unknown (platform did not load)",
+   "evidence_file": "data/raw/platforms/yunnan/phase2/003_490284f0.headers.txt"
+  },
+  {
+   "company": "Huaneng Power International 华能国际",
+   "plant_en": "Diandong Yuwang power station (1200 MW, 2x600, Qujing); operating subsidiary Yunnan Diandong Yuwang Energy Co Ltd",
+   "plant_cn": "华能云南滇东雨汪能源公司雨汪电厂 (云南滇东雨汪能源有限公司)",
+   "found": "not_searched",
+   "hourly_data_seen": "unknown",
+   "stacks_listed": "unknown (platform did not load)",
+   "evidence_file": "data/raw/platforms/yunnan/phase2/003_490284f0.headers.txt"
+  }
+ ],
+ "stopped": false,
+ "stop_reason": "No stop rule triggered (no CAPTCHA, sign-in wall, phone request, block page or anti-bot challenge was seen). Work ended because the only provincial platform never answered (plain connection timeouts, recorded as results) and no other candidate platform was found. 13 of 80 requests used. The shared WebSearch budget for the workflow also ran out near the end, so discovery searching could not continue.",
+ "requests_used": 13,
+ "open_questions": [
+  "Is http://183.224.17.39:19268 unreachable only from outside mainland China, or was the server simply down on 2026-11-18 (about 17:38 China time)? Both attempts timed out at TCP connect; a re-test on another day (python src/probe.py --tag yunnan --url \"http://183.224.17.39:19268\" --retry-failed) would help, but only the project owner can decide whether to test from another connection.",
+  "Untested third-party lead (epmap.org table dated 2025-10-20): the Yunnan platform is said to show only real-time automatic monitoring data with about one day of history. If true, Yunnan cannot supply 2023-2025 hourly history from this platform even where it loads, and the two Yunnan plants would need another source (national platform or IPE, tested by other agents).",
+  "No separate Yunnan enterprise self-monitoring (企业自行监测) disclosure platform was found on the agency's pages; whether Yunnan plants' data appear on the national platform is for the national-platform agent's results to show.",
+  "The Qujing municipal bureau site sthjj.qj.gov.cn (曲靖市生态环境局) does not resolve in DNS from this machine (010_e2010b26.headers.txt, 011_e2010b26.headers.txt), so any municipal-level disclosure could not be checked.",
+  "Only China Resources Power has no Yunnan rows in plants.csv; the two Yunnan targets are both Huaneng (3600 MW in total). The owner may want to decide whether Yunnan is worth further effort given its small share.",
+  "WebSearch quota for the workflow was exhausted before a final search of the agency site for self-monitoring notices could run; the discovery of platform addresses rests on the agency's own pages (which loaded) rather than on search."
+ ],
+ "summary_plain_english": "Yunnan's environment agency (云南省生态环境厅, Yunnan Department of Ecology and Environment) website loads fine from Singapore and points to one public platform for automatic (continuous) stack monitoring data, 云南省排污单位污染源自动监控信息公开平台 (Yunnan polluting-unit automatic monitoring disclosure platform) at http://183.224.17.39:19268 (saved pages 001_74a00b35.html, 004_2af5d7a9.html, 008_84b12afd.html under data/raw/platforms/yunnan/phase2/). That platform did not answer at all from this machine: two attempts both timed out after 15 seconds (002_490284f0.headers.txt, 003_490284f0.headers.txt), and other Yunnan-hosted addresses linked from the agency site timed out too (005, 006, 007), so nothing about its data fields, hourly readings, history or company list could be checked. No separate Yunnan self-monitoring platform was found on the agency pages, an older agency page for key-enterprise waste-gas data is gone (HTTP 404, 009_312f5652.html), and the Qujing city bureau's site does not resolve (010, 011). The two target plants, both Huaneng (Diandong 滇东电厂 2400 MW and Yuwang 雨汪电厂 1200 MW), were therefore not searched. An untested outside source (epmap.org, table dated October 2025) says this Yunnan platform shows only live data with about one day of history, which, if true, would make it unsuitable for back-history even where it loads. As tested today, Yunnan is not usable for collection from this connection; I did not try any way around the failure, and 13 of 80 requests were used. Full notes: C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/yunnan/phase2/NOTES.md."
+}

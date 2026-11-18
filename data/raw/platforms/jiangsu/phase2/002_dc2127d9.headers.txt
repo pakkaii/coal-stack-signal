@@ -1,0 +1,15 @@
+HTTP/1.1 200 OK
+Date: Wed, 18 Nov 2026 09:38:07 GMT
+Content-Type: text/html; charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Vary: Accept-Encoding
+Last-Modified: Wed, 18 Nov 2026 03:11:33 GMT
+Vary: Accept-Encoding
+ETag: W/"6afd1765-a9d7"
+Content-Encoding: gzip
+Set-Cookie: bbb55017-1d84-4a25-a6ff-2075b819ea85=WyI2OTM5OTgzMTEiXQ; Expires=Wed, 18-Nov-26 09:58:07 GMT; Domain=sthjt.jiangsu.gov.cn; Path=/; HttpOnly
+X-Via-JSL: 234f44c,-
+Set-Cookie: __jsluid_s=60d4024e74401b6ec03737fdf4d741be; max-age=31536000; path=/; HttpOnly; SameSite=None; secure
+X-Cache: bypass
+

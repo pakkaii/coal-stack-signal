@@ -1,0 +1,140 @@
+{
+ "province": "Fujian 福建",
+ "platforms": [
+  {
+   "name_cn": "福建省污染源监测信息综合发布平台",
+   "name_en": "Fujian Pollution Source Monitoring Information Comprehensive Publication Platform (the province's public site for companies' self-monitoring results, manual and automatic)",
+   "url": "https://wryfb.fjemc.org.cn/",
+   "kind": "self_monitoring_disclosure",
+   "how_found": "WebSearch surfaced the host and a 2015 agency notice (闽环保科〔2015〕150号) naming http://wryfb.fjemc.org.cn as the 信息发布平台 (information publication platform) from 2016. Confirmed as the current official link: the Fujian Department of Ecology and Environment 福建省生态环境厅 home page and special-topics page both link https://wryfb.fjemc.org.cn/ with the title 福建省污染源监测信息综合发布平台 (saved files 003_3f1a9101.html and 009_40872d88.html).",
+   "loads": "no",
+   "access_barrier": "timeout",
+   "barrier_detail": "Plain TCP connection timeout (curl exit 28, no answer after 15 s) on every attempt: http:// twice, https:// twice, and one company page URL 20 minutes later. The hostname resolves (local DNS lookup gave 120.35.29.164). No CAPTCHA, sign-in, block page or anti-bot challenge was seen because nothing came back at all, so no --stop was declared. Other Fujian-hosted official systems also timed out from this connection (120.35.30.208:10055 air quality, 220.160.52.213:10053 enterprise disclosure, 218.66.59.96:8080 pre-2016 platform, data.fujian.gov.cn open data), while the agency website and Fuzhou city website loaded normally. This is consistent with these hosts not answering overseas connections, but that is an inference; no page said so.",
+   "load_detail": "HTTP status 0 (no response). Requests 001, 002 (http://wryfb.fjemc.org.cn/), 004, 005 (https://wryfb.fjemc.org.cn/), 011 (http://wryfb.fjemc.org.cn/page0.aspx?id=...) all 'Connection timed out after 15 s'. Only empty header files were saved: data/raw/platforms/fujian/phase2/001_b5007e7d.headers.txt, 002_b5007e7d.headers.txt, 004_6ea74788.headers.txt, 005_6ea74788.headers.txt, 011_4bbe1c11.headers.txt.",
+   "registration_needed": "unknown",
+   "flue_gas_flow": "unknown",
+   "oxygen": "unknown",
+   "so2": "unknown",
+   "nox": "unknown",
+   "pm": "unknown",
+   "temperature": "unknown",
+   "moisture": "unknown",
+   "emission_limits": "unknown",
+   "fields_detail": "Not tested: the platform never loaded, so no field labels were seen. (Untested lead from a web search snippet only: company pages are said to hold basic information, the self-monitoring plan, monitoring points, and manual and automatic monitoring records for waste water, waste gas and noise.)",
+   "time_resolution": "unknown (platform did not load)",
+   "history_earliest_confirmed": "not tested",
+   "history_detail": "Not tested. A third-party page (epmap.org/selfmonitorplatform) lists a 3-year history window for Fujian's provincial platform; unverified lead only.",
+   "request_recipe": "None: no page or data call could be retrieved, so endpoints, parameters and paging are unknown. The only command to re-test reachability is: python src/probe.py --tag fujian --url \"https://wryfb.fjemc.org.cn/\" --retry-failed",
+   "requests_per_plant_month": "unknown",
+   "evidence_files": [
+    "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/fujian/phase2/NOTES.md",
+    "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/fujian/phase2/003_3f1a9101.html",
+    "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/fujian/phase2/009_40872d88.html",
+    "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/fujian/phase2/001_b5007e7d.headers.txt",
+    "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/fujian/phase2/002_b5007e7d.headers.txt",
+    "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/fujian/phase2/004_6ea74788.headers.txt",
+    "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/fujian/phase2/005_6ea74788.headers.txt",
+    "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/fujian/phase2/011_4bbe1c11.headers.txt"
+   ]
+  },
+  {
+   "name_cn": "福建省企业环境信息依法披露系统",
+   "name_en": "Fujian statutory enterprise environmental information disclosure system (annual company disclosure reports; not an hourly monitoring source)",
+   "url": "http://220.160.52.213:10053/idp-province/",
+   "kind": "other",
+   "how_found": "Linked from the agency home page and special-topics page with the title 福建省企业环境信息依法披露 (saved files 003_3f1a9101.html and 009_40872d88.html). Tested once, mainly to see whether a second Fujian-hosted official system answers from this connection.",
+   "loads": "no",
+   "access_barrier": "timeout",
+   "barrier_detail": "TCP connection timeout after 15 s, one attempt (request 007). No page of any kind returned.",
+   "load_detail": "HTTP status 0, 'Connection timed out after 15 s'; only an empty header file saved: data/raw/platforms/fujian/phase2/007_ca020004.headers.txt",
+   "registration_needed": "unknown",
+   "flue_gas_flow": "unknown",
+   "oxygen": "unknown",
+   "so2": "unknown",
+   "nox": "unknown",
+   "pm": "unknown",
+   "temperature": "unknown",
+   "moisture": "unknown",
+   "emission_limits": "unknown",
+   "fields_detail": "Not tested (did not load).",
+   "time_resolution": "unknown",
+   "history_earliest_confirmed": "not tested",
+   "history_detail": "Not tested.",
+   "request_recipe": "None (did not load). Re-test: python src/probe.py --tag fujian --url \"http://220.160.52.213:10053/idp-province/\" --retry-failed",
+   "requests_per_plant_month": "unknown",
+   "evidence_files": [
+    "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/fujian/phase2/007_ca020004.headers.txt",
+    "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/fujian/phase2/003_3f1a9101.html"
+   ]
+  },
+  {
+   "name_cn": "福建省重点监控企业自行监测信息发布平台（2016年以前的旧平台）",
+   "name_en": "Pre-2016 Fujian self-monitoring information publication platform (old address named in a 2015 agency notice; would only cover 2015 and earlier)",
+   "url": "http://218.66.59.96:8080/zxjcfb",
+   "kind": "self_monitoring_disclosure",
+   "how_found": "Named in agency notice 闽环保科〔2015〕150号 (read via WebFetch of sthjt.fujian.gov.cn/zwgk/zfxxgkzl/zfxxgkml/mlkjjc/201601/t20160105_424183.htm, a reference page) as the publication platform in use before the 2016 switch to wryfb.fjemc.org.cn.",
+   "loads": "no",
+   "access_barrier": "timeout",
+   "barrier_detail": "TCP connection timeout after 15 s, one attempt (request 008). Probably retired; in any case it predates the project's study period.",
+   "load_detail": "HTTP status 0, 'Connection timed out after 15 s'; only an empty header file saved: data/raw/platforms/fujian/phase2/008_c07a8894.headers.txt",
+   "registration_needed": "unknown",
+   "flue_gas_flow": "unknown",
+   "oxygen": "unknown",
+   "so2": "unknown",
+   "nox": "unknown",
+   "pm": "unknown",
+   "temperature": "unknown",
+   "moisture": "unknown",
+   "emission_limits": "unknown",
+   "fields_detail": "Not tested (did not load).",
+   "time_resolution": "unknown",
+   "history_earliest_confirmed": "not tested",
+   "history_detail": "Not tested.",
+   "request_recipe": "None (did not load).",
+   "requests_per_plant_month": "unknown",
+   "evidence_files": [
+    "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/fujian/phase2/008_c07a8894.headers.txt"
+   ]
+  }
+ ],
+ "usable_for_collection": "no",
+ "best_platform_url": "https://wryfb.fjemc.org.cn/",
+ "plants_checked": [
+  {
+   "company": "Huaneng Power International 华能国际",
+   "plant_en": "Huaneng Fuzhou power station (2,020 MW; operating subsidiary Huaneng (Fujian) Energy Development Co Ltd 华能（福建）能源开发有限公司)",
+   "plant_cn": "华能国际福州电厂",
+   "found": "not_searched",
+   "hourly_data_seen": "unknown",
+   "evidence_file": "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/fujian/phase2/NOTES.md"
+  },
+  {
+   "company": "Huaneng Power International 华能国际",
+   "plant_en": "Huaneng Luoyuan power station (1,320 MW; operating subsidiary Huaneng Luoyuan Power Generation Co Ltd 华能罗源发电有限责任公司)",
+   "plant_cn": "华能罗源电厂",
+   "found": "not_searched",
+   "hourly_data_seen": "unknown",
+   "evidence_file": "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/fujian/phase2/NOTES.md"
+  },
+  {
+   "company": "Huaneng Power International 华能国际",
+   "plant_en": "Huaneng Gulei power station (200 MW; operating subsidiary Huaneng (Fujian Zhangzhou) Energy Co Ltd 华能（福建漳州）能源有限责任公司)",
+   "plant_cn": "华能古雷热电",
+   "found": "not_searched",
+   "hourly_data_seen": "unknown",
+   "evidence_file": "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/fujian/phase2/NOTES.md"
+  }
+ ],
+ "stopped": false,
+ "stop_reason": "No stop rule was triggered: no CAPTCHA, sign-in wall, phone-number request, block page or anti-bot challenge was ever shown, because the platform returned nothing at all (plain connection timeouts). Testing ended because the only official Fujian platform, and every other Fujian-hosted official system tried, did not answer from this connection, and the workflow's shared WebSearch budget ran out so no further addresses could be looked for. 12 of 80 requests used.",
+ "requests_used": 12,
+ "open_questions": [
+  "Is wryfb.fjemc.org.cn (120.35.29.164) reachable from a mainland China connection, i.e. is this a geographic restriction or an outage? It cannot be answered from this machine without a workaround, which the project rules forbid. A re-test on another day costs one request.",
+  "If the platform does load elsewhere: does it publish hourly automatic-monitoring values (flue gas flow 烟气流量, oxygen 氧含量, SO2 二氧化硫, NOx 氮氧化物, particulate 颗粒物) or only daily averages and manual results, and how far back does it go? A third-party page says 3 years; unverified.",
+  "Do the three Huaneng plants appear under the subsidiary names in plants.csv (华能（福建）能源开发有限公司, 华能罗源发电有限责任公司, 华能（福建漳州）能源有限责任公司) or under older names such as 华能国际电力股份有限公司福州电厂? Not testable here.",
+  "No separate provincial or municipal automatic-monitoring (在线监测 / 自动监控) public disclosure site was found for Fujian; the agency's home page (003) and special-topics page (009) and the Fuzhou bureau page (010) link none. The search was cut short when the shared WebSearch budget ran out, so one may still exist.",
+  "Whether Fujian plants' data are available through the national platform (wryjc.cnemc.cn) or IPE is unknown from this test; no evidence was found that Fujian sends the public to the national platform. Those hosts are tested by other agents and would be the fall-back for the three Fujian plants (3,540 MW in total, all Huaneng).",
+  "The Fujian open-data portal https://data.fujian.gov.cn/ also timed out (request 012), so whether it carries any pollution-source monitoring dataset is unknown."
+ ],
+ "summary_plain_english": "Fujian has three target plants in plants.csv, all Huaneng (Fuzhou 2,020 MW, Luoyuan 1,320 MW, Gulei 200 MW); China Resources Power has none there. The province's official public site for company monitoring results is the Fujian Pollution Source Monitoring Information Comprehensive Publication Platform 福建省污染源监测信息综合发布平台 at https://wryfb.fjemc.org.cn/, which the provincial environment agency's own home page links to (saved file data/raw/platforms/fujian/phase2/003_3f1a9101.html). From this Singapore connection it did not load: five attempts over about 20 minutes, on both http and https, all ended with no answer at all (connection timeout; files 001, 002, 004, 005 and 011 in the same folder hold the empty results). Four other Fujian-hosted official systems also timed out, while the agency's ordinary website and the Fuzhou city website loaded in under two seconds, which suggests these data servers do not answer connections from outside mainland China, although no page actually said so. Because nothing loaded, nothing about the data could be checked: which fields exist, whether readings are hourly, how far back they go, whether the Huaneng plants are listed, and how to request the data are all unknown. No CAPTCHA, sign-in or block page appeared, so no stop was declared; Fujian is simply not collectable from this machine as things stand, and its plants would need the national platform or IPE (tested separately) or a later re-test. Full notes are in C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/fujian/phase2/NOTES.md."
+}

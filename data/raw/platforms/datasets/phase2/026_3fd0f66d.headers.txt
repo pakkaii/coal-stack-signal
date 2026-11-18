@@ -1,0 +1,18 @@
+HTTP/1.1 301 Moved Permanently
+Date: Wed, 18 Nov 2026 14:40:42 GMT
+Transfer-Encoding: chunked
+Connection: keep-alive
+Location: /page/index
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+HTTP/1.1 200 OK
+Date: Wed, 18 Nov 2026 14:40:42 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+ETag: "1996a-zAA7Gf1qePJ8n+aU+zIcefEs7LU"
+Accept-Ranges: none
+Vary: Accept-Encoding
+Content-Encoding: br
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+

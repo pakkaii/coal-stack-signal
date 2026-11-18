@@ -1,0 +1,12 @@
+HTTP/1.1 200 OK
+Server: nginx
+Date: Wed, 18 Nov 2026 14:38:38 GMT
+Content-Type: application/javascript;charset=UTF-8
+Content-Length: 53966
+Connection: keep-alive
+Vary: Accept-Encoding
+Vary: Accept-Encoding
+Accept-Ranges: bytes
+ETag: W/"53966-1721803919485"
+Last-Modified: Wed, 24 Jul 2024 06:51:59 GMT
+

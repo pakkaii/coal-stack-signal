@@ -1,0 +1,11 @@
+HTTP/1.1 200 OK
+Server: nginx
+Date: Wed, 18 Nov 2026 14:40:35 GMT
+Content-Type: application/javascript
+Content-Length: 50281
+Last-Modified: Thu, 15 Oct 2026 02:02:02 GMT
+Connection: keep-alive
+ETag: "6ad0341a-c469"
+Set-Cookie: Path=/; HttpOnly; Secure
+Accept-Ranges: bytes
+

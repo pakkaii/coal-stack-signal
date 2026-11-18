@@ -1,0 +1,25 @@
+HTTP/1.1 301 Moved Permanently
+Server: DBAppWAF/2.1.1
+Date: Wed, 18 Nov 2026 14:41:31 GMT
+Content-Type: text/html
+Content-Length: 116
+Connection: keep-alive
+Location: https://sthjj.xlgl.gov.cn/
+
+HTTP/1.1 200 OK
+Date: Wed, 18 Nov 2026 14:41:33 GMT
+Content-Type: text/html
+Transfer-Encoding: chunked
+Connection: keep-alive
+Last-Modified: Wed, 18 Nov 2026 06:29:42 GMT
+Vary: Accept-Encoding
+ETag: W/"6afd45d6-13d6c"
+X-Frame-Options: SAMEORIGIN
+X-Download-Options: noopen
+X-Content-Type-Options: nosniff
+X-Permitted-Cross-Domain-Policies: none
+X-XSS-Protection: 1;mode=block
+Referrer-Policy: no-referrer
+Content-Security-Policy: script-src * 'unsafe-inline' 'unsafe-eval'
+Content-Encoding: gzip
+

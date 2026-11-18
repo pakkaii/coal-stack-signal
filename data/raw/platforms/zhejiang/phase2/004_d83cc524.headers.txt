@@ -1,0 +1,8 @@
+HTTP/1.1 403 Forbidden
+Date: Wed, 18 Nov 2026 09:45:54 GMT
+Content-Type: text/html
+Transfer-Encoding: chunked
+Connection: keep-alive
+ETag: W/"69d22b49-fe68"
+Content-Encoding: gzip
+

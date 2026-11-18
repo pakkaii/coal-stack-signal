@@ -1,0 +1,10 @@
+HTTP/1.1 200 OK
+Server: Apache-Coyote/1.1
+X-UA-Compatible: IE=EmulateIE7
+P3P: CP=CAO PSA OUR
+Set-Cookie: JSESSIONID=1B3747C534E81D5B2341A55B4A5B8227; Path=/perxxgkinfo
+Content-Type: text/html;charset=UTF-8
+Content-Language: zh-CN
+Transfer-Encoding: chunked
+Date: Wed, 18 Nov 2026 10:02:01 GMT
+

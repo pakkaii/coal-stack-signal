@@ -1,0 +1,126 @@
+{
+ "code": 200,
+ "msg": "调用成功",
+ "data": [
+  {
+   "code": "430000000",
+   "codePath": "0.430000000",
+   "codeLevel": "2",
+   "name": "湖南省",
+   "id": "20448CB8-F576-4EDB-BCBF-A63FB4A0747D",
+   "status": 1
+  },
+  {
+   "code": "430100000",
+   "codePath": "0.430000000.430100000",
+   "codeLevel": "3",
+   "name": "长沙市",
+   "id": "C5370165-53A5-4E56-89AD-AD885FDF2905",
+   "status": 1
+  },
+  {
+   "code": "430200000",
+   "codePath": "0.430000000.430200000",
+   "codeLevel": "3",
+   "name": "株洲市",
+   "id": "CC608579-CB01-4893-A2A3-9355B50F0D49",
+   "status": 1
+  },
+  {
+   "code": "430300000",
+   "codePath": "0.430000000.430300000",
+   "codeLevel": "3",
+   "name": "湘潭市",
+   "id": "8512DB9C-11A7-4ADA-8CDA-FF8EDA3E3E4B",
+   "status": 1
+  },
+  {
+   "code": "430400000",
+   "codePath": "0.430000000.430400000",
+   "codeLevel": "3",
+   "name": "衡阳市",
+   "id": "3C077F31-6DEB-4D93-B11E-C1B15F855CEF",
+   "status": 1
+  },
+  {
+   "code": "430500000",
+   "codePath": "0.430000000.430500000",
+   "codeLevel": "3",
+   "name": "邵阳市",
+   "id": "87C934BF-A70C-4E9F-A230-6B190486C9E0",
+   "status": 1
+  },
+  {
+   "code": "430600000",
+   "codePath": "0.430000000.430600000",
+   "codeLevel": "3",
+   "name": "岳阳市",
+   "id": "EB97C367-5AB7-4E25-BF1C-F7CF9AE1132F",
+   "status": 1
+  },
+  {
+   "code": "430700000",
+   "codePath": "0.430000000.430700000",
+   "codeLevel": "3",
+   "name": "常德市",
+   "id": "934860DD-5088-4C79-9DA0-78E1B993CF94",
+   "status": 1
+  },
+  {
+   "code": "430800000",
+   "codePath": "0.430000000.430800000",
+   "codeLevel": "3",
+   "name": "张家界市",
+   "id": "268675FC-DD75-4286-B37F-07A74FDD0408",
+   "status": 1
+  },
+  {
+   "code": "430900000",
+   "codePath": "0.430000000.430900000",
+   "codeLevel": "3",
+   "name": "益阳市",
+   "id": "248ECD34-C9CC-4F2A-AA11-2B6630A54522",
+   "status": 1
+  },
+  {
+   "code": "431000000",
+   "codePath": "0.430000000.431000000",
+   "codeLevel": "3",
+   "name": "郴州市",
+   "id": "6D3C115D-BE53-4A9B-8245-E1F06312F835",
+   "status": 1
+  },
+  {
+   "code": "431100000",
+   "codePath": "0.430000000.431100000",
+   "codeLevel": "3",
+   "name": "永州市",
+   "id": "29186720-ACD0-4B0C-9F9C-E447184DABAF",
+   "status": 1
+  },
+  {
+   "code": "431200000",
+   "codePath": "0.430000000.431200000",
+   "codeLevel": "3",
+   "name": "怀化市",
+   "id": "7288299B-CE5D-46F0-B4D8-06429B996A0F",
+   "status": 1
+  },
+  {
+   "code": "431300000",
+   "codePath": "0.430000000.431300000",
+   "codeLevel": "3",
+   "name": "娄底市",
+   "id": "B27DCDD8-D16E-4CDC-9CDB-8E2F96B548A8",
+   "status": 1
+  },
+  {
+   "code": "433100000",
+   "codePath": "0.430000000.433100000",
+   "codeLevel": "3",
+   "name": "湘西土家族苗族自治州",
+   "id": "09EFBD38-8E27-47DB-B157-4C78F1ABD839",
+   "status": 1
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+HTTP/1.1 200 OK
+Server: nginx
+Date: Wed, 18 Nov 2026 14:23:18 GMT
+Content-Type: application/json;charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Set-Cookie: JSESSIONID=B3A8BC987342F5C43C51351D21DE1025; Path=/qyzxjc/PollutionMonitor; HttpOnly
+X-Frame-Options: SAMEORIGIN
+Strict-Transport-Security: max-age=63072000; includeSubdomains; preload
+X-XSS-Protection: 1
+Set-Cookie: Path=/; HttpOnly; Secure; SameSite=Lax;
+Permissions-Policy: camera=(), microphone=(), geolocation=(self), payment=(), usb=(), accelerometer=(), gyroscope=(), magnetometer=()
+Content-Security-Policy: frame-ancestors 'self' 
+Referrer-Policy: strict-origin-when-cross-origin
+X-Content-Type-Options: nosniff
+X-Permitted-Cross-Domain-Policies:: master-only
+X-Download-Options: noopen
+

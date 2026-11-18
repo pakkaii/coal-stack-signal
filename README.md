@@ -4,7 +4,7 @@ Tests whether hourly stack-monitoring data from Chinese coal plants can estimate
 output of China Resources Power (836.HK) and Huaneng Power International (902.HK / 600011.SS)
 before the companies publish it.
 
-Status: Phase 0 (setup) done; Phase 1 (plant list) done, awaiting review. See ASSUMPTIONS.md for open choices.
+Status: Phases 0 and 1 done; Phase 2 (source check) done, awaiting review. See ASSUMPTIONS.md for open choices.
 
 ## Folder layout
 
@@ -14,25 +14,29 @@ plants.csv            Phase 1: one row per consolidated coal plant
 readings.csv          Phase 3: hourly stack readings
 src/                  one script per step, run in order
 sources/              original documents: company filings and Global Energy Monitor files (see sources/README.md)
-data/reference/       releases.csv (filing catalogue), plants_excluded.csv, gem/ (ownership rows used)
+data/reference/       releases.csv (filing catalogue), plants_excluded.csv, platform_check.csv (Phase 2), gem/ (ownership rows used)
 data/raw/hkex|sse|cninfo/      saved filing indexes and text extracted from filings
-data/raw/platforms/<province>/ saved monitoring-platform responses (Phase 3)
+data/raw/platforms/<source>/   saved platform responses; phase2/ holds the source-check requests, notes and records
 data/company/         company output figures, training months only
 data/company/holdout/ held-out figures; stays empty until rules.md is committed
 data/index/           daily and monthly plant and company index files
 charts/               PNG charts
-logs/                 collection logs and stop reasons
+logs/                 probe_index.jsonl (every request sent), stops/ (hosts not to be contacted again, with the reason)
 ```
 
 ## Setup
 
-Needs Python 3.10+, curl and pdftotext (poppler-utils). `pip install pdfplumber openpyxl`.
+Needs Python 3.10+, curl, git and pdftotext. `python -m pip install pdfplumber openpyxl matplotlib`.
+On Windows the interpreter is `python`; on Linux or macOS use `python3` in the commands below.
 
 ```
 python3 src/fetch_filings.py            # filing indexes; reuses saved responses
 python3 src/build_release_catalogue.py  # writes data/reference/releases.csv
 python3 src/extract_gem.py              # only if data/reference/gem/ is missing; needs the 64 MB ownership file
 python3 src/build_plants.py             # writes plants.csv and data/reference/plants_excluded.csv
+python3 src/probe.py -h                 # Phase 2 onward: the only way requests are sent (one at a time, 2-5 s pause, saved, never repeated)
+python3 src/phase2_overview.py          # prints the saved Phase 2 test records
+python3 src/build_platform_check.py     # writes data/reference/platform_check.csv and charts/phase2_platform_check.png
 ```
 
 ## Measured run times
@@ -44,3 +48,5 @@ python3 src/build_plants.py             # writes plants.csv and data/reference/p
 | build_release_catalogue.py | 0 | under 1 s |
 | extract_gem.py | 0 | about 2 min (reads a 64 MB workbook) |
 | build_plants.py | 0 | about 5 s |
+| Phase 2 source check (probe.py) | 464 | about 1 h 25 min of requests over two sittings on 18 Nov 2026 |
+| build_platform_check.py | 0 | about 2 s |

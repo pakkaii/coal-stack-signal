@@ -1,0 +1,1 @@
+2026-11-18T17:54:00+08:00 | guangdong | Statutory disclosure system (企业环境信息依法披露系统): enterprise list and detail pages load openly, but every disclosure report is behind an arithmetic CAPTCHA (下载验证, /gdeepub/api/dalapi/get_captcha) as shown in saved file 009_9048f4ab.html. CAPTCHA not requested or attempted. System holds annual/ad-hoc reports only, no hourly stack data.

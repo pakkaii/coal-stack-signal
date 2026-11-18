@@ -1,0 +1,255 @@
+{
+ "issues": [
+  {
+   "claim": "Agency website sthj.hlj.gov.cn (黑龙江省生态环境厅, Heilongjiang Department of Ecology and Environment) does not load: plain timeout 3 of 3 (http twice, https once), 18:00-18:06 Singapore time; access_barrier = timeout",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 1, 2, 3: status 0, 0 bytes, 'curl exit 28 ... Connection timed out after 15008/15017/15003 milliseconds', times 18:00:48, 18:02:11, 18:06:22 +08:00. Header stubs 001_5c7f122e.headers.txt, 002_1b31f5b7.headers.txt, 003_5c7f122e.headers.txt are 0 bytes. No body exists, so no CAPTCHA/sign-in/block page could have been seen."
+  },
+  {
+   "claim": "A WebFetch reference attempt on the agency site got 'connect ECONNREFUSED 116.182.14.239:443' (and a DNS lookup resolved the host to 116.182.14.239)",
+   "verdict": "unsupported",
+   "evidence": "Only written in NOTES.md (lines 34 and 53-55). No saved response and no request-log row exists for either. It also says nothing about this machine's connection (WebFetch runs elsewhere). Removed from the corrected record as evidence."
+  },
+  {
+   "claim": "how_found: the provincial government portal pages 006 and 014 link 省生态环境厅 (Provincial Department of Ecology and Environment) to sthj.hlj.gov.cn, including http://sthj.hlj.gov.cn/sthj/gkzn/public_zfxxgk.shtml?tab=gkzn",
+   "verdict": "supported",
+   "evidence": "006_5a6627d7.html line 2789: <a href=\"http://sthj.hlj.gov.cn/\">省生态环境厅</a>. 014_910af2ae.html line 771: href=\"http://sthj.hlj.gov.cn/sthj/c111974/public_tt.shtml\"; line 1766: href=\"http://sthj.hlj.gov.cn/sthj/gkzn/public_zfxxgk.shtml?tab=gkzn\"."
+  },
+  {
+   "claim": "Provincial portal www.hlj.gov.cn loads (HTTP 200: 006, 013, 014) but publishes no monitoring-platform address",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 6, 7, 13, 14 all status 200 (149292, 45757, 840, 137501 bytes). A search of 006 and 014 for 监测 (monitoring), 自动监控 (automatic monitoring), 排污 (pollutant discharge), 污染源 (pollution source), wryjc, cnemc, ipe.org finds nothing; the only hit in 007 is the echoed search term. 013 is an 840-byte meta-refresh to /hlj/c108397/zfxxgk.shtml. Note: the remark in NOTES.md that the portal sits behind 'dbappwaf / saaswaf' is not visible in any saved header or body; 'behind a content-delivery service' is only an inference from four different remote IPs in the log."
+  },
+  {
+   "claim": "Old address http://1.189.191.146:8000/zxjc/ did not connect, twice",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 4 (18:09:20): status 0, 'curl exit 7 ... Failed to connect to 1.189.191.146 port 8000 after 14336 ms: Could not connect to server'; seq 8 (18:13:22): 'curl exit 28 ... Connection timed out after 15016 milliseconds'. 004_043fb0ec.headers.txt and 008_043fb0ec.headers.txt are 0 bytes."
+  },
+  {
+   "claim": "access_barrier for 1.189.191.146:8000 is 'connection_refused'",
+   "verdict": "unsupported",
+   "evidence": "Neither saved error says the connection was refused. The first is curl's generic could-not-connect error after 14.3 s (an active refusal normally returns within a second or two); the retry is a plain 15 s timeout. Corrected to 'timeout' with both error texts quoted."
+  },
+  {
+   "claim": "1.189.191.146:8000/zxjc/ is the 黑龙江省重点监控企业自行监测信息发布平台 (Heilongjiang key monitored enterprises self-monitoring information publishing platform), kind self_monitoring_disclosure",
+   "verdict": "unsupported",
+   "evidence": "No saved response, search result or official page ties this address or this name to Heilongjiang; the log note itself says 'LEAD from memory'. The record already flags it as unconfirmed; in the corrected record kind is downgraded to 'other' and the name is marked as claimed only."
+  },
+  {
+   "claim": "National platform entry: not tested by this agent; province code 230000 Heilongjiang appears in the national agent's saved router script; kind uses_national_platform",
+   "verdict": "supported",
+   "evidence": "No wryjc.cnemc.cn row in heilongjiang/requests.jsonl. national/phase2/003_b74c80c4.js contains new Set([...'220000','230000','310000'...]) with 23 codes next to the route /gkpt/mainZxjc/:adcode. Caveats: this shows only that the national page code accepts 230000; the 230000 page itself was never requested by anyone (the national log shows only .../mainZxjc/370000, Shandong), and it does not prove Heilongjiang has no separate provincial page."
+  },
+  {
+   "claim": "National public data API answers HTTP 400 'missing signature' to an ordinary request, can demand a CAPTCHA, and the national agent stopped; public side shows only manual-sampling tabs",
+   "verdict": "supported",
+   "evidence": "national/phase2/006_46ff28bc.json = {\"code\":400,\"message\":\"missing signature\",\"result\":null} (national log seq 6, sheng=370000, not 230000). The CAPTCHA demand and the manual-only tab list are the national agent's reading of the page script (national NOTES.md lines 36-47), not something seen in a live response; the record words this correctly."
+  },
+  {
+   "claim": "All measurement fields unknown, time resolution unknown, history 'not tested', no request recipe, registration unknown (all three platform entries)",
+   "verdict": "supported",
+   "evidence": "No saved response in heilongjiang/phase2 is a data response of any kind: the only bodies are five government-portal HTML pages (006, 007, 010, 014, 017), one 840-byte redirect (013) and one 162-byte truncated page (011)."
+  },
+  {
+   "claim": "Four target plants, all Huaneng Power International 华能国际 (Hegang 1200 MW, Daqing 700 MW, Yichun 700 MW, Xinhua 330 MW = 2,930 MW); China Resources Power 华润电力 has none; all 'not_searched', no hourly data seen",
+   "verdict": "supported",
+   "evidence": "plants.csv lines 43, 48, 85, 88 are the only rows with province 'Heilongjiang 黑龙江' and match the names and capacities given. No request in the log is an enterprise search on any platform."
+  },
+  {
+   "claim": "City portals: Hegang www.hegang.gov.cn loaded once then failed 3 times; Yichun www.yc.gov.cn loaded on the second try then failed twice; Daqing www.daqing.gov.cn failed twice (010 and 017 loaded; 009, 011, 012, 015, 016, 018, 019, 020 failed)",
+   "verdict": "supported",
+   "evidence": "requests.jsonl: seq 10 status 200 (82781 bytes, title 鹤岗市人民政府 Hegang Municipal People's Government); seq 11 HTTP 200 headers then 'curl exit 56 ... Connection was reset' after 162 bytes (011_fb9c0bb4.html is the first 162 bytes of an ordinary HTML head, not a block page); seq 12, 15 timeouts; seq 16 timeout, seq 17 status 200 (91253 bytes, title 伊春市人民政府 Yichun Municipal People's Government); seq 18, 19 timeouts; seq 9, 20 timeouts. Neither saved city home page (010, 017) contains any monitoring or ecology-bureau link."
+  },
+  {
+   "claim": "stopped = false; no CAPTCHA, sign-in wall, phone-number request, block page or anti-bot challenge was met on any Heilongjiang host",
+   "verdict": "supported",
+   "evidence": "The helper's hint words are not gates: in 007_4cfab793.html, 登录 (sign in) is a header link, and 手机号 (phone number) / 验证码 (verification code) sit in a search-feedback pop-up form (class dissatisfied-draw-verification); in 014_910af2ae.html they sit in the 'request government information' form (fields mobilephone, captcha). All public content was served with HTTP 200 and no 403/412 or script-only page appears in any saved body or header file."
+  },
+  {
+   "claim": "requests_used = 20 (of 80)",
+   "verdict": "supported",
+   "evidence": "python src/probe.py --tag heilongjiang --log reports \"requests\": 20; requests.jsonl has rows seq 1-20. The budget figure 80 is stated only in NOTES.md."
+  },
+  {
+   "claim": "Open question: the provincial portal's own site search (www.hlj.gov.cn/so/s) 'was not used'",
+   "verdict": "contradicted",
+   "evidence": "requests.jsonl seq 7 (18:11:37) is a GET to https://www.hlj.gov.cn/so/s?qt=自行监测信息发布平台 (search term: 'self-monitoring information publishing platform'), saved as 007_4cfab793.html. It returned only an empty search shell (results are loaded by script from the outside service so-gov.cn, which was not called). Correct wording: one query was sent, no results were retrieved."
+  },
+  {
+   "claim": "usable_for_collection = no; best_platform_url empty",
+   "verdict": "supported",
+   "evidence": "No platform page of any kind was retrieved for Heilongjiang. Strictly this means 'no usable source was found or reached in this test' (one evening, 18:00-22:47 Singapore time), not 'no source exists': whether a provincial automatic-monitoring page exists was never established."
+  }
+ ],
+ "rule_breaches": [
+  "Not a stop-rule breach but a breach of the request-method rule, recorded only in NOTES.md (lines 53-55), not in the request log: the agent used WebFetch on the agency home page sthj.hlj.gov.cn (the very host under test) and got 'connect ECONNREFUSED 116.182.14.239:443'. That request skipped the queue, was not saved, and ran from another country. NOTES.md line 34 also mentions a plain DNS lookup of the same host made outside the helper (not an HTTP request). Neither result is used in the corrected record.",
+  "Borderline, for the owner's judgement: requests.jsonl seq 7 sent one query through the provincial government portal's site-search box (https://www.hlj.gov.cn/so/s?qt=...). It went through the helper, was public, met no CAPTCHA and is saved (007_4cfab793.html), but a site search is a form that is not a monitoring-data query, and the record wrongly says the site search 'was not used'.",
+  "No stop-rule breach found in the request log itself: no wall was ever met, so there are no requests after a wall; all 20 requests are GET; no sign-in, registration or POST; the only extra header ever sent is an ordinary Referer (seq 7, 11-15, 18-19); no --insecure; each failed URL was retried at most once."
+ ],
+ "corrected": {
+  "province": "Heilongjiang 黑龙江",
+  "platforms": [
+   {
+    "name_cn": "全国污染源监测数据管理与共享系统 / 全国环境监测数据公开平台（黑龙江 230000）",
+    "name_en": "National Pollution Source Monitoring Data Management and Sharing System / National Environmental Monitoring Data Disclosure Platform (Heilongjiang page, province code 230000)",
+    "url": "https://wryjc.cnemc.cn/gkpt/mainZxjc/230000",
+    "kind": "uses_national_platform",
+    "loads": "not_tested",
+    "access_barrier": "anti_bot_challenge",
+    "barrier_detail": "The Heilongjiang page (code 230000) itself was never requested by any agent. The barrier is taken from the national agent's saved test on the same host with Shandong's code 370000: the public data API answered HTTP 400 {\"code\":400,\"message\":\"missing signature\"} to an ordinary request (data/raw/platforms/national/phase2/006_46ff28bc.json), i.e. it only answers requests carrying a signature computed by the page's script. The national agent stopped there. That the server can also demand a CAPTCHA is read from the page script only, not seen in a response.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "time_resolution": "unknown (the national agent's reading of the page script found only manual-sampling tabs, 废气手工 = waste gas manual etc., and no automatic/hourly view; never seen as live data)",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "not tested",
+    "how_found": "Not from a Heilongjiang page. The national agent's saved router script data/raw/platforms/national/phase2/003_b74c80c4.js lists 230000 among 23 province codes next to the route /gkpt/mainZxjc/:adcode. This shows the national page code accepts Heilongjiang's code; it does not prove that Heilongjiang has no separate provincial page.",
+    "load_detail": "Not requested under the heilongjiang tag (no wryjc.cnemc.cn row in data/raw/platforms/heilongjiang/phase2/requests.jsonl). In the national log only .../gkpt/mainZxjc/370000 (Shandong) was fetched, HTTP 200, an empty 633-byte shell page.",
+    "fields_detail": "unknown (no data response exists)",
+    "request_recipe": "none; not tested. See the national agent's record.",
+    "requests_per_plant_month": "unknown",
+    "evidence_files": [
+     "data/raw/platforms/national/phase2/NOTES.md",
+     "data/raw/platforms/national/phase2/003_b74c80c4.js",
+     "data/raw/platforms/national/phase2/006_46ff28bc.json",
+     "data/raw/platforms/national/phase2/requests.jsonl"
+    ]
+   },
+   {
+    "name_cn": "黑龙江省生态环境厅 网站（查找自动监控数据公开入口）",
+    "name_en": "Heilongjiang Department of Ecology and Environment website (the place where a provincial automatic-monitoring disclosure page would be linked; no such platform address was found)",
+    "url": "http://sthj.hlj.gov.cn/",
+    "kind": "other",
+    "loads": "no",
+    "access_barrier": "timeout",
+    "barrier_detail": "Plain connection timeout after 15 s on http (twice) and https (once), 18:00-18:06 Singapore time on 2026-11-18. Nothing came back at all, so no CAPTCHA, sign-in or block page was seen. Tested on one evening only; whether the failure is permanent for this connection is unknown.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "time_resolution": "unknown",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "not tested: no data page was ever reached",
+    "how_found": "Linked as 省生态环境厅 (Provincial Department of Ecology and Environment) from the provincial government portal pages that did load: data/raw/platforms/heilongjiang/phase2/006_5a6627d7.html (line 2789, http://sthj.hlj.gov.cn/) and 014_910af2ae.html (lines 771 and 1766, http://sthj.hlj.gov.cn/sthj/c111974/public_tt.shtml and http://sthj.hlj.gov.cn/sthj/gkzn/public_zfxxgk.shtml?tab=gkzn, the agency's information-disclosure pages).",
+    "load_detail": "status 0, 0 bytes, 'curl exit 28: Connection timed out' three times (requests.jsonl seq 1-3; header stubs 001_5c7f122e, 002_1b31f5b7, 003_5c7f122e are empty). A remembered former agency domain www.hljdep.gov.cn does not resolve (seq 5, 'curl exit 6: Could not resolve host'). The provincial portal www.hlj.gov.cn loads (HTTP 200, 4 of 4: 006, 007, 013, 014) but none of its saved pages contains a monitoring-platform address.",
+    "fields_detail": "unknown",
+    "request_recipe": "none. Reachability probe only: python src/probe.py --tag heilongjiang --url \"http://sthj.hlj.gov.cn/\" (answers from the saved failed attempt; the one allowed retry has been used).",
+    "requests_per_plant_month": "unknown",
+    "evidence_files": [
+     "data/raw/platforms/heilongjiang/phase2/001_5c7f122e.headers.txt",
+     "data/raw/platforms/heilongjiang/phase2/002_1b31f5b7.headers.txt",
+     "data/raw/platforms/heilongjiang/phase2/003_5c7f122e.headers.txt",
+     "data/raw/platforms/heilongjiang/phase2/006_5a6627d7.html",
+     "data/raw/platforms/heilongjiang/phase2/014_910af2ae.html",
+     "data/raw/platforms/heilongjiang/phase2/requests.jsonl",
+     "data/raw/platforms/heilongjiang/phase2/NOTES.md"
+    ]
+   },
+   {
+    "name_cn": "未经证实的旧地址（据称为 黑龙江省重点监控企业自行监测信息发布平台）",
+    "name_en": "Unconfirmed old address (claimed from memory to be the Heilongjiang key monitored enterprises self-monitoring information publishing platform; no saved page or official source confirms the address or the name)",
+    "url": "http://1.189.191.146:8000/zxjc/",
+    "kind": "other",
+    "loads": "no",
+    "access_barrier": "timeout",
+    "barrier_detail": "No answer on either attempt. First: 'curl exit 7: Failed to connect to 1.189.191.146 port 8000 after 14336 ms: Could not connect to server' (a generic could-not-connect error after 14 s, not an explicit refusal). Single retry: 'curl exit 28: Connection timed out after 15016 milliseconds'. It is not known whether this address is in use or was ever correct.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "time_resolution": "unknown",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "not tested: the entry page never loaded",
+    "how_found": "From the testing agent's memory only (log note: 'LEAD from memory of older public lists'). Not confirmed by any search result, official page or saved response. Treat as a lead, not a finding.",
+    "load_detail": "status 0, 0 bytes, twice: requests.jsonl seq 4 and seq 8; header stubs 004_043fb0ec.headers.txt and 008_043fb0ec.headers.txt are empty.",
+    "fields_detail": "unknown",
+    "request_recipe": "none. Reachability probe only: python src/probe.py --tag heilongjiang --url \"http://1.189.191.146:8000/zxjc/\" (answers from the saved failed attempt).",
+    "requests_per_plant_month": "unknown",
+    "evidence_files": [
+     "data/raw/platforms/heilongjiang/phase2/004_043fb0ec.headers.txt",
+     "data/raw/platforms/heilongjiang/phase2/008_043fb0ec.headers.txt",
+     "data/raw/platforms/heilongjiang/phase2/requests.jsonl"
+    ]
+   }
+  ],
+  "best_platform_url": "",
+  "usable_for_collection": "no",
+  "plants_checked": [
+   {
+    "company": "Huaneng Power International 华能国际",
+    "plant_en": "Hegang power station (Huaneng Hegang Power Generation Co Ltd), Hegang, 1200 MW",
+    "plant_cn": "华能鹤岗发电厂（华能鹤岗发电有限公司）",
+    "found": "not_searched",
+    "hourly_data_seen": "no",
+    "platform_enterprise_name": "",
+    "platform_enterprise_id": "",
+    "stacks_listed": "unknown",
+    "evidence_file": "data/raw/platforms/heilongjiang/phase2/requests.jsonl"
+   },
+   {
+    "company": "Huaneng Power International 华能国际",
+    "plant_en": "Huaneng Daqing power station (Huaneng Daqing Thermal Power Co Ltd), Daqing, 700 MW",
+    "plant_cn": "华能大庆热电厂（华能大庆热电有限公司）",
+    "found": "not_searched",
+    "hourly_data_seen": "no",
+    "platform_enterprise_name": "",
+    "platform_enterprise_id": "",
+    "stacks_listed": "unknown",
+    "evidence_file": "data/raw/platforms/heilongjiang/phase2/requests.jsonl"
+   },
+   {
+    "company": "Huaneng Power International 华能国际",
+    "plant_en": "Yichun cogen power station (Huaneng Yichun Thermal Power Co Ltd), Yichun, 700 MW",
+    "plant_cn": "华能伊春热电（华能伊春热电有限公司）",
+    "found": "not_searched",
+    "hourly_data_seen": "no",
+    "platform_enterprise_name": "",
+    "platform_enterprise_id": "",
+    "stacks_listed": "unknown",
+    "evidence_file": "data/raw/platforms/heilongjiang/phase2/requests.jsonl"
+   },
+   {
+    "company": "Huaneng Power International 华能国际",
+    "plant_en": "Xinhua power station (Huaneng Xinhua Power Generation Co Ltd), Daqing, 330 MW",
+    "plant_cn": "华能新华发电厂（华能新华发电有限责任公司）",
+    "found": "not_searched",
+    "hourly_data_seen": "no",
+    "platform_enterprise_name": "",
+    "platform_enterprise_id": "",
+    "stacks_listed": "unknown",
+    "evidence_file": "data/raw/platforms/heilongjiang/phase2/requests.jsonl"
+   }
+  ],
+  "stopped": false,
+  "stop_reason": "No stop rule was triggered on any Heilongjiang host: every failure in the log is a plain timeout, could-not-connect, DNS failure or connection reset, and the pages that loaded were ordinary government portal pages. Work ended after 20 requests because no page that loaded published a platform address, the agency website timed out, and web search was unavailable for the run.",
+  "requests_used": 20,
+  "open_questions": [
+   "Does Heilongjiang have a separate public page for automatic (online, CEMS) monitoring data of key polluters (重点排污单位自动监控数据公开, key polluter automatic monitoring data disclosure)? Never established. No web search was run for this province (search budget exhausted), so the cheapest next step is a search for the address, followed by a probe.py test of whatever turns up.",
+   "The agency website sthj.hlj.gov.cn (黑龙江省生态环境厅, Heilongjiang Department of Ecology and Environment) timed out 3 of 3 times between 18:00 and 18:06 Singapore time on one evening. Permanent for this connection, or a time-of-day / routing problem? Its retry allowance is used up; testing again needs the owner's go-ahead.",
+   "Heilongjiang government hosts were unstable from here in general: Hegang portal www.hegang.gov.cn loaded once then failed 3 times; Yichun portal www.yc.gov.cn loaded on the second try then failed twice; Daqing portal www.daqing.gov.cn failed twice. Only the provincial portal www.hlj.gov.cn loaded every time (4 of 4). Even if a provincial platform exists, collection from this connection may be unreliable.",
+   "The national platform (wryjc.cnemc.cn) page code accepts Heilongjiang's code 230000, but the national agent stopped at a script-computed request signature (HTTP 400 'missing signature') and reports, from the page script only, that the public side offers manual-sampling data rather than hourly readings. Whether to pursue it is the owner's decision.",
+   "One query was sent through the provincial portal's site search (requests.jsonl seq 7, saved 007_4cfab793.html); it returned an empty shell because results are loaded by script from an outside search service (so-gov.cn), which was not called. Should a later run be allowed to use that search service to find the agency's monitoring-data page?",
+   "The address http://1.189.191.146:8000/zxjc/ is a lead from the testing agent's memory only and did not connect; it is not confirmed to be current, correct, or even a Heilongjiang platform.",
+   "All four Heilongjiang target plants belong to Huaneng Power International 华能国际 (2,930 MW in total); China Resources Power 华润电力 has none in this province in plants.csv. If no source is found, these four plants would have to be covered from another source or left out."
+  ],
+  "summary_plain_english": "Checked against the saved files, the Heilongjiang 黑龙江 record holds up in substance: nothing that publishes stack monitoring data was reached from this Singapore connection, and no company list, field list or hourly reading exists on disk for any of the four target plants (all Huaneng Power International 华能国际: Hegang 鹤岗 1200 MW, Daqing 大庆 700 MW, Yichun 伊春 700 MW, Xinhua 新华 330 MW). The environment agency's website (黑龙江省生态环境厅, Heilongjiang Department of Ecology and Environment, sthj.hlj.gov.cn) timed out three times out of three; the provincial government portal www.hlj.gov.cn loaded four times out of four but its saved pages only link back to that unreachable agency site and contain no monitoring-platform address; city portals for Hegang, Yichun and Daqing were unstable or timed out. No CAPTCHA, sign-in wall or block page was met: the verification-code and phone-number words the helper flagged on two portal pages belong to a feedback form and an information-request form, not to a gate. Four corrections were made. (1) The old address 1.189.191.146:8000 was labelled 'connection refused', but the saved errors show only a generic could-not-connect followed by a timeout, and its identity as a Heilongjiang platform comes from memory alone, so it is now an unconfirmed lead of kind 'other'. (2) The record said the portal's site search was not used; the log shows one query was sent (it returned an empty shell). (3) A WebFetch result quoted for the agency site has no saved response, did not come from this connection and was against the request-method rule, so it is dropped. (4) For the national platform the barrier is now stated from the national agent's saved 'missing signature' response, with the caveat that Heilongjiang's own page (code 230000) was never requested. All tests were on one evening (18:00 to 22:47 Singapore time, 18 November 2026), so 'not usable' means nothing usable was found or reached in this test; whether a separate provincial automatic-monitoring page exists remains unknown. Files are under C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/heilongjiang/phase2/ (requests.jsonl, NOTES.md and the numbered responses)."
+ },
+ "worth_followup": false,
+ "followup_tasks": []
+}

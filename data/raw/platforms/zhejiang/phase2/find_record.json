@@ -1,0 +1,168 @@
+{
+ "province": "Zhejiang 浙江",
+ "platforms": [
+  {
+   "name_cn": "浙江省污染源自动监控信息管理平台",
+   "name_en": "Zhejiang pollution source automatic monitoring information management platform (provincial CEMS platform, said to have a guest entrance)",
+   "url": "https://zxjk.sthjt.zj.gov.cn/zxjk3/login.jsp",
+   "kind": "automatic_monitoring_disclosure",
+   "how_found": "Web search result (page title and snippet naming the platform, with '游客入口' = guest entrance). The agency website column that should confirm the current address (https://sthjt.zj.gov.cn/col/col1229589250/index.html, with a 2025-12-12 notice about a changed access entry) could not be opened from this machine, so the address is not confirmed against the agency's own site.",
+   "loads": "no",
+   "access_barrier": "block_page",
+   "barrier_detail": "Two different failures on the same host. (1) https://zxjk.sthjt.zj.gov.cn/zxjk3/login.jsp: TLS error, curl exit 60 SEC_E_UNTRUSTED_ROOT (certificate chain issued by an authority this Windows machine does not trust) - data/raw/platforms/zhejiang/phase2/003_00fcd431.headers.txt. The single permitted repeat with --insecure was refused by this session's permission system (auto-mode classifier) and was NOT made; I did not work around that. (2) http://zxjk.sthjt.zj.gov.cn/zxjk3/login.jsp (plain http, remote IP 223.4.72.48): HTTP 403 with an application-firewall block page titled '405', text '很抱歉，由于您访问的URL有可能对网站造成安全威胁，您的访问被阻断' = 'Sorry, your request has been blocked as it may cause potential threats to the server's security' - data/raw/platforms/zhejiang/phase2/004_d83cc524.html. Stop rule applied: host declared stopped with probe.py --stop, no further requests made.",
+   "load_detail": "https: status 0, TLS untrusted-root error after 4.3 s (003_00fcd431.headers.txt). http: HTTP 403, 65,128-byte firewall block page (004_d83cc524.html, 004_d83cc524.headers.txt). No platform content of any kind was received.",
+   "registration_needed": "unknown",
+   "flue_gas_flow": "unknown",
+   "oxygen": "unknown",
+   "so2": "unknown",
+   "nox": "unknown",
+   "pm": "unknown",
+   "temperature": "unknown",
+   "moisture": "unknown",
+   "emission_limits": "unknown",
+   "fields_detail": "Not tested: no data page or data response was reached. Unknown whether concentrations are raw 实测 or oxygen-corrected 折算.",
+   "time_resolution": "unknown (not tested)",
+   "history_earliest_confirmed": "not tested",
+   "history_detail": "Not tested. Unverified third-party lead only: the tracker page https://www.epmap.org/selfmonitorplatform (status as of 2025-10-20) lists Zhejiang as '省级自动监控平台' (provincial automatic monitoring platform) with historical data access '1周' (1 week). If true, this platform could not supply 2023-2025 history even if it loaded.",
+   "request_recipe": "None. No endpoint was reached. The only commands that produced a response were: python src/probe.py --tag zhejiang --url \"http://zxjk.sthjt.zj.gov.cn/zxjk3/login.jsp\" (returns the saved HTTP 403 block page from cache) and python src/probe.py --tag zhejiang --url \"https://zxjk.sthjt.zj.gov.cn/zxjk3/login.jsp\" (returns the saved TLS error). The host is now marked stopped in probe.py.",
+   "requests_per_plant_month": "unknown (no endpoint reached)",
+   "evidence_files": [
+    "data/raw/platforms/zhejiang/phase2/003_00fcd431.headers.txt",
+    "data/raw/platforms/zhejiang/phase2/004_d83cc524.html",
+    "data/raw/platforms/zhejiang/phase2/004_d83cc524.headers.txt",
+    "data/raw/platforms/zhejiang/phase2/NOTES.md"
+   ]
+  },
+  {
+   "name_cn": "浙江省企业自行监测信息公开平台 (后称 浙江省重点污染源监测信息管理共享平台)",
+   "name_en": "Zhejiang enterprise self-monitoring information disclosure platform (later called Zhejiang key pollution source monitoring information management and sharing platform) - former provincial platform",
+   "url": "http://app.zjepb.gov.cn:8091/zxjc/",
+   "kind": "self_monitoring_disclosure",
+   "how_found": "Platform names come from web search results (a 2015 Jinhua district notice and a discharge-permit disclosure table). The address is an old one I remembered, NOT confirmed by any search result, tested once as a lead. Third-party tracker epmap.org says the former Zhejiang local platform is shut down ('原地方平台现已停用').",
+   "loads": "no",
+   "access_barrier": "dns_failure",
+   "barrier_detail": "curl exit 6 'Could not resolve host: app.zjepb.gov.cn', twice (original and one retry). The host name no longer exists in DNS as seen from this connection.",
+   "load_detail": "Status 0, DNS failure, no response body. Files 006_2f34d34d.headers.txt and 007_2f34d34d.headers.txt.",
+   "registration_needed": "unknown",
+   "flue_gas_flow": "unknown",
+   "oxygen": "unknown",
+   "so2": "unknown",
+   "nox": "unknown",
+   "pm": "unknown",
+   "temperature": "unknown",
+   "moisture": "unknown",
+   "emission_limits": "unknown",
+   "fields_detail": "Not tested: nothing loaded.",
+   "time_resolution": "unknown",
+   "history_earliest_confirmed": "not tested",
+   "history_detail": "Not tested.",
+   "request_recipe": "None. python src/probe.py --tag zhejiang --url \"http://app.zjepb.gov.cn:8091/zxjc/\" returns the saved DNS failure.",
+   "requests_per_plant_month": "unknown",
+   "evidence_files": [
+    "data/raw/platforms/zhejiang/phase2/006_2f34d34d.headers.txt",
+    "data/raw/platforms/zhejiang/phase2/007_2f34d34d.headers.txt"
+   ]
+  },
+  {
+   "name_cn": "全国污染源监测数据管理与共享系统 (排污单位自行监测信息公开平台)",
+   "name_en": "National pollution source monitoring data management and sharing system (enterprise self-monitoring disclosure platform)",
+   "url": "https://wryjc.cnemc.cn/",
+   "kind": "uses_national_platform",
+   "how_found": "Inference, not an official Zhejiang statement: third-party tracker epmap.org says Zhejiang's own self-monitoring platform is shut down and only automatic monitoring is public provincially; the national platform is the usual replacement. I found no Zhejiang agency notice confirming this (agency site unreachable from here).",
+   "loads": "not_tested",
+   "access_barrier": "other",
+   "barrier_detail": "Not tested by this agent (reserved for the national-platform agent; helper refuses this host for the zhejiang tag).",
+   "load_detail": "Not tested.",
+   "registration_needed": "unknown",
+   "flue_gas_flow": "unknown",
+   "oxygen": "unknown",
+   "so2": "unknown",
+   "nox": "unknown",
+   "pm": "unknown",
+   "temperature": "unknown",
+   "moisture": "unknown",
+   "emission_limits": "unknown",
+   "time_resolution": "unknown",
+   "history_earliest_confirmed": "not tested",
+   "request_recipe": "Not tested here; see the national-platform agent's record.",
+   "evidence_files": [
+    "data/raw/platforms/zhejiang/phase2/NOTES.md"
+   ]
+  },
+  {
+   "name_cn": "浙江省生态环境厅网站 - 污染源自动监控栏目",
+   "name_en": "Zhejiang Department of Ecology and Environment website - 'pollution source automatic monitoring' column (the agency page that should link to the platform; not a data platform itself)",
+   "url": "https://sthjt.zj.gov.cn/col/col1229589250/index.html",
+   "kind": "other",
+   "how_found": "Web search. Search snippets say this column lists a notice dated 2025-12-12, '关于浙江省污染源自动监控信息管理平台访问入口变更的通知' (Notice on the change of access entry for the Zhejiang pollution source automatic monitoring information management platform).",
+   "loads": "no",
+   "access_barrier": "timeout",
+   "barrier_detail": "https: connection timed out after 15 s, twice. http (remote IP 203.107.63.57): connection reset after 20 s (curl exit 56). The notice text and the new access address could not be read.",
+   "load_detail": "Status 0 on all three attempts; no body. Files 001_8178e317.headers.txt, 002_8178e317.headers.txt, 005_b70949c9.headers.txt.",
+   "registration_needed": "unknown",
+   "flue_gas_flow": "unknown",
+   "oxygen": "unknown",
+   "so2": "unknown",
+   "nox": "unknown",
+   "pm": "unknown",
+   "emission_limits": "unknown",
+   "time_resolution": "not applicable (agency web page)",
+   "history_earliest_confirmed": "not tested",
+   "request_recipe": "None. python src/probe.py --tag zhejiang --url \"https://sthjt.zj.gov.cn/col/col1229589250/index.html\" returns the saved timeout.",
+   "evidence_files": [
+    "data/raw/platforms/zhejiang/phase2/001_8178e317.headers.txt",
+    "data/raw/platforms/zhejiang/phase2/002_8178e317.headers.txt",
+    "data/raw/platforms/zhejiang/phase2/005_b70949c9.headers.txt"
+   ]
+  }
+ ],
+ "usable_for_collection": "no",
+ "plants_checked": [
+  {
+   "company": "Huaneng Power International 华能国际",
+   "plant_en": "Yuhuan power station (Huaneng International Power Co Ltd Yuhuan Power Plant), Taizhou, 4x1050 MW",
+   "plant_cn": "华能玉环发电厂 (华能国际电力股份有限公司玉环电厂)",
+   "found": "not_searched",
+   "hourly_data_seen": "unknown",
+   "stacks_listed": "unknown"
+  },
+  {
+   "company": "Huaneng Power International 华能国际",
+   "plant_en": "Huaneng Changxing power station (Huaneng International Power Co Ltd Changxing Power Plant), Huzhou, 2x660 MW",
+   "plant_cn": "华能长兴电厂 (华能国际电力股份有限公司长兴电厂)",
+   "found": "not_searched",
+   "hourly_data_seen": "unknown",
+   "stacks_listed": "unknown"
+  },
+  {
+   "company": "China Resources Power 华润电力",
+   "plant_en": "China Resources Wenzhou power station Phase I (China Resources Power (Wenzhou) Co Ltd), Wenzhou, 2x1000 MW",
+   "plant_cn": "溫州 华润电力温州发电厂 (华润电力（温州）有限公司)",
+   "found": "not_searched",
+   "hourly_data_seen": "unknown",
+   "stacks_listed": "unknown"
+  },
+  {
+   "company": "China Resources Power 华润电力",
+   "plant_en": "Longgang / Wenzhou Phase II (China Resources Power (Wenzhou) Co Ltd), Wenzhou, 2x1000 MW",
+   "plant_cn": "龍港 华润电力温州发电厂 (华润电力（温州）有限公司)",
+   "found": "not_searched",
+   "hourly_data_seen": "unknown",
+   "stacks_listed": "unknown"
+  }
+ ],
+ "stopped": true,
+ "stop_reason": "The only live candidate, the provincial automatic-monitoring platform host zxjk.sthjt.zj.gov.cn, returned an application-firewall block page (HTTP 403, 'your request has been blocked', saved as data/raw/platforms/zhejiang/phase2/004_d83cc524.html) on plain http, and an untrusted-certificate TLS error on https. Per the stop rules the host was declared stopped with probe.py --stop and no further requests were made to it. No other working Zhejiang platform was found: the old self-monitoring host does not resolve in DNS and the agency website times out / resets from this connection. The shared web-search budget also ran out before municipal (Wenzhou, Taizhou, Huzhou) platforms could be searched.",
+ "requests_used": 7,
+ "best_platform_url": "https://zxjk.sthjt.zj.gov.cn/zxjk3/login.jsp",
+ "open_questions": [
+  "HTTPS on zxjk.sthjt.zj.gov.cn failed only because this Windows machine does not trust the site's certificate (003_00fcd431.headers.txt). The brief allowed one repeat with --insecure, but this session's permission system refused that command, so it was not run. The owner would need to decide (a) whether to permit accepting that certificate and (b) whether to lift the probe.py stop on this host, given that the plain-http variant returned a firewall block page. Until then, whether the https guest entrance works from Singapore is unknown.",
+  "The agency's notice of 2025-12-12 says the platform's access entry changed; the notice could not be read because sthjt.zj.gov.cn times out (https) or resets (http) from this connection. The new address is unknown; the URL tested may be the old entry.",
+  "Web-search snippet of the login page mentions '游客入口' (guest entrance) alongside '用户名 密码 验证码' (username, password, CAPTCHA code) and a '浙里办企业端入口' (Zheliban enterprise entrance). Whether the guest entrance needs a CAPTCHA is unknown (not seen from here).",
+  "Unverified third-party lead (epmap.org, status as of 2025-10-20): Zhejiang's automatic-monitoring platform shows only about 1 week of history. If true, it cannot provide 2023-2025 hourly history even if access is solved; it would only support forward collection.",
+  "Whether Zhejiang officially directs self-monitoring disclosure to the national platform wryjc.cnemc.cn is inferred, not confirmed by a Zhejiang agency page.",
+  "Municipal platforms for Wenzhou 温州, Taizhou 台州 and Huzhou 湖州 were not searched because the shared web-search budget was exhausted; unknown whether any exist.",
+  "The address app.zjepb.gov.cn:8091/zxjc/ for the former self-monitoring platform came from memory, not from a search result; its DNS failure shows that address is dead but does not by itself prove the platform has no other address."
+ ],
+ "summary_plain_english": "Zhejiang has four target units groups at three sites: Huaneng Yuhuan (4,200 MW), Huaneng Changxing (1,320 MW) and China Resources Power Wenzhou (two phases, about 4,000 MW). The province's public platform for continuous stack-monitoring data (浙江省污染源自动监控信息管理平台, Zhejiang pollution source automatic monitoring information management platform) did not load from this Singapore connection: the secure (https) address failed because the machine does not trust the site's certificate (data/raw/platforms/zhejiang/phase2/003_00fcd431.headers.txt), and the plain (http) address returned a firewall page saying the request was blocked, HTTP 403 (data/raw/platforms/zhejiang/phase2/004_d83cc524.html). Following the stop rules I marked that host as stopped and made no further requests to it, so no plant was searched and no hourly data, fields or history were seen. The province's older self-monitoring disclosure site no longer exists in DNS (006_2f34d34d.headers.txt), and the environment agency's own website timed out or reset (001, 002, 005 header files), so I could not read its December 2025 notice about a changed platform address. A third-party tracker suggests (unverified) that the Zhejiang platform only shows about one week of history, and that company self-monitoring reports have moved to the national platform, which another agent is testing. Bottom line: Zhejiang is not usable for collection from this machine as tested; only 7 of 80 requests were used, and full notes are in C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/zhejiang/phase2/NOTES.md."
+}

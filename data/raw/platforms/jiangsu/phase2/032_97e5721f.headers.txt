@@ -1,0 +1,13 @@
+HTTP/1.1 200 OK
+Date: Wed, 18 Nov 2026 14:55:53 GMT
+Content-Type: text/html
+Transfer-Encoding: chunked
+Connection: keep-alive
+Vary: Accept-Encoding
+Vary: Accept-Encoding
+Content-Security-Policy: frame-src 'self' http://218.94.78.94:18080
+Content-Security-Policy-Report-Only: default-src 'unsafe-inline' 'self' *.nanjing.gov.cn www.gov.cn zfwzgl.www.gov.cn www.js.gov.cn www.jiangsu.gov.cn *.jszwfw.gov.cn docs.conac.cn ; script-src 'unsafe-inline'  'self' *.nanjing.gov.cn www.gov.cn www.js.gov.cn www.jiangsu.gov.cn *.jszwfw.gov.cn zfwzgl.www.gov.cn auth.mangren.com dcs.conac.cn tbm.snssdk.com sf1-scmcdn-tos.pstatp.com;frame-src 'self' http://218.94.78.94:18080; img-src 'unsafe-inline' 'self' *.nanjing.gov.cn docs.conac.cn zfwzgl.www.gov.cn; style-src 'unsafe-inline' 'self' *.nanjing.gov.cn www.gov.cn zfwzgl.www.gov.cn www.js.gov.cn www.jiangsu.gov.cn *.jszwfw.gov.cn docs.conac.cn;
+Content-Encoding: gzip
+X-Via-JSL: d048423,-
+X-Cache: bypass
+

@@ -1,0 +1,412 @@
+
+
+
+
+<meta charset="UTF-8"/>
+<meta name="renderer" content="webkit"/>
+<meta name="force-rendering" content="webkit"/>
+<meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1"/>
+
+
+
+
+
+
+
+<script type="text/javascript">
+    var csrfToken="402861b5a1ed124301a1ef1479e040c0";
+    document.onreadystatechange = function () {
+        if (document.readyState == "interactive") {
+            console.log('window.onload')
+            var myElement = document.createElement('input');
+            myElement.type = "hidden";
+            myElement.value = "402861b5a1ed124301a1ef1479e040c0";
+            myElement.id = "csrfToken";
+            document.body.prepend(myElement);
+
+
+
+        }
+    }
+
+
+</script>
+<meta name="format-detection" content="telephone=no"/>
+<script>
+    function basePath() {
+        //获取当前网址，如： http://localhost:8080/ems/Pages/Basic/Person.jsp
+        var curWwwPath = window.document.location.href;
+        //获取主机地址之后的目录，如： /ems/Pages/Basic/Person.jsp
+        var pathName = window.document.location.pathname;
+        var pos = curWwwPath.indexOf(pathName);
+        //获取主机地址，如： http://localhost:8080
+        var localhostPath = curWwwPath.substring(0, pos);
+        //获取带"/"的项目名，如：/ems
+        var projectName = pathName.substring(0, pathName.substr(1).indexOf('/') + 1);
+        //获取项目的basePath   http://localhost:8080/ems/
+        var basePath = localhostPath + projectName + "/";
+
+        basePath = basePath.replace('qyzxjc/','qyzxjc/PollutionMonitor/');
+
+        return basePath;
+    }
+
+</script>
+
+<!DOCTYPE   "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+    <title>内蒙古自治区污染源监测数据管理与信息共享平台</title>
+    <script type="text/javascript" src="static/plugins/jquery/jquery.min.js?version=3.7.2"></script>                      <script type="text/javascript" src="res/tools/valid.1.2.js?version=3.7.2"></script><script type="text/javascript" src="static/plugins/jquery/jquery.table2excel.js?version=3.7.2"></script>   <script src="res/tools/area150000.js?version=3.7.2"></script><script src="res/tools/tool.1.0.1.js?v=1795012458985"></script><link href="static/plugins/zui-1.7.0-dist/dist/lib/datetimepicker/datetimepicker.min.css?version=3.7.2" rel="stylesheet"><script type="text/javascript" src="static/plugins/zui-1.7.0-dist/dist/lib/datetimepicker/datetimepicker.min.js?version=3.7.2"></script><link href="static/plugins/zui-1.7.0-dist/dist/lib/chosen/chosen.min.css?version=3.7.2" rel="stylesheet"><script src="static/plugins/zui-1.7.0-dist/dist/lib/chosen/chosen.min.js?version=3.7.2"></script><link type="text/css" href="res/public/public.css?version=3.7.2" rel="stylesheet"/>    <script type="text/javascript" src="res/datagrid/js/topjui.core.min.js?version=3.7.2"></script><link type="text/css" href="res/datagrid/css/topjui.core.min.css?version=3.7.2" rel="stylesheet"/>    <link type="text/css" href="res/datagrid/themes/default/topjui.blue.css?version=3.7.2" rel="stylesheet"/>    <script type="text/javascript" src="res/tools/topui-extends.js?version=3.7.2"></script>          <!-- TopJUI中文支持 -->                                                                                 <script type="text/javascript" src="res/datagrid/locale/topjui.lang.zh_CN.js?version=3.7.2"></script>                    <link href="static/plugins/zui-1.7.0-dist/dist/css/zui.min.css?version=3.7.2" rel="stylesheet"><script src="static/plugins/zui-1.7.0-dist/dist/js/zui.min2018-12-27.js?version=3.7.2"></script><!-- frame工具js -->   <script type="text/javascript" src="static/plugins/zui-1.7.0-dist/frame.1.0.4.js?version=3.7.2"></script>  
+    <link rel="shortcut icon" href="res/favicon.ico">
+    <link href="res/publish/css/base.css?version=3.7.2" rel="stylesheet" type="text/css">
+    <link href="res/publish/css/style.css?version=3.7.2" rel="stylesheet" type="text/css">
+    <script src="res/publish/js/publishDetail.js?version=3.7.2"></script>
+    <link rel="stylesheet" href="static/plugins/layui/css/layui.css" media="all">
+    <script src="static/plugins/layui/layui.js"></script>
+    <script id="_jiucuo_" sitecode="1500000028" src="https://sthjt.nmg.gov.cn/material/js/jiucuo.js"></script>
+    <style type="text/css">
+        #validCode{
+            width: calc(100% - 140px);
+            display: inline-block;
+        }
+
+        .validContent{
+            padding: 0 20px 20px 20px;
+        }
+        .validContent *:first-child{
+            border: 0;
+        }
+        .validContent *{
+            margin: 5px;
+        }
+        .validContent img{
+            cursor: pointer;
+        }
+        .validContent button{
+            float: right;
+        }
+        .logo-content{
+            width: 100%;
+            padding-left: 50px;
+            padding-top: 10px
+        }
+        .logo-lf{
+            width: 300px;
+            float: left;
+        }
+        .foot-cont{
+            width: 910px;
+            height: 130px;
+            position: relative;
+            left: 13%;
+        }
+        .foot-center{
+            width: 660px;
+            height: 130px;
+            float: left;
+            text-align: left;
+        }
+        .foot-left{
+            width: 100px;
+            height: 130px;
+            float: left;
+            padding-top: 5px;
+        }
+        .foot-right{
+            width: 150px;
+            height: 130px;
+            float: left;
+            padding-top: 15px;
+        }
+        #_span_jiucuo{
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<div class="box_cc">
+    <div class="logo-content">
+        <div class="logo-lf">
+            <img class="plus" src="res/t_logo.png"/>
+        </div>
+        <div class="logo">
+            <span class="login"><a href="publish.action" target="_self">返回首页</a></span>
+            <span class="title">内蒙古自治区污染源监测数据管理与信息共享平台</span>
+        </div>
+    </div>
+    <div class="tie">华润电力（锡林郭勒）有限公司</div>
+    <div class="page">
+        <div class="page_box">
+            <div class="page_tab">
+                <a href="publishEnterpriseInfo.action?back=list&ID=E442CD3D6F4546A28662031FDEFCC0D7" target="_self">企业信息</a>
+                <a href="publishEnterpriseInfo.action?back=list&ID=E442CD3D6F4546A28662031FDEFCC0D7&type=20" target="_self">监测方案</a>
+                <a href="publishEnterpriseInfo.action?back=list&ID=E442CD3D6F4546A28662031FDEFCC0D7&type=30" class="cur" target="_self">自动监测数据</a>
+                <a href="publishEnterpriseInfo.action?back=list&ID=E442CD3D6F4546A28662031FDEFCC0D7&type=40" target="_self">手工监测数据</a>
+                <a href="publishEnterpriseInfo.action?back=list&ID=E442CD3D6F4546A28662031FDEFCC0D7&type=50" target="_self">未开展监测情况</a>
+                <a href="publishEnterpriseInfo.action?back=list&ID=E442CD3D6F4546A28662031FDEFCC0D7&type=60" target="_self">年度报告</a>
+                
+            </div>
+            <div class="xx_box" style="position: relative;">
+                <div id="mask"></div>
+                <div class="toolbar" id="toolbar">
+                    <div class="left">
+                        <div>
+                            <span>监测点类型：</span> <select style="width:65px" id="lX" class="form-control">
+                            <option value='FQ'>废气</option>
+                            <option value='FS'>废水</option>
+                        </select>
+                        </div>
+                        <div>
+                            <span>年份：</span>
+                            <select class="form-control" id="year" name="year" onchange="changeYear()"
+                                    style="width: 70px;">
+                            </select>
+                        </div>
+                        <div>
+                            <span>月份：</span>
+                            <select class="form-control" id="month" name="month" onchange="changeMonth()"
+                                    style="width: 60px;">
+                                <option value="1">1月</option>
+                                <option value="2">2月</option>
+                                <option value="3">3月</option>
+                                <option value="4">4月</option>
+                                <option value="5">5月</option>
+                                <option value="6">6月</option>
+                                <option value="7">7月</option>
+                                <option value="8">8月</option>
+                                <option value="9">9月</option>
+                                <option value="10">10月</option>
+                                <option value="11">11月</option>
+                                <option value="12">12月</option>
+                            </select>
+                        </div>
+                        <div>
+                            <span>监测点名称：</span><input type="text"
+                                                      class="form-control searchInput" id="DWMC" style="width:120px;"
+                                                      placeholder="请输入监测点名称"/>
+                        </div>
+                        <div>
+                            <span>监测项目名称：</span><input type="text"
+                                                       class="form-control searchInput" id="XMMC" style="width:120px;"
+                                                       placeholder="请输入监测项目名称"/>
+                        </div>
+                        
+                        <div>
+                            <span>是否超标：</span> <select style="width:90px" id="SFCB" class="form-control">
+                            <option value=''>请选择</option>
+                            <option value='0'>否</option>
+                            <option value='1'>是</option>
+                        </select>
+                        </div>
+                        <button class="btn btn-primary  btn-mini" type="button"
+                                id="btn_search" onclick="search()">查询
+                        </button>
+                    </div>
+                </div>
+                <div class="tab-list" style=" height: 340px;  overflow-y: auto;">
+                    <table id="dataTable">
+
+                    </table>
+                </div>
+                <div class="paging">
+                    <div class="paging_l">
+                        <!-- 每页条数:<select><option>30</option></select> -->
+                        <span class="1"><img src="res/publish/images/pl_1.png"></span> <span class="2"><img
+                            src="res/publish/images/pl_2.png"></span> <input type="text" class="3 text"/> <span
+                            class="4"><img src="res/publish/images/pl_3.png"></span> <span class="5"><img
+                            src="res/publish/images/pl_4.png"></span> <span class="6"><img
+                            src="res/publish/images/pl_5.png"></span><span id="totalPage">共-页</span>
+                    </div>
+                    <div class="paging_r">
+                        显示<span id="start">1</span>到<span id="end">30</span>，共<span id="total">-</span>记录 耗时<span
+                            id="useTime">-</span>秒
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        <div class="foot-cont">
+            <div class="foot-left">
+                <div style="height: 75px; width: 100px;">
+                    <a target="_blank" href="https://bszs.conac.cn/sitename?method=show&amp;id=06A07BA5787608E9E053022819AC272C">
+                        <img class="plus" src="res/red.png"/>
+                    </a>
+                </div>
+                <div style="height: 35px; width: 100px;">
+                    <a target="_blank" href="https://sthjt.nmg.gov.cn/wzdt/" style="color: #000;text-decoration: underline;">
+                        网站地图
+                    </a>
+                </div>
+            </div>
+            <div class="foot-center">
+                主办单位：内蒙古自治区生态环境厅 <br>
+                联系方式：0471-4632025 &emsp;地址：呼和浩特市赛罕区腾飞路39号<br>
+                版权所有：内蒙古自治区生态环境厅 &emsp;技术支持QQ：893463175&emsp;技术支持电话：010-82461977<br>
+                <img src="res/beian.png" style="float:left;width: 20px;margin-top: 1%">
+                <p style="float:left;height:30px;line-height:30px;margin: 0px 0px 0px 5px;font-size:14px;color:#000;">
+                    <a target="_blank" style="text-decoration: underline;" href="https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=15010502000975">
+                        蒙公网安备15010502000975号</a>&emsp;政府网站标识码：1500000028
+                    <a target="_blank" style="text-decoration: underline;" href="https://beian.miit.gov.cn/#/Integrated/index"> 蒙ICP备2021003411号-1</a>
+                </p><br>
+            </div>
+            <div class="foot-right">
+                <img onclick="Link('1500000028')" class="plus" src="res/jiucuo.png">
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+<script type="text/javascript">
+    var url = 'publishZXJGlist.action?ID=E442CD3D6F4546A28662031FDEFCC0D7'
+    var tableConfig = [
+        {
+            field: 'JCDMC',
+            title: '监测点位',
+            width: 100,
+            align: 'center',
+        }, {
+            field: 'JCRQ',
+            title: '监测时间',
+            width: 150,
+            align: 'center'
+        }, {
+            field: 'ZBMC',
+            title: '监测项目',
+            width: 100,
+            align: 'left',
+            formatter:function(value,row,index){
+                return '<a style="color: #2196F3; cursor: pointer;"  onClick="showHistory(\''+row.X_ID+'\')">'+value+'</a>';
+            }
+        }, {
+            field: 'ZSND',
+            title: '监测结果',
+            width: 60,
+            align: 'center', formatter: function (value, row, i) {
+                if ($("#lX").val() == 'FS') {
+                    return row.SCND;
+                } else {
+                    return value;
+                }
+
+            }
+        }, {
+            field: 'XZXZ',
+            title: '标准限值',
+            width: 80,
+            sortable: true,
+            align: 'center',
+            halign: 'center'
+        }, {
+            field: 'XZDW',
+            title: '单位',
+            width: 50,
+            sortable: true,
+            align: 'center',
+            halign: 'center'
+        }, {
+            field: 'SFCB',
+            title: '是否超标',
+            width: 60,
+            sortable: true,
+            align: 'center',
+            halign: 'center'
+        }, {
+            field: 'CBBS',
+            title: '超标倍数',
+            width: 100,
+            sortable: true,
+            align: 'center',
+            halign: 'center'
+        }, {
+            field: 'WJCYY',
+            title: '超标原因/备注',
+            width: 200,
+            sortable: true,
+            align: 'center',
+            halign: 'center'
+        }/* , {
+		field : 'BZMC',
+		title : '评价标准',
+		width : 100,
+		align : 'center',
+	} */
+    ];
+    var month = new Date().getMonth() + 1;
+    var year = new Date().getFullYear();
+    function loadSuccess(data){
+        layui.use('layer', function(){
+            var layer = layui.layer;
+            if (data.result){
+                layer.closeAll();
+                listData(data);
+            } else{
+                lock = false;
+                layer.closeAll();
+                var t=new Date().getTime();
+                layer.open({
+                    type: 1,
+                    closeBtn:0,
+                    content: '<div class="validContent"><input id="backmsg" class="layui-input"  type="text" readonly="readonly" value="'+data.msg+'"> <input type="text" id="validCode" required  lay-verify="required" autocomplete="off" class="layui-input"><img onclick="loadvalidCode()" id="validCodeImg" src="publishValidCode.action?t='+t+'"><button onclick="submitValidCode()" type="button" class="layui-btn layui-btn-sm">确定</button></dvi>' //这里content是一个普通的String
+                });
+
+
+            }
+        });
+    }
+    function submitValidCode() {
+        var validCode=$('#validCode').val();
+        if (validCode==''||validCode.length!=4){
+            layui.use('layer', function(){
+                var layer = layui.layer;
+
+                layer.msg('验证码错误！');
+            });
+
+            return;
+        }else{
+            var p=$Upenv.getQueryParm('toolbar');
+            p.validCode=validCode;
+            getData(p);
+        }
+    }
+    function loadvalidCode(){
+        var t=new Date().getTime();
+        $('#validCodeImg').attr('src','publishValidCode.action?t='+t)
+    }
+    $(function () {
+
+
+        for (var i = year; i >= 2019; i--) {
+            $("#year").append('<option value="' + i + '">' + i + '年</option>')
+        }
+        $("#month").find('[value="' + month + '"]').attr('selected', 'selected');
+    });
+
+    function changeYear() {
+        year = $("#year").val();
+    }
+
+    function changeMonth() {
+        month = $("#month").val();
+    }
+
+
+    function showHistory(ID){
+
+
+        layui.use('layer', function(){
+            var layer = layui.layer;
+            layer.open({
+                title : '历史修改记录',
+                type: 2,
+                area: ['800px', '600px'],
+                fixed: false, //不固定
+                maxmin: true,
+                content: 'publishDataChangePage.action?table=HB_SJCJ_QY_JYJC_JCXM_V&dataId='+ID
+            });
+        });
+    }
+</script>
+</html>

@@ -1,0 +1,1 @@
+2026-11-18T18:07:43+08:00 | gansu | HTTP 412 anti-bot script challenge (obfuscated JavaScript $_ts cookie-setting page) on agency home page; saved 001_ef04160e.html

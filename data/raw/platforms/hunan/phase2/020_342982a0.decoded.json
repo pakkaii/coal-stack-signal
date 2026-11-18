@@ -1,0 +1,31 @@
+{
+ "code": 200,
+ "msg": "调用成功",
+ "data": {
+  "rows": [
+   {
+    "industryName": "热力生产和供应",
+    "pwxkBh": "91431381MA4R32KU34001V",
+    "regionName": "娄底市-冷水江市",
+    "psId": "5fcf0451-486e-4ee0-8806-1599811b0816",
+    "industryCode": "D443",
+    "regionCode": 431381000,
+    "creditCode": "91431381MA4R32KU34",
+    "psName": "湖南冷水江新华能源发展有限公司",
+    "indurstyType": "其他"
+   },
+   {
+    "industryName": "火力发电",
+    "pwxkBh": "91430600616650239M001V",
+    "regionName": "岳阳市-岳阳楼区",
+    "psId": "430000000022",
+    "industryCode": "D4411",
+    "regionCode": 430602000,
+    "creditCode": "91430600616650239M",
+    "psName": "华能湖南岳阳发电有限责任公司",
+    "indurstyType": "火电"
+   }
+  ],
+  "total": 2
+ }
+}

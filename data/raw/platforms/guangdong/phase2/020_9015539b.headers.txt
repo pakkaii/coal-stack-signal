@@ -1,0 +1,35 @@
+HTTP/1.1 301 Moved Permanently
+Date: Wed, 18 Nov 2026 10:17:09 GMT
+Content-Type: text/html
+Transfer-Encoding: chunked
+Connection: keep-alive
+Location: http://sthjj.gz.gov.cn/ztlm/wryhjjgxxgk/
+Set-Cookie: common-secure;Domain=sthjj.gz.gov.cn;Path=/;Max-Age=315360000;Secure;HttpOnly
+X-Frame-Options: ALLOWALL
+Content-Security-Policy: manifest-src 'self';
+X-Xss-Protection: 1;mode=block
+X-Content-Type-Options: nosniff
+Set-Cookie: Path=/; HttpOnly; Secure
+Referrer-Policy: strict-origin-when-cross-origin
+X-Download-Options: noopen
+X-Permitted-Cross-Domain-Policies: none
+Set-Cookie: UqZBpD3n3iXPAw1X=v1TS-sgwSD1Wy; Expires=Wed, 18-Nov-2026 10:37:49 GMT; Path=/
+
+HTTP/1.1 200 OK
+Date: Wed, 18 Nov 2026 10:17:09 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Vary: Accept-Encoding
+Set-Cookie: common-secure;Domain=sthjj.gz.gov.cn;Path=/;Max-Age=315360000;Secure;HttpOnly
+X-Frame-Options: ALLOWALL
+Content-Security-Policy: manifest-src 'self';
+X-Xss-Protection: 1;mode=block
+X-Content-Type-Options: nosniff
+Set-Cookie: Path=/; HttpOnly; Secure
+Referrer-Policy: strict-origin-when-cross-origin
+X-Download-Options: noopen
+X-Permitted-Cross-Domain-Policies: none
+Content-Encoding: gzip
+Set-Cookie: UqZBpD3n3iXPAw1X=v1TS-sgwSD1Wy; Expires=Wed, 18-Nov-2026 10:37:49 GMT; Path=/
+

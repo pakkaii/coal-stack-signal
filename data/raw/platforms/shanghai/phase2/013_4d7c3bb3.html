@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+
+
+<html>
+<head>
+	<meta charset="utf-8" />
+	<!--使用Edge引擎渲染网页，同时启用Google Chrome Frame-->
+	<!--X-UA-Compatible 浏览器采取何种版本渲染当前页面       指定IE和Chrome使用最新版本渲染当前页面-->
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+	<meta name="author" content="作者">
+	<meta name="keywords" content="关键字" />
+	<meta name="description" content="描述" />
+	<title>上海市企事业单位生态环境服务平台</title>
+	<!--重置样式-->
+	<link href="css/reset.css" rel="stylesheet">
+	<!--自定义样式-->
+	<link href="css/main.css?v=1.0" rel="stylesheet">
+	<!--信息公开样式-->
+	<link href="css/xxgk.css?v=1.0" rel="stylesheet">
+	<script src="/plugins/js/jquery-3.3.1.min.js"></script>
+</head>
+
+<body>
+<form id="searchForm" name="searchForm" action="/jsp/view/hjxxgk/zdpwdw_index.jsp" method="post">
+<input type="hidden" name="currentPage" id="currentPage">
+<input type="hidden" name="qylx" id="qylx" value="">
+<input type="hidden" name="nd" id="nd" value="2022">
+<input type="hidden" name="districts" id="districts" value="">
+<input type="hidden" name="zdpwTab" id="zdpwTab" value="0">
+<input type="hidden" name="districtAll" id="districtAll" value="">
+	
+<div class="xxgk-header">
+	<a href="../index.jsp">
+		<img src="images/xxgk-top-logo.png" alt="" />
+	</a>
+	
+	<div class="fr xxgk-search">
+		<input id="searchName" name="searchName" value="石洞口" class="input" type="text" placeholder="请输入您要搜索的企业名称" />
+		<input class="btn" type="button" value="查 询" onclick="query(1)"/>
+	</div>
+	
+	<div class="clear">
+		<ul class="fl xxgk-nav">
+			<li class="">
+				<a href="/jsp/view/hjpl/index.jsp" target="_blank">
+					环境信息依法披露
+				</a>
+			</li>
+			<li class="">
+				<a href="/qygkweb/jsp/view/hjxxgk/jsxmhp_index.jsp">
+					建设项目环评
+				</a>
+			</li>
+			<li class="">
+				<a href="qjsc_index.jsp">
+					清洁生产
+				</a>
+			</li>
+			<li>
+				<a href="https://ljgk.envsc.cn/index.html?rg=F3AB5916A417E48E5C888BAB2D33354A" target="_blank">
+					垃圾焚烧厂自动监测
+				</a>
+			</li>
+			<li>
+				<a href="../blmq/blmq_index.jsp" target="_blank">
+					玻璃幕墙光反射论证
+				</a>
+			</li>
+			<li class="">
+				<a href="tzgg_index.jsp">
+					通知公告
+				</a>
+			</li>
+			<li class="active">
+				<a href="zdpwdw_index.jsp">
+					原环境信息公开平台历史数据查询
+				</a>
+			</li>
+		</ul>
+		<div class="fr xxgk-person">
+			
+		</div>
+	</div>
+</div>
+	<div class="con xxgk-con clear">
+		<div class="zdpw-lef fl">
+			<div class="zdpw-tab">
+			 <div class="lsfw-xq t-nd">
+					<div class="lx  ">
+						<div class="t-name">
+							2022年
+						</div>
+						<ul class="t-ul">
+							
+							<li>2022年</li>
+							
+							<li>2021年</li>
+							
+							<li>2020年</li>
+							
+							<li>2019年</li>
+							
+							<li>2018年</li>
+							
+							<li>2017年</li>
+							
+						</ul>
+					</div>
+				</div>
+				<div class="t-item active">
+					按类型
+				</div>
+				<div class="t-item ">
+					按区域
+				</div>
+			</div>
+			<div class="zdpw-con">
+				<div class="c-item zdpw-type active">
+					<div class="wrlx type-item clear active">
+						<div class="icon fl">
+							<img src="images/xxgk-list-menu-icon01.png" alt="" />
+						</div>
+						<div class="name fl">
+							全部
+						</div>
+						<div class="num fr">
+							1552
+						</div>
+					</div>
+					<div class="wrlx type-item clear ">
+						<div class="icon fl">
+							<img src="images/xxgk-list-menu-icon07.png" alt="" />
+						</div>
+						<div class="name fl">
+							重点排污单位
+						</div>
+						<div class="num fr">
+							1512
+						</div>
+					</div>
+					<div class="wrlx type-item clear ">
+						<div class="icon fl">
+							<img src="images/xxgk-list-menu-icon03.png" alt="" />
+						</div>
+						<div class="name fl">
+							清洁生产企业
+						</div>
+						<div class="num fr">
+							195
+						</div>
+					</div>
+					<div class="wrlx type-item clear ">
+						<div class="icon fl">
+							<img src="images/xxgk-list-menu-icon08.png" alt="" />
+						</div>
+						<div class="name fl">
+							发债企业
+						</div>
+						<div class="num fr">
+							2
+						</div>
+					</div>
+					<div class="wrlx type-item clear ">
+						<div class="icon fl">
+							<img src="images/xxgk-list-menu-icon09.png" alt="" />
+						</div>
+						<div class="name fl">
+							上市公司
+						</div>
+						<div class="num fr">
+							17
+						</div>
+					</div>
+
+					<div class="wrlx type-item clear ">
+						<div class="icon fl">
+							<img src="images/xxgk-list-menu-icon10.png" alt="" />
+						</div>
+						<div class="name fl">
+							其他
+						</div>
+						<div class="num fr">
+							0
+						</div>
+					</div>
+				</div>
+				<div class="c-item zdpw-type zdpw-qy ">
+						<div class="type-item clear all " id="typeAll">
+							<div class="name fl">
+								<span class="t-label"></span><span class="t-district">全市</span>
+							</div>
+							<div class="num fr">
+								1552
+							</div>
+						</div>
+						<div class="type-item clear ">
+							<div class="name fl">
+								<span class="t-label"></span><span class="t-district">黄浦</span>
+							</div>
+							<div class="num fr">
+								7
+							</div>
+						</div>
+						<div class="type-item clear ">
+							<div class="name fl">
+								<span class="t-label"></span><span class="t-district">徐汇</span>
+							</div>
+							<div class="num fr">
+								18
+							</div>
+						</div>
+						<div class="type-item clear ">
+							<div class="name fl">
+								<span class="t-label"></span><span class="t-district">长宁</span>
+							</div>
+							<div class="num fr">
+								7
+							</div>
+						</div>
+						<div class="type-item clear ">
+							<div class="name fl">
+								<span class="t-label"></span><span class="t-district">静安</span>
+							</div>
+							<div class="num fr">
+								7
+							</div>
+						</div>
+						<div class="type-item clear ">
+							<div class="name fl">
+								<span class="t-label"></span><span class="t-district">普陀</span>
+							</div>
+							<div class="num fr">
+								3
+							</div>
+						</div>
+						<div class="type-item clear ">
+							<div class="name fl">
+								<span class="t-label"></span><span class="t-district">虹口</span>
+							</div>
+							<div class="num fr">
+								4
+							</div>
+						</div>
+						<div class="type-item clear ">
+							<div class="name fl">
+								<span class="t-label"></span><span class="t-district">杨浦</span>
+							</div>
+							<div class="num fr">
+								13
+							</div>
+						</div>
+						<div class="type-item clear ">
+							<div class="name fl">
+								<span class="t-label"></span><span class="t-district">闵行</span>
+							</div>
+							<div class="num fr">
+								143
+							</div>
+						</div>
+						<div class="type-item clear ">
+							<div class="name fl">
+								<span class="t-label"></span><span class="t-district">宝山</span>
+							</div>
+							<div class="num fr">
+								77
+							</div>
+						</div>
+						<div class="type-item clear ">
+							<div class="name fl">
+								<span class="t-label"></span><span class="t-district">嘉定</span>
+							</div>
+							<div class="num fr">
+								137
+							</div>
+						</div>
+						<div class="type-item clear ">
+							<div class="name fl">
+								<span class="t-label"></span><span class="t-district">浦东</span>
+							</div>
+							<div class="num fr">
+								341
+							</div>
+						</div>
+						<div class="type-item clear ">
+							<div class="name fl">
+								<span class="t-label"></span><span class="t-district">金山</span>
+							</div>
+							<div class="num fr">
+								235
+							</div>
+						</div>
+						<div class="type-item clear ">
+							<div class="name fl">
+								<span class="t-label"></span><span class="t-district">松江</span>
+							</div>
+							<div class="num fr">
+								178
+							</div>
+						</div>
+						<div class="type-item clear ">
+							<div class="name fl">
+								<span class="t-label"></span><span class="t-district">青浦</span>
+							</div>
+							<div class="num fr">
+								100
+							</div>
+						</div>
+						<div class="type-item clear ">
+							<div class="name fl">
+								<span class="t-label"></span><span class="t-district">奉贤</span>
+							</div>
+							<div class="num fr">
+								185
+							</div>
+						</div>						
+						<div class="type-item clear ">
+							<div class="name fl">
+								<span class="t-label"></span><span class="t-district">崇明</span>
+							</div>
+							<div class="num fr">
+								76
+							</div>
+						</div>
+												
+						<div class="type-item clear all ">
+							<div class="name fl">
+								<span class="t-label"></span><span class="t-district">中国（上海）自由贸易试验区</span>
+							</div>
+							<div class="num fr">
+								4
+							</div>
+						</div>
+						<div class="type-item clear all ">
+							<div class="name fl">
+								<span class="t-label"></span><span class="t-district">国际旅游度假区管委会</span>
+							</div>
+							<div class="num fr">
+								0
+							</div>
+						</div>
+						<div class="type-item clear all ">
+							<div class="name fl">
+								<span class="t-label"></span><span class="t-district">临港地区开发建设管委会</span>
+							</div>
+							<div class="num fr">
+								1
+							</div>
+						</div>
+						<div class="type-item clear all ">
+							<div class="name fl">
+								<span class="t-label"></span><span class="t-district">上海化工区</span>
+							</div>
+							<div class="num fr">
+								16
+							</div>
+						</div>
+						<div class="type-item clear all ">
+							<div class="name fl">
+								<span class="t-label"></span><span class="t-district">上海综合保税区</span>
+							</div>
+							<div class="num fr">
+								0
+							</div>
+						</div>
+					</div>
+			</div>
+		</div>
+		<div class="lsfw-xq zdpw-right">
+			<div class="xq-title" style="font-size: 14px;margin-left: 34px;padding-bottom: 10px;border: 0;">
+				<span class="xq-line line1"></span>查询结果共 5 个项目 
+			</div>
+			 <div class="txt">
+				
+				<a href="javascript:void(0);" onclick="openWindow('/jsp/view/info.jsp?id=51')">
+					<div class="item clear">	
+						<div class="nr">
+							<div class="name">
+								华能国际电力股份有限公司上海石洞口第二电厂
+							</div>
+							<div class="js" title="建设、经营管理电厂及有关工程；对外供应热气。 【依法须经批准的项目，经相关部门批准后方可开展经营活动】">
+								建设、经营管理电厂及有关工程；对外供应热气。 【依法须经批准的项目，经相关部门批准后方可开展经营活动】
+							</div>
+							<div class="dz clear">
+								
+								<span class="i-qy fl">宝山区</span>
+								
+								<div class="i-dz fr">
+									<div class="id-item" title="法人：周立仁">
+										<img src="images/serve-icon04.png" alt="">&nbsp;&nbsp;<span class="id-name">周立仁</span>
+									</div>
+									<div class="id-item" title="">
+										<!--<img src="images/serve-icon05.png" alt="">&nbsp;&nbsp;<span class="id-tell">66653666 </span>-->
+									</div>
+									<div class="id-item" title="生产地址：上海市宝山区盛石路350号">
+										<img src="images/serve-icon06.png" alt="">&nbsp;&nbsp; <span class="id-dz">上海市宝山区盛石路350号</span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</a>
+				
+				<a href="javascript:void(0);" onclick="openWindow('/jsp/view/info.jsp?id=54')">
+					<div class="item clear">	
+						<div class="nr">
+							<div class="name">
+								华能国际电力股份有限公司上海石洞口第一电厂
+							</div>
+							<div class="js" title="经营管理电厂及有关工程。【依法须经批准的项目，经相关部门批准后方可开展经营活动】">
+								经营管理电厂及有关工程。【依法须经批准的项目，经相关部门批准后方可开展经营活动】
+							</div>
+							<div class="dz clear">
+								
+								<span class="i-qy fl">宝山区</span>
+								
+								<div class="i-dz fr">
+									<div class="id-item" title="法人：倪中">
+										<img src="images/serve-icon04.png" alt="">&nbsp;&nbsp;<span class="id-name">倪中</span>
+									</div>
+									<div class="id-item" title="">
+										<!--<img src="images/serve-icon05.png" alt="">&nbsp;&nbsp;<span class="id-tell">36022956 </span>-->
+									</div>
+									<div class="id-item" title="生产地址：上海市宝山区盛石路270号">
+										<img src="images/serve-icon06.png" alt="">&nbsp;&nbsp; <span class="id-dz">上海市宝山区盛石路270号</span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</a>
+				
+				<a href="javascript:void(0);" onclick="openWindow('/jsp/view/info.jsp?id=52')">
+					<div class="item clear">	
+						<div class="nr">
+							<div class="name">
+								华能上海石洞口发电有限责任公司
+							</div>
+							<div class="js" title="建设、经营管理电厂及有关工程；对外供应蒸汽。【依法须经批准的项目，经相关部门批准后方可开展经营活动】">
+								建设、经营管理电厂及有关工程；对外供应蒸汽。【依法须经批准的项目，经相关部门批准后方可开展经营活动】
+							</div>
+							<div class="dz clear">
+								
+								<span class="i-qy fl">宝山区</span>
+								
+								<div class="i-dz fr">
+									<div class="id-item" title="法人：谢德宇">
+										<img src="images/serve-icon04.png" alt="">&nbsp;&nbsp;<span class="id-name">谢德宇</span>
+									</div>
+									<div class="id-item" title="">
+										<!--<img src="images/serve-icon05.png" alt="">&nbsp;&nbsp;<span class="id-tell">66653666 </span>-->
+									</div>
+									<div class="id-item" title="生产地址：上海市宝山区盛石路350号">
+										<img src="images/serve-icon06.png" alt="">&nbsp;&nbsp; <span class="id-dz">上海市宝山区盛石路350号</span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</a>
+				
+				<a href="javascript:void(0);" onclick="openWindow('/jsp/view/info.jsp?id=72')">
+					<div class="item clear">	
+						<div class="nr">
+							<div class="name">
+								上海城投污水处理有限公司石洞口污水处理厂
+							</div>
+							<div class="js" title="负责对相应区域的排水及污水处理设施实行物业化管理；负责对区域的防汛排水、污水处理、设施维护、事故处置。【依法须经批准的项目，经相关部门批准后方可开展经营活动】">
+								负责对相应区域的排水及污水处理设施实行物业化管理；负责对区域的防汛排水、污水处理、设施维护、事故处置。【依法须经批准的项目，经相关部门批准后方可开展经营活动】
+							</div>
+							<div class="dz clear">
+								
+								<span class="i-qy fl">宝山区</span>
+								
+								<div class="i-dz fr">
+									<div class="id-item" title="法人：康磊">
+										<img src="images/serve-icon04.png" alt="">&nbsp;&nbsp;<span class="id-name">康磊</span>
+									</div>
+									<div class="id-item" title="">
+										<!--<img src="images/serve-icon05.png" alt="">&nbsp;&nbsp;<span class="id-tell">021-56158225 </span>-->
+									</div>
+									<div class="id-item" title="生产地址：上海市宝山区煤水路200号">
+										<img src="images/serve-icon06.png" alt="">&nbsp;&nbsp; <span class="id-dz">上海市宝山区煤水路200号</span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</a>
+				
+				<a href="javascript:void(0);" onclick="openWindow('/jsp/view/info.jsp?id=201902050')">
+					<div class="item clear">	
+						<div class="nr">
+							<div class="name">
+								上海石洞口煤气制气有限公司
+							</div>
+							<div class="js" title="汽油、柴油、煤油仓储业务；危险化学品批发（带储存设施）（详见危险化学品经营许可证）；化工原料及产品（除危险化学品、监控化学品、烟花爆竹、民用爆炸物品、易制毒化学品）销售；液化石油气经营；港区内提供货物装卸、仓储服务；国内航行船舶油料供应；国际航行船舶油料供应；从事货物及技术的进出口业务；房地产经纪；机电机械设备租赁；日用百货及食品的销售；在石油化工科技领域内从事技术咨询、技术转让、技术开发。">
+								汽油、柴油、煤油仓储业务；危险化学品批发（带储存设施）（详见危险化学品经营许可证）；化工原料及产品（除危险化学品、监控化学品、烟花爆竹、民用爆炸物品、易制毒化学品）销售；液化石油气经营；港区内提供货物装卸、仓储服务；国内航行船舶油料供应；国际航行船舶油料供应；从事货物及技术的进出口业务；房地产经纪；机电机械设备租赁；日用百货及食品的销售；在石油化工科技领域内从事技术咨询、技术转让、技术开发。
+							</div>
+							<div class="dz clear">
+								
+								<span class="i-qy fl">宝山区</span>
+								
+								<div class="i-dz fr">
+									<div class="id-item" title="法人：丁勇">
+										<img src="images/serve-icon04.png" alt="">&nbsp;&nbsp;<span class="id-name">丁勇</span>
+									</div>
+									<div class="id-item" title="">
+										<!--<img src="images/serve-icon05.png" alt="">&nbsp;&nbsp;<span class="id-tell">56156578 </span>-->
+									</div>
+									<div class="id-item" title="生产地址：上海市宝山区盛桥镇煤电路1号">
+										<img src="images/serve-icon06.png" alt="">&nbsp;&nbsp; <span class="id-dz">上海市宝山区盛桥镇煤电路1号</span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</a>
+				
+				<div class="page " >
+					<a href="javascript:query(1);" >首页</a>
+					<a href="javascript:query(0);">上一页</a>
+					<a href="javascript:query(1);">下一页</a>
+					<a href="javascript:query(1);">末页</a>
+					<span>跳至</span><input type="text" class="jump" id="jumpPage" onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')"><span>页</span>
+					<input type="button" value="GO" class="go" onClick="query($('#jumpPage').val());">&nbsp;&nbsp;
+					<span>共1页，5条记录</span>&nbsp;&nbsp;
+					<span>当前第1页</span>
+				</div>
+				<div style="height:100px;"></div>
+			</div>
+		</div>
+	</div>
+	
+<div class="footer clear">
+	<div class="index-foot clear">
+		<div class="footer_txt">
+			<div class="f-name1">
+				上海市生态环境局主办&nbsp;&nbsp;上海市大数据中心制作
+			</div>
+			<div class="f-address">
+				联系电话：24011794&nbsp;&nbsp;办公时间：周一至周五&nbsp;&nbsp;9：00--17：30(节假日除外)
+			</div>
+		</div>
+	</div>
+</div>
+</form>
+</body>
+<script>
+//按类型 按区域	tab切换
+$(".zdpw-tab .t-item").click(function() {
+	var indexNum = $(this).index() - 1;
+	$(".zdpw-tab .t-item").removeClass("active");
+
+	$(".zdpw-tab .t-item").eq(indexNum).addClass("active");
+	$(".zdpw-con .c-item").removeClass("active");
+
+	$(".zdpw-con .c-item").eq(indexNum).addClass("active");
+	$('#zdpwTab').val(indexNum);
+})
+//选择年度
+$(".lx").click(function() {
+	event.stopPropagation(); //阻止冒泡
+	$(this).find(".t-ul").css("display", "block");
+})
+$(".lx .t-ul li").click(function() {
+	event.stopPropagation(); //阻止冒泡
+	$(".lx .t-ul").css("display", "none");
+	//$(".lx .t-name").html($(this).html());
+	var nd=$(this).html();
+	nd=nd.replace('年','');
+	$('#nd').val(nd);
+	query(1);
+})
+//点击其他区域
+document.onclick = function(e) {　　　　　　　　
+	$(".t-ul").css("display", "none");
+}
+//选择区域
+$(".zdpw-qy .type-item").click(function() {
+	if($(this).hasClass("active")) {
+		$(this).removeClass("active");
+	} else {
+		$(this).addClass("active");
+	}
+	query(1);
+})
+$("#typeAll").click(function() {
+	if($(this).hasClass("active")) {
+		$('#districtAll').val('全部');
+		$(this).siblings().addClass("active");
+	} else {
+		$('#districtAll').val('');
+		$(this).siblings().removeClass("active");
+	}
+	query(1);
+})
+function query(page){
+	if(!isNaN(page)){
+		$('#currentPage').val(page);
+	}
+	var districts='';
+	$(".zdpw-qy .type-item").each(function(){
+		if($(this).hasClass("active")) {
+			var t_distrcit=$(this).find('.t-district').html().trim();
+			if(t_distrcit=='浦东'){
+				t_distrcit='浦东新区';
+			}else if(t_distrcit.length==2){
+				t_distrcit+='区';
+			}
+			districts+=t_distrcit+"，";
+		}
+	})
+	if(districts.length>0){
+		districts=districts.substring(0,districts.length-1);
+	}
+	$('#districts').val(districts);
+	searchForm.submit();
+}
+$('.wrlx').click(function(){
+	$(".wrlx").each(function() {
+		$(this).removeClass("active");
+	})
+	$(this).addClass("active");
+	var wrlx=$(this).find(".name").html().trim();	
+	wrlx=wrlx=='全部'?'':wrlx;
+	$('#qylx').val(wrlx);
+	query(1);
+})
+function openWindow(url){
+	window.open(url);
+}
+</script>
+</html>

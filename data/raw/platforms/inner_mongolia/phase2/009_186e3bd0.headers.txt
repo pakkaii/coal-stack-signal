@@ -1,0 +1,20 @@
+HTTP/1.1 200 OK
+Server: nginx
+Date: Wed, 18 Nov 2026 14:36:53 GMT
+Content-Type: application/javascript;charset=UTF-8
+Content-Length: 5515
+Connection: keep-alive
+Accept-Ranges: bytes
+ETag: W/"5515-1626058128117"
+Last-Modified: Mon, 12 Jul 2021 02:48:48 GMT
+X-Frame-Options: SAMEORIGIN
+Strict-Transport-Security: max-age=63072000; includeSubdomains; preload
+X-XSS-Protection: 1
+Set-Cookie: Path=/; HttpOnly; Secure; SameSite=Lax;
+Permissions-Policy: camera=(), microphone=(), geolocation=(self), payment=(), usb=(), accelerometer=(), gyroscope=(), magnetometer=()
+Content-Security-Policy: frame-ancestors 'self' 
+Referrer-Policy: strict-origin-when-cross-origin
+X-Content-Type-Options: nosniff
+X-Permitted-Cross-Domain-Policies:: master-only
+X-Download-Options: noopen
+

@@ -1,0 +1,1 @@
+2026-11-18T18:00:04+08:00 | hebei | HTTP 405 web application firewall block page (title NWAF页面) on Tangshan municipal bureau home page; saved 007_2c01915e.html

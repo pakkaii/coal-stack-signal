@@ -1,0 +1,1427 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+	<meta name="SiteName" content="郑州市生态环境局"/>
+	<meta name="SiteDomain" content="sthjj.zhengzhou.gov.cn"/>
+	<meta name="SiteIDCode" content="4101000038">
+	<link rel="stylesheet" type="text/css" href="/r/cms/global/float/float.css"></link>
+	<script src="/r/cms/global/float/float.js" type="text/javascript"></script>
+		<script type="text/javascript">
+		(function(){
+			var floatPosition = {
+				left: 0,
+				bottom: 0
+			}
+			var floats = [
+				{img:"/r/cms/global/float/images/gwy_hlwdc_yshj_20240201a.jpg", url:"https://tousu.www.gov.cn/dc/2024yxyshjjs/index.htm", title:"国务院“互联网+督查”平台面向社会征集关于影响营商环境建设问题线索"}
+			]
+			indexFloats(floats, floatPosition, true, 5000);
+		})();
+		
+		function getByClass(className, parentObj){
+			if (!parentObj) {
+				parentObj = document;
+			}
+			var eles = parentObj.getElementsByTagName('*');
+			var result = new Array();
+			for(var i =0; i<eles.length; i++){
+				var classNames = eles[i].className.toString();
+				if(classNames.split(' ').indexOf(className) > -1){
+					result.push(eles[i]);
+				}
+			}
+			return result;
+		}
+		
+		document.addEventListener("DOMContentLoaded", function() {
+			setTimeout(function() {
+				var floats = getByClass("index-float");
+				for(var i = 0; i < floats.length; i++){
+					var close = floats[i].getElementsByTagName("em")[0];
+					if(close){
+						close.setAttribute("tabindex", "0");
+						close.setAttribute("title", "关闭");
+						close.setAttribute("aria-label", "关闭按钮，按回车键关闭飘窗");
+						close.onkeydown = function(event){
+							if(event.keyCode == 13){
+								this.parentNode.remove();
+								initFloats();
+							}
+						}
+					}
+				}
+			}, 1000);
+		});
+		</script>
+		<script type="text/javascript">
+			var hnzwfw_url = "https://zz.hnzwfw.gov.cn";
+			var hnzwfw_float = {
+				left: 0,
+				bottom: 230
+			}
+			hnzwfw_float.padding = 5;
+			hnzwfw_float.width = "300px";
+			hnzwfw_float.background = "#ffffff"
+			hnzwfw_float.boxSizing = "border-box";
+			hnzwfw_float.border = "#a5a5a5 1px solid";
+			indexFloat("https://static.hnzwfw.gov.cn/lib/images/header-logo.png", hnzwfw_url, "河南政务服务网", true, hnzwfw_float, "hnzwfw-float");
+			indexFloatReady(function(){
+				$.ajax({
+					type: "get",
+					url: "https://interface.hnzwfw.gov.cn/channel/search?areaCode=410100000000",
+					dataType: "json",
+					data: {},
+					success: function(data){
+						for (var i in data.obj.deps) {
+							var obj = data.obj.deps[i];
+							if(obj.orgCode == '001003008002018'){
+								hnzwfw_url = obj.link;
+								break;
+							}
+						}
+						$(".hnzwfw-float>a").attr("id","imghnzwfw2021");
+						$(".hnzwfw-float>a").attr("href", encodeURI(hnzwfw_url));
+						$("#hnzwfw2021").attr("href", encodeURI(hnzwfw_url));
+						$("#hnzwfw2021").attr("target", "_blank");
+					}
+				});
+			});
+		</script>
+		<script src="https://www.hnzwfw.gov.cn/service/lib/tyrk/unified_entrance.js" language="JavaScript"></script>
+<script type="text/javascript">
+</script>
+<script src="/r/cms/global/common/pip_ariaw_plug/pip_ariaw_plug.js"></script>
+<script type="text/javascript" src="/r/cms/global/redirect.js"></script>
+
+<script src="/r/cms/global/ariaw/dist/ariaw.all.bundle.js?20250123" ariaw-modules="all, shortcut, concise, concise.fontzoom, pip.help" ariaw-tts-automute ariaw-tts="elephant" ariaw-tts-no-default ariaw-key="5Y0SNZ0XNLvmAbgS" ariaw-modules-except="logo" concise-styles="" ariaw-palette-background-color ariaw-min-chars-length="2" ariaw-selected-style="outline: 3px solid green !important;outline-offset: -2px !important;border-radius: 3px;" ariaw-region-style="outline: 2px solid #ffab00!important;outline-offset: -1px; border-radius: 3px;"></script>
+<script src="/r/cms/global/ariaw/pip/ariaw.tts.pip.bundle.js?20241119"></script>
+<script src="/r/cms/global/ariaw/pip/ariaw.help.js?20231226"></script>
+<script src="/r/cms/global/ariaw/pip/pip.ariaw.help.js?20221212"></script>
+<script src="/r/cms/global/ariaw/pip/pip.triggers.bundle.js?20230919" pip-triggers-label="无障碍辅助功能，开启和退出快捷键，Ctrl+Alt+Q" pip-triggers-place="#pip-triggers-container"></script>
+<script src="/r/cms/global/ariaw/pip/ariaw.fixed.js?20250328"  defer="defer"></script>
+
+
+
+
+
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="keywords" content="郑州生态环境,郑州环保局,郑州市环保局,郑州市生态环境局"/>
+	<meta http-equiv="description" content=""/>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+	<meta name="renderer" content="webkit">
+	<title role="document" aria-description="您已进入郑州市生态环境局网站首页">郑州市生态环境局</title>
+	<link rel="stylesheet" type="text/css" href="/r/cms/sthjj/cn/style/css.css?_=v20260710" />
+
+	<link type="text/css" rel="stylesheet" href="/r/cms/owl.carousel.min.css">
+	<link type="text/css" rel="stylesheet" href="/r/cms/owl.theme.default.min.css">
+	
+	<script type="text/javascript" src="/r/cms/jquery.min.js"></script>
+	<script type="text/javascript" src="/r/cms/jquery.cookie.js"></script>
+	<script type="text/javascript" src="/r/cms/sthjj/cn/js/tabs.js"></script>
+	<script type="text/javascript" src="/r/cms/owl.carousel.min.js"></script>
+	<script type="text/javascript" src="/r/cms/analytics.js"></script>
+	<link type="text/css" rel="stylesheet" href="/r/cms/sthjj/cn/style/concise.css?_=v20230920" media="unknown">
+</head>
+<body>
+	<script type="text/javascript" src="/r/cms/sthjj/cn/js/less.version.js"></script>
+	<div class="body wrap-bg">
+<div class="max-wrap clearfix">
+	<div class="main-wrap top-bar">
+		<div class="four-links">
+			<a href="http://www.mee.gov.cn/" target="_blank">生态环境部</a>
+			<span class="link-sep"></span>
+			<a href="http://sthjt.henan.gov.cn" target="_blank">河南省生态环境厅</a>
+			<span class="link-sep"></span>
+			<a href="http://www.zhengzhou.gov.cn/" target="_blank">郑州市人民政府</a>
+			<span class="link-sep"></span>
+			<a href="https://zz.hnzwfw.gov.cn/" target="_blank" class="zzzwfu">郑州政务服务网</a>
+		</div>
+		<!--用户空间+适老按钮-->
+		<div class="top-link">
+			<span id="pip-triggers-container"></span>
+			<div class="version-links">
+			<a id="chinese" data-default="简体" data-changed="繁體" href="javascript:;">繁體</a>
+			</div>
+				<style type="text/css">
+					.user{
+						float: right;
+						position: relative;
+					}
+					.user>.login-others{
+						margin-left: 15px;
+					}
+					.login-others>ul{
+						display:none;
+						font-size:16px;
+						font-weight:normal;
+						position: absolute;
+						width: 143px;
+						background: #fff;
+						z-index: 900;
+						box-sizing: border-box;
+						-webkit-box-shadow: 0 3px 4px rgba(0,0,0,0.18);
+						box-shadow: 0 3px 4px rgba(0,0,0,0.18);
+						-webkit-transition: -webkit-box-shadow .2s;
+						transition: box-shadow .2s;
+						border-top: 1px solid #e8e8e8;
+						right: -57px;
+					}
+					.login-others:hover>ul{
+						display:block;
+					}
+					.login-others>ul>*{
+						display: block!important;
+						color: #333;
+						padding: 0 20px;
+						margin:0;
+						box-sizing: border-box;
+					}
+					.login-others>ul>a:hover{
+						background:#4eaae4;
+						color:#fff;
+						text-decoration: none!important;
+					}
+					.login-others>ul>*:hover i path{
+						fill:#fff;
+					}
+					.login-others>ul>* i svg{
+						vertical-align: middle;
+					}
+					.login-others>ul>span{
+						line-height: 1.5em;
+						text-align: center;
+						cursor: default;
+						padding: 8px 5px;
+						border-bottom: 1px solid #e8e8e8;
+					}
+					.login-others span svg{
+						vertical-align: middle;
+					}
+					.login-others>ul>*:before{
+						display:none;
+					}
+					@media screen and (max-width: 1000px) {
+						.user{
+							padding-right:10px;
+						}
+					}
+				</style>
+				<div class="user clearfix"  aria-label="登录" tabindex="1">
+										<a href="javascript:login()" class="login">登录</a>
+					<script type="text/javascript">
+						function login(){
+							var loginUrl="/account/login.jspx";
+							location.href=loginUrl;
+						}
+					</script>
+				</div>
+		</div>
+		
+		<script type="text/javascript" src="/r/cms/chinese.js"></script>
+		<script type="text/javascript">
+			initChinese(document.querySelector("#chinese"), ["title"]);
+		</script>
+	<div class="small-logo">
+		<img src="/r/cms/sthjj/cn/images/small-logo.png" alt="郑州市生态环境局网站logo" />
+	</div>
+	</div>
+	
+</div>
+
+<div class="main-wrap clearfix">
+	<div class="logo">
+		<img src="/r/cms/sthjj/cn/images/logo.png" alt="郑州市生态环境局网站logo"/>
+	</div>
+	<form action="/search.jspx" method="get" class="find-bar" onsubmit="return search_submit(this)" aria-label="全文检索" aria-description="">
+		<input type="text" placeholder="请输入关键字" name="q" value="">
+		<input type="submit" value="">
+		<em style="display: none;">查询间隔10秒</em>
+	</form>
+	<script type="text/javascript">
+	var search_submit = function(form){
+		var input = form.querySelector("input[name=q]");
+		var value = input.value.replace(/(^\s*)|(\s*$)/g, "");
+		if(value) {
+			//每10秒可以查询一次
+			if(jQuery.cookie("s")){
+				var em = form.querySelector("em");
+				em.style.display = "block";
+				setTimeout(function(){
+					em.style.display = "none";
+				}, 2000);
+				return false;
+			} else {
+				input.value = value;
+				var date = new Date();
+				date.setTime(date.getTime() + 10000);
+				jQuery.cookie("s", value, {expires:date});
+				return true;
+			}
+		} else {
+			return false;
+		}
+	}
+	</script>
+</div><div class="main-wrap">
+	<div class="nav-bar clearfix">
+		<div class="main-nav">
+			<div id="menu" class="clearfix">
+				<ul class="clearfix" role="region" aria-label="导航区" aria-description="">
+					<li class="focus">
+						<a href="/">网站首页</a>
+					</li>
+					<li >
+						<a href="https://sthjj.zhengzhou.gov.cn/hjzli/index.jhtml">环境质量</a>
+						<div class="main-wrap clearfix">
+							<ul class="nav-list-col-02 clearfix">
+								<li>
+									<div class="box-01 other col-w-305">
+										<div class="title clearfix">
+											<a href="https://sthjj.zhengzhou.gov.cn/shyys/index.jhtml" class="title-name">集中式生活饮用水水源水质状况</a>
+										</div>
+										<div class="box-content">
+											<ul class="news-list">
+												<li>
+													<a href="https://public.zhengzhou.gov.cn/D250403X/10331279.jhtml" target="_blank">
+														<h1>郑州市城市集中式生活饮用水水源地水质状况报告2026年第9期</h1>
+													</a>
+												</li>
+												<li>
+													<a href="https://public.zhengzhou.gov.cn/D250403X/10298647.jhtml" target="_blank">
+														<h1>郑州市城市集中式生活饮用水水源地水质状况报告2026年第8期</h1>
+													</a>
+												</li>
+												<li>
+													<a href="https://public.zhengzhou.gov.cn/D250403X/10237370.jhtml" target="_blank">
+														<h1>郑州市城市集中式生活饮用水水源地水质状况报告2026年第7期</h1>
+													</a>
+												</li>
+												<li>
+													<a href="https://public.zhengzhou.gov.cn/D250403X/10237418.jhtml" target="_blank">
+														<h1>2026年第二季度郑州市县级集中式生活饮用水水源地水质状况报告</h1>
+													</a>
+												</li>
+												<li>
+													<a href="https://public.zhengzhou.gov.cn/D250403X/10176427.jhtml" target="_blank">
+														<h1>郑州市城市集中式生活饮用水水源地水质状况报告2026年第6期</h1>
+													</a>
+												</li>
+												<li>
+													<a href="https://public.zhengzhou.gov.cn/D250403X/10133924.jhtml" target="_blank">
+														<h1>郑州市城市集中式生活饮用水水源地水质状况报告2026年第5期</h1>
+													</a>
+												</li>
+												<li>
+													<a href="https://public.zhengzhou.gov.cn/D250403X/10090062.jhtml" target="_blank">
+														<h1>郑州市城市集中式生活饮用水水源地水质状况报告2026年第4期</h1>
+													</a>
+												</li>
+												<li>
+													<a href="https://public.zhengzhou.gov.cn/D250403X/10006675.jhtml " target="_blank">
+														<h1>郑州市城市集中式生活饮用水水源地水质状况报告2026年第3期</h1>
+													</a>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</li>
+								<li>
+									<div class="box-01 other col-w-305">
+										<div class="title clearfix">
+											<a href="https://sthjj.zhengzhou.gov.cn/zlbgs/index.jhtml" class="title-name">环境质量状况公报</a>
+										</div>
+										<div class="box-content">
+											<ul class="news-list">
+												<li>
+													<a href="https://sthjj.zhengzhou.gov.cn/zlbgs/10072555.jhtml" target="_blank">
+														<h1>2025年郑州市环境质量状况公报</h1>
+													</a>
+												</li>
+												<li>
+													<a href="https://sthjj.zhengzhou.gov.cn/zlbgs/9344247.jhtml" target="_blank">
+														<h1>2024年郑州市环境质量状况公报</h1>
+													</a>
+												</li>
+												<li>
+													<a href="https://sthjj.zhengzhou.gov.cn/zlbgs/8974826.jhtml" target="_blank">
+														<h1>2023年各地区污染物排放总量情况</h1>
+													</a>
+												</li>
+												<li>
+													<a href="https://sthjj.zhengzhou.gov.cn/zlbgs/8456058.jhtml" target="_blank">
+														<h1>2023年郑州市环境质量状况公报</h1>
+													</a>
+												</li>
+												<li>
+													<a href="https://sthjj.zhengzhou.gov.cn/zlbgs/7427157.jhtml" target="_blank">
+														<h1>2022年郑州市环境质量状况公报</h1>
+													</a>
+												</li>
+												<li>
+													<a href="https://sthjj.zhengzhou.gov.cn/zlbgs/6464101.jhtml" target="_blank">
+														<h1>2021年郑州市环境质量状况公报</h1>
+													</a>
+												</li>
+												<li>
+													<a href="https://sthjj.zhengzhou.gov.cn/zlbgs/5060701.jhtml" target="_blank">
+														<h1>2020年郑州市环境质量状况公报</h1>
+													</a>
+												</li>
+												<li>
+													<a href="https://sthjj.zhengzhou.gov.cn/zlbgs/3365068.jhtml" target="_blank">
+														<h1>2019年郑州市环境质量状况公报</h1>
+													</a>
+												</li>
+											</ul>
+										</div>
+									</div>
+								</li>
+							</ul>
+						</div>
+					</li>
+					<li >
+						<a href="/wrxx/index.jhtml">环境管理</a>
+						<div class="main-wrap clearfix">
+							<ul class="nav-list-col-03 clearfix">
+								<li>
+									<div class="box-01 other col-w-305">
+										<div class="title clearfix">
+										<a href="https://sthjj.zhengzhou.gov.cn/fsaq/index.jhtml" class="title-name">核与辐射安全</a>
+									</div>
+									<div class="box-content">
+									<ul class="news-list">
+										<li>
+											<a href="https://public.zhengzhou.gov.cn/D250401X/10324302.jhtml" target="_blank">
+												<h1>郑州市生态环境局2026年10月辐射安全许可证颁发公告</h1>
+											</a>
+										</li>
+										<li>
+											<a href="https://public.zhengzhou.gov.cn/D250401X/10277690.jhtml" target="_blank">
+												<h1>郑州市生态环境局2026年9月辐射安全许可证颁发公告</h1>
+											</a>
+										</li>
+										<li>
+											<a href="https://public.zhengzhou.gov.cn/D250401X/10226736.jhtml" target="_blank">
+												<h1>郑州市生态环境局2026年8月辐射安全许可证颁发公告</h1>
+											</a>
+										</li>
+										<li>
+											<a href="https://public.zhengzhou.gov.cn/D250401X/10197554.jhtml" target="_blank">
+												<h1>郑州市生态环境局2026年7月辐射安全许可证颁发公告</h1>
+											</a>
+										</li>
+										<li>
+											<a href="https://public.zhengzhou.gov.cn/D250401X/10133616.jhtml" target="_blank">
+												<h1>郑州市生态环境局2026年6月辐射安全许可证颁发公告</h1>
+											</a>
+										</li>
+										<li>
+											<a href="https://public.zhengzhou.gov.cn/D250401X/10075569.jhtml" target="_blank">
+												<h1>郑州市生态环境局2026年5月辐射安全许可证颁发公告</h1>
+											</a>
+										</li>
+										<li>
+											<a href="https://public.zhengzhou.gov.cn/D250401X/10026536.jhtml" target="_blank">
+												<h1>郑州市生态环境局2026年4月辐射安全许可证颁发公告</h1>
+											</a>
+										</li>
+										<li>
+											<a href="https://public.zhengzhou.gov.cn/D250401X/9981373.jhtml" target="_blank">
+												<h1>郑州市生态环境局2026年3月辐射安全许可证颁发公告</h1>
+											</a>
+										</li>
+									</ul>
+									</div>
+								</div>
+								</li>
+							<li>
+							<div class="box-01 other col-w-305" style="margin-bottom:23px;">
+								<div class="title clearfix">
+									<a href="/wrxx/index.jhtml" class="title-name">污染防治</a>
+								</div>
+							</div>
+								<div class="box-01 other col-w-305">
+								<div class="title clearfix">
+									<a href="/xcjyu/index.jhtml" class="title-name">宣传教育</a>
+								</div>
+								<div class="box-content">
+									<ul class="news-list">
+										<li>
+											<a href="https://sthjj.zhengzhou.gov.cn/xcjyu/10273536.jhtml" target="_blank">
+												<h1>垃圾分类入课堂 生态理念润童心——环保科普“开学第一课”开讲</h1>
+											</a>
+										</li>
+										<li>
+											<a href="https://sthjj.zhengzhou.gov.cn/lscj/10174895.jhtml" target="_blank">
+												<h1>郑州城市公园之下，藏着一座现代化污水处理厂</h1>
+											</a>
+										</li>
+										<li>
+											<a href="https://sthjj.zhengzhou.gov.cn/hbzs/10174864.jhtml" target="_blank">
+												<h1>一图读懂 | 《土壤、地下水和农业农村生态环境保护“十五五”规划》</h1>
+											</a>
+										</li>
+										<li>
+											<a href="https://sthjj.zhengzhou.gov.cn/spdb/10174825.jhtml" target="_blank">
+												<h1>从一桶垃圾的“循环之旅” 看一座城市的绿色转型（郑州日报）</h1>
+											</a>
+										</li>
+										<li>
+											<a href="https://sthjj.zhengzhou.gov.cn/xcjyu/10167558.jhtml" target="_blank">
+												<h1>一图读懂《郑州市鼓励纯电重型货车购置补贴方案（2026年）》</h1>
+											</a>
+										</li>
+										<li>
+											<a href="https://sthjj.zhengzhou.gov.cn/xcjyu/10167514.jhtml" target="_blank">
+												<h1>郑州市生态环境局做客郑州新闻广播《2026政务热线直通车》</h1>
+											</a>
+										</li>
+									</ul>
+								</div>
+							</div>
+								</li>
+								<li>
+							<div class="box-01 other col-w-305" style="margin-bottom:3px;">
+								<div class="title clearfix">
+									<a href="https://sthjj.zhengzhou.gov.cn/hjjce/index.jhtml" class="title-name">生态环境综合执法</a>
+								</div>
+								<div class="box-content">
+									<ul class="news-list">
+										<li>
+											<a href="https://sthjj.zhengzhou.gov.cn/hjjce/10297917.jhtml" target="_blank">
+												<h1>郑州市生态环境综合行政执法支队2026年第三季度生态环境执法双随机抽查情况公示表</h1>
+											</a>
+										</li>
+										<li>
+											<a href="https://sthjj.zhengzhou.gov.cn/hjjce/10179897.jhtml" target="_blank">
+												<h1>2026年郑州市生态环境执法工作推进会召开</h1>
+											</a>
+										</li>
+										<li>
+											<a href="https://sthjj.zhengzhou.gov.cn/hjjce/10147609.jhtml" target="_blank">
+												<h1>郑州市生态环境综合行政执法支队2026年第二季度生态环境执法双随机抽查情况公示表</h1>
+											</a>
+										</li>
+									</ul>
+								</div>
+							</div>
+														
+							<div class="box-01 other col-w-305">
+								<div class="title clearfix">
+									<a href="/gjbz/index.jhtml" class="title-name">环保标准</a>
+								</div>
+								<div class="box-content">
+									<ul class="news-list">
+										<li>
+											<a href="https://sthjj.zhengzhou.gov.cn/scgl/9979812.jhtml" target="_blank">
+												<h1>河南省生态环境厅办公室关于公布2026年度实施清洁生产审核企业名单的通知</h1>
+											</a>
+										</li>
+										<li>
+											<a href="https://sthjj.zhengzhou.gov.cn/scgl/9499455.jhtml" target="_blank">
+												<h1>河南省生态环境厅办公室关于公布2025年度河南省实施清洁生产审核企业名单的通知</h1>
+											</a>
+										</li>
+										<li>
+											<a href="https://sthjj.zhengzhou.gov.cn/scgl/9097112.jhtml" target="_blank">
+												<h1>推进清洁生产 助力绿色发展</h1>
+											</a>
+										</li>
+									</ul>
+								</div>
+							</div>
+						</li>
+						</ul>
+						</div>
+					</li>
+					<li >
+						<a href="http://public.zhengzhou.gov.cn/?d=24" target="_blank">政务公开</a>
+					</li>
+					<li >
+						<a id="hnzwfw2021" href="https://zz.hnzwfw.gov.cn/zzzw/item/deptInfo.do?deptUnid=001003008002018&deptName=市生态环境局&areaCode=410100000000&region=410100000000&creditCode=11410100005252362N" target="_blank">政务服务</a>
+					</li>
+					<li >
+						<a href="/pfgs/index.jhtml">办事大厅</a>
+					</li>
+					<li >
+						<a href="/maillist/index.jhtml">交流互动</a>
+						<div class="main-wrap clearfix">
+							<div class="col-w-155">
+								<div class="big-wrap col-2 clearfix">
+									<a href="https://sthjj.zhengzhou.gov.cn/suggestion/index.jhtml" aria-label="意见征集">
+										<i icon="&#x56;"></i>
+										<span>意见征集</span>
+									</a>
+									<a href="http://1.202.247.200/netreport/netreport/index" aria-label="投诉举报" target="_blank">
+										<i icon="&#x6a;"></i>
+										<span>投诉举报</span>
+									</a>
+									<a href="http://xy.zhengzhou.gov.cn"  aria-label="诚信红黑榜">
+										<i icon="&#x64;"></i>
+										<span>诚信红黑榜</span>
+									</a>
+								</div>
+							</div>
+							<div class="box-01 other col-w-380 ml-21">
+								<div class="title clearfix">
+									<a href="/maillist/index.jhtml" target="_blank" class="title-name">局长信箱</a>
+								</div>
+								<div class="box-content">
+									<ul class="news-list">
+										<li>
+											<a href="/mailbox/info.jspx?id=2189616&seacode=" target="_blank">
+												<h1>
+													附近工地夜间噪音扰民咨询
+												</h1>
+											</a>
+										</li>
+										<li>
+											<a href="/mailbox/info.jspx?id=2188616&seacode=" target="_blank">
+												<h1>
+													数据咨询
+												</h1>
+											</a>
+										</li>
+										<li>
+											<a href="/mailbox/info.jspx?id=2177037&seacode=" target="_blank">
+												<h1>
+													居民楼下餐饮店油烟扰民咋办？
+												</h1>
+											</a>
+										</li>
+										<li>
+											<a href="/mailbox/info.jspx?id=2175028&seacode=" target="_blank">
+												<h1>
+													调研
+												</h1>
+											</a>
+										</li>
+										<li>
+											<a href="/mailbox/info.jspx?id=2171626&seacode=" target="_blank">
+												<h1>
+													咨询
+												</h1>
+											</a>
+										</li>
+										<li>
+											<a href="/mailbox/info.jspx?id=2164445&seacode=" target="_blank">
+												<h1>
+													咨询关于烟气排放连续监测系统采样点位设置问题
+												</h1>
+											</a>
+										</li>
+										<li>
+											<a href="/mailbox/info.jspx?id=2162125&seacode=" target="_blank">
+												<h1>
+													中原环保五龙口水务分公司渣土车凌晨频繁进出涉嫌违规转移固废，污泥噪音扰民
+												</h1>
+											</a>
+										</li>
+										<li>
+											<a href="/mailbox/info.jspx?id=2159950&seacode=" target="_blank">
+												<h1>
+													6月1日执行的国家市场监督管理总局第123号令的适用情况
+												</h1>
+											</a>
+										</li>
+									</ul>
+								</div>
+							</div>
+							<div class="box-01 other col-w-380 ml-21">
+								<div class="title clearfix">
+									<a href="/consultlist/index.jhtml" target="_blank" class="title-name">网上咨询</a>
+								</div>
+								<div class="box-content">
+									<ul class="news-list">
+										<li>
+											<a href="/mailbox/info.jspx?id=2185087&seacode=" target="_blank">
+												<h1>新增热熔工序需要做环评吗？</h1>
+											</a>
+										</li>
+										<li>
+											<a href="/mailbox/info.jspx?id=2178228&seacode=" target="_blank">
+												<h1>关于从事医疗CT设备维保是否属于辐射安全许可证的使用三类射线装置</h1>
+											</a>
+										</li>
+										<li>
+											<a href="/mailbox/info.jspx?id=2175488&seacode=" target="_blank">
+												<h1>关于销售类射线装置企业辐射安全许可证副本登记数量的咨询</h1>
+											</a>
+										</li>
+										<li>
+											<a href="/mailbox/info.jspx?id=2174928&seacode=" target="_blank">
+												<h1>EPS泡沫分切加工是否需要办理环评？</h1>
+											</a>
+										</li>
+										<li>
+											<a href="/mailbox/info.jspx?id=2165418&seacode=" target="_blank">
+												<h1>烟气在线监测设备验收的问题</h1>
+											</a>
+										</li>
+										<li>
+											<a href="/mailbox/info.jspx?id=2158779&seacode=" target="_blank">
+												<h1>关于非甲烷总烃标准气体配置问题咨询</h1>
+											</a>
+										</li>
+										<li>
+											<a href="/mailbox/info.jspx?id=2151698&seacode=" target="_blank">
+												<h1>顶楼业主长期遭受顶楼电梯机房噪音扰民哪个部门管理？</h1>
+											</a>
+										</li>
+										<li>
+											<a href="/mailbox/info.jspx?id=2146889&seacode=" target="_blank">
+												<h1>郑州市近几年是否发布有郑州市扬尘污染防控工作实施方案？</h1>
+											</a>
+										</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</li>
+					<li >
+						<a href="https://sthjj.zhengzhou.gov.cn/ztxx/index.jhtml">专题信息</a>
+						<div class="main-wrap">
+							<div class="special-list clearfix">
+								<a href="https://www.12371.cn/special/xxzd/" target="_blank" title="学习贯彻习近平新时代中国特色社会主义思想" class="first-column">
+									<img src="/u/cms/sthjj/202602/13100219rpuu.jpg"/>
+								</a>
+								<a href="https://sthjj.zhengzhou.gov.cn/jgdj/index.jhtml" target="_blank" title="党的建设" >
+									<img src="/u/cms/sthjj/202204/21110758rk4x.jpg"/>
+								</a>
+								<a href="https://sthjj.zhengzhou.gov.cn/fzzfjs/index.jhtml" target="_blank" title="法治政府建设" >
+									<img src="/u/cms/sthjj/202005/04031318n2ag.jpg"/>
+								</a>
+								<a href="https://sthjj.zhengzhou.gov.cn/hbdc.jhtml" target="_blank" title="生态环境保护督察" class="first-column">
+									<img src="/u/cms/sthjj/202607/101449391lyv.jpg"/>
+								</a>
+								<a href="https://sthjj.zhengzhou.gov.cn/hjxypj/index.jhtml" target="_blank" title="环境信用评价" >
+									<img src="/u/cms/sthjj/202005/04031341b92e.jpg"/>
+								</a>
+								<a href="https://sthjj.zhengzhou.gov.cn/pajs/index.jhtml" target="_blank" title="平安建设专栏" >
+									<img src="/u/cms/sthjj/202105/181015254zlu.jpg"/>
+								</a>
+								<a href="https://sthjj.zhengzhou.gov.cn/zfdlb/index.jhtml" target="_blank" title="生态环境执法大练兵专栏" class="first-column">
+									<img src="/u/cms/sthjj/202204/06160857zgle.jpg"/>
+								</a>
+								<a href="https://sthjj.zhengzhou.gov.cn/xfaqgzzl/index.jhtml" target="_blank" title="消防安全工作专栏" >
+									<img src="/u/cms/sthjj/202305/12114213kntx.jpg"/>
+								</a>
+								<a href="https://sthjj.zhengzhou.gov.cn/wfcs/index.jhtml" target="_blank" title="“无废城市”建设"  id="last-link">
+									<img src="/u/cms/sthjj/202403/13091404wp6h.jpg"/>
+								</a>
+							</div>
+						</div>
+					</li>
+					<li id="menu_sjfb"><a href="/action.jspx?tpl=sjfb" >数据发布</a></li>
+				</ul>
+			</div>
+			<div class="mobile-menu" aria-label="导航"></div>
+		</div>
+		<script type="text/javascript">
+			(function() {
+				if(document.querySelector && document.addEventListener) {
+					var nav = document.querySelector("#menu");
+					//var trigger = nav.parentNode;
+					var trigger =  document.querySelector(".mobile-menu");
+					var fn = function(event) {
+						if(nav.style.display == "") {
+							nav.style.display = "block";
+							document.addEventListener("click", fn);
+						} else {
+							nav.style.display = "";
+							document.removeEventListener("click", fn);
+						}
+						event.stopPropagation();
+					}
+					trigger.addEventListener("click", fn);
+				}
+			})();
+			(function(){
+				$('#menu>ul>li>a').bind("focus", function(){
+					$('#menu>ul>li').removeClass('hover');
+					$(this).parents("li").addClass("hover");
+				})
+				$('#menu>ul>li').bind("mouseout", function(){
+					$('#menu>ul>li').removeClass('hover');
+				})
+				
+				var lastlink = function (){
+					$('#last-link').bind("keydown", function(event){
+						if(event.keyCode == 16) {
+							$('#last-link').unbind("keydown").bind("keyup", function(){
+								if(event.keyCode == 16){
+									$('#last-link').bind("keydown", lastlink());
+								}
+							});
+						}
+						if(event.keyCode == 9){
+							$('#menu>ul>li').removeClass('hover');
+						}
+					});
+				}
+				
+				lastlink();
+				
+				$('#last-link').bind("blur", function(event){
+					if(ARIAW.instance().read.sequence){
+						$('#menu>ul>li').removeClass('hover');
+					}
+				})
+			})();
+		</script>
+	</div>
+</div><!-- 两侧浮动窗口——————开始 -->
+<!-- 两侧浮动窗口——————结束 -->
+<div class="main-wrap mt-20" role="region" aria-label="新闻区" aria-description="">
+	<div class="clearfix">
+		<div class="col-a-narrow">
+			<div class="focus-pic">
+					<div class="focus-img owl-carousel owl-theme">
+												<a class="item" target="_blank" href="https://sthjj.zhengzhou.gov.cn/rdtp/10350664.jhtml" title="中牟新区召开2026年大气污染防治攻坚第17次调度会" style="background-image: url(/u/cms/sthjj/202611/161011488pvx.jpg)"></a>
+					</div>
+					<style type="text/css">
+					.focus-img * {
+						outline: none;
+					}
+					.focus-img.owl-carousel .item {
+					    display: block;
+					    position: relative;
+					    padding-top: 75%;
+					    background-color: black;
+					    background-repeat: no-repeat;
+					    background-position: center center;
+					    background-size: cover;
+					}
+					
+					.focus-img.owl-carousel .item:after {
+					    content: attr(title);
+					    display: block;
+					    position: absolute;
+					    bottom: 0;
+					    width: 100%;
+					    color: white;
+					    box-sizing: border-box;
+					    padding-bottom: 0.35em;
+					    white-space: nowrap;
+					    overflow: hidden;
+					    text-overflow: ellipsis;
+					    padding-right: 15px;
+					    padding-left: 16px;
+					    padding-top: 24px;
+					    background: rgba(0,0,0,0.5);
+					    background: -webkit-linear-gradient(top, rgba(0,0,0,0.5), transparent);
+					    background: -moz-linear-gradient(top, rgba(0,0,0,0.5), transparent);
+					    background: -o-linear-gradient(top, rgba(0,0,0,0.5), transparent);
+					    background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+					}
+					
+					.focus-img.owl-carousel .owl-nav.disabled+.owl-dots {
+					    position: absolute;
+					    right: 10px;
+					    bottom: 0.25em;
+					}
+					
+					.focus-img.owl-carousel.owl-theme .owl-dots .owl-dot.active span {
+						width: 18px;
+						background: #426fed;
+					}
+					@media screen and (max-width:720px){
+						.owl-theme .owl-dots .owl-dot span{
+							margin: 3px 2px;
+							width: 3px;
+							height: 3px;
+						}
+						.focus-img.owl-carousel .owl-nav.disabled+.owl-dots{
+							bottom: 8px;
+						}
+						
+					}
+					</style>
+					<script type="text/javascript">
+					$(".focus-img").owlCarousel({
+						items: 1,
+						loop: true,
+						autoplay: true,
+						autoplayTimeout: 5000,
+						autoplayHoverPause: true
+					});
+					</script>
+				<script type="text/javascript">
+					function resizeOwlCarousel_focus(ele){
+						var owl = ele.owlCarousel().data("owl.carousel");
+						owl.onResize();
+					}
+					function changeConciseOwlCarousel_focus(concise,eleSelector){
+						var handler = function(state) {
+							resizeOwlCarousel_focus($(eleSelector));
+							if(state){
+								setTimeout('resizeOwlCarousel_focus($("'+eleSelector+'"))',600);
+							}
+						}
+						concise.handleState(function(state){
+							handler(state);
+						});
+						if(concise.state) handler(concise.state);
+					}
+					(function(concise) {
+						changeConciseOwlCarousel_focus(concise,".focus-img");
+					})(ARIAW.instance().concise);
+					$(window).load(function(){
+						resizeOwlCarousel_focus($(".focus-img"));
+					});
+				</script>
+			</div>
+		</div>
+		<div class="col-a-wide">
+			<div class="box-01 box-tab" id="tab1">
+				<div class="title clearfix">
+					<div class="node-title clearfix">
+						<a href="https://sthjj.zhengzhou.gov.cn/hjyw/index.jhtml" class="focus" aria-flowto="tab1-content-hjyw">政务动态</a>
+						<a href="https://sthjj.zhengzhou.gov.cn/gzdt/index.jhtml" aria-flowto="tab1-content-gzdt">工作动态</a>
+						<a href="https://sthjj.zhengzhou.gov.cn/tzgg/index.jhtml" aria-flowto="tab1-content-tzgg">通知公告</a>
+					</div>
+					<a href="#" class="more">更多>></a>
+				</div>
+				<div class="box-content">
+					<ul class="node-list">
+						<li class="focus" id="tab1-content-hjyw">
+							<div class="small-title clearfix">
+								<span class="title-name">政务动态</span>
+								<a href="https://sthjj.zhengzhou.gov.cn/hjyw/index.jhtml" class="small-more">更多</a>
+							</div>
+							<div class="news-list">
+								<div class="hot-news">
+									<a href="https://www.zhengzhou.gov.cn/news0/10349880.jhtml">
+										<h1>习近平主席引领亚太大家庭扬帆前行</h1>
+									</a>
+									<p></p>
+								</div>
+									<a href="https://www.zhengzhou.gov.cn/news0/10328689.jhtml" target="_blank"><span>习近平对进一步做好黄河保护治理工作作出重要指示强调 持续完善大保护大协同格局 努力让这条母亲河越来越美</span><em>2026-11-03</em></a>
+									<a href="https://www.zhengzhou.gov.cn/news0/10313471.jhtml" target="_blank"><span>永葆赶考清醒 赢得历史主动——以习近平同志为核心的党中央引领新时代全面从严治党纪实</span><em>2026-10-26</em></a>
+									<a href="https://www.zhengzhou.gov.cn/news0/10301259.jhtml" target="_blank"><span>“有高远目标，更有耐心有定力”——习近平总书记在内蒙古乌兰察布考察纪实</span><em>2026-10-19</em></a>
+									<a href="https://sthjj.zhengzhou.gov.cn/hjyw/10285641.jhtml" target="_blank"><span>学习手记丨在旅游中感悟中华文化、增强文化自信</span><em>2026-10-09</em></a>
+							</div>
+						</li>
+						<li id="tab1-content-gzdt">
+							<div class="small-title clearfix">
+								<span class="title-name">工作动态</span>
+								<a href="https://sthjj.zhengzhou.gov.cn/gzdt/index.jhtml" class="small-more">更多</a>
+							</div>
+							<div class="news-list">
+								<div class="hot-news">
+									<a href="https://sthjj.zhengzhou.gov.cn/gzdt/10350657.jhtml">
+										<h1>中牟新区召开2026年大气污染防治攻坚第17次调度会</h1>
+									</a>
+									<p></p>
+								</div>
+									<a href="https://sthjj.zhengzhou.gov.cn/gzdt/10338548.jhtml" target="_blank">				
+										<span>郑州市生态环境局召开秋冬季大气污染防治攻坚工作推进会</span>
+										<em>2026-11-06</em>
+									</a>
+									<a href="https://sthjj.zhengzhou.gov.cn/gzdt/10335965.jhtml" target="_blank">				
+										<span>郑州市召开生态环境监测技术服务机构弄虚作假问题专项执法检查推进会</span>
+										<em>2026-11-05</em>
+									</a>
+									<a href="https://sthjj.zhengzhou.gov.cn/gzdt/10335927.jhtml" target="_blank">				
+										<span>郑州市生态环境局召开党组（扩大）会议</span>
+										<em>2026-11-05</em>
+									</a>
+									<a href="https://sthjj.zhengzhou.gov.cn/gzdt/10322280.jhtml" target="_blank">				
+										<span>二七区召开2026年大气污染防治攻坚战第10次调度会</span>
+										<em>2026-10-29</em>
+									</a>
+							</div>
+						</li>
+						<li id="tab1-content-tzgg">
+							<div class="small-title clearfix">
+								<span class="title-name">通知公告</span>
+								<a href="https://sthjj.zhengzhou.gov.cn/tzgg/index.jhtml" class="small-more">更多</a>
+							</div>
+							<div class="news-list">
+								<div class="hot-news">
+									<a href="https://sthjj.zhengzhou.gov.cn/tzgg/10356542.jhtml">
+										<h1>郑州市生态环境局荥阳分局关于购置监测仪器设备项目公告比选结果公示</h1>
+									</a>
+									<p></p>
+								</div>
+									<a href="https://sthjj.zhengzhou.gov.cn/tzgg/10354333.jhtml" target="_blank"><span>关于解除重污染天气预警的通知</span><em>2026-11-17</em></a>
+									<a href="https://sthjj.zhengzhou.gov.cn/tzgg/10352615.jhtml" target="_blank"><span>郑州市生态环境保护工作专班污染防治攻坚办公室办公桌椅及文件柜采购项目比选结果公示</span><em>2026-11-16</em></a>
+									<a href="https://sthjj.zhengzhou.gov.cn/tzgg/10347493.jhtml" target="_blank"><span>关于将重污染天气橙色预警调整为红色预警的通知</span><em>2026-11-12</em></a>
+									<a href="https://sthjj.zhengzhou.gov.cn/tzgg/10344635.jhtml" target="_blank"><span>郑州市生态环境局荥阳分局关于购置监测仪器设备项目比选采购公告</span><em>2026-11-11</em></a>
+							</div>
+						</li>
+					</ul>
+				</div>
+				<script type="text/javascript">
+					initTabs($("#tab1 .node-title>a"), $("#tab1 .node-list>li"), "focus", "mouseenter", 0, null, null);
+					(function() {
+						$("#tab1").each(function() {
+							var mian_box = $(this);
+							var tabs = mian_box.find(".title>.node-title>a");
+							var count = tabs.length;
+							if (count > 0) {
+								mian_box.find('.title>a').attr('href', tabs.eq(0).attr('href'));
+								tabs.mouseenter(function() {
+									mian_box.find('.title>a').attr('href', tabs.eq($(this).index()).attr('href'));
+								});
+							}
+						});
+					})();
+					(function(read) {
+						read && read.handleFlowing(function(element, prev) {
+						$(element).trigger("mouseenter");
+							});
+					})(ARIAW.instance().read);
+				</script>
+			</div>
+			
+		</div>
+	</div>
+	<!--广告位-->
+	<div class="ad mt-20">
+		<a href="javascript:;" target="_self" title="" aria-roledescription="图片" style="display:block;cursor:default;" >
+			<img src="/r/cms/sthjj/cn/images/index_ad_2.jpg" border="0" alt="青山绿水蓝天 共创生态文明">
+		</a>
+	</div>
+	<!--工作动态-->
+	<div class="mt-20 clearfix" role="region" aria-label="空气质量区" aria-description="">
+		<div class="col-b-narrow">
+			<div class="box-01 box-other air-quality">
+				<div class="title clearfix">
+					<span class="title-name">环境指数</span>
+					<a href="https://sthjj.zhengzhou.gov.cn/air24.jhtml" class="more">更多>></a>
+				</div>
+				<div class="box-content">
+					<div class="small-title clearfix">
+						<span class="title-name">环境指数</span>
+						<a href="https://sthjj.zhengzhou.gov.cn/air24.jhtml" class="small-more">更多</a>
+					</div>
+					<div id="air" class="web-tab">
+						<div class="title">
+							<h3>郑州市城区环境空气质量实时数据</h3>
+							<span>数据加载中...</span>
+						</div>
+						<table cellspacing="0" cellpadding="0">
+							<tr class="has-bd">
+								<th>监测点位</th>
+								<th>AQI</th>
+								<th>PM2.5</th>
+								<th>PM10</th>
+								<th aria-label="二氧化氮">NO2</th>
+								<th aria-label="二氧化硫">SO2</th>
+								<th aria-label="一氧化碳">CO</th>
+								<th aria-label="臭氧">O3</th>
+							</tr>
+						</table>
+						<script type="text/javascript" src="/r/cms/sthjj/cn/js/interface_data.js"></script>
+						<script type="text/javascript" src="/r/cms/sthjj/cn/js/air_quality_data.js"></script>
+						<script type="text/javascript">
+							$.ajax({
+								url: "https://app.zhengzhou.gov.cn/api/zzepb/monitor/hour/", 
+								dataType: "JSON",
+								success: function(result){
+									if(result.data[0] < air_quality_datas.data[0]){
+										result = air_quality_datas; 
+										$(".air-quality .more").remove(); 
+										$(".air-quality .small-more").remove();
+									}
+									$("#air>.title>span").html(result.data[0] + ' 更新');
+									var table = $("#air>table");
+									var stations = result.stations;
+									fillData(stations, result.data, table);
+								}
+							});
+						
+						</script>
+						<div class="bottom clearfix">
+							<span>环境指数标准等级查看</span>
+							<a aria-hidden="true"><img src="/r/cms/sthjj/cn/images/icon_web_bottom_arr.png"></a>
+						</div>
+						<div class="ad-02 mt-20 clearfix">
+							<a href="http://www.gov.cn/pushinfo/v150203/index.htm" target="_blank">
+								<img src="/r/cms/sthjj/cn/images/index-adv-gwy.jpg" alt="国务院信息"/>
+							</a>
+							<a href="https://topic.zhengzhou.gov.cn/hbdcd3/index.jhtml" target="_blank">
+								<img src="/r/cms/sthjj/cn/images/index-adv-ducha.jpg" alt="中央生态环境保护督察"/>
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-b-wide">
+			<div class="box-01 box-other">
+				<div id="forecast" class="title has-icon">
+					<span class="title-name">空气质量预报</span>
+				</div>
+				<div class="web-tab2 mt-20">
+					<div class="title">
+						<span>健康提示</span>
+					</div>
+					<div class="content" id="tab2">
+						<ul id="grade" class="node-title clearfix">
+							<li class="focus" tabindex="0" aria-flowto="grade_1">一级</li>
+							<li tabindex="0" aria-flowto="grade_2">二级</li>
+							<li tabindex="0" aria-flowto="grade_3">三级</li>
+							<li tabindex="0" aria-flowto="grade_4">四级</li>
+							<li tabindex="0" aria-flowto="grade_5">五级</li>
+							<li tabindex="0" aria-flowto="grade_6">六级</li>
+						</ul>
+						<ul class="node-list">
+							<li class="focus" id="grade_1">
+								空气质量指数为0－50，空气质量级别为一级，空气质量状况属于优。此时，空气质量令人满意，基本无空气污染，各类人群可正常活动
+							</li>
+							<li id="grade_2">
+								空气质量指数为51－100，空气质量级别为二级，空气质量状况属于良。此时空气质量可接受，但某些污染物可能对极少数异常敏感人群健康有较弱影响，建议极少数异常敏感人群应减少户外活动。
+							</li>
+							<li id="grade_3">
+								空气质量指数为101－150，空气质量级别为三级，空气质量状况属于轻度污染。此时，易感人群症状有轻度加剧，健康人群出现刺激症状。建议儿童、老年人及心脏病、呼吸系统疾病患者应减少长时间、高强度的户外锻炼。
+							</li>
+							<li id="grade_4">
+								空气质量指数为151－200，空气质量级别为四级，空气质量状况属于中度污染。此时，进一步加剧易感人群症状，可能对健康人群心脏、呼吸系统有影响，建议疾病患者避免长时间、高强度的户外锻炼，一般人群适量减少户外运动。
+							</li>
+							<li id="grade_5">
+								空气质量指数为201－300，空气质量级别为五级，空气质量状况属于重度污染。此时，心脏病和肺病患者症状显著加剧，运动耐受力降低，健康人群普遍出现症状，建议儿童、老年人和心脏病、肺病患者应停留在室内，停止户外运动，一般人群减少户外运动。
+							</li>
+							<li id="grade_6">
+								空气质量指数大于300，空气质量级别为六级，空气质量状况属于严重污染。此时，健康人群运动耐受力降低，有明显强烈症状，提前出现某些疾病，建议儿童、老年人和病人应当留在室内，避免体力消耗，一般人群应避免户外活动。
+							</li>
+						</ul>
+					</div>
+					<script type="text/javascript">
+						var classes = ["grade-1","grade-2","grade-3","grade-4","grade-5","grade-6"];
+						var b_classes = ["grade-b-1","grade-b-2","grade-b-3","grade-b-4","grade-b-5","grade-b-6"];
+						var demarcations = [0,50,100,150,200,300];
+						$.ajax({
+							url: "https://app.zhengzhou.gov.cn/api/zzepb/forecast/", 
+							dataType: "JSON",
+							success: function(result){
+								var key = '';
+								for(var i = 1; i < result.length && i < 3; i++){
+									var date = result[i]["dataDate"];
+									var now = new Date();
+									var cycle = 24;
+									var _date = date.substr(0,4)+"/"+date.substr(4,2)+"/"+date.substr(6,2);
+									var dataDate = new Date(_date);
+									if(dataDate=='Invalid Date'){
+										key = " ";
+										dataDate = new Date();
+										dataDate.setDate(new Date().getDate()+(i+1));
+									}
+									if(dataDate.getDate() - now.getDate()>1){
+										cycle = 48;
+									}
+									var div = "<div id='forecast' class='web-tab2 mt-20'>"
+										+ "<div class='title'>"
+										+"	<span>" + dataDate.getFullYear() + "年" + (dataDate.getMonth() + 1) + "月" + dataDate.getDate() + "日 " + key + "</span>"
+										+"</div>"
+										+"<div class='aqi'>"
+										+"	<span>" + result[i]["aqi_min"] + "</span><span class='step' aria-label='至'>~</span><span>" + result[i]["aqi_max"] + "</span>"
+										+"</div>"
+										+"<div class='tile clearfix'>"
+										+"	<span>" + result[i]["aqiLevel"] + "</span>"
+										+"	<i icon='&#xe91d;'></i>"
+										+"</div>"
+										+"<div class='tile clearfix'>"
+										+"	<span>首要污染物" + result[i]["primaryPol"] + "</span>"
+										+"	<i icon='&#xe923;'></i>"
+										+"</div>"
+										+"</div>";
+									$("#forecast").removeAttr("id").after(div);
+									
+									$(".aqi>span").each(function(){
+										var c=0;
+										for(var i = demarcations.length-1; i >= 0; i--){
+											if(parseInt($(this).html())>demarcations[i]){
+												c=i;
+												break;
+											}
+										}
+										$(this).addClass(classes[c]);
+									});
+									
+									$("#grade>li").each(function(index){
+										$(this).addClass(classes[index]).addClass(b_classes[index]);
+									});
+								}
+							}
+						});
+						
+						initTabs($("#tab2 .node-title>li"), $("#tab2 .node-list>li"), "focus", "mouseenter focus", 0, null, null);
+					</script>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--规划编制-->
+	<div class="main-wrap clearfix mt-20" role="region" aria-label="服务链接区" aria-description="">
+		<div class="box-tab2" id="tab3">
+			<div class="node-title clearfix">
+				<a class="focus" aria-flowto="tab3-content-news0">信息公开</a>
+				<a aria-flowto="tab3-content-news1">办事大厅</a>
+				<a aria-flowto="tab3-content-news2">交流互动</a>
+			</div>
+			<ul class="node-list mt-20">
+				<li class="focus" id="tab3-content-news0">
+					<div class="small-title clearfix">
+						<span class="title-name">信息公开</span>
+					</div>
+					<div class="clearfix">
+						<div class="col-b-narrow">
+							<div class="btn-wrap col-4 clearfix">
+								<a href="http://public.zhengzhou.gov.cn/?a=info&d=24" target="_blank"><span>政府信息公开</span></a>
+								<a href="http://public.zhengzhou.gov.cn/D44Y/4927267.jhtml" target="_blank"><span>信息公开指南</span></a>
+								<a href="http://public.zhengzhou.gov.cn/?a=dir&d=24" target="_blank"><span>信息公开目录</span></a>
+								<a href="http://public.zhengzhou.gov.cn/?a=path&p=D42Y&d=24" target="_blank"><span>信息公开年度报告</span></a>
+								<a href="http://public.zhengzhou.gov.cn/?a=dir&d=24&h=1&p=02SC" target="_blank"><span>财政预决算</span></a>
+								<a href="https://zhengzhou.zfcg.henan.gov.cn/zhengzhou/list2?channelCode=0101&pageNo=1&pageSize=16&bz=1&&gglx=0" target="_blank"><span>招标公告</span></a>
+								<a href="http://public.zhengzhou.gov.cn/?a=path&d=24&p=D08Y" target="_blank"><span>规划计划</span></a>
+								<a href="http://public.zhengzhou.gov.cn/?a=theme&d=24" target="_blank"><span>环保文件</span></a>
+								<a href="http://public.zhengzhou.gov.cn/?a=dir&d=24&h=1&p=D01" target="_blank"><span>政策法规</span></a>
+								<a href="http://public.zhengzhou.gov.cn/?a=path&d=24&p=D18Y" target="_blank"><span>人事信息</span></a>
+								<a href="http://public.zhengzhou.gov.cn/?a=path&d=24&p=D20X" target="_blank"><span>应急管理</span></a>
+								<a href="http://public.zhengzhou.gov.cn/?a=dir&d=24&h=1&p=D36" target="_blank"><span>政策解读</span></a>
+							</div>
+						</div>
+						<div class="col-b-wide col-w-320">
+							<div class="web-tab2">
+								<div class="title big">
+									<span>机构职能</span>
+								</div>
+								<ul class="icon-list col-4 bg-cir has-bd clearfix">
+									<li>
+										<a href="http://public.zhengzhou.gov.cn/01AA/140105.jhtml" target="_blank" aria-label="机构职能">
+											<i icon="&#x3f;" class="bg-green"></i>
+											<span>机构职能</span>
+										</a>
+									</li>
+									<li>
+										<a href="http://public.zhengzhou.gov.cn/?d=24#leader" target="_blank" aria-label="领导介绍">
+											<i icon="&#x46;" class="bg-blue"></i>
+											<span>领导介绍</span>
+										</a>
+									</li>
+									<li>
+										<a href="http://public.zhengzhou.gov.cn/?a=dir&p=D16&d=24&h=1" target="_blank" aria-label="机构设置">
+											<i icon="&#x4f;" class="bg-red"></i>
+											<span>机构设置</span>
+										</a>
+									</li>
+									<li>
+										<a href="http://public.zhengzhou.gov.cn/01CC/141834.jhtml" target="_blank" aria-label="直属机构">
+											<i icon="&#x62;" class="bg-purple"></i>
+											<span>直属机构</span>
+										</a>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</li>
+				<li id="tab3-content-news1">
+					<div class="small-title clearfix">
+						<span class="title-name">办事大厅</span>
+					</div>
+					<div class="clearfix">
+						<div class="col-b-narrow">
+							<div class="big-wrap col-2-new clearfix">
+								<a href="https://zz.hnzwfw.gov.cn/zzzw/item/deptInfo.do?deptUnid=001003008002018&deptName=市生态环境局&areaCode=410100000000&region=410100000000&creditCode=11410100005252362N" target="_blank" aria-label="政务服务">
+									<i icon="&#x3f;"></i>
+									<span>政务服务</span>
+								</a>
+								<a href="https://zz.hnzwfw.gov.cn/zzzw/zwqd/qzqdIndex.do?areaCode=410100000000" target="_blank" aria-label="行政权责清单">
+									<i icon="&#x5e;"></i>
+									<span>行政权责清单</span>
+								</a>
+								<a href="http://public.zhengzhou.gov.cn/?a=path&p=D250406X" target="_blank" class="last" aria-label="环境保护建设项目环境评价信息">
+									<i icon="&#x60;"></i>
+									<span>环境保护建设项目环境评价信息</span>
+								</a>
+							</div>
+						</div>
+						<div class="col-b-wide col-w-320">
+							<div class="web-tab2">
+								<div class="title big">
+									<span>常用查询</span>
+								</div>
+								<ul class="icon-list col-2 bg-cir has-bd clearfix">
+									<li>
+										<a href="/pfgs/index.jhtml" target="_blank" aria-label="审批结果查询">
+											<i icon="&#x30;" class="bg-green"></i>
+											<span>审批结果查询</span>
+										</a>
+									</li>
+									<li>
+										<a href="http://public.zhengzhou.gov.cn/?a=priority&p=q14" target="_blank" aria-label="环境影响评价信息">
+											<i icon="&#x63;" class="bg-blue"></i>
+											<span>环境影响评价信息</span>
+										</a>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</li>
+				<li id="tab3-content-news2">
+					<div class="small-title clearfix">
+						<span class="title-name">政民互动</span>
+					</div>
+					<div class="clearfix">
+						<div class="col-three-a">
+							<div class="big-wrap col-4 clearfix">
+								<a href="https://sthjj.zhengzhou.gov.cn/suggestion/index.jhtml">
+									<i icon="&#x56;"></i>
+									<span>意见征集</span>
+								</a>
+								<a href="http://1.202.247.200/netreport/netreport/index" target="_blank">
+									<i icon="&#x6a;"></i>
+									<span>投诉举报</span>
+								</a>
+								<a href="http://xy.zhengzhou.gov.cn" target="_blank">
+									<i icon="&#x64;"></i>
+									<span>诚信红黑榜</span>
+								</a>
+								<a disabled=""></a><a disabled=""></a><a disabled=""></a>
+							</div>
+						</div>
+						<div class="col-three-b">
+							<div class="web-tab2">
+								<div class="title big">
+									<span>局长信箱</span>
+								</div>
+								<ul class="icon-list col-2 bg-cir has-bd clearfix">
+									<li>
+										<a href="https://sthjj.zhengzhou.gov.cn/writeletter.jhtml">
+											<i icon="&#x65;" class="bg-blue"></i>
+											<span>填写信息</span>
+										</a>
+									</li>
+									<li>
+										<a href="https://sthjj.zhengzhou.gov.cn/maillist.jhtml">
+											<i icon="&#x4f;" class="bg-red"></i>
+											<span>来信列表</span>
+										</a>
+									</li>
+								</ul>
+							</div>
+						</div>
+						<div class="col-three-c">
+							<div class="web-tab2">
+								<div class="title big">
+									<span>网上咨询</span>
+								</div>
+								<ul class="icon-list col-2 bg-cir has-bd clearfix">
+									<li>
+										<a href="https://sthjj.zhengzhou.gov.cn/consulting.jhtml">
+											<i icon="&#x65;" class="bg-purple"></i>
+											<span>填写咨询</span>
+										</a>
+									</li>
+									<li>
+										<a href="https://sthjj.zhengzhou.gov.cn/consultlist.jhtml">
+											<i icon="&#x5f;" class="bg-blue"></i>
+											<span>咨询列表</span>
+										</a>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</li>
+			</ul>
+		</div>
+		<script type="text/javascript">
+			initTabs($("#tab3 .node-title>a"), $("#tab3 .node-list>li"), "focus", "mouseenter", 0, null, null);
+			(function(read) {
+				read && read.handleFlowing(function(element, prev) {
+				$(element).trigger("mouseenter");
+					});
+				})(ARIAW.instance().read);
+		</script>
+	</div>
+	<!--广告位-->
+	<div class="ad-02 clearfix">
+		<a href="http://rr.mee.gov.cn/rsmsreq/login.jsp" target="_blank">
+			<img src="/r/cms/sthjj/cn/images/index_ad02_1.jpg" border="0" alt="辐射安全申报">
+		</a>
+		<a href="http://222.143.24.250:8236/NoiseFB/#/index" target="_blank">
+			<img src="/r/cms/sthjj/cn/images/index_ad02_2.jpg" border="0" alt="郑州市功能区声环境质量实时发布">
+		</a>
+	</div>
+</div>
+		<div class="max-wrap copyright">
+			<div class="main-wrap" role="region" aria-label="底部功能区" aria-roledescription="">
+								<table cellpadding="0" cellspacing="" border="0" width="100%">
+					<tr>
+						<td width="600" align="left" style="padding: 20px 0;">
+							<div>
+								<a href="/wzsm/index.jhtml">网站声明</a>&nbsp;&nbsp;|&nbsp;&nbsp;
+								<a href="https://sthjj.zhengzhou.gov.cn/lxwm.jhtml"target="_blank">联系我们</a>&nbsp;&nbsp;|&nbsp;&nbsp;
+								<a href="https://sthjj.zhengzhou.gov.cn/lxdh.jhtml"target="_blank">联系电话</a>&nbsp;&nbsp;|&nbsp;&nbsp;
+								<a href="/map.jhtml" target="_blank">网站地图</a>
+							</div>
+								<div>
+									<span tabindex="0" class="m-visible m-block">主办单位：郑州市生态环境局 </span>
+									<span tabindex="0" class="m-visible">网站标识码：4101000038</span>
+								</div>
+								<div>
+									<span class="m-visible"><a href="https://beian.miit.gov.cn/" target="_blank">豫ICP备2024041079号-1</a></span>
+									<a href="https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=41010202002027"target="_blank" class="m-visible">
+										<img src="/r/cms/global/common/site_info/site_foot_beian.png" style="vertical-align:sub;width:1.25em;height:1.25em;">
+										豫公网安备41010202002027号
+									</a>
+								</div>
+						</td>
+						<td align="right" width="220">
+							<span><a href="https://bszs.conac.cn/sitename?method=show&id=1112C1B1B035442DE053012819ACE771" target="_blank"><img src="/r/cms/global/common/site_info/site_foot_conac_red.png" alt="党政机关网站标识"/></a></span>
+							<span class="link-sep"></span>
+							<span><a href="https://zfwzgl.www.gov.cn/exposure/jiucuo.html?site_code=4101000038" target="_blank"><img src="/r/cms/global/common/site_info/site_foot_jiucuo.png" alt="政府网站找错"/></a></span>
+						</td>
+					</tr>
+				</table>
+				
+			</div>
+		</div>
+	</div>
+</body>
+<script type="text/javascript">
+	(function() {
+		function IsPC() {
+			var userAgentInfo = navigator.userAgent;
+			var Agents = new Array("Android", "iPhone", "SymbianOS", "Windows Phone", "iPad", "iPod");
+			var flag = true;
+			for(var v = 0; v < Agents.length; v++) {
+				if(userAgentInfo.indexOf(Agents[v]) > 0) {
+					flag = false;
+					break;
+				}
+			}
+			return flag;
+		}
+		if($(window).width() < 1000 && !IsPC()) {
+			$("a").attr("target", "_self");
+		}
+	})();
+</script>
+</html><div id="qr_code">
+				<div class="clearfix" aria-label="绿色郑州官方微信公众号"><img src="/r/cms/sthjj/cn/images/2d_code.jpg" style="display:block;" aria-hidden="true"><span aria-hidden="true">绿色郑州官方微信公众号</span></div>
+				<div class="clearfix"><a href="https://weibo.com/zzepb/profile?s=6cm7D0" target="_blank" style="display:block;"><img src="/r/cms/sthjj/cn/images/weibo.jpg"><span style="display:block;">郑州市生态环境局</span></a></div>
+			</div>
+			<script type="text/javascript">
+				(function(){
+					var st = $("#tab1").offset().top;
+					$("#qr_code").css({"top":st + "px"});
+					var locateCode = function() {
+						var sth = 30;
+						if ($(window).scrollTop() > st-sth) {
+							$("#qr_code").css({"top":sth + "px"});
+						} else {
+							$("#qr_code").css({"top":st - $(window).scrollTop() + "px"});
+						}
+					};
+					$(window).scroll(function() {
+						locateCode();
+					});
+				})();
+			</script>

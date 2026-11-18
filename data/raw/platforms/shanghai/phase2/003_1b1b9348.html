@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+		<meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+		<meta http-equiv="Cache-Control" content="no-siteapp" />
+		<meta name="renderer" content="webkit">
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+		<meta name="SiteName" content="上海市生态环境局">
+		<!-- 网站名称(必选) -->
+		<meta name="SiteDomain" content="sthj.sh.gov.cn">
+		<!-- 网站域名(必选) -->
+		<meta name="SiteIDCode" content="3100000019">
+		<!-- 政府网站标识码(必选) -->
+		<meta name="ColumnName" content="上海市生态环境局网站首页">
+		<!-- 名称(必选) -->
+		<meta name="ColumnType" content="首页">
+		<!-- 类别(必选) -->
+		<title>上海市生态环境局</title>
+		<meta name="keywords" content="关键字1,关键字2" />
+		<!-- 关键字(必选) -->
+		<meta name="description" content="描述" />
+		<!-- 描述(必选) -->
+		<!--重置样式-->
+		<link href="/assets/css/reset.css" rel="stylesheet">
+		<!--自定义样式-->
+		<link href="/assets/css/main.css" rel="stylesheet">
+		<!--<script src="/assets/js/jquery.1.12.4.min.js"></script>-->
+		<script src="/assets/js/jquery-3.7.0.min.js"></script>
+		<script src="/assets/js/jquery.SuperSlide.2.1.3.js"></script>
+		<!--<script src="/assets/js/echarts.min.js"></script>-->
+		<script src="/assets/js/tobig5.js" type="text/javascript"></script>
+		<!--<script src="/assets/js/grayscale.js" type="text/javascript"></script>-->
+		<!--[if lt IE 9]>
+		<script src="/assets/js/html5shiv.3.7.3.min.js"></script>
+		<![endif]-->
+		<!--
+		<style>	
+			html, #main-container{
+			-webkit-filter: grayscale(100%);
+			-moz-filter: grayscale(100%);
+			-ms-filter: grayscale(100%);
+			-o-filter: grayscale(100%);
+			filter:progid:DXImageTransform.Microsoft.BasicImage(grayscale=1);
+			_filter:none;
+			}
+		</style>
+		-->
+		<style>
+		.newair {
+			width:200px;
+			height:40px;
+			background:url(/assets/img/newair-bg.png) no-repeat center;
+			border-radius:4px;
+			position:absolute; 
+			top:2px;
+			left:20px;
+			cursor:pointer;
+		}
+		.newair img {
+			float:right;
+			margin-top:10px;
+			margin-right:38px;
+			animation:blink 10s infinite;
+			‌animation-delay:2s;
+			}
+		@keyframes blink {
+			0% { opacity: 1; } 
+			90% { opacity: 1; }
+			95% { opacity: 0; }  
+			100% { opacity: 1; }
+		}
+		.tooltip-text {
+			text-align:left;
+			visibility: hidden;
+			opacity: 0;
+			position: absolute;
+			top: 100%;
+			left: 0; 
+			margin-top: 10px;
+			width:500px;
+			background: #fff;
+			color: #333;
+			padding: 10px 14px;
+			border-radius: 8px;
+			font-size: 14px;
+			box-shadow: 0 0 12px rgba(30, 136, 229, 0.6);
+			z-index: 99;
+			transition: all 0.3s ease;
+		}
+		.tooltip-text::after {
+			content: "";
+			position: absolute;
+			bottom: 100%;
+			left: 25px;
+			border-width: 6px;
+			border-style: solid;
+			border-color: transparent transparent #fff transparent;
+		 }
+
+		.newair:hover .tooltip-text {
+			visibility: visible;
+			opacity: 1;
+			margin-top: 6px;
+		}
+		</style>
+		<script type="text/javascript">			
+			var mobileAgent = new Array("iphone", "ipod", "ipad", "android", "mobile", "blackberry", "webos", "incognito", "webmate", "bada", "nokia", "lg", "ucweb", "skyfire");
+			var browser = navigator.userAgent.toLowerCase();
+			var isMobile = false;
+			for(var i = 0; i < mobileAgent.length; i++) {
+				if(browser.indexOf(mobileAgent[i]) != -1) {
+					isMobile = true; //alert(mobileAgent[i]);
+					location.href = 'https://sthj.sh.gov.cn/hbzhywpt5360/index.html';
+					break;
+				}
+			}
+		</script>
+
+	</head>
+
+	<body style="overflow-y:scroll;">
+			<div id="main-container" class="main-body" >
+				<div id="container">
+					<div class="header-bg">
+						<div class="header">
+							<script src="/assets/js/header.js"></script>
+						</div>
+						<!-- header end-->
+						<!--主要内容-->
+						<div class="container">
+							<div class="main clear ">
+								<ul class="main-tab clear">
+									<li class="tb tbbg">
+										<img src="/assets/img/tabbg.png" class="tab-img" />
+										<img src="/assets/img/tabbgselect-red.png" class="tab-img-active" />
+										<a href="https://zwdt.sh.gov.cn/govPortals/organ_index.do?organ=SHHBSH" target="_blank">一网通办</a>
+									</li>
+									<li class="hb  active" onmouseover="setTab(this)">
+										<img src="/assets/img/tabbg.png" class="tab-img" />
+										<img src="/assets/img/tabbgselect.png" class="tab-img-active" />
+										<a href="/hbzhywpt6021/index.html" target="_blank"><img src="/assets/img/hba.png" alt="" class="tab-img" /><img src="/assets/img/hb.png" alt="" class="tab-img-active" />工作动态</a>
+									</li>
+									<li class='zw' onmouseover="setTab(this)">
+										<img src="/assets/img/tabbg.png" class="tab-img" />
+										<img src="/assets/img/tabbgselect.png" class="tab-img-active" />
+										<a href="/hbzhywpt1175/hbzhywpt1120/index.html" target="_blank"><img src="/assets/img/zwa.png" alt="" class="tab-img" /><img src="/assets/img/zw.png" alt="" class="tab-img-active" />政务公开</a>
+									</li>
+									<li class="fz" onmouseover="setTab(this)">
+										<img src="/assets/img/tabbg.png" class="tab-img" />
+										<img src="/assets/img/tabbgselect.png" class="tab-img-active" />
+										<a href="/hbzhywpt1013/index.html" target="_blank"><img src="/assets/img/fza.png" alt="" class="tab-img" /><img src="/assets/img/fz.png" alt="" class="tab-img-active" />法规政策标准</a>
+									</li>
+									<li class="sz" onmouseover="setTab(this)">
+										<img src="/assets/img/tabbg.png" class="tab-img" />
+										<img src="/assets/img/tabbgselect.png" class="tab-img-active" />
+										<a><img src="/assets/img/sza.png" alt="" class="tab-img" /><img src="/assets/img/sz.png" alt="" class="tab-img-active" />生态环境质量</a>
+									</li>
+									<li class="sg" onmouseover="setTab(this)">
+										<img src="/assets/img/tabbg.png" class="tab-img" />
+										<img src="/assets/img/tabbgselect.png" class="tab-img-active" />
+										<a href="/hbzhywpt6030/index.html" target="_blank"><img src="/assets/img/sga.png" alt="" class="tab-img" /><img src="/assets/img/sg.png" alt="" class="tab-img-active" />生态环境管理</a>
+									</li>
+								</ul>
+								<div class="main-tab-content ">
+									<!--一网通办-->
+									<div class="tab-pane  tb " style="display: none;"></div>
+									<!--环保工作动态-->
+									<div class="tab-pane clear hb ">
+										<!--轮播图-->
+										<div class="slider fl">
+											<div class="hd">
+												<ul class="fr">
+													<li class=""></li>
+													<li class=""></li>
+													<li class=""></li>
+													<li class=""></li>
+												</ul>
+											</div>
+											<div class="bd">
+												<ul class="picList">
+													                           <li style="float: left;width:506px ">
+														<a href="/hbzhywpt1272/hbzhywpt1157/20260921/2638a39ea7be46e48b4772dccf830e3b.html" title="市委中心组学习会专题学习习近平生态文明思想，在新征程上加快推进美丽上海建设" target="_blank">
+															<div class="pic"><img src="/cmsres/91/919a3a644e1c4bffaf20d869169edf9f/1030d6d727246c83d39de210551fe003.jpg"></div>
+															<div class="title">市委中心组学习会专题学习习近平生态文明思想，在新征程上加快推进美丽上海建设</div>
+														</a>
+														</li>
+														      <li style="float: left;width:506px ">
+														<a href="/hbzhywpt1272/hbzhywpt1157/20260911/018278267c4549d386effb13c5078d07.html" title="从“治污”到“美丽”，上海“十五五”生态规划解锁城市新蓝图" target="_blank">
+															<div class="pic"><img src="/cmsres/0c/0c8cfad25eec4a3e8c446353c55bc9b2/941011c3ab90cfb2f9f400d2799d1617.png"></div>
+															<div class="title">从“治污”到“美丽”，上海“十五五”生态规划解锁城市新蓝图</div>
+														</a>
+														</li>
+														            <li style="float: left;width:506px ">
+														<a href="/hbzhywpt1272/hbzhywpt1157/20260821/4a0a168e32c04d4d8fa727693579f49d.html" title="以法治护航美丽上海建设 市生态环境局与市检察院开展联组学习" target="_blank">
+															<div class="pic"><img src="/cmsres/3b/3b746ccb6e57418caf37b31180b4eb19/eae659208306986ed4702c52d64fa175.jpg"></div>
+															<div class="title">以法治护航美丽上海建设 市生态环境局与市检察院开展联组学习</div>
+														</a>
+														</li>
+														    <li style="float: left;width:506px ">
+														<a href="/hbzhywpt1272/hbzhywpt1157/20260817/6e7413a7cb804c2982c98148a453258b.html" title="生态上海、共建共享 2026年全国生态日上海主题宣传活动启幕" target="_blank">
+															<div class="pic"><img src="/cmsres/1b/1ba9f7bad418469aacc665f9c9150c78/cfcd208495d565ef66e7dff9f98764da.jpg"></div>
+															<div class="title">生态上海、共建共享 2026年全国生态日上海主题宣传活动启幕</div>
+														</a>
+														</li>
+														                        <li style="float: left;width:506px ">
+														<a href="/hbzhywpt1272/hbzhywpt1157/20260701/bdbf24a1c9a34319af7a92814c4b5c7c.html" title="以正确政绩观为引领 创造过硬业绩 建设美丽上海——市生态环境局召开“两优一先”表彰会" target="_blank">
+															<div class="pic"><img src="/cmsres/14/14182181ec56425393a3c1a4ea9fdb57/96a3be3cf272e017046d1b2674a52bd3.jpg"></div>
+															<div class="title">以正确政绩观为引领 创造过硬业绩 建设美丽上海——市生态环境局召开“两优一先”表彰会</div>
+														</a>
+														</li>
+														          <li style="float: left;width:506px ">
+														<a href="/hbzhywpt1272/hbzhywpt1157/20260618/f44d334dc35e40a69fa7743ebe654d51.html" title="“绿色转型，全民同行” 2026年全国低碳日上海市主场活动在静安举行" target="_blank">
+															<div class="pic"><img src="/cmsres/4a/4a10f6c1414b4570a33542ad0a1a8e40/992bf63f4bc7bda9e93acef5b00caeda.png"></div>
+															<div class="title">“绿色转型，全民同行” 2026年全国低碳日上海市主场活动在静安举行</div>
+														</a>
+														</li>
+														          <li style="float: left;width:506px ">
+														<a href="/hbzhywpt1272/hbzhywpt1157/20260608/666c5f16ff83495bbbd266d10cc45999.html" title="2026年六五环境日上海市主场活动在虹口举行" target="_blank">
+															<div class="pic"><img src="/cmsres/31/3161698a5aaf4afeb129e827f62945c6/d7b34b36b74d90329d20f3c0e0503f93.jpg"></div>
+															<div class="title">2026年六五环境日上海市主场活动在虹口举行</div>
+														</a>
+														</li>
+														                                                                                                                            
+												</ul>
+											</div>
+										</div>
+										<!--新闻列表-->
+										<div class="news-list fl ">
+											<div class="hd clear">
+												<ul>
+													<li class="on">时政要闻</li>
+													<li class="">环保要闻</li>
+													<li class="">环保动态</li>
+													<li class="">公告通知</li>
+												</ul>
+												<a href="/hbzhywpt1272/szyw/index.html" class="fr more" target="_blank">更多></a>
+											</div>
+											<div class="bd">
+												<!--时政要闻-->
+												<ul style="display: none;">
+													  
+													<a href="/hbzhywpt1272/szyw/20261012/f5ee83b1d9d24c24b5e2b50e3b0d0c07.html" class="all" target="_blank">
+														<li class='article'>
+															<div class="title">
+以创新赢未来——习近平经济思想引领中国加快发展新质生...															</div>
+															<div class="content">
+新华社北京10月9日电 题：以创新赢未来——习近平经济思想引领中国加快发展新质生产力
+新华社记者
+10月9日，《中共中央 国务院关于发展新质生产力的意见》公开发布。意见阐明了中国发展新质...															</div>
+														</li>
+													</a>
+  													<li>
+														<a href="/hbzhywpt1272/szyw/20261012/1cd984d2bfab4989b90c6ad450cb2f02.html" target="_blank">习近平：在庆祝中华人民共和国成立77周年招待会上...</a>
+														<span class="date">2026-09-30</span>
+													</li>
+													  													<li>
+														<a href="/hbzhywpt1272/szyw/20260929/d17fb24300ff4c559e56aaeaee7dfa12.html" target="_blank">为了共同繁荣的梦想——习近平主席引领全球发展倡...</a>
+														<span class="date">2026-09-20</span>
+													</li>
+													  													<li>
+														<a href="/hbzhywpt1272/szyw/20260929/4d5b273d907a47409ea721a51ecfdc6a.html" target="_blank">中国“十五五”规划，为世界提供新机遇</a>
+														<span class="date">2026-09-18</span>
+													</li>
+													  													<li>
+														<a href="/hbzhywpt1272/szyw/20261012/d0ad39810cfd4969ae6f5d789e80186e.html" target="_blank">习近平就发展先进制造业作出重要指示</a>
+														<span class="date">2026-09-17</span>
+													</li>
+													  													<li>
+														<a href="/hbzhywpt1272/szyw/20260929/cec1752564174cf681cff1ddce3cd960.html" target="_blank">《求是》杂志发表习近平总书记重要文章《在加强基...</a>
+														<span class="date">2026-09-15</span>
+													</li>
+													  
+												</ul>
+												<!--环保要闻-->
+												<ul style="display: none;">
+													  
+													<a href="/hbzhywpt1272/hbzhywpt1157/20261109/0c21ea8523fc40dcbccbce09a5fb0707.html" class="all" target="_blank">
+														<li class='article'>
+															<div class="title">
+上海市生态环境保护专项督察反馈会召开															</div>
+															<div class="content">
+根据《生态环境保护督察工作条例》和《上海市生态环境保护督察工作规定》，经市委、市政府批准，2026年8月31日至9月18日，上海市生态环境保护专项督察组对光明食品（集团）有限公司（以下简...															</div>
+														</li>
+													</a>
+  													<li>
+														<a href="/hbzhywpt1272/hbzhywpt1157/20261104/41bd853ed2fc43fc82c6907fdee19795.html" target="_blank">生态环境部党组书记孙金龙在《求是》发表署名文章...</a>
+														<span class="date">2026-11-06</span>
+													</li>
+													  													<li>
+														<a href="/hbzhywpt1272/hbzhywpt1157/20261102/4afb109c350944cc918c8e3c6c9763dd.html" target="_blank">COP17中国角收官｜市生态环境局党组书记唐家富作为...</a>
+														<span class="date">2026-11-02</span>
+													</li>
+													  													<li>
+														<a href="/hbzhywpt1272/hbzhywpt1157/20261029/455ec89f339740bbb812808095d54aa9.html" target="_blank">COP17“中国角”上海日活动｜“生物多样性友好城市...</a>
+														<span class="date">2026-10-29</span>
+													</li>
+													  													<li>
+														<a href="/hbzhywpt1272/hbzhywpt1157/20261023/607a78e1124741889c2df07a999cb7e4.html" target="_blank">2026年上海市饮用水水源保护、辐射知识科普暨闵行...</a>
+														<span class="date">2026-10-23</span>
+													</li>
+													  													<li>
+														<a href="/hbzhywpt1272/hbzhywpt1157/20261021/1383ffab335744f8b02cf21d37b06888.html" target="_blank">上海市生态环境局与松江区召开座谈会</a>
+														<span class="date">2026-10-21</span>
+													</li>
+													  
+												</ul>
+												<!--环保动态-->
+												<ul style="display: none;">
+													  
+													<a href="/hbzhywpt1272/hbzhywpt1158/20261105/229ebad6820944dda253896aa855b627.html" class="all" target="_blank">
+														<li class='article'>
+															<div class="title">
+“美丽上海”亮相进博会新闻中心															</div>
+															<div class="content">
+2026年第九届中国国际进口博览会今天盛大开幕，来自全球的展商竞相“放大招，出新品”。本届进博会，“上海环境”拥有了自己的“豪华”展区。在新闻中心，一面融合自然绿意、城市影像与创意...															</div>
+														</li>
+													</a>
+  													<li>
+														<a href="/hbzhywpt1272/hbzhywpt1158/20261104/652adbc51d7d4e2e83413890fdbecef4.html" target="_blank">上海野保宣传月启幕 沪滇共护珍稀生灵</a>
+														<span class="date">2026-11-03</span>
+													</li>
+													  													<li>
+														<a href="/hbzhywpt1272/hbzhywpt1158/20261102/4d402f5a4afd451387339f8140897e48.html" target="_blank">淬炼监管硬本领 守牢辐射安全防线 上海市电离辐射...</a>
+														<span class="date">2026-11-02</span>
+													</li>
+													  													<li>
+														<a href="/hbzhywpt1272/hbzhywpt1158/20261029/9dbee10394e84a1da710b537d2a7a8c4.html" target="_blank">学标准 查隐患 强准备 提能力，上海市2026年第六期...</a>
+														<span class="date">2026-10-29</span>
+													</li>
+													  													<li>
+														<a href="/hbzhywpt1272/hbzhywpt1158/20261027/03e4d73b5e88485bae8c958248d50c32.html" target="_blank">市生态环境系统政务智能应用专题培训班正式开班</a>
+														<span class="date">2026-10-27</span>
+													</li>
+													  													<li>
+														<a href="/hbzhywpt1272/hbzhywpt1158/20261026/5c0c55e1674744e6aea77265ee660254.html" target="_blank">厉兵秣马练精兵，枕戈待旦保安全 上海市举办“四不...</a>
+														<span class="date">2026-10-26</span>
+													</li>
+													  
+												</ul>
+												<!--公告公示-->
+												<ul style="display: none;">
+													  
+													<a href="/hbzhywpt5004/20261110/6489f0326a0344e490889b4bd9735829.html" class="all" target="_blank">
+														<li class='article'>
+															<div class="title">
+关于第四届中国生态文明奖正式推荐名单的公示															</div>
+															<div class="content">
+根据生态环境部《关于组织开展第四届中国生态文明奖评比表彰工作的通知》（环办生态函〔2026〕277号）要求，为体现公开、公正的原则，鼓励公众积极参与和监督，现将上海市经初审后的正式推荐...															</div>
+														</li>
+													</a>
+  													<li>
+														<a href="/hbzhywpt5004/20261106/2b80ee302be748d8a4fd10ea7a66c785.html" target="_blank">关于本市2026年第九批国四柴油车提前淘汰更新补贴...</a>
+														<span class="date">2026-11-06</span>
+													</li>
+													  													<li>
+														<a href="/hbzhywpt5004/20261102/bbcd5aeb5bb7456d9505dc3398374cee.html" target="_blank">注册登记日期在2月1日至2月28日的重型柴油车免于排...</a>
+														<span class="date">2026-11-02</span>
+													</li>
+													  													<li>
+														<a href="/hbzhywpt5004/20261021/0c02cb6a3be94eec9c07757ab489fecb.html" target="_blank">关于本市2026年第八批国四柴油车提前淘汰更新补贴...</a>
+														<span class="date">2026-10-21</span>
+													</li>
+													  													<li>
+														<a href="/hbzhywpt5004/20261015/178c5db79d3e4a51a9474cb2605e45e0.html" target="_blank">上海市生态环境局公告（电子废物名录管理）第23号</a>
+														<span class="date">2026-10-15</span>
+													</li>
+													  													<li>
+														<a href="/hbzhywpt5004/20261015/a9e7d52fcdb34dc0bd7a8c52b07142fb.html" target="_blank">注册登记日期在1月1日至1月31日的重型柴油车免于排...</a>
+														<span class="date">2026-10-15</span>
+													</li>
+													  
+												</ul>
+												
+											</div>
+											<!--tab切换-->
+											<script type="text/javascript">
+												jQuery(".news-list").slide({
+													delayTime: 0,
+													pnLoop: false
+												});
+											</script>
+										</div>
+									</div>
+									<!--政务信息公开-->
+									<div style="display: none;" class="tab-pane clear zw">
+										<div class="left fl">
+											<div class="news-list  zwgk">
+												<div class="bd">
+													<ul class="ulist">
+														<li class="one">
+															<ul class="list">
+																<li>
+																	<a href="/hbzhywpt1272/hbzhywpt5406/index.html" target="_blank">重大决策</a>
+																</li>
+																<li>
+																	<a href="/hbzhywpt1272/hbzhywpt5410/index.html" target="_blank">会议公开</a>
+																</li>
+																<li>
+																	<a href="/hbzhywpt1013/hbzhywpt1021/index.html" target="_blank">文件公开</a>
+																</li>
+																<li>
+																	<a href="/hbzhywpt1272/hbzhywpt1023/index.html" target="_blank">政策解读</a>
+																</li>
+																<li>
+																	<a href="/hbzhywpt6030/hbzhywpt1041/index.html" target="_blank">规划与计划</a>
+																</li>
+															</ul>
+															<a target="_blank">
+																<div class="icon"><img src="/assets/img/zwgk1.png" alt="" /></div>决策公开</a>
+														</li>
+														<li class="two">
+															<ul class="list">
+																<li>
+																	<a href="/hbzhywpt1151/hbzhywpt1153/index.html" target="_blank">财政公开</a>
+																</li>
+																<li>
+																	<a href="/hbzhywpt1151/hbzhywpt1152/index.html" target="_blank">招投标公开</a>
+																</li>
+																<li>
+																	<a href="/hbzhywpt6023/hbzhywpt6197/hbzhywpt6110/index.html" target="_blank">公益事业</a>
+																</li>
+																<li>
+																	<a href="/hbzhywpt6023/hbzhywpt6197/hbzhywpt6111/index.html" target="_blank">法治政府建设</a>
+																</li>
+																<li>
+																	<a href="/hbzhywpt6023/kaifang/index.html" target="_blank">政府开放</a>
+																</li>
+															</ul>
+															<a href="" target="_blank">
+																<div class="icon"> <img src="/assets/img/zwgk2.png" alt="" /> </div> 执行公开 </a>
+														</li>
+														<li class="three">
+															<ul class="list">
+																<li>
+																	<a href="/hbzhywpt1002/hbzhywpt1004/index.html" target="_blank"> 领导之窗 </a>
+																</li>
+																<li>
+																	<a href="/hbzhywpt1272/hbzhywpt1162/index.html" target="_blank"> 领导讲话 </a>
+																</li>
+																<li>
+																	<a href="/hbzhywpt1002/" target="_blank"> 机构职能 </a>
+																</li>
+																<li>
+																	<a href="/hbzhywpt1009/" target="_blank"> 干部人事 </a>
+																</li>
+																<li>
+																	<a href="https://zwdt.sh.gov.cn/govPortals/administrative/zrList.jsp?code=SHHBSH" target="_blank"> 权责清单 </a>
+																</li>
+															</ul>
+															<a href="" target="_blank">
+																<div class="icon"> <img src="/assets/img/zwgk3.png" alt="" /> </div> 管理公开 </a>
+														</li>
+														<li class="four">
+															<ul class="list">
+																<li>
+																	<a href="/hbzhywpt1272/hbzhywpt1160/index.html" target="_blank"> 政务信息 </a>
+																</li>
+																<li>
+																	<a href="/hbzhywpt1212/hbzhywpt1052/index.html" target="_blank"> 对外窗口服务 </a>
+																</li>
+																<li>
+																	<a href="/hbzhywpt5130/hbzhywpt5132/index.html" target="_blank"> 企业信用信息 </a>
+																</li>
+																<li>
+																	<a href="/hbzhywpt1169/hbzhywpt1170/index.html" target="_blank"> 宣教与科普 </a>
+																</li>
+															</ul>
+															<a href="" target="_blank">
+																<div class="icon"> <img src="/assets/img/zwgk4.png" alt="" /> </div> 服务公开 </a>
+														</li>
+														<li class="five">
+															<ul class="list">
+																<li>
+																	<a href="/hbzhywpt5333/index.html" target="_blank"> 建议提案答复 </a>
+																</li>
+																<li>
+																	<a href="/hbzhywpt5412/index.html" target="_blank"> 建议提案办理情况 </a>
+																</li>
+																<li>
+																	<a href="/hbzhywpt1060/hbzhywpt1061/index.html" target="_blank"> 行政处罚 </a>
+																</li>
+																<li>
+																	<a href="/hbzhywpt6023/hbzhywpt6198/hbzhywpt6112/index.html" target="_blank"> 双随机 </a>
+																</li>
+																<li>
+																	<a href="/hbzhywpt6023/hbzhywpt6198/hbzhywpt6113/index.html" target="_blank"> 双公示 </a>
+																</li>
+															</ul>
+															<a href="" target="_blank">
+																<div class="icon"> <img src="/assets/img/zwgk5.png" alt="" /> </div> 结果公开 </a>
+														</li>
+													</ul>
+												</div>
+											</div>
+											<div class="news-list  gkxx">
+												<div class="hd clear">
+													<ul>
+														<li>信息公开</li>
+													</ul>
+													<a href="/hbzhywpt2025/index.html" class="fr more" target="_blank">更多></a>
+												</div>
+												<div class="bd one">
+													<ul style="display: block;">
+														 
+														<li>
+															<a href="/hbzhywpt2025/20261109/8d1636a99a5e4d67a4608ccc6aff05ca.html" target="_blank">
+																<div class="txt ">上海市生态环境局等8部门关于印发《上海市土壤及地下...</div>
+															</a>
+															<span class="date">2026-11-09</span>
+														</li>
+														
+														<li>
+															<a href="/hbzhywpt2025/20261023/f3bb723395a743ff9e13e3972b95169b.html" target="_blank">
+																<div class="txt ">上海市生态环境局关于发布2027年度发电、钢铁行业纳入...</div>
+															</a>
+															<span class="date">2026-10-23</span>
+														</li>
+														
+														<li>
+															<a href="/hbzhywpt2025/20261021/637b425db0b94a43922ca4253c4c208b.html" target="_blank">
+																<div class="txt ">上海市生态环境局等9部门关于加强行政执法与生态环境...</div>
+															</a>
+															<span class="date">2026-10-21</span>
+														</li>
+														
+														<li>
+															<a href="/hbzhywpt2025/20261019/a3045c5f2c6345b68d94c9da691ffcb9.html" target="_blank">
+																<div class="txt ">上海市生态环境局 上海市规划和自然资源局关于更新《...</div>
+															</a>
+															<span class="date">2026-10-19</span>
+														</li>
+														
+														<li>
+															<a href="/hbzhywpt2025/20260929/435a3e1f611449c59ff0c297000da2df.html" target="_blank">
+																<div class="txt ">上海市生态环境局 上海市市场监督管理局关于发布《农...</div>
+															</a>
+															<span class="date">2026-09-29</span>
+														</li>
+														
+														<li>
+															<a href="/hbzhywpt2025/20260923/be0ca29c5b2f448b95e284f56a23b3d4.html" target="_blank">
+																<div class="txt ">上海市生态环境局关于2026年第一批环评文件质量复核发...</div>
+															</a>
+															<span class="date">2026-09-23</span>
+														</li>
+														 
+													</ul>
+												</div>
+											</div>
+										</div>
+										<div class="right fr">
+											<ul class="ul-top clear">
+												<a href="/hbzhywpt1002/index.html" target="_blank">
+													<li class="fl">
+														<img src="/assets/img/zwmenu3-1.png" alt="" />
+														<div>机构职能</div>
+													</li>
+												</a>
+												<a href="/hbzhywpt1002/hbzhywpt1004/index.html" target="_blank">
+													<li class=" fr">
+														<img src="/assets/img/zwmenu3-2.png" alt="" />
+														<div>领导之窗</div>
+													</li>
+												</a>
+											</ul>
+											<ul class="ul-middle">
+												<li class="zmhd">
+													<a href="/assets/html/zmhd.html" target="_blank" class="one">
+														<img src="/assets/img/zwmenu3-4.png" alt="" class="icon">
+														<div class="m-txt">政民互动
+															<div class="tip">畅通 规范 公开 有效</div>
+														</div>
+													</a>
+													<a href="https://1.202.247.200/netreport/netreport/index" target="_blank" class="two">
+														<img src="/assets/img/zwmenu3-4-c.png" alt="">
+													</a>
+												</li>
+											</ul>
+											<div class="ul-botom clear">
+												<div class="b-name">
+													<a href="/hbzhywpt1175/hbzhywpt1188/index.html" target="_blank">政府信息公开</a>
+												</div>
+												<ul>
+
+													<li>
+														<a href="/hbzhywpt1175/hbzhywpt1188/index.html?num=0" target="_blank">
+															<img src="/assets/img/zwmenu1.png" alt="" class="icon">
+															<img src="/assets/img/zwmenu1-1.png" alt="" class="icons">
+															<div>
+																公开指南
+															</div>
+														</a>
+													</li>
+
+													<li>
+														<a href="/hbzhywpt1175/hbzhywpt1188/index.html?num=1" target="_blank">
+															<img src="/assets/img/zwmenu7.png" alt="" class="icon">
+															<img src="/assets/img/zwmenu1-1.png" alt="" class="icons">
+															<div>
+																政策文件
+															</div>
+														</a>
+													</li>
+
+													<li>
+														<a href="/hbzhywpt1175/hbzhywpt1188/index.html?num=2" target="_blank">
+															<img src="/assets/img/zwmenu4.png" alt="" class="icon">
+															<img src="/assets/img/zwmenu4-4.png" alt="" class="icons">
+															<div>
+																公开制度
+															</div>
+														</a>
+													</li>
+													<li style="width:25%">
+														<a href="/xxgk-gknr/index.html" target="_blank">
+															<img src="/assets/img/zwmenu2.png" alt="" class="icon">
+															<img src="/assets/img/zwmenu2-2.png" alt="" class="icons">
+															<div>
+																公开<br>内容
+															</div>
+														</a>
+													</li>
+													<li style="width:25%">
+														<a href="https://xxgk.sh.gov.cn/zwgk_interface/pages/zwgkfront/publicApply.html?ouguid=U_3_44" target="_blank">
+															<img src="/assets/img/zwmenu5.png" alt="" class="icon">
+															<img src="/assets/img/zwmenu5-5.png" alt="" class="icons">
+															<div>
+																依申请<br>公开
+															</div>
+														</a>
+													</li>
+													<li style="width:25%">
+														<a href="/hbzhywpt1175/hbzhywpt1188/index.html?num=6" target="_blank">
+															<img src="/assets/img/zwmenu3.png" alt="" class="icon">
+															<img src="/assets/img/zwmenu3-3.png" alt="" class="icons">
+															<div>
+																公开<br>年报
+															</div>
+														</a>
+													</li>
+
+													<li style="width:25%">
+														<a href="/hbzhywpt1175/hbzhywpt1188/index.html?num=5" target="_blank">
+															<img src="/assets/img/zwmenu6.png" alt="" class="icon">
+															<img src="/assets/img/zwmenu6-6.png" alt="" class="icons">
+															<div>
+																依申请<br>公开目录
+															</div>
+														</a>
+													</li>
+
+												</ul>
+											</div>
+										</div>
+									</div>
+									<!--法规标准科技-->
+									<div style="display: none;" class="tab-pane clear fz">
+										<div class="fz-fg fl active">
+											<div class="title">法规</div>
+											<div class="news-list  ">
+												<div class="hd clear">
+													<ul>
+														<li>行政法规 </li>
+													</ul>
+													<a href="/hbzhywpt1013/hbzhywpt1045/index.html" class="fr more" target="_blank">更多></a>
+												</div>
+												<div class="bd">
+													<ul style="display: block;">
+														 
+														<li>
+															<a title="碳排放权交易管理暂行条例" href="/hbzhywpt1013/hbzhywpt1045/20261013/e79c6691298a4c6f841ba7ec61dab4ce.html" target="_blank">碳排放权交易管理暂行条例</a>
+															<span class="date">2026-10-13</span>
+														</li>
+														
+														<li>
+															<a title="全国污染源普查条例" href="/hbzhywpt1013/hbzhywpt1045/20261009/6d7e48704edf45e382a15455d17d8581.html" target="_blank">全国污染源普查条例</a>
+															<span class="date">2026-10-09</span>
+														</li>
+														
+														<li>
+															<a title="生态环境监测条例" href="/hbzhywpt1013/hbzhywpt1045/20261009/8eb7c44103a84c40a30d9e258bdbf879.html" target="_blank">生态环境监测条例</a>
+															<span class="date">2026-10-09</span>
+														</li>
+														
+														<li>
+															<a title="中华人民共和国自然保护区条例" href="/hbzhywpt1013/hbzhywpt1045/20261009/75a47fc96f494d23b778448bacfe3fc5.html" target="_blank">中华人民共和国自然保护区条例</a>
+															<span class="date">2026-10-09</span>
+														</li>
+														
+														<li>
+															<a title="城镇排水与污水处理条例" href="/hbzhywpt1013/hbzhywpt1045/20261009/9f1703e94df94bb78df7263ae696af2d.html" target="_blank">城镇排水与污水处理条例</a>
+															<span class="date">2026-10-09</span>
+														</li>
+														
+														<li>
+															<a title="地下水管理条例" href="/hbzhywpt1013/hbzhywpt1045/20261009/f3d2270cfc764f6c98474467e7f454a1.html" target="_blank">地下水管理条例</a>
+															<span class="date">2026-10-09</span>
+														</li>
+														 
+													</ul>
+												</div>
+											</div>
+											<ul class="fz-ul clear">
+												<li class="one">
+													<a href="/hbzhywpt1013/hbzhywpt1044/index.html" target="_blank">
+														<div class="icon">
+															<img src="/assets/img/gf.png" alt="" class="normal">
+															<img src="/assets/img/gfs.png" alt="" class="select">
+														</div>
+														法律
+													</a>
+												</li>
+												<li class="two">
+													<a href="/hbzhywpt1013/hbzhywpt1042/index.html" target="_blank">
+														<div class="icon">
+															<img src="/assets/img/zc.png" alt="" class="normal">
+															<img src="/assets/img/zcs.png" alt="" class="select">
+														</div>
+														地方性法规
+													</a>
+												</li>
+											</ul>
+										</div>
+										<div class="fz-bz fr">
+											<div class="title">标准</div>
+											<div class="news-list  ">
+												<div class="hd clear">
+													<ul>
+														<li>环境标准与技术规范 </li>
+													</ul>
+													<a href="/hbzhywpt1024/hbzhywpt1038/index.html" target="_blank" class="fr more">更多></a>
+												</div>
+												<div class="bd">
+													<ul style="display: block;">
+														 
+														<li>
+															<a title="关于征求《危险废物焚烧大气污染物排放标准（二次征求意见稿）》意见的函" href="/hbzhywpt1024/hbzhywpt1038/20260316/00bddcf0ec2446e597dfd88a65793b4e.html" target="_blank">关于征求《危险废物焚烧大气污染物排放标准（二次征求...</a>
+															<span class="date">2026-03-16</span>
+														</li>
+														
+														<li>
+															<a title="上海市生态环境局  上海市市场监督管理局 关于发布《医疗废物焚烧大气污染物排放标准》为上海市地方污染物排放标准的公告" href="/hbzhywpt1024/hbzhywpt1038/20260203/49e749fd0f0f404c9ab29f1296f3c10f.html" target="_blank">上海市生态环境局  上海市市场监督管理局 关于发布《...</a>
+															<span class="date">2026-02-03</span>
+														</li>
+														
+														<li>
+															<a title="市生态环境局组织召开《大气污染物综合排放标准》《畜禽养殖业污染物排放标准》线上宣贯培训" href="/hbzhywpt1024/hbzhywpt1038/20260115/6619cd7438a04f22be4ecf5b4e11763b.html" target="_blank">市生态环境局组织召开《大气污染物综合排放标准》《畜...</a>
+															<span class="date">2026-01-15</span>
+														</li>
+														
+														<li>
+															<a title="关于发布《畜禽养殖业污染物排放标准》 为上海市地方污染物排放标准的公告" href="/hbzhywpt1024/hbzhywpt1038/20251229/3fbd1c93da3b45e8a60762a03c039db3.html" target="_blank">关于发布《畜禽养殖业污染物排放标准》 为上海市地方...</a>
+															<span class="date">2025-12-29</span>
+														</li>
+														
+														<li>
+															<a title="关于征求《农村生活污水处理设施水污染物 排放标准（征求意见稿）》意见的函" href="/hbzhywpt1024/hbzhywpt1038/20251125/9dd1eaf1a4aa4ecba2e246d51643ef5e.html" target="_blank">关于征求《农村生活污水处理设施水污染物 排放标准（...</a>
+															<span class="date">2025-11-25</span>
+														</li>
+														
+														<li>
+															<a title="上海市生态环境局  上海市市场监督管理局 关于发布《工业企业设备与管线组件挥发性有机物泄漏排放标准》《大气污染物综合排放标准》《生活垃圾焚烧大气污染物排放标准》为上海市地方污染物排放标准的公告" href="/hbzhywpt1024/hbzhywpt1038/20251120/ca24ce505bc94e06b649d1902f25bc22.html" target="_blank">上海市生态环境局  上海市市场监督管理局 关于发布《...</a>
+															<span class="date">2025-11-20</span>
+														</li>
+														 
+													</ul>
+												</div>
+											</div>
+											<ul class="fz-ul clear">
+												<li class="three">
+													<a href="/hbzhywpt1013/hbzhywpt1043/index.html" target="_blank">
+														<div class="icon">
+															<img src="/assets/img/gj.png" alt="" class="normal">
+															<img src="/assets/img/gjs.png" alt="" class="select">
+														</div>
+														地方政府规章
+													</a>
+												</li>
+												<li class="four">
+													<a href="/hbzhywpt1013/hbzhywpt1041/index.html" target="_blank">
+														<div class="icon">
+															<img src="/assets/img/df.png" alt="" class="normal">
+															<img src="/assets/img/dfs.png" alt="" class="select">
+														</div>
+														部门规章
+													</a>
+												</li>
+											</ul>
+										</div>
+									</div>
+									<!--生态环境质量-->
+									<div style="display: none;" class="tab-pane clear sz">
+										<div class="left ">
+											<div class="news-list fl ">
+												<div class="hd clear">
+														<div class="fl newair">
+															<img src="/assets/img/newair-pic.png" />
+															<span class="tooltip-text">　　根据生态环境部最新发布的《环境空气质量标准》（GB 3095-2026）及配套技术规范，自2026年3月1日起，空气质量监测、预报、评价及信息发布相关工作按新标准执行，其中PM<sub>2.5</sub>和PM<sub>10</sub>浓度限值进一步收紧，AQI计算将随之调整，详情可查询生态环境部官网。</span>
+													    </div>
+													<ul>	
+														<!--<li class="">
+															<a href="/hbzhywpt1143/kqzlpm/index.html" target="_blank">
+															<img src="/assets/img/hjzl-icon-7-2.png" alt="" class="tab-img" />
+															<img src="/assets/img/hjzl-icon-7-1.png" alt="" class="tab-img-active" /> 空气质量状况通报
+															</a>
+														</li> -->
+														<li class="active">
+															<img src="/assets/img/hjzl-icon-1-2.png" alt="" class="tab-img" />
+															<img src="/assets/img/hjzl-icon-1-1.png" alt="" class="tab-img-active" /> 空气质量
+														</li>
+														<li class="">
+															<img src="/assets/img/hjzl-icon-2-2.png" alt="" class="tab-img" />
+															<img src="/assets/img/hjzl-icon-2-1.png" alt="" class="tab-img-active" /> 道路扬尘
+														</li>
+														<li class="">
+															<img src="/assets/img/hjzl-icon-3-2.png" alt="" class="tab-img" />
+															<img src="/assets/img/hjzl-icon-3-1.png" alt="" class="tab-img-active" /> 水环境质量
+														</li>
+														<li class="">
+															<img src="/assets/img/zaosheng-icon-2.png" alt="" class="tab-img" />
+															<img src="/assets/img/zaosheng-icon-1.png" alt="" class="tab-img-active" /> 声环境质量
+														</li>
+														<!--<li class="" target="_blank">
+															<a href="/hbzhywpt1143/hbzhywpt1144/index.html" target="_blank">
+																<img src="/assets/img/hjzl-icon-4-2.png" alt="" class="tab-img" />
+																<img src="/assets/img/hjzl-icon-4-1.png" alt="" class="tab-img-active" /> 生态环境状况公报
+															</a>
+														</li>
+														<li class="" target="_blank">
+															<a href="https://e2.sthj.sh.gov.cn:8081/jsp/view/hjxxgk/index.jsp" target="_blank">
+																<img src="/assets/img/hjzl-icon-5-2.png" alt="" class="tab-img" />
+																<img src="/assets/img/hjzl-icon-5-1.png" alt="" class="tab-img-active" /> 污染环境监管信息公开
+															</a>
+														</li>-->
+													</ul>
+													<a href="/hbzhywpt1143/hbzhywpt1149/index.html" class="fr more" target="_blank">更多&gt;</a>
+												</div>
+												<div class="bd">
+													<div class="clear active" style="width:100%">
+														<div class="zs-step">
+															<ul>
+																<li onclick="moveZd()">
+																	<a><img src="/assets/img/right-menu-01.png" alt="" /></a>
+																</li>
+																<li onclick="moveGq()">
+																	<a><img src="/assets/img/right-menu-02.png" alt="" /></a>
+																</li>
+																<li onclick="moveLs()">
+																	<a><img src="/assets/img/right-menu-03.png" alt="" /></a>
+																</li>
+																<li>
+																	<a href="https://link.sthj.sh.gov.cn/aqi/about.html" target="_blank"> <img src="/assets/img/right-menu-05.png" alt="" /></a>
+																</li>
+																<li onclick="moveTop()">
+																	<a><img src="/assets/img/right-menu-06.png" alt="" /></a>
+																</li>
+															</ul>
+														</div>
+														<!--空气质量-->
+														<iframe src="" id="kqzlIframe" style="width:100%;height:3970px;border:0; border:none; overflow: hidden;"></iframe>
+													</div>
+													<!--道路扬尘-->
+													<div style="width:100%;height:530px;">
+														<iframe id="dustIframe" src="" scrolling="no" style="width:100%; height:530px; border:none; overflow:hidden;"></iframe>
+													</div>
+													<!--水环境质量-->
+													<div style="width:100%;min-height:690px;">
+														<iframe id="waterQualityIframe" src="" srolling="no" style="width:100%; min-height:690px; border:none; overflow:hidden;"></iframe>
+													</div>
+													<!--声环境质量-->
+													<div style="width:100%;min-height:620px; padding-top:20px;">
+														<iframe id="zsQualityIframe" src="" srolling="no" style="width:100%; min-height:650px; border:none; overflow:hidden;"></iframe>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<!--生态环境管理-->
+									<div style="display: none;" class="tab-pane clear sg">
+										<div class="left fl">
+											<div class="news-list  ">
+												<div class="hd clear">
+													<ul>
+														<li>大气环境管理 </li>
+													</ul>
+													<a href="/hbzhywpt1098/hbzhywpt1100/index.html" class="fr more" target="_blank">更多></a>
+												</div>
+												<div class="bd">
+													<ul style="display: block;">
+														 
+														<li>
+															<a title="上海市生态文明建设领导小组办公室关于印发 《涉及噪声污染 防治部分条款部门职责分工方案》的通知" href="/hbzhywpt1098/hbzhywpt1100/20260915/8550a8bb382345b5840e3ad51f170390.html" target="_blank">上海市生态文明建设领导小组办公室关于印发 《涉及噪声污染...</a>
+															<span class="date">2026-09-15</span>
+														</li>
+														
+														<li>
+															<a title="上海市生态环境局 上海市公安局关于实施污染物排放远程在线监控重型柴油车免于排放检验的通告（2026年修订版）" href="/hbzhywpt2022/20260910/93e72874ff4b478a9858025e7017e48f.html" target="_blank">上海市生态环境局 上海市公安局关于实施污染物排放远程在线...</a>
+															<span class="date">2026-09-10</span>
+														</li>
+														
+														<li>
+															<a title="上海市生态环境局关于执行国家在用汽油车和柴油车排放标准限值b的通告" href="/hbzhywpt2025/20260824/0c29031affa540f6af9b2f7b4177ba61.html" target="_blank">上海市生态环境局关于执行国家在用汽油车和柴油车排放标准...</a>
+															<span class="date">2026-08-24</span>
+														</li>
+														
+														<li>
+															<a title="2026上海市噪声污染防治报告" href="/hbzhywpt1098/hbzhywpt1100/20260804/0845426ee3e449e191a56788b607dc1c.html" target="_blank">2026上海市噪声污染防治报告</a>
+															<span class="date">2026-08-04</span>
+														</li>
+														
+														<li>
+															<a title="2026年上半年本市机动车排放检验机构记分情况" href="/hbzhywpt1098/hbzhywpt1100/20260626/1ce7c4ea48ab493ab4b46ab3a1bc2ccb.html" target="_blank">2026年上半年本市机动车排放检验机构记分情况</a>
+															<span class="date">2026-06-26</span>
+														</li>
+														 
+													</ul>
+												</div>
+											</div>
+											<div class="news-list  ">
+												<div class="hd clear">
+													<ul>
+														<li>水和海洋环境管理 </li>
+													</ul>
+													<a href="/hbzhywpt1095/hbzhywpt5294/index.html" class="fr more" target="_blank">更多></a>
+												</div>
+												<div class="bd">
+													<ul style="display: block;">
+														 
+														<li>
+															<a title="上海市生态环境局关于相关行业企业执行国家污染物排放标准一类水污染物特别排放限值的通告" href="/hbzhywpt2025/20260730/0a345109005b45309b656f03df82885a.html" target="_blank">上海市生态环境局关于相关行业企业执行国家污染物排放标准...</a>
+															<span class="date">2026-07-30</span>
+														</li>
+														
+														<li>
+															<a title="上海市生态环境局关于印发《上海市入河排污口设置审批范围及权限划分方案（2026年修订版）》的通知" href="/hbzhywpt2022/20260729/3cbfbffb62344bc58d66ebbe50e630a7.html" target="_blank">上海市生态环境局关于印发《上海市入河排污口设置审批范围...</a>
+															<span class="date">2026-07-29</span>
+														</li>
+														
+														<li>
+															<a title="关于公布《黄浦江上游饮用水水源保护区划 （2025版）》的通知" href="/hbzhywpt1095/hbzhywpt5294/20250928/4f44caeccfd54ba6a3ecb6f00b80813e.html" target="_blank">关于公布《黄浦江上游饮用水水源保护区划 （2025版）》的通...</a>
+															<span class="date">2025-09-28</span>
+														</li>
+														
+														<li>
+															<a title="市局海洋处召开“沪海联盟”首次合作交流会 共建海洋垃圾治理新格局" href="/hbzhywpt1095/hbzhywpt5294/20250415/5862235ff40a4b6dbadc60f33595b816.html" target="_blank">市局海洋处召开“沪海联盟”首次合作交流会 共建海洋垃圾治...</a>
+															<span class="date">2025-04-15</span>
+														</li>
+														
+														<li>
+															<a title="上海市生态环境局、市发展改革委、市绿化市容局、市水务局（市海洋局）、市交通委、市农业农村委 关于印发《上海市海洋垃圾清理“沪海行动”方案（2025-2027年）》的通知" href="/hbzhywpt1095/hbzhywpt5294/20250305/53969800ebe24228b5a5f8c8b870515a.html" target="_blank">上海市生态环境局、市发展改革委、市绿化市容局、市水务局...</a>
+															<span class="date">2025-02-12</span>
+														</li>
+														 
+													</ul>
+												</div>
+											</div>
+											<div class="news-list  ">
+												<div class="hd clear">
+													<ul>
+														<li>土壤环境管理 </li>
+													</ul>
+													<a href="/hbzhywpt1103/hbzhywpt5309/index.html" class="fr more" target="_blank">更多></a>
+												</div>
+												<div class="bd">
+													<ul style="display: block;">
+														 
+														<li>
+															<a title="上海市生态环境局、上海市规划和自然资源局关于修改 《上海市建设用地土壤污染责任人认定实施办法》的通知" href="/hbzhywpt2022/20260825/1f0bdcc6a96842dfa6f5c27ce8122154.html" target="_blank">上海市生态环境局、上海市规划和自然资源局关于修改 《上海...</a>
+															<span class="date">2026-08-25</span>
+														</li>
+														
+														<li>
+															<a title="市生态环境局、市规划资源局、市水务局、 市农业农村委、市绿化市容局关于修改 《上海市地下水污染防治重点区划定及管控方案》的通知" href="/hbzhywpt2022/20260824/b282207b81ad45ffab21c2b07cdab6af.html" target="_blank">市生态环境局、市规划资源局、市水务局、 市农业农村委、市...</a>
+															<span class="date">2026-08-24</span>
+														</li>
+														
+														<li>
+															<a title="上海市生态环境局 上海市规划和自然资源局关于更新《上海市建设用地土壤污染风险管控和修复名录》的函" href="/hbzhywpt2025/20260723/dc8989298b3a429ea97d828038cf92e7.html" target="_blank">上海市生态环境局 上海市规划和自然资源局关于更新《上海市...</a>
+															<span class="date">2026-07-23</span>
+														</li>
+														
+														<li>
+															<a title="市生态环境局、市规划资源局、市房屋管理局关于印发《上海市建设用地土壤污染状况调查、风险评估、风险管控和修复、效果评估等工作的若干规定》的通知" href="/hbzhywpt2022/20260611/cf0ddfc3781740e4b4b72f79ed70801a.html" target="_blank">市生态环境局、市规划资源局、市房屋管理局关于印发《上海...</a>
+															<span class="date">2026-06-11</span>
+														</li>
+														
+														<li>
+															<a title="市生态环境局、市规划资源局、市房屋管理局关于印发《上海市建设用地土壤污染状况调查、风险评估、风险管控和修复、效果评估等工作的若干规定》的通知" href="/hbzhywpt1103/hbzhywpt5309/20260616/3f1ae936e4ff4816840639ff7d964870.html" target="_blank">市生态环境局、市规划资源局、市房屋管理局关于印发《上海...</a>
+															<span class="date">2026-06-09</span>
+														</li>
+														 
+													</ul>
+												</div>
+											</div>
+										</div>
+										<div class="right fr">
+											<ul class="clear">
+												<li>
+													<a href="/hbzhywpt1103/hbzhywpt1112/index.html" target="_blank">
+														<div class="icon">
+															<img src="/assets/img/st-icon-15-1.png" alt="" class="normal">
+															<img src="/assets/img/st-icon-15-2.png" alt="" class="select">
+														</div>
+														固废和化学<br/>品管理
+													</a>
+												</li>
+												<li>
+													<a href="/hbzhywpt1129/hbzhywpt1130/index.html" target="_blank">
+														<div class="icon">
+															<img src="/assets/img/st-icon-5-1.png" alt="" class="normal">
+															<img src="/assets/img/st-icon-5-2.png" alt="" class="select">
+														</div>
+														辐射管理
+													</a>
+												</li>
+												<li>
+													<a href="/hbzhywpt1095/hbzhywpt5294/index.html" target="_blank">
+														<div class="icon">
+															<img src="/assets/img/st-icon-10-1.png" alt="" class="normal">
+															<img src="/assets/img/st-icon-10-2.png" alt="" class="select">
+														</div>
+														水和海洋环境<br/>管理
+													</a>
+												</li>
+												<li>
+													<a href="/hbzhywpt1098/ydqhbhgl/index.html" target="_blank">
+														<div class="icon">
+															<img src="/assets/img/st-icon-14-1.png" alt="" class="normal">
+															<img src="/assets/img/st-icon-14-2.png" alt="" class="select">
+														</div>
+														应对气候<br/>变化
+													</a>
+												</li>
+												<li>
+													<a href="/hbzhywpt1053/hbzhywpt1056/index.html" target="_blank">
+														<div class="icon">
+															<img src="/assets/img/st-icon-6-1.png" alt="" class="normal">
+															<img src="/assets/img/st-icon-6-2.png" alt="" class="select">
+														</div>
+														应急管理
+													</a>
+												</li>
+												<li>
+													<a href="/hbzhywpt5062/hbzhywpt5065/index.html" target="_blank">
+														<div class="icon">
+															<img src="/assets/img/st-icon-13-1.png" alt="" class="normal">
+															<img src="/assets/img/st-icon-13-2.png" alt="" class="select">
+														</div>
+														生态环境<br/>执法
+													</a>
+												</li>
+												<li>
+													<a href="/hbzhywpt1067/hbzhywpt1071/index.html" target="_blank">
+														<div class="icon">
+															<img src="/assets/img/st-icon-12-1.png" alt="" class="normal">
+															<img src="/assets/img/st-icon-12-2.png" alt="" class="select">
+														</div>
+														环评与许<br/>可证
+													</a>
+												</li>
+												<li>
+													<a href="/hbzhywpt1123/hbzhywpt1124/index.html" target="_blank">
+														<div class="icon">
+															<img src="/assets/img/st-icon-9-1.png" alt="" class="normal">
+															<img src="/assets/img/st-icon-9-2.png" alt="" class="select">
+														</div>
+														自然生态
+													</a>
+												</li>
+												<li>
+													<a href="/hbzhywpt1133/hbzhywpt1135/index.html" target="_blank">
+														<div class="icon">
+															<img src="/assets/img/st-icon-7-1.png" alt="" class="normal">
+															<img src="/assets/img/st-icon-7-2.png" alt="" class="select">
+														</div>
+														排放源统计与<br/>总量控制
+													</a>
+												</li>
+												<li>
+													<a href="/hbzhywpt1024/hbzhywpt1083/index.html" target="_blank">
+														<div class="icon">
+															<img src="/assets/img/st-icon-1-1.png" alt="" class="normal">
+															<img src="/assets/img/st-icon-1-2.png" alt="" class="select">
+														</div>
+														科技与合作
+													</a>
+												</li>
+												<li>
+													<a href="/hbzhywpt6023/hbzhywpt6200/hbzhywpt6176/index.html" target="_blank">
+														<div class="icon">
+															<img src="/assets/img/st-icon-8-1.png" alt="" class="normal">
+															<img src="/assets/img/st-icon-8-2.png" alt="" class="select">
+														</div>
+														长三角一体化<br/>生态环境协作
+													</a>
+												</li>
+												<li>
+													<a href="/hbzhywpt5151/hbzhywpt5070/index.html" target="_blank">
+														<div class="icon">
+															<img src="/assets/img/st-icon-4-1.png" alt="" class="normal">
+															<img src="/assets/img/st-icon-4-2.png" alt="" class="select">
+														</div>
+														环境监测管理
+													</a>
+												</li>
+											</ul>
+											<a href="https://link.sthj.sh.gov.cn/hb/zaosheng/index.html" target="_blank" style="margin-bottom: 6px;display: block;">
+												<img src="/assets/img/yjsg-.png" alt="">
+											</a>
+											<a href="https://www.shemss.cn:10000/navigation.html" target="_blank">
+												<img src="/assets/img/yjsg-2.png" alt="">
+											</a>
+											<div class="step" style="margin-bottom: 6px;">
+												<div class="js-step ">
+													<img src="/assets/img/hp-pic-01.png" alt="">
+													<div class="four" onclick="setTab2(this)">
+														<img src="/assets/img/hp-pic-04.png" alt="" />
+													</div>
+													<div class="one">
+														<a href="https://link.sthj.sh.gov.cn/shhj/fa/cms/shhj/hpgs_gz_login.jsp?applyItem=1&gongshiType=1&approvType=1" target="_blank">受理信息公示</a>
+													</div>
+													<div class="two">
+														<a href="https://link.sthj.sh.gov.cn/shhj/fa/cms/shhj/hpgs_gz_login.jsp?applyItem=1&gongshiType=2&approvType=1" target="_blank">拟审批公示</a>
+													</div>
+													<div class="three">
+														<a href="https://link.sthj.sh.gov.cn/shhj/fa/cms/shhj/hpgs_gz_login.jsp?applyItem=1&gongshiType=3&approvType=1" target="_blank">审批决定公告</a>
+													</div>
+												</div>
+												<div class="js-step two">
+													<img src="/assets/img/hp-pic-02.png" alt="">
+													<div class="four" onclick="setTab2(this)">
+														<img src="/assets/img/hp-pic-03.png" alt="" />
+													</div>
+													<div class="one">
+														<a href="https://link.sthj.sh.gov.cn/shhj/fa/cms/shhj/hpgs_gz_login.jsp?applyItem=1&gongshiType=1&approvType=2" target="_blank">受理信息公示</a>
+													</div>
+													<div class="two">
+														<a href="https://link.sthj.sh.gov.cn/shhj/fa/cms/shhj/hpgs_gz_login.jsp?applyItem=1&gongshiType=2&approvType=2" target="_blank">拟审批公示</a>
+													</div>
+													<div class="three">
+														<a href="https://link.sthj.sh.gov.cn/shhj/fa/cms/shhj/hpgs_gz_login.jsp?applyItem=1&gongshiType=3&approvType=2" target="_blank">审批决定公告</a>
+													</div>
+												</div>
+											</div>
+											<!--
+											<a href="#" target="_blank">
+												<img src="/assets/img/yjsg-3.png" alt="">
+											</a>
+											-->
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="container slide-left">
+					<div class="pic hd">
+						<a class="next one-next"><img src="/assets/img/roll-right.png"></a>
+						<a class="prev ont-prev"><img src="/assets/img/roll-left.png"></a>
+					</div>
+					<div class="piclist  bd">
+						<ul class="clear">
+							<li>
+								<a href="/hbzhywpt5359/index.html" target="_blank"><img src="/assets/img/pic17.png" alt="" /></a>
+							</li>
+							<li>
+								<a href="/hbzhywpt6088/index.html" target="_blank"><img src="/assets/img/pic_dc.png" alt="" /></a>
+								<!--<a href="/hbzhywpt6088/index.html" target="_blank"><img src="/assets/img/pic14.png" alt="" /></a>-->
+							</li>
+							<li>
+								<a href="/hbzhywpt6061/index.html" target="_blank"><img src="/assets/img/pic20.png" alt="" /></a>
+							</li>
+							<li>
+							 	<a href="https://e2.sthj.sh.gov.cn:8081/jsp/view/hjxxgk/index.jsp" target="_blank"><img src="/assets/img/pic21.png" alt="" /></a>
+							</li>							
+							<li>
+								<a href="https://english.shanghai.gov.cn/" target="_blank"><img src="/assets/img/pic31.png" alt="" /></a>
+							</li>
+							<!--
+							<li>
+								<a href="/hbzhywpt5427/index.html" target="_blank"><img src="/assets/img/pic19.png" alt="" /></a>
+							</li>
+							-->
+							<li>
+								<a href="/hbzhywpt5374/index.html" target="_blank"><img src="/assets/img/pic13.png" alt="" /></a>
+							</li>
+							
+						</ul>
+					</div>
+				</div>
+				<!--foot start-->
+				<script src="/assets/js/footer.js"></script>
+				<!--foot end-->
+			</div>
+
+
+		<script>
+			$(function() { // 延迟加载空气质量的数据
+				setTimeout(function() {
+					$("#kqzlIframe").attr("src", "https://link.sthj.sh.gov.cn/aqi/indexMix.jsp");
+				}, 1500);
+			});
+			//	主页面tab切换
+			var num;
+
+			function setTab(obj) {
+				$(".main-tab-content").css('height', 'auto');
+				num = $(obj).index();
+				$(obj).addClass("active");
+				$(obj).siblings().removeClass("active");
+				$(obj).parent().next().children().eq(num).css("display", "block");
+				$(obj).parent().next().children().eq(num).siblings().css("display", "none");
+			}
+			window.onscroll = function() {
+				//为了保证兼容性，这里取两个值，哪个有值取哪一个
+				//scrollTop就是触发滚轮事件时滚轮的高度
+				var scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+				//console.log("滚动距离" + scrollTop);
+			}
+
+			function moveZd() {
+				$('html,body').animate({
+					scrollTop: '1614px'
+				}, 800);
+			}
+
+			function moveGq() {
+				$('html,body').animate({
+					scrollTop: '2598px'
+				}, 800);
+			}
+
+			function moveLs() {
+				$('html,body').animate({
+					scrollTop: '3394px'
+				}, 800);
+			}
+
+			function moveTop() {
+				$('html,body').animate({
+					scrollTop: '0'
+				}, 800);
+			}
+			//	48小时空气状况切换
+			var airnum;
+			$(".hour-air li").hover(function() {
+				airnum = $(this).index() - 1;
+				$(this).addClass("active");
+				$(this).siblings().removeClass("active");
+				$(".air-status-list .hour-air-status").eq(airnum).css("display", "block");
+				$(".air-status-list .hour-air-status").eq(airnum).siblings().css("display", "none");
+			})
+			//法规标准科技   hover事件
+			$(".tab-pane.fz>div").hover(function() {
+				$(this).addClass("active");
+				$(this).siblings().removeClass("active");
+			})
+			//		生态环境质量 tab切换
+			var hjnum;
+			$(".tab-pane.sz .hd li").click(function() {
+				hjnum = $(this).index();
+				$(this).addClass("active");
+				$(this).siblings().removeClass("active");
+				$(".tab-pane.sz .bd>div").eq(hjnum).css("display", "block");
+				$(".tab-pane.sz .bd>div").eq(hjnum).siblings().css("display", "none");
+				console.log("hjnum123=="+hjnum);
+				if(hjnum == 0) {
+					$("#kqzlIframe").attr("src", "https://link.sthj.sh.gov.cn/aqi/indexMix.jsp");
+				} else if(hjnum == 1) {
+					$("#dustIframe").attr("src", "https://link.sthj.sh.gov.cn/aqi/dust/dust.jsp");
+				} else if(hjnum == 2) {
+					//$("#waterQualityIframe").attr("src", "https://link.sthj.sh.gov.cn/aqi/waterQuality/waterQuality.jsp");
+					$("#waterQualityIframe").attr("src", "https://link.sthj.sh.gov.cn/ssb/water.jsp");
+				} else if(hjnum == 3) {
+					$("#zsQualityIframe").attr("src", "https://sthj.sh.gov.cn/csgnqshjzlybzl/index.html");
+				}
+			})
+			//	生态环境管理辐射建设项目tab切换
+			function setTab2(obj) {
+				$(obj).parent().css("display", "none");
+				$(obj).parent().siblings().css("display", "block");
+			}
+			<!--轮播图-->
+			jQuery(".slider").slide({
+				titCell: ".hd ul",
+				mainCell: ".bd ul",
+				autoPage: true,
+				effect: "left",
+				autoPlay: true,
+				pnLoop: false,
+				trigger: "click"
+			});
+			//});
+			//栏目图片轮播
+			jQuery(".slide-left").slide({
+				titCell: ".pic.hd ul",
+				mainCell: ".piclist.bd ul",
+				autoPage: true,
+				effect: "left",
+				autoPlay: false,
+				scroll: 1,
+				vis: 4,
+				interTime: 3500,
+				pnLoop: false
+			});
+			
+		</script>
+		<!-- 统一量化代码 -->
+		<script type="text/javascript" src="https://jhelper.shanghai.gov.cn/publicJS/3100000019.js"></script>
+		<!-- 统一量化代码 -->
+		<script>
+		
+			//$(function(){
+				//grayscale($("html"));
+			//});
+			
+		</script> 
+	</body>
+
+</html> 

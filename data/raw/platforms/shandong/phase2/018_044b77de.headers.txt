@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Date: Wed, 18 Nov 2026 14:38:31 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Set-Cookie: http_waf_cookie=680b5a3a-7367-478ac8f0568ce66e574041d1e364949f197e; Expires=1795019911; Path=/; HttpOnly
+Last-Modified: Wed, 18 Nov 2026 08:12:40 GMT
+Vary: Accept-Encoding
+ETag: W/"6afd5df8-ff66"
+Access-Control-Allow-Credentials: true
+Content-Encoding: gzip
+Set-Cookie: slb-route=82cbfe455c0469606032b845ffd0e360; Path=/; Max-Age=1000; Expires=Wed, 18-Nov-26 14:57:18 GMT
+Server: WAF
+X-Request-Id: 9ca61c2b6b94fe0aadde3a4747efdb50
+X-Cache: BYPASS
+

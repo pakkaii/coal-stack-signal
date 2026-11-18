@@ -1,0 +1,248 @@
+{
+ "issues": [
+  {
+   "claim": "The Shanxi environment agency site https://sthjt.shanxi.gov.cn/ does not load: three attempts (https, http, https repeat) each ended in a connection timeout after about 15 s, no HTTP status",
+   "verdict": "supported",
+   "evidence": "data/raw/platforms/shanxi/phase2/requests.jsonl seq 1, 2, 3: status 0, bytes 0, error 'curl exit 28: Connection timed out after 15006/15009/15013 milliseconds'. Header files 001_6e5e328e, 002_998176eb, 003_6e5e328e are all 0 bytes. 'python src/probe.py --tag shanxi --log' shows the same 6 rows."
+  },
+  {
+   "claim": "The address sthjt.shanxi.gov.cn was taken from 'friend links' on another province's saved page, where it is labelled 山西省生态环境厅 (Shanxi Department of Ecology and Environment)",
+   "verdict": "supported",
+   "evidence": "data/raw/platforms/shandong/phase2/018_044b77de.html contains <option value=\"http://sthjt.shanxi.gov.cn/\">山西省生态环境厅</option>. The same address appears in saved pages of Fujian, Guangdong, Heilongjiang, Hunan, Jilin and Yunnan."
+  },
+  {
+   "claim": "The provincial government portal https://www.shanxi.gov.cn/ timed out the same way",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 4: status 0, 'Connection timed out after 15013 milliseconds'; 004_4fd11b7a.headers.txt is 0 bytes. Tried once only."
+  },
+  {
+   "claim": "The names resolve in DNS (sthjt.shanxi.gov.cn to 183.201.253.164 and 1.71.182.101; sthjj.sxjz.gov.cn to 60.223.255.13), so the failure is at the connection, not the name lookup",
+   "verdict": "unsupported",
+   "evidence": "No saved response shows any address: every log row has remote_ip null. The addresses appear only in NOTES.md as a 'side check' made outside the helper and not saved. The curl error wording ('Connection timed out', not 'Could not resolve host') is consistent with the name resolving, but the specific addresses cannot be confirmed from disk."
+  },
+  {
+   "claim": "Access barrier for the agency site is a plain timeout; no block page, CAPTCHA or sign-in was seen",
+   "verdict": "supported",
+   "evidence": "All six log rows are status 0 with 0 bytes and no saved body, so no page of any kind was received. The idea that a filter drops foreign visitors is correctly labelled as an inference in the record, not a finding."
+  },
+  {
+   "claim": "https://sthjj.sxjz.gov.cn/ timed out twice (second time with the permitted repeat)",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 5 and 6: status 0, 'Connection timed out after 15012 / 15001 milliseconds'; 005_16adaa62 and 006_16adaa62 header files are 0 bytes."
+  },
+  {
+   "claim": "sthjj.sxjz.gov.cn is the website of 晋中市生态环境局 (Jinzhong Municipal Ecology and Environment Bureau)",
+   "verdict": "unsupported",
+   "evidence": "The record itself says the address is from memory. No saved file anywhere under data/raw/platforms mentions sxjz.gov.cn (grep found none outside the Shanxi notes), and no page was received, so the identity of this host is unconfirmed."
+  },
+  {
+   "claim": "Shanxi's province code 140000 is not among the 23 codes the national public page accepts",
+   "verdict": "supported",
+   "evidence": "data/raw/platforms/national/phase2/003_b74c80c4.js: the accepted set lists 23 codes (110000, 130000, 210000 ... 660000) and 140000 is absent; any other code is sent to an error page."
+  },
+  {
+   "claim": "The ministry script that forwards users to provincial self-monitoring sites has 15 entries and none for Shanxi; a missing province gets the message 该省自行监测数据平台地址暂未配置 ('this province's self-monitoring data platform address is not configured yet')",
+   "verdict": "supported",
+   "evidence": "data/raw/platforms/national/phase2/018_a4c88f29.js: the list N has exactly 15 entries (65, 62, 61, 51, 50, 46, 42, 37, 35, 32, 34, 12, 11, 15, 21 x 10^4); 14e4 is absent; the alert text is present verbatim."
+  },
+  {
+   "claim": "Third platform entry is classed as kind 'uses_national_platform'",
+   "verdict": "contradicted",
+   "evidence": "The record's own evidence points the other way: the national public page rejects Shanxi's code and no Shanxi page was received that sends users there. The kind is corrected to 'other' (reference note only)."
+  },
+  {
+   "claim": "The national host wryjc.cnemc.cn was not contacted under the shanxi tag and is stopped by the national agent (script-computed signature plus CAPTCHA)",
+   "verdict": "supported",
+   "evidence": "Shanxi requests.jsonl contains only shanxi.gov.cn and sxjz.gov.cn hosts. logs/stops/wryjc.cnemc.cn.txt (2026-11-18 17:48) and national NOTES.md 'Decision: STOP for wryjc.cnemc.cn' record HTTP 400 'missing signature' and a CAPTCHA dialog."
+  },
+  {
+   "claim": "Registration, all data fields, time resolution and history are unknown / not tested",
+   "verdict": "supported",
+   "evidence": "No response body exists in data/raw/platforms/shanxi/phase2/ (only six 0-byte header files, NOTES.md and requests.jsonl), so nothing could have been observed."
+  },
+  {
+   "claim": "Two target plants, both Huaneng, both in Jinzhong: Zuoquan 华能左权发电厂 1262 MW (2x631) and Yushe 华能榆社发电厂 600 MW (2x300); no China Resources Power rows for Shanxi; neither plant was searched",
+   "verdict": "supported",
+   "evidence": "plants.csv has exactly two rows with province 'Shanxi 山西', both Huaneng Power International 华能国际, city Jinzhong, capacities and unit sizes as stated. No data response exists, so 'not_searched' is correct. Minor: plants.csv spells the Zuoquan operating company 'Huaneng Zuoquan Coal&Power Co Ltd'."
+  },
+  {
+   "claim": "stopped = false; no stop rule was triggered and no host was declared stopped",
+   "verdict": "supported",
+   "evidence": "logs/stops/ has no file for sthjt.shanxi.gov.cn, www.shanxi.gov.cn or sthjj.sxjz.gov.cn, and no page was received that could have shown a wall."
+  },
+  {
+   "claim": "requests_used = 6, with 74 of 80 remaining",
+   "verdict": "supported",
+   "evidence": "logs/probe_index.jsonl has 6 rows tagged shanxi; src/probe.py DEFAULT_CAP = 80 and shanxi has no special cap."
+  },
+  {
+   "claim": "WebSearch was unavailable because the run's shared budget of 200 searches was used up",
+   "verdict": "unsupported",
+   "evidence": "Stated only in NOTES.md; nothing saved on disk can confirm or refute it. It explains why no platform address was identified, but it is a statement about the tool session, not an observed result."
+  },
+  {
+   "claim": "A DNS-only check showed www.sxhjjc.cn resolving to 156.240.195.121 and about 14 guessed host names not existing; www.sxhjjc.cn was not contacted",
+   "verdict": "unsupported",
+   "evidence": "The DNS results exist only as text in NOTES.md (not made through the helper, not saved). The 'not contacted' part is supported: no requests.jsonl under data/raw/platforms contains sxhjjc, sxemc or sxhb."
+  },
+  {
+   "claim": "The permit platform permit.mee.gov.cn works from Singapore and could confirm the plants' stacks and limits at 3 requests per plant, but holds no readings",
+   "verdict": "supported",
+   "evidence": "data/raw/platforms/national/phase2/NOTES.md: 'Total requests to permit.mee.gov.cn: 9 ... No CAPTCHA, no sign-in, no block met' and 'Recipe for the permit platform (works from Singapore, no sign-in)'. Taken from the national agent's notes; not rechecked response by response here."
+  },
+  {
+   "claim": "A figshare deposit about Shanxi NOx (10.6084/m9.figshare.20459889) is noted by the datasets agent as a lead",
+   "verdict": "supported",
+   "evidence": "data/raw/platforms/datasets/phase2/NOTES.md line 79 lists that DOI with 'Shanxi Province 山西'."
+  },
+  {
+   "claim": "Request recipe: none; the only reproducible commands are the failing entry requests",
+   "verdict": "supported",
+   "evidence": "No successful response exists for Shanxi; the two commands quoted match the logged URLs (seq 3 and seq 6)."
+  }
+ ],
+ "rule_breaches": [
+  "No stop-rule breach found in the request log. All 6 requests are plain GETs through the helper with its default identity (extra_headers null, insecure_tls null, no POST, no form, no sign-in or registration URL). No wall was met, so no host needed a --stop, and none of the hosts appears in logs/stops/. Repeats were within the rule: the https agency URL and the Jinzhong URL were each tried twice (original plus one --retry-failed); the http:// variant of the agency home page is a different URL, tried once.",
+  "Process note, not a stop-rule breach: NOTES.md reports DNS lookups made outside probe.py, including about 14 guessed host names (zxjc/wryjc/xxgk/zdjk/wry/sjzx/zwfw .sthjt.shanxi.gov.cn, zxjc.shanxi.gov.cn, www.sxhb.gov.cn, zxjc.sxhb.gov.cn, www.sxemc.cn, www.sxemc.com.cn, www.jinzhong.gov.cn, www.sxhjjc.cn). These went to the local resolver, not to any platform, and no wall was in place, but they were not queued, logged or saved, so their results cannot be checked and are treated as unverified leads.",
+  "Process note, not a stop-rule breach: the Jinzhong address https://sthjj.sxjz.gov.cn/ came from the agent's memory rather than from a saved page or a search. It was disclosed as a lead and only tested through the helper; it reached nothing."
+ ],
+ "corrected": {
+  "province": "Shanxi 山西",
+  "platforms": [
+   {
+    "name_cn": "山西省生态环境厅 网站 (平台链接的发布处)",
+    "name_en": "Shanxi Department of Ecology and Environment website (the agency site where links to monitoring disclosure platforms would be published; not itself a data platform; the only entry point available)",
+    "url": "https://sthjt.shanxi.gov.cn/",
+    "kind": "other",
+    "how_found": "Address read from the 'friend links' list on another province's saved page: data/raw/platforms/shandong/phase2/018_044b77de.html lists http://sthjt.shanxi.gov.cn/ as 山西省生态环境厅 (Shanxi Department of Ecology and Environment). The notes say web search was unavailable in that session (not verifiable from disk).",
+    "loads": "no",
+    "load_detail": "No HTTP status at all. Three attempts (https, http, https repeat) each ended with 'curl exit 28: Connection timed out after about 15000 milliseconds', 0 bytes received. Shown by data/raw/platforms/shanxi/phase2/requests.jsonl seq 1-3 and the empty files 001_6e5e328e.headers.txt, 002_998176eb.headers.txt, 003_6e5e328e.headers.txt. The provincial government portal https://www.shanxi.gov.cn/ timed out the same way once (seq 4, 004_4fd11b7a.headers.txt). The DNS addresses quoted in NOTES.md were looked up outside the helper and are not saved, so they are unconfirmed; the error wording (a connection timeout, not a name-lookup failure) is consistent with the name resolving.",
+    "access_barrier": "timeout",
+    "barrier_detail": "Plain connection timeout, no page, no block notice. Whether this is a filter against foreign visitors is not known: only the timeout was observed.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "fields_detail": "Not tested: no page was received.",
+    "time_resolution": "unknown (not tested)",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "Not tested: no page was received.",
+    "request_recipe": "None. The only reproducible command is the failing entry request: python src/probe.py --tag shanxi --url \"https://sthjt.shanxi.gov.cn/\" --retry-failed (connection timeout from Singapore).",
+    "requests_per_plant_month": "unknown (no platform reached)",
+    "evidence_files": [
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/shanxi/phase2/requests.jsonl",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/shanxi/phase2/001_6e5e328e.headers.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/shanxi/phase2/002_998176eb.headers.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/shanxi/phase2/003_6e5e328e.headers.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/shanxi/phase2/004_4fd11b7a.headers.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/shanxi/phase2/NOTES.md",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/shandong/phase2/018_044b77de.html"
+    ]
+   },
+   {
+    "name_cn": "晋中市生态环境局 网站 (未经证实)",
+    "name_en": "Believed to be the Jinzhong Municipal Ecology and Environment Bureau website (identity unconfirmed: the address came from the first agent's memory and no page was received; both target plants are in Jinzhong)",
+    "url": "https://sthjj.sxjz.gov.cn/",
+    "kind": "other",
+    "how_found": "Address from the first agent's memory, a lead only. No saved page or search result confirms that this host is the Jinzhong bureau. The DNS address quoted in NOTES.md was not saved and is unconfirmed.",
+    "loads": "no",
+    "load_detail": "No HTTP status. Two attempts (the second the one permitted repeat) both ended with 'curl exit 28: Connection timed out after about 15000 milliseconds', 0 bytes. Shown by requests.jsonl seq 5-6 and the empty files 005_16adaa62.headers.txt and 006_16adaa62.headers.txt.",
+    "access_barrier": "timeout",
+    "barrier_detail": "Plain connection timeout, no page, no block notice.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "fields_detail": "Not tested: no page was received.",
+    "time_resolution": "unknown (not tested)",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "Not tested.",
+    "request_recipe": "None. Failing entry request: python src/probe.py --tag shanxi --url \"https://sthjj.sxjz.gov.cn/\" --retry-failed",
+    "requests_per_plant_month": "unknown (no platform reached)",
+    "evidence_files": [
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/shanxi/phase2/requests.jsonl",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/shanxi/phase2/005_16adaa62.headers.txt",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/shanxi/phase2/006_16adaa62.headers.txt"
+    ]
+   },
+   {
+    "name_cn": "全国污染源监测数据管理与共享系统",
+    "name_en": "National Pollution Source Monitoring Data Management and Sharing System (reference note only: the saved national scripts indicate Shanxi is NOT served by its public page)",
+    "url": "https://wryjc.cnemc.cn/",
+    "kind": "other",
+    "how_found": "Not found through any Shanxi page (none loaded). Read from the national agent's saved files: Shanxi's code 140000 is not among the 23 province codes the public page accepts (data/raw/platforms/national/phase2/003_b74c80c4.js), and the ministry script that forwards users to provincial self-monitoring sites lists 15 provinces with no entry for Shanxi (data/raw/platforms/national/phase2/018_a4c88f29.js; a missing province gets the message 该省自行监测数据平台地址暂未配置 = 'this province's self-monitoring data platform address is not configured yet'). Where Shanxi publishes is therefore unknown.",
+    "loads": "not_tested",
+    "load_detail": "Not contacted under the shanxi tag. The national agent declared this host stopped: logs/stops/wryjc.cnemc.cn.txt and data/raw/platforms/national/phase2/NOTES.md record that the data interface answers a plain request with HTTP 400 'missing signature' and can demand a CAPTCHA.",
+    "access_barrier": "other",
+    "barrier_detail": "Not tested for Shanxi. For this host in general see the national record (script-computed signature plus CAPTCHA; host stopped). In addition, the public page's own script rejects Shanxi's province code.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "fields_detail": "Not tested for Shanxi.",
+    "time_resolution": "unknown (not tested)",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "Not tested.",
+    "request_recipe": "None; see data/raw/platforms/national/phase2/NOTES.md.",
+    "requests_per_plant_month": "unknown",
+    "evidence_files": [
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/national/phase2/NOTES.md",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/national/phase2/003_b74c80c4.js",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/national/phase2/018_a4c88f29.js",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/logs/stops/wryjc.cnemc.cn.txt"
+    ]
+   }
+  ],
+  "usable_for_collection": "unknown",
+  "best_platform_url": "",
+  "plants_checked": [
+   {
+    "company": "Huaneng Power International 华能国际",
+    "plant_en": "Zuoquan power station (operating company: Huaneng Zuoquan Coal&Power Co Ltd), Jinzhong, 1262 MW (2x631)",
+    "plant_cn": "华能左权发电厂 (华能左权煤电有限责任公司)",
+    "found": "not_searched",
+    "hourly_data_seen": "unknown",
+    "stacks_listed": "unknown",
+    "evidence_file": "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/shanxi/phase2/NOTES.md"
+   },
+   {
+    "company": "Huaneng Power International 华能国际",
+    "plant_en": "Yushe power station (operating company: Shanxi Huaneng Yushe Electric Power Co Ltd), Jinzhong, 600 MW (2x300)",
+    "plant_cn": "华能榆社发电厂 (华能榆社发电有限责任公司)",
+    "found": "not_searched",
+    "hourly_data_seen": "unknown",
+    "stacks_listed": "unknown",
+    "evidence_file": "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/shanxi/phase2/NOTES.md"
+   }
+  ],
+  "stopped": false,
+  "stop_reason": "No stop rule was triggered: no CAPTCHA, sign-in wall, phone request or block page was seen, because no page was received at all. Work ended because all three Shanxi government sites tried (provincial environment agency, provincial government portal, and a host believed to be the Jinzhong city bureau) timed out from Singapore, and no monitoring platform address was identified to test. No host was declared stopped.",
+  "requests_used": 6,
+  "open_questions": [
+   "What are the current addresses of Shanxi's disclosure platforms: 山西省排污单位自行监测信息公开平台 (Shanxi polluter self-monitoring information disclosure platform) and 山西省重点排污单位自动监控数据公开 (Shanxi key polluters' automatic monitoring data disclosure)? No saved file on disk names them. They need to be found by web search first; 74 of 80 probe requests for Shanxi are unspent.",
+   "Is the timeout a filter against foreign visitors? Only timeouts were observed for sthjt.shanxi.gov.cn, www.shanxi.gov.cn and sthjj.sxjz.gov.cn. If Shanxi's platforms sit on the same government network they may be unreachable from Singapore too; this cannot be known until an address is found and tested.",
+   "Does Shanxi publish through the national system at all? The national agent's saved scripts show Shanxi (140000) in neither the 23 provinces served by the national public page nor the ministry's list of 15 provincial sites.",
+   "Should Shanxi's two Huaneng plants (Zuoquan 1262 MW, Yushe 600 MW) be covered through the fallbacks (IPE Blue Map, research datasets)? Per the national agent's notes, the permit platform permit.mee.gov.cn works from Singapore and could confirm their stacks and limits at about 3 requests per plant, but it holds no readings.",
+   "plants.csv has no China Resources Power 华润电力 plants in Shanxi; only the two Huaneng plants are targets. Confirm that is intended.",
+   "Unverified leads recorded only in NOTES.md (DNS lookups made outside the helper, nothing saved): the three hosts tried reportedly resolve to mainland addresses; www.sxhjjc.cn reportedly resolves to an address outside mainland government networks and was not contacted."
+  ],
+  "summary_plain_english": "Shanxi has two target plants, both Huaneng and both in Jinzhong city: Zuoquan 华能左权发电厂 (1262 MW) and Yushe 华能榆社发电厂 (600 MW). The check of the saved files confirms the first agent's main finding: nothing in Shanxi was reached from this Singapore connection. Six requests were made; all six ended in a plain connection timeout with no page at all (the provincial environment agency site over https and http, the provincial government portal, and a host believed to be the Jinzhong city environment bureau). No monitoring-data platform for Shanxi was even identified, so registration, company lists, hourly readings, fields and history are all unknown. Three corrections: the DNS addresses quoted in the notes were not saved and cannot be confirmed; the Jinzhong address came from memory and its identity is unconfirmed; and the national system should not be labelled as Shanxi's platform, because the saved national scripts show Shanxi is not served there. No stop rule was broken. A request-only follow-up is not worthwhile, because nothing demonstrably loads; the next useful step is a web search for the Shanxi platform addresses, or relying on the fallback sources."
+ },
+ "worth_followup": false,
+ "followup_tasks": []
+}

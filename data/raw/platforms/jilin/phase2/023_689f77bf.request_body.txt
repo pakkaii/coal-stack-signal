@@ -1,0 +1,1 @@
+{"code": "184f0750f67", "searchWord": "自行监测信息公开平台网址", "historySearchWords": [], "dataTypeId": "542", "orderBy": "related", "searchBy": "all", "pageNo": 1, "pageSize": 10, "appendixType": "", "granularity": "ALL", "beginDateTime": "", "endDateTime": "", "isSearchForced": 0}

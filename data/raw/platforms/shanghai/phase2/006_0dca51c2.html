@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<title>企业环境信息依法披露系统（上海）</title>
+	<!--自定义样式-->
+	<link href="css/main.css?v=1.00" rel="stylesheet">
+	<script src="/plugins/js/jquery-3.3.1.min.js"></script>
+</head>
+
+<body>
+<div class="content-main home-main">
+	<div class="search">
+		<div class="input-with-select el-input"><input name="searchName" id="searchName" type="text" autocomplete="off" placeholder="请输入企业名称、统一社会信用代码查询" class="el-input-inner"></div>
+		<button type="button" class="el-button" onclick="query()"><i><img src="images/search-icon.png"/></i></button>
+	</div>
+	<div class="hot-search">
+		<span class="name">热搜榜：</span>
+		<div class="hot-list">
+			<a onclick="companyinfo('20230603')">上海城投环境(集团)有限公司</a>
+			<a onclick="companyinfo('20230470')">中国石化上海石油化工股份有限公司</a>
+			<a onclick="companyinfo('20230767')">中国石化上海高桥石油化工有限公司</a>
+		</div>
+		<!--<a class="more-btn">更多&gt;&gt;</a>-->
+	</div>
+	<div class="button">
+		<a href="https://zwdt.sh.gov.cn/govPortals/bsfw/item/ac901f3a-cbfc-4b7a-bbfe-0b690856ab8c" target='_blank'><img src="images/button-icon01.png" alt="企业填报"></a>
+		<a href="javascript:void(0);" onclick="selectMenu('plmd');"><img src="images/button-icon02.png" alt="披露名单"></a>
+		<a href="/fwpt/jsp/view/fwpt/lskt.jsp" target='_blank'><img src="images/button-icon03.png" alt="使用帮助"></a>
+	</div>
+	<div class="inquire">
+		<div class="tab_title">
+			<div class="checked"><span>区域查询</span><div class="tab_title_border"></div></div>
+			<div class="tab_hover" onclick="window.open('/envex/#/index')"><span>地图查询</span><div class="tab_title_border"></div></div>
+		</div>
+		<div class="cityList">
+			<div>
+				
+				<a class="city" onclick="districtQuery('黄浦区')">黄浦区</a>
+				
+				<a class="city" onclick="districtQuery('徐汇区')">徐汇区</a>
+				
+				<a class="city" onclick="districtQuery('长宁区')">长宁区</a>
+				
+				<a class="city" onclick="districtQuery('静安区')">静安区</a>
+				
+				<a class="city" onclick="districtQuery('普陀区')">普陀区</a>
+				
+				<a class="city" onclick="districtQuery('虹口区')">虹口区</a>
+				
+				<a class="city" onclick="districtQuery('杨浦区')">杨浦区</a>
+				
+				<a class="city" onclick="districtQuery('闵行区')">闵行区</a><br/>
+				
+				<a class="city" onclick="districtQuery('宝山区')">宝山区</a>
+				
+				<a class="city" onclick="districtQuery('嘉定区')">嘉定区</a>
+				
+				<a class="city" onclick="districtQuery('浦东新区')">浦东新区</a>
+				
+				<a class="city" onclick="districtQuery('金山区')">金山区</a>
+				
+				<a class="city" onclick="districtQuery('松江区')">松江区</a>
+				
+				<a class="city" onclick="districtQuery('青浦区')">青浦区</a>
+				
+				<a class="city" onclick="districtQuery('奉贤区')">奉贤区</a>
+				
+				<a class="city" onclick="districtQuery('崇明区')">崇明区</a>
+				
+				<a class="city" onclick="districtQuery('保税区')">保税区</a>
+				
+				<a class="city" onclick="districtQuery('临港新片区')">临港新片区</a>
+				
+				<a class="city" onclick="districtQuery('上海化学工业区')">上海化学工业区</a>
+				
+			</div>
+		</div>
+	</div>
+</div>
+<iframe src="footer.jsp" style="margin-top: -20px" class="footer-iframe" scrolling="no"></iframe>
+<form name="form1" method="post">
+	<input type="hidden" name="district" id="district">
+</form>
+<form name="formrs" method="post">
+	<input type="hidden" name="enterId" id="enterId">
+</form>
+</body>
+<script>
+$(document).ready(function(){
+	iframeHeight();
+});
+function iframeHeight(){
+	var ifm = parent.document.getElementById("mainFrame");
+	ifm.height = 780;
+}
+function query(){
+	if($('#searchName').val().trim()==''){
+		alert('请输入企业名称、统一社会信用代码查询');
+		$('#searchName').focus();
+		return;
+	}else{
+		parent.$('#yzhurl').val('company_search_list.jsp');
+		parent.$('#searchName').val($('#searchName').val().trim());
+		//parent.$('#yz').css('display','block');
+		parent.query();
+	}
+}
+function districtQuery(district){
+	$('#district').val(district);
+	form1.action='company_search_list.jsp';
+	form1.submit();
+}
+function selectMenu(name){
+	parent.$('.el-menu-item').each(function(){
+		$(this).removeClass('is-active');
+	});
+	var url='';
+	if(name=='plmd'){
+		url='company_list.jsp';
+		parent.$(".el-menu-item").eq(2).addClass("is-active");
+	}
+	
+	parent.form1.target='mainFrame';
+	parent.form1.action=url;
+	parent.form1.submit();
+}
+function companyinfo(enterId){
+	/**$('#enterId').val(enterId);
+	formrs.target="_blank";
+	formrs.action="/jsp/view/hjpl/company_info.jsp";
+	formrs.submit();**/
+}
+</script>
+</html>

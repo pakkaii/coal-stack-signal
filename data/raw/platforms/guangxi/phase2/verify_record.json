@@ -1,0 +1,205 @@
+{
+ "issues": [
+  {
+   "claim": "Platform 2 loads = no: the Guangxi environment department site, the regional government portal and the Hezhou city portal returned no HTTP status and 0 bytes on 7 attempts.",
+   "verdict": "supported",
+   "evidence": "data/raw/platforms/guangxi/phase2/requests.jsonl seq 1,2,3,4,5,8,9 all have status 0, bytes 0, saved_as null. All nine *.headers.txt files in the folder are 0 bytes. logs/probe_index.jsonl holds the same nine rows and no other request to any gxzf/gxhz/gxepb host from any tag."
+  },
+  {
+   "claim": "http://sthjt.gxzf.gov.cn/ : TCP connected to 202.103.252.132, then no data for 60 s, twice.",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 1 (18:15:42) and seq 2 (22:22:10): remote_ip 202.103.252.132, error 'curl (28) Operation timed out after 60000/60006 milliseconds with 0 bytes received' (an operation timeout with a remote address recorded, as opposed to seq 3's 'Connection timed out' with no address)."
+  },
+  {
+   "claim": "https://sthjt.gxzf.gov.cn/ connection timed out after 15 s.",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 3: 'curl (28) Connection timed out after 15015 milliseconds', remote_ip null."
+  },
+  {
+   "claim": "http://www.gxzf.gov.cn/ reset after 30 s via 221.7.196.145; retry timed out after 60 s via 202.103.252.132. http://www.gxhz.gov.cn/ connection timed out; retry reset via 221.7.196.145.",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 4 (reset, 30.13 s, 221.7.196.145), seq 8 (60.03 s timeout, 202.103.252.132), seq 5 (connection timed out 15 s, no address), seq 9 (reset, 28.42 s, 221.7.196.145)."
+  },
+  {
+   "claim": "The failures are on 'the two shared addresses' (NOTES.md: the three Guangxi names resolve to the same two addresses).",
+   "verdict": "unsupported",
+   "evidence": "Only partly shown. www.gxzf.gov.cn was seen on both addresses (seq 4 and 8). sthjt.gxzf.gov.cn was only ever seen on 202.103.252.132 (seq 1, 2) and www.gxhz.gov.cn only on 221.7.196.145 (seq 9). That all three names share both addresses is an inference, not logged. Corrected wording used below."
+  },
+  {
+   "claim": "http://www.gxepb.gov.cn/ and http://zxjc.sthjt.gxzf.gov.cn/ 'do not exist in DNS'.",
+   "verdict": "supported",
+   "evidence": "requests.jsonl seq 6 and 7: 'curl (6) Could not resolve host' in 0.10 s and 0.05 s. Strictly this shows the names did not resolve from this machine's resolver at 22:31; wording softened in the corrected record. Both names were leads from the agent's memory (stated as such in the request notes), tested once each, not reported as results."
+  },
+  {
+   "claim": "'7 attempts over 4 hours'.",
+   "verdict": "supported",
+   "evidence": "Seven attempts to the three resolving hosts between 18:15:42 and 22:35:05. Note the spread is uneven: one attempt at 18:15 and six within 13 minutes (22:22 to 22:35), so this is effectively two points in time, not a four-hour watch. Clarified in the corrected record."
+  },
+  {
+   "claim": "Other provinces' agency sites answered HTTP 200 from this machine in the same minutes, so the failure is not a local fault.",
+   "verdict": "supported",
+   "evidence": "logs/probe_index.jsonl shows status 200 with body bytes at 18:14-18:17 (e.g. sthjt.nmg.gov.cn 18:14:57, sthjj.zhengzhou.gov.cn 18:15:21, sthjj.gz.gov.cn 18:17:05) and throughout 22:22-22:36 (e.g. sthjt.nmg.gov.cn 22:22:06, sthjt.jl.gov.cn 22:26:10, zwfw.sthj.gansu.gov.cn 22:27:16, e2.sthj.sh.gov.cn 22:30:10, hbj.linyi.gov.cn 22:31:53). That the cause is deliberate dropping of overseas connections is an inference and is labelled as such in the record."
+  },
+  {
+   "claim": "Platform 2 access_barrier = timeout; no CAPTCHA, sign-in form, block page or anti-bot challenge was received; no host declared stopped.",
+   "verdict": "supported",
+   "evidence": "No response body or header was saved for any Guangxi request (all 0 bytes). 5 of the 7 failures are timeouts, 2 are connection resets. logs/stops/ has no file for any gxzf.gov.cn or gxhz.gov.cn host. logs/cookies/guangxi.txt is 135 bytes with no cookie lines (header only)."
+  },
+  {
+   "claim": "Platform 1: the national site's router accepts province code 450000 (Guangxi).",
+   "verdict": "supported",
+   "evidence": "data/raw/platforms/national/phase2/003_b74c80c4.js: the Set of accepted codes includes `450000`, and the route guard sends any other code to ErrorPage. This is script code only; no request for the 450000 page or for any Guangxi data was ever made (national requests.jsonl has only .../mainZxjc/370000)."
+  },
+  {
+   "claim": "Platform 1: the ministry's list of separate provincial self-monitoring sites in 018_a4c88f29.js has no Guangxi entry.",
+   "verdict": "supported",
+   "evidence": "The map N in data/raw/platforms/national/phase2/018_a4c88f29.js has keys 65e4, 62e4, 61e4, 51e4, 5e5, 46e4, 42e4, 37e4, 35e4, 32e4, 34e4, 12e4, 11e4, 15e4, 21e4 only; the strings '45e4', '450000' and '广西' do not occur in the file. Caveat: this file is from wryjc.mee.gov.cn and lists self-monitoring (not automatic-monitoring/CEMS) sites; absence from it does not show that Guangxi has no separate platform."
+  },
+  {
+   "claim": "Platform 1 kind = uses_national_platform (Guangxi's company self-monitoring disclosure goes through the national platform).",
+   "verdict": "unsupported",
+   "evidence": "An inference from two pieces of script code (code 450000 accepted; no Guangxi link in the provincial-site map). No saved response shows a Guangxi page, a Guangxi company list or any Guangxi record on the national platform. Kept as the best available label but marked as inferred in the corrected record."
+  },
+  {
+   "claim": "Platform 1 loads = not_tested; wryjc.cnemc.cn is declared stopped; its data API needs a script-computed signature and can demand a CAPTCHA; public side shows manual records only.",
+   "verdict": "supported",
+   "evidence": "No guangxi-tag request to wryjc.cnemc.cn exists. logs/stops/wryjc.cnemc.cn.txt (2026-11-18T17:48:09) records the stop. data/raw/platforms/national/phase2/006_46ff28bc.json is {\"code\":400,\"message\":\"missing signature\",\"result\":null} for a plain company-list call (sheng=370000). The shell page 002_eaad1384.html (370000) returned 200, 633 bytes. 'Manual only' is read from page code by the national agent (national NOTES.md items 5 and the result section), not from data. The record's access_barrier 'other' is changed to 'anti_bot_challenge' because the saved 400 'missing signature' response is host-level evidence of exactly that."
+  },
+  {
+   "claim": "Third-party table epmap.org/selfmonitorplatform (updated 2025-10-30) has a Guangxi row with no URL and blank availability, meaning the provincial platform is discontinued.",
+   "verdict": "unsupported",
+   "evidence": "No saved copy exists. It was read with WebFetch (allowed for third-party reference pages) and is recorded only in guangxi NOTES.md. The only epmap file on disk, data/raw/platforms/datasets/phase2/026_3fd0f66d.html (https://data.epmap.org/), is a different page and contains neither '广西' nor 'selfmonitorplatform'. Treat as an unverified lead."
+  },
+  {
+   "claim": "WebSearch was unavailable in this run (shared search budget used up), so no search for a Guangxi platform address was made.",
+   "verdict": "unsupported",
+   "evidence": "Cannot be checked from disk; it appears only in NOTES.md. What the disk does show is the consequence: no request was ever made to any candidate Guangxi data platform, only to three government home pages and two guessed names. Discovery for Guangxi was therefore not carried out, which matters for how 'usable_for_collection' is read."
+  },
+  {
+   "claim": "usable_for_collection = no.",
+   "verdict": "unsupported",
+   "evidence": "The saved evidence shows only that three Guangxi government home pages do not load and that the national platform is stopped. Whether a Guangxi automatic-monitoring (CEMS) disclosure platform exists, and whether it loads from Singapore, was never tested because no address was discovered. Downgraded to 'unknown' (nothing usable has been demonstrated; nothing has been ruled out)."
+  },
+  {
+   "claim": "Fields (flow, oxygen, SO2, NOx, PM, temperature, moisture, limits) unknown; time resolution unknown; history 'not tested'; no request recipe.",
+   "verdict": "supported",
+   "evidence": "No data response of any kind exists under data/raw/platforms/guangxi/phase2/ (only empty header files, requests.jsonl and NOTES.md)."
+  },
+  {
+   "claim": "Plant: China Resources Power Hezhou station, 2 x 1045 MW, 2000 MW coal capacity, Hezhou city; Chinese subsidiary name empty in plants.csv; found = not_searched; no Huaneng plant in Guangxi in plants.csv.",
+   "verdict": "supported",
+   "evidence": "plants.csv line 28 is the only row with province 'Guangxi 广西': operating_subsidiary_cn empty, operating_subsidiary_en 'China Resources Electric Power (Hezhou) Co Ltd', plant_name_cn '賀州 (华润电力贺州发电厂)', coal_capacity_mw 2000, units 2, 2x1045 (the 2000 vs 2090 difference is in plants.csv itself, see its cross_check column). data/reference/plants_excluded.csv line 38 lists Huaneng's Nanning station as excluded. No search request for the plant exists in the log. The Chinese company name '华润电力（贺州）有限公司' is the agent's own rendering and is correctly flagged as unconfirmed."
+  },
+  {
+   "claim": "requests_used = 9 (of 80); stopped = false.",
+   "verdict": "supported",
+   "evidence": "'python src/probe.py --tag guangxi --log' reports requests: 9; src/probe.py DEFAULT_CAP = 80 and 'guangxi' has no special cap; no stop file names a Guangxi host."
+  },
+  {
+   "claim": "permit.mee.gov.cn loads from Singapore and could confirm the Hezhou plant's name, stacks and limits in about 3 requests.",
+   "verdict": "supported",
+   "evidence": "data/raw/platforms/national/phase2/NOTES.md: 9 requests to permit.mee.gov.cn, all 200, no wall, with a 3-request-per-plant recipe (lines 120-134). Not tested for the Hezhou plant itself."
+  }
+ ],
+ "rule_breaches": [],
+ "corrected": {
+  "province": "Guangxi 广西",
+  "platforms": [
+   {
+    "name_cn": "全国污染源监测数据管理与共享系统 / 全国环境监测数据公开平台 (广西页面)",
+    "name_en": "National Pollution Source Monitoring Data Management and Sharing System / National Environmental Monitoring Data Disclosure Platform (Guangxi page, province code 450000)",
+    "url": "https://wryjc.cnemc.cn/gkpt/mainZxjc/450000",
+    "kind": "uses_national_platform",
+    "how_found": "INFERRED from script code saved by the national agent, not seen on any Guangxi page: the national router script data/raw/platforms/national/phase2/003_b74c80c4.js accepts province code 450000 (Guangxi), and the map of separate provincial self-monitoring sites in data/raw/platforms/national/phase2/018_a4c88f29.js has no Guangxi key. No saved response shows any Guangxi company or record on the national platform. The agent also cited a third-party table (epmap.org/selfmonitorplatform) read with WebFetch; there is no saved copy, so that is an unverified lead.",
+    "loads": "not_tested",
+    "load_detail": "The Guangxi URL (…/mainZxjc/450000) was never requested by any agent. Host-level evidence from the national agent: the same page for Shandong (370000) returned HTTP 200, 633 bytes, an empty script shell (national/phase2/002_eaad1384.html); a plain call to the data API returned HTTP 400 {\"code\":400,\"message\":\"missing signature\"} (national/phase2/006_46ff28bc.json). The host is declared stopped in logs/stops/wryjc.cnemc.cn.txt.",
+    "access_barrier": "anti_bot_challenge",
+    "barrier_detail": "Not tested with the Guangxi code. For the host as a whole the national agent's saved response shows the data API refuses ordinary requests ('missing signature'); the page script computes signed headers (X-Timestamp / X-Nonce / X-Sign) and contains a CAPTCHA dialog (请完成验证 = please complete the verification) the server can trigger. Host stopped; nothing was done to get around it.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "fields_detail": "No data response exists. From page code only (national NOTES.md, not from data): the public side has manual-sampling tables (废气手工 = waste gas, manual) and no automatic/hourly (自动监测) view.",
+    "time_resolution": "unknown (no data response; page code suggests manual sampling records only, not hourly)",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "Not tested. No saved response contains any reading.",
+    "request_recipe": "None. No working recipe; the data API refuses unsigned requests and the host is stopped. See data/raw/platforms/national/phase2/NOTES.md.",
+    "requests_per_plant_month": "unknown",
+    "evidence_files": [
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/national/phase2/NOTES.md",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/national/phase2/003_b74c80c4.js",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/national/phase2/018_a4c88f29.js",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/national/phase2/002_eaad1384.html",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/national/phase2/006_46ff28bc.json",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/logs/stops/wryjc.cnemc.cn.txt"
+    ]
+   },
+   {
+    "name_cn": "广西壮族自治区生态环境厅网站; 另测 广西壮族自治区人民政府门户、贺州市人民政府门户",
+    "name_en": "Guangxi Department of Ecology and Environment website (where a link to a provincial automatic-monitoring / CEMS data disclosure platform would normally be published); also tested the Guangxi regional government portal and the Hezhou municipal government portal. These are government home pages, not data platforms. No Guangxi CEMS disclosure platform address was identified, so none was tested.",
+    "url": "http://sthjt.gxzf.gov.cn/",
+    "kind": "other",
+    "how_found": "Standard official address of the agency. According to the agent's notes, web search was not available in its run, so no search for a current platform address was made (this cannot be verified from disk). Discovery for Guangxi is therefore incomplete.",
+    "loads": "no",
+    "load_detail": "No HTTP status was ever received (status 0, 0 bytes) on 7 attempts: one at 18:15 and six between 22:22 and 22:35 on 2026-11-18. http://sthjt.gxzf.gov.cn/ : connected to 202.103.252.132, then no data for 60 s, twice (requests.jsonl seq 1, 2). https://sthjt.gxzf.gov.cn/ : connection timed out after 15 s (seq 3). http://www.gxzf.gov.cn/ : connection reset after 30 s via 221.7.196.145 (seq 4); retry timed out after 60 s via 202.103.252.132 (seq 8). http://www.gxhz.gov.cn/ (Hezhou city): connection timed out after 15 s (seq 5); retry reset after 28 s via 221.7.196.145 (seq 9). http://www.gxepb.gov.cn/ (former agency domain, a lead from memory) and http://zxjc.sthjt.gxzf.gov.cn/ (a guessed name) did not resolve from this machine (seq 6, 7). All nine header files are empty; the errors are in requests.jsonl. Other provinces' sites returned HTTP 200 from this machine in the same minutes (logs/probe_index.jsonl), so it is not a local fault.",
+    "access_barrier": "timeout",
+    "barrier_detail": "Plain network failures only: 5 timeouts and 2 connection resets, all with 0 bytes, on addresses 202.103.252.132 and 221.7.196.145 (www.gxzf.gov.cn was seen on both; sthjt.gxzf.gov.cn only on the first; www.gxhz.gov.cn only on the second). No page, CAPTCHA, sign-in form or block notice was received, so the cause is unknown; silent dropping of overseas connections is a guess. No host declared stopped; nothing done to get around it.",
+    "registration_needed": "unknown",
+    "flue_gas_flow": "unknown",
+    "oxygen": "unknown",
+    "so2": "unknown",
+    "nox": "unknown",
+    "pm": "unknown",
+    "temperature": "unknown",
+    "moisture": "unknown",
+    "emission_limits": "unknown",
+    "fields_detail": "Nothing seen: no response body was received from any Guangxi host.",
+    "time_resolution": "unknown",
+    "history_earliest_confirmed": "not tested",
+    "history_detail": "Not testable: no platform reached. No saved response contains any reading.",
+    "request_recipe": "None. The only reproducible command is the failing reachability check, answered from the saved timeout record: python src/probe.py --tag guangxi --url \"http://sthjt.gxzf.gov.cn/\"",
+    "requests_per_plant_month": "unknown",
+    "evidence_files": [
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/guangxi/phase2/requests.jsonl",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/guangxi/phase2/NOTES.md",
+     "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/logs/probe_index.jsonl"
+    ]
+   }
+  ],
+  "usable_for_collection": "unknown",
+  "best_platform_url": "",
+  "plants_checked": [
+   {
+    "company": "China Resources Power 华润电力",
+    "plant_en": "Hezhou power station (operating subsidiary per plants.csv: China Resources Electric Power (Hezhou) Co Ltd; 2 x 1045 MW; 2000 MW coal capacity in plants.csv; Hezhou city)",
+    "plant_cn": "华润电力贺州发电厂 (plants.csv: 賀州 (华润电力贺州发电厂)); Chinese subsidiary name is empty in plants.csv and is not confirmed on any platform",
+    "found": "not_searched",
+    "hourly_data_seen": "no",
+    "platform_enterprise_id": "",
+    "platform_enterprise_name": "",
+    "stacks_listed": "unknown (no platform reached)",
+    "evidence_file": "C:/Users/kaiji/Desktop/Fun Projects/Gas and Coal Indicator/coal-stack-signal/data/raw/platforms/guangxi/phase2/requests.jsonl"
+   }
+  ],
+  "stopped": false,
+  "stop_reason": "No stop rule was triggered on any Guangxi host: no content of any kind was received (timeouts, resets, unresolved names). The national platform host that would serve Guangxi self-monitoring pages was already stopped by the national agent (signature-protected data API with CAPTCHA) and was not contacted. Work ended because no Guangxi platform address had been identified to test.",
+  "requests_used": 9,
+  "open_questions": [
+   "Does Guangxi have a public automatic-monitoring (CEMS) data disclosure platform (重点排污单位自动监控数据公开 = key polluters' automatic monitoring data disclosure), and at what address? Not established either way: no web search was made for it and the agency site did not load. Searches to run: '广西 重点排污单位 自动监控数据 公开' and '华润电力（贺州）有限公司 自行监测' (CR Power Hezhou self-monitoring). A platform hosted outside the gxzf.gov.cn network might load from Singapore.",
+   "Why do sthjt.gxzf.gov.cn, www.gxzf.gov.cn and www.gxhz.gov.cn return nothing from Singapore? Tested at only two points in time on one day (18:15 and 22:22-22:35). A re-test on another day would show whether it is permanent.",
+   "Is the Hezhou plant listed on the national platform's Guangxi page? Not tested; that host is stopped and, from its page code, offers only manual records.",
+   "The national permit platform permit.mee.gov.cn loaded from Singapore for the national agent and could confirm the Hezhou plant's registered Chinese name, stacks and emission limits in about 3 requests (no hourly readings there). Not done for Hezhou.",
+   "plants.csv has no Chinese operating-subsidiary name for the Hezhou plant.",
+   "The third-party table cited by the first agent (epmap.org/selfmonitorplatform) has no saved copy; its statement about Guangxi is unverified.",
+   "If no Guangxi source is found, the single Guangxi plant (2000 MW, China Resources Power) has no stack data and must be dropped or covered through another source."
+  ],
+  "summary_plain_english": "Guangxi has one target plant in plants.csv, China Resources Power's Hezhou station (2 x 1045 MW); no Huaneng plant. The saved request log confirms the first agent's main finding: from this Singapore connection the Guangxi environment department's website, the regional government portal and the Hezhou city portal returned nothing at all on 7 attempts (5 timeouts, 2 connection resets, zero bytes), while other provinces' sites answered normally in the same minutes. No CAPTCHA, sign-in or block page was seen, and I found no breach of the stop rules in the log (9 plain GET requests, no extra headers, no retries beyond the one allowed). Two things in the record were stronger than the evidence. First, 'Guangxi uses the national platform' is an inference from script code (the national site accepts Guangxi's code 450000 and the ministry's link list has no Guangxi entry); no Guangxi page or record was ever loaded, and that national host is stopped because its data service refuses ordinary requests. Second, 'not usable' overstates it: what is shown is that three government home pages do not load. No address of a Guangxi hourly-monitoring platform was ever identified, because no web search was done, so none was tested. I have changed usability to 'unknown': nothing usable has been demonstrated, and nothing has been ruled out. No plant was searched, no field or hourly reading was seen, history is untested and there is no collection recipe. A follow-up probing pass is not worthwhile under the rules, since no Guangxi platform is known to load; the missing step is a web search for a platform address."
+ },
+ "worth_followup": false,
+ "followup_tasks": []
+}

@@ -1,0 +1,15 @@
+HTTP/1.1 301 Moved Permanently
+Location: https://permit.mee.gov.cn/permitExt/defaults/default-index!getInformation.action
+Content-Type: text/html
+Connection: close
+
+HTTP/1.1 200 OK
+Server: Apache-Coyote/1.1
+x-frame-options: SAMEORIGIN
+Set-Cookie: permitExtJSESSIONID=5DFAC0C279F9EB64BE1F206BC8143A70; Path=/permitExt/; HttpOnly
+Set-Cookie: JSESSIONID9002C=CDDDEEB25180581FFDBC32071E89002C; Path=/
+Content-Type: text/html;charset=UTF-8
+Content-Language: zh-CN
+Transfer-Encoding: chunked
+Date: Wed, 18 Nov 2026 09:53:05 GMT
+

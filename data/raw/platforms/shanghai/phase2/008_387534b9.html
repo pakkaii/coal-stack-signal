@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<!--自定义样式-->
+	<link href="css/main.css" rel="stylesheet">
+	<script src="/plugins/js/jquery-3.3.1.min.js"></script>
+	<script type="text/javascript" src="/my97DatePicker/WdatePicker.js"></script>
+	<title>企业环境信息依法披露系统（上海）</title>
+</head>
+<body>
+
+<form name="form1" method="post">
+	<input type="hidden" id="enterId" name="enterId" value="20260009">
+	<input type="hidden" id="type" name="type" value="">
+</form>
+<div class="content-main d-header">
+	<div class="flex" style="padding: 20px; display:flex;">
+		<div class="com-logo"><img src="images/pic.png" alt=""></div>
+		<div class="flex-all d-header-con">
+			<div class="title">华能国际电力股份有限公司上海石洞口第二电厂</div>
+			<div>统一社会信用代码：91310000X07283576F</div>
+			<div>法定代表人：周立仁</div>
+			<div>企业性质：</div>
+			<div>行业： 火力发电</div>
+			<div>注册地址 : 盛石路350号</div>
+		</div>
+		<!--<div class="map">111</div>-->
+	</div>
+	<div class="tips flex"><span class="icon">!</span>
+		<div>以下信息由该企业提供，企业对其报送信息的真实性、 合法性负责</div>
+	</div>
+</div>
+<div class="content-main d-body">
+	<div class="el-tabs-nav-wrap">
+		<div class="el-tabs-nav">
+       		<div class="el-tabs-item active" onclick="chooseType('nb')">年度报告</div>
+        	<div class="el-tabs-item " >临时披露（0）</div>
+    	</div>
+    	<div class="top_centre">
+        	<div class="search-input">
+				<span>年份</span>
+				<input type="text" name="year" id="year" value="2026" readonly onfocus="WdatePicker({startDate:'%y',dateFmt:'yyyy',isShowClear:false,isShowToday:false,onpicked:function(){query()}})"  class="form-control Wdate time year"/>
+            </div>
+    	</div>
+    </div>
+	
+    <div class="listtab-con">
+     	<span class="el-tabs-nav-prev is-disabled">&lt;</span>
+     	<span class="el-tabs-nav-next">&gt;</span>
+		<div class="listtab-nav-scroll">
+			<div class="listtab-tabs-nav left">
+				<div id="tab-0" class="listtab-tabs-item is-active">年度报告封面及扉页</div>
+				<div id="tab-1" class="listtab-tabs-item">专业名词及术语解释</div>
+				<div id="tab-2" class="listtab-tabs-item">关键环境信息提要</div>
+				<div id="tab-3" class="listtab-tabs-item">企业基本信息</div>
+				<div id="tab-4" class="listtab-tabs-item">企业环境管理信息</div>
+				<div id="tab-5" class="listtab-tabs-item">企业污染物产生、治理与排放信息</div>
+				<div id="tab-6" class="listtab-tabs-item">碳排放情况</div>
+				<div id="tab-7" class="listtab-tabs-item">强制性清洁生产审核信息</div>
+				<div id="tab-8" class="listtab-tabs-item">生态环境应急信息</div>
+				<div id="tab-9" class="listtab-tabs-item">生态环境违法信息</div>
+				<div id="tab-10" class="listtab-tabs-item">本年度临时报告披露情况</div>
+				<div id="tab-11" class="listtab-tabs-item">相关投融资的生态环保信息</div>
+			</div>
+		 </div>         
+    </div>
+	
+	<iframe id="contentFrame" name="contentFrame" src="" style="width:100%" border="0" frameborder="0"></iframe>
+</div>
+<iframe src="footer.jsp" style="margin-top: -20px" class="footer-iframe" scrolling="no"></iframe>
+<script>
+
+$('.listtab-tabs-item').click(function(){
+	$('.listtab-tabs-item').each(function(){
+		$(this).removeClass('is-active');
+	});
+	$(this).addClass('is-active');
+	if($(this).html()=='年度报告封面及扉页'){
+		sbmt('ndbgfm.jsp');
+	}else if($(this).html()=='专业名词及术语解释'){
+		sbmt('zymc.jsp');
+	}else if($(this).html()=='关键环境信息提要'){
+		sbmt('gjhjxx.jsp');
+	}else if($(this).html()=='企业基本信息'){
+		sbmt('qyjbxx.jsp');
+	}else if($(this).html()=='企业环境管理信息'){
+		sbmt('qyhjglxx.jsp');
+	}else if($(this).html()=='企业污染物产生、治理与排放信息'){
+		sbmt('qywrw.jsp');
+	}else if($(this).html()=='碳排放情况'){
+		sbmt('tpf.jsp');
+	}else if($(this).html()=='强制性清洁生产审核信息'){
+		sbmt('qjscsh.jsp');
+	}else if($(this).html()=='生态环境应急信息'){
+		sbmt('yjxx.jsp');
+	}else if($(this).html()=='生态环境违法信息'){
+		sbmt('wfxx.jsp');
+	}else if($(this).html()=='本年度临时报告披露情况'){
+		sbmt('lsbgpl.jsp');
+	}else if($(this).html()=='相关投融资的生态环保信息'){
+		sbmt('trz.jsp');
+	}
+});
+//菜单左右翻滚
+$(".el-tabs-nav-prev").click(function(){
+	if($(".el-tabs-nav-next").hasClass("is-disabled")) {
+	$(".el-tabs-nav-next").removeClass("is-disabled");
+	$(".el-tabs-nav-prev").addClass("is-disabled");
+	$(".listtab-tabs-nav").removeClass("right");
+	$(".listtab-tabs-nav").addClass("left");
+	}
+})
+$(".el-tabs-nav-next").click(function(){
+	if($(".el-tabs-nav-prev").hasClass("is-disabled")) {
+	$(".el-tabs-nav-prev").removeClass("is-disabled");
+	$(".el-tabs-nav-next").addClass("is-disabled");
+	$(".listtab-tabs-nav").removeClass("left");
+	$(".listtab-tabs-nav").addClass("right");
+	}
+})
+
+$(document).ready(function(){
+	
+		sbmt('ndbgfm.jsp');
+	
+});
+function chooseType(type){
+	$('#type').val(type);
+	form1.target='_self';
+	form1.action='company_info.jsp';
+	form1.submit();
+}
+function sbmt(page){
+	
+		alert($('#year').val()+'年年报数据尚未发布！');
+		//alert('2023年年报数据尚未发布！');
+		return;
+	
+
+	form1.target='contentFrame';
+	form1.action=page;
+	form1.submit();
+}
+function iframeHeight(){
+	var ifm = parent.document.getElementById("mainFrame");
+	ifm.height = $(document.body).height()+40;
+}
+function query(){
+	var year=$('#year').val();
+	var params = {tyshxydm:'91310000X07283576F',entername:'华能国际电力股份有限公司上海石洞口第二电厂',year:year};
+	$.post('./data/getQyByYear.jsp',params,function(data){
+		var result = JSON.parse(data);
+		if(result.success==false){
+			alert('未查到'+year+'年该企业信息!');
+			$('#year').val('2026');
+		}else if(result.success==true){
+			$('#enterId').val(result.enterId);
+			form1.target='_self';
+			form1.action='company_info.jsp';
+			form1.submit();
+		}
+	});
+}
+</script>
+</body>
+</html>

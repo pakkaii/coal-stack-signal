@@ -1,0 +1,19 @@
+HTTP/1.1 200 OK
+Date: Wed, 18 Nov 2026 14:49:11 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 3764
+Connection: keep-alive
+Access-Control-Allow-Credentials: true
+Age: 0
+Cache-Control: max-age=1800
+Content-Encoding: gzip
+Etag: "6ae40eeb-3743"
+Expires: Wed, 18 Nov 2026 15:19:11 GMT
+Last-Modified: Fri, 30 Oct 2026 03:28:43 GMT
+Vary: Accept-Encoding
+X-Cache: REVALIDATED
+Server: WAF
+X-Cache-Hit: edge
+X-Request-Id: 3a565682b0d72c2fce0b4ac317f3da5b
+Accept-Ranges: bytes
+

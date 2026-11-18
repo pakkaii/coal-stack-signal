@@ -1,0 +1,1311 @@
+<!DOCTYPE html PUBliC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>济源产城融合示范区生态环境局</title>
+<meta name=renderer  content=webkit> 
+<meta http-equiv="x-ua-compatible" content="IE=Edge,chrome=1" ; charset="utf-8">
+<link rel='stylesheet' href='./images/home.css'>
+<link rel='stylesheet' href='./images/xiugai.css'>
+<script src="./images/jquery-1.8.3.min.js"></script>
+<script src="./images/jquery.superslide.2.1.1.js"></script>
+<script type="javaScript" src="./images/pub.js"></script>
+
+<style>
+#imghnzwfw2021 img{
+width: 234px; height: 72px;
+}
+</style>
+</head>
+<body>
+<!DOCTYPE html PUBliC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+<head>
+<title>-头部调用</title>
+<meta http-equiv="Content-Type" content="text/html"; charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE8" />
+<link rel='stylesheet' href='./images/home.css'>
+<link rel='stylesheet' href='./images/xiugai.css'>
+<script src="./images/jquery-1.8.3.min.js"></script>
+<script src="./images/jquery.superslide.2.1.1.js"></script>
+<script type="javaScript" src="./images/pub.js"></script>
+<SCRIPT language=JavaScript type=text/JavaScript>
+<!--
+function createPageHTML(_nPageCount, _nCurrIndex, _sPageName, _sPageExt){ 
+//tita 翻页函数
+if(_nPageCount == null || _nPageCount<=0){
+return; 
+} 
+//tita
+document.write("总计" + _nPageCount + "页, 每页5条, 当前是第" + (_nCurrIndex+1) + "页,  ");
+
+if(_nPageCount==1)
+	document.write("<a href=\""+_sPageName+"."+_sPageExt+"\"  >首页</a> <a href=\""+_sPageName+"."+_sPageExt+"\" >上一页</a> <a href=\""+_sPageName+"."+_sPageExt+"\" >下一页</a> <a href=\""+_sPageName+"."+_sPageExt+"\" >末页</a>")
+else {
+
+	if(_nPageCount==2) {
+		if (_nCurrIndex==0)
+		document.write("<a href=\""+_sPageName+"."+_sPageExt+"\" >首页</a> <a href=\""+_sPageName+"."+_sPageExt+"\" >上一页</a> <a href=\""+_sPageName+"_" + (_nCurrIndex+1) + "."+_sPageExt+"\" >下一页</a> <a href=\""+_sPageName+"_" + (_nPageCount-1) + "."+_sPageExt+"\" >末页</a>")
+	else {
+		if (_nCurrIndex==1)
+		document.write("<a href=\""+_sPageName+"."+_sPageExt+"\" >首页</a> <a href=\""+_sPageName+"."+_sPageExt+"\" >上一页</a> <a href=\""+_sPageName+"_" + _nCurrIndex + "."+_sPageExt+"\" >下一页</a> <a href=\""+_sPageName+"_" + (_nPageCount-1) + "."+_sPageExt+"\" >末页</a>")
+		}
+	}
+	else {
+		if (_nCurrIndex==0)
+			document.write("<a href=\""+_sPageName+"."+_sPageExt+"\" >首页</a> <a href=\""+_sPageName+"."+_sPageExt+"\" >上一页</a> <a href=\""+_sPageName+"_" + (_nCurrIndex+1) + "."+_sPageExt+"\" >下一页</a> <a href=\""+_sPageName+"_" + (_nPageCount-1) + "."+_sPageExt+"\" >末页</a>")
+		else {
+			if (_nCurrIndex==1)
+				document.write("<a href=\""+_sPageName+"."+_sPageExt+"\" >首页</a> <a href=\""+_sPageName+"."+_sPageExt+"\" >上一页</a> <a href=\""+_sPageName+"_" + (_nCurrIndex+1) + "."+_sPageExt+"\" >下一页</a> <a href=\""+_sPageName+"_" + (_nPageCount-1) + "."+_sPageExt+"\" >末页</a>")
+			else {
+				if (_nCurrIndex<_nPageCount-1)
+					document.write("<a href=\""+_sPageName+"."+_sPageExt+"\" >首页</a> <a href=\""+_sPageName+"_" + (_nCurrIndex-1) + "."+_sPageExt+"\" >上一页</a> <a href=\""+_sPageName+"_" + (_nCurrIndex+1) + "."+_sPageExt+"\" >下一页</a> <a href=\""+_sPageName+"_" + (_nPageCount-1) + "."+_sPageExt+"\" >末页</a>")
+				else {
+					if (_nCurrIndex==_nPageCount-1)
+						document.write("<a href=\""+_sPageName+"."+_sPageExt+"\" >首页</a> <a href=\""+_sPageName+"_" + (_nCurrIndex-1) + "."+_sPageExt+"\" >上一页</a> <a href=\""+_sPageName+"_" + _nCurrIndex + "."+_sPageExt+"\" >下一页</a> <a href=\""+_sPageName+"_" + (_nPageCount-1) + "."+_sPageExt+"\" >末页</a>")
+					}
+				}
+			}
+		}
+	}
+	
+	document.write("    转到第   <INPUT id='CP' src size='3' value='1' name='CP' />   页    <input name='button' type='button' value='GO' onClick='goto()' />") ;
+//tita 
+} //WCM置标
+
+//tita
+function goto(){
+	toPage(CP.value);
+}
+
+function toPage(_pageNo){
+	if(!(IsAllNumeric(_pageNo))){
+		alert("请填写数字。");
+		return(false);
+	} 
+	else{
+		if(_pageNo> 1||_pageNo==0){
+            alert("请填写在总页数范围内的数字。");
+			return(false);
+		}		
+		else{
+			if (_pageNo==1){
+				window.location="index.html";
+			}
+			else{
+				window.location="index_" + (_pageNo-1) + ".html";
+			}
+		}
+	}  
+}
+
+function IsAllNumeric(str) {
+	var l=str.length;
+	var i,s;
+	for(i=0;i<l;i++){ 
+		s=str.charAt(i);
+		if(!(s>='0'&&s<='9')) return(false);
+	}
+	return(true);
+}
+
+
+//-->
+</SCRIPT>
+<style>
+        html.gray img {
+            -webkit-filter: grayscale(100%);
+            -moz-filter: grayscale(100%);
+            -ms-filter: grayscale(100%);
+            -o-filter: grayscale(100%);
+            filter: grayscale(100%);
+            filter: gray;
+        }
+
+        html.gray {
+            filter: progid:DXImageTransform.Microsoft.BasicImage(grayscale=1);
+            filter: gray;
+            -webkit-filter: grayscale(1);
+        }
+    </style>
+</head>
+<body>
+<div class="centW1130">
+  <div class="banner"><a href="http://hbj.jiyuan.gov.cn/" class="logo"><img src="./images/logo.png" /></a></div>
+  <div class="mainjb">&nbsp;</div>
+  <div class="centW1130">
+    <div id="header">
+      <div id="shortcut" class="clearfix">
+        <div class="l fl"><a id="env" href="http://www.mee.gov.cn/" target="_blank">生态环境部</a> <a id="gov" href="http://sthjt.henan.gov.cn/" target="_blank">河南省生态环境厅</a><a id="gov2" href="http://www.jiyuan.gov.cn/" target="_blank">济源市政府</a> </div>
+        <div class="r fr">
+          <ul>
+            <li><a onclick="setHome(this,'济源产城融合示范区生态环境局')" class="bor_no" href="#">设为主页</a></li>
+            <li><a onclick="addFavorite(document.title,window.location)" href="http://hbj.jiyuan.gov.cn/">加入收藏</a></li>
+            <li><a class="wzdh" href="#" target="_blank">网站导航</a></li>
+          </ul>
+          <SCRIPT type=text/javascript>function addFavorite(title, url) {    try {        window.external.addFavorite(url, title);    }    catch (e) {        try {            window.sidebar.addPanel(title, url, "");        }        catch (e) {            alert("抱歉，您所使用的浏览器无法完成此操作。\n\n加入收藏失败，请使用Ctrl+D进行添加");        }    }};    function setHome(obj,url){             alert("抱歉，您所使用的浏览器无法完成此操作。\n\n您需要手动将【"+url+"】设置为首页。"); }</SCRIPT></div>
+      </div>
+
+      <div id="logo" class="clearfix">
+        <div class="logo_t">  
+ 
+       <form method="get" name="searchform" action="http://wed2_2.jiyuan.gov.cn/was5/web/search" target="_blank" onsubmit="return false" class="search-box flaot_l">                
+      <input type="text" id="searchWord" name="keyword" value="" placeholder="关键词" onfocus="if (value == '请输入关键词') {value =''}" onblur="if (value == '') {value = '请输入关键词'}" class="gjz" />                     
+         <input type="submit" style="cursor: hand" name="search" value="搜 索" class="gjcx" onclick="javascript:chkSearch()" />		   
+	 <input type="hidden" name="siteid" />
+        <input type="hidden" name="unitid" />
+        <input value="240589" type="hidden" name="channelid" />
+          </form>             
+
+  </div>
+<script type="text/javascript">
+function chkSearch() {
+	var searchVal = document.getElementById("searchWord").value;
+	if (!searchVal) {
+		alert('请输入搜索关键词!');
+		return false
+	} else {
+	        var $url = '//sousuo.www.jiyuan.gov.cn/site/huanbaoju/search.html?searchWord=' + searchVal + '&siteId=17'
+		window.open($url, '_blank');
+       }
+};
+</script>
+<script type="text/javascript">
+    function formsubmit() {
+        inputkey = "";
+        objs = document.searchform;
+        channelid = objs.channelid.value;
+        inputkey = objs.keyword.value;
+        if (inputkey == "") {
+            alert("对不起，检索表达式不能为空，请输入检索词！");
+            return false;
+        }
+        if (channelid == 240589) {
+            objs.keyword.value = inputkey;
+            objs.siteid.value = 47;
+            objs.unitid.value = 56;
+            objs.channelid.value = 240589;
+            document.searchform.submit();
+        }
+    }
+</script>
+
+        <div class="logo_p">&nbsp;</div>
+      </div>
+      <div id="menu">
+        <div class="slideBox">
+          <div class="hd">
+            <ul class="clearfix">
+              <li class="tab1"><a class="a" href="http://hbj.jiyuan.gov.cn/">网站首页</a></li>
+              <li class="tab5"><a class="a">环境质量</a></li>
+<li class="tab2"><a id="hnzwfw2021" href="https://www.hnzwfw.gov.cn/portal/department/001003033002020?region=419001000000&creditCode=11411600005692130H" target="_blank">政务服务</a></li>
+              <li class="tab3"><a class="a">网上办事</a></li>
+              <li class="tab4"><a class="a">互动交流</a></li>
+              <li class="tab6"><a class="a">共享资源</a></li>
+              <li class="tab7"><a class="a">专题专栏</a></li>
+            </ul>
+          </div>
+          <div class="bd"> 
+            <!--<ul class="redborder" style="display: block;"></ul>-->
+            <ul style="DISPLAY: block">
+              <div class="dh1">&nbsp;</div>
+            </ul>
+            <ul>
+              <div class="dh5">
+                <div class="l fl">
+                  <P><a href="http://125.46.1.154:9002/Default_Day.aspx" target="_blank">空气质量指数（AQI）日报</a></P>
+                   <P><a href="http://222.143.63.60:18111/page/PublishingSystem/index.html" target="_blank">空气质量实况及形势预报</a></P>
+                  <P><a href="http://hbj.jiyuan.gov.cn/hjzl/cjsdm/index.html" target="_blank">地表水出境水断面</a></P>
+                  <ul>
+          
+                  <LI><a href="./hjzl/cjsdm/t1012965.html">2026年第45周济源市出境断面监测通报</a>
+                  </LI>
+                    
+                  <LI><a href="./hjzl/cjsdm/t1012136.html">2026年第44周济源市出境断面监测通报</a>
+                  </LI>
+                    
+                  <LI><a href="./hjzl/cjsdm/t1012135.html">2026年第43周济源市出境断面监测通报</a>
+                  </LI>
+                    
+                  <LI><a href="./hjzl/cjsdm/t1012132.html">2026年第42周济源市出境断面监测通报</a>
+                  </LI>
+                    
+                  <LI><a href="./hjzl/cjsdm/t1010772.html">2026年第41周济源市出境断面监测通报</a>
+                  </LI>
+                            
+                  </ul>                 
+                </div>
+                <div class="m fl">
+                  <P><a href="./hjzl/yys/">饮用水</a></P>
+                  <ul>
+                     
+                  <LI><a href="./hjzl/yys/t1012122.html">济源示范区城市集中式生活饮用水水源 水质状况...</a>
+                  </LI>
+                    
+                  <LI><a href="./hjzl/yys/t1012118.html">济源示范区城市集中式生活饮用水水源 水质状况...</a>
+                  </LI>
+                    
+                  <LI><a href="./hjzl/yys/t1012115.html">济源示范区城市集中式生活饮用水水源 水质状况...</a>
+                  </LI>
+                    
+                  </ul>
+                  <P><a href="./hyfs/fsjc/">辐射环境质量</a></P>
+                  <ul>
+                     
+                  <LI><a href="./hyfs/fsjc/t914620.html">济源示范区生态环境局关于《济源市辐射环境质...</a>
+                  </LI>
+                    
+                  <LI><a href="./hyfs/fsjc/t871983.html">2022年济源市辐射环境质量月报（第11期）</a>
+                  </LI>
+                    
+                  <LI><a href="./hyfs/fsjc/t871981.html">2022年济源市辐射环境质量月报（第10期）</a>
+                  </LI>
+                    
+                  </ul>
+                </div>
+                <div class="r fl">
+                  <P><a href="./hjzl/hjzlyb/">地表水环境质量月报</a></P>
+                  <ul>
+                     
+                  <LI><a href="./hjzl/hjzlyb/t1012129.html">2026年9月份济源示范区水环境质量月报</a>
+                  </LI>
+                    
+                  <LI><a href="./hjzl/hjzlyb/t1012128.html">2026年8月份济源示范区水环境质量月报</a>
+                  </LI>
+                    
+                  <LI><a href="./hjzl/hjzlyb/t1012126.html">2026年7月份济源示范区水环境质量月报</a>
+                  </LI>
+                    
+                  </ul>
+                  <P><a href="http://hbj.jiyuan.gov.cn/hjzl/hjzlgb/index.html" target="_blank">环境状况公报、公告、年报</a></P>
+                  <ul>
+                     
+                  <LI><a href="./hjzl/hjzlgb/t1003663.html">2025年济源产城融合示范区生态环境状况公报</a>
+                  </LI>
+                    
+                  <LI><a href="./hjzl/hjzlgb/t985045.html">2024年济源产城融合示范区生态环境状况公报</a>
+                  </LI>
+                    
+                  <LI><a href="./hjzl/hjzlgb/t951924.html">2023年济源产城融合示范区生态环境状况公报</a>
+                  </LI>
+                    
+                  </ul>                
+                    
+                </div>
+              </div>
+            </ul>
+            <ul>
+              <div class="dh2">
+                <div class="l fl">
+                  <P><a href="http://hbj.jiyuan.gov.cn/14196/index.html" target="_blank">政府信息公开</a></P>
+                  <ul class="clearfix wordList">
+                    <li><a href="http://hbj.jiyuan.gov.cn/14196/17089/index.html" target="_blank">信息公开制度</a>
+                    <li><a href="http://hbj.jiyuan.gov.cn/14196/17088/" target="_blank">信息公开指南</a>
+                    <li><a href="http://hbj.jiyuan.gov.cn/14196/17078/index.html" target="_blank">法定主动公开内容</a>
+                    <li><a href="http://hbj.jiyuan.gov.cn/14196/17090/index.html" target="_blank">信息公开年报</a>
+          <li><a href="http://hbj.jiyuan.gov.cn/14196/17079/index.html" target="_blank">信息公开文件</a> </li>
+                  </ul>
+                  <span><a href="http://www.jiyuan.gov.cn/zwgk/ysqgk/index.html" target="_blank">依申请公开</a></span> <!--span class="span2"><a href="http://www.jiyuan.gov.cn/zwgk/ysqgk/index_3184.html" target="_blank">公开申请查询</a></span-->
+                  <P><a>环保政务</a></P>
+                  <ul class="clearfix wordList">
+                    <li><a href="./jigouzn/nsjg/" target="_self" title="内设机构">内设机构</a>
+                    <li><a href="http://hbj.jiyuan.gov.cn/14196/17078/17077/17083/t811731.html" target="_blank">主要职责</a>
+                    <li><a href="./jigouzn/ldxinxi/" target="_blank" title="领导信息">领导信息</a>
+                    <li><a href="./jigouzn/zsdw/" target="_self" title="直属单位">直属单位</a>
+                    <li><a href="./dwgongkai/" target="_self" title="党务公开">党务公开</a>                   
+                    <li><a href="./rscaiwu/" target="_self" title="人事财务">人事财务</a> 
+                    <li><a href="http://hbj.jiyuan.gov.cn/kyxz/t672683.html" target="_blank">二维码</a></li>
+                  </ul>
+                  <P><a>环保业务</a></P>
+                  <ul class="clearfix wordList">
+                    <li><a href="./hjpj/" target="_self" title="环境评价">环境评价</a>
+                    <li><a href="./dqfz/" target="_self" title="大气防治">大气防治</a>
+                    <li><a href="./wrfz/" target="_self" title="水防治">水防治</a>
+                    <li><a href="./zrst/" target="_self" title="土壤防治">土壤防治</a>
+                    <li><a href="./hyfs/" target="_self" title="核与辐射">核与辐射</a>
+                    <li><a href="./zcfg/" target="_self" title="政策法规">政策法规</a>
+                    <li><a href="./hjgh/" target="_self" title="环境规划">环境规划</a>
+                    <li><a href="./yjgl/" target="_self" title="环境应急">环境应急</a> 
+                    <li>                     
+                    <li><a href="http://hbj.jiyuan.gov.cn/zmhd/hjwrts/index.html" target="_blank">环境执法</a>                  
+                    <li><a href="./kyxz/" target="_self" title="科研宣教">科研宣教</a>
+                    <li><a href="./gfgl/" target="_self" title="固废管理">固废管理</a></li>
+                  </ul>
+                </div>
+                <div class="r fl">
+                  <div id="hbwjslide">
+                    <div class="inHd clearfix">
+                      <ul>
+                        <li><a href="./hbwenjian/">环保文件</a>                        
+                        <li><a href="./hbwenjian/sjwenjian/">市局文件</a>
+                        <li><a href="http://sthjt.henan.gov.cn/xxgk/hbwj/" target="_blank">上级文件</a></li>
+                      </ul>
+                    </div>
+                    <div class="inBd clearfix">
+                      <ul>
+                        
+                  <LI><SPAN>10-15</SPAN><a href="./hbwenjian/sjwenjian/t1010812.html">2026年第三季度双随机检查结果</a>
+                  </LI>
+                    
+                  <LI><SPAN>10-15</SPAN><a href="./hbwenjian/sjwenjian/t1010810.html">济源市生态环境综合行政执法支队关于印发第...</a>
+                  </LI>
+                    
+                  <LI><SPAN>10-15</SPAN><a href="./hbwenjian/sjwenjian/t1010809.html">济源产城融合示范区生态环境局关于印发2026...</a>
+                  </LI>
+                    
+                  <LI><SPAN>10-09</SPAN><a href="./hbwenjian/sjwenjian/t1010367.html">关于济源示范区2026年重污染天气重点行业绩...</a>
+                  </LI>
+                    
+                  <LI><SPAN>09-28</SPAN><a href="./hbwenjian/sjwenjian/t1010355.html">济管环【2026】87号 济源产城融合示范区生态...</a>
+                  </LI>
+                    
+                  <LI><SPAN>07-20</SPAN><a href="./hbwenjian/sjwenjian/t1005759.html">关于印发第三季度环境监管随机抽查结果的通知</a>
+                  </LI>
+                    
+                  <LI><SPAN>07-14</SPAN><a href="./hbwenjian/sjwenjian/t1005473.html">2026年第二季度双随机检查结果</a>
+                  </LI>
+                    
+                      </ul>
+                     <ul>
+                        
+                  <LI><SPAN>10-15</SPAN><a href="./hbwenjian/sjwenjian/t1010812.html">2026年第三季度双随机检查结果</a>
+                  </LI>
+                    
+                  <LI><SPAN>10-15</SPAN><a href="./hbwenjian/sjwenjian/t1010810.html">济源市生态环境综合行政执法支队关于印发第...</a>
+                  </LI>
+                    
+                  <LI><SPAN>10-15</SPAN><a href="./hbwenjian/sjwenjian/t1010809.html">济源产城融合示范区生态环境局关于印发2026...</a>
+                  </LI>
+                    
+                  <LI><SPAN>10-09</SPAN><a href="./hbwenjian/sjwenjian/t1010367.html">关于济源示范区2026年重污染天气重点行业绩...</a>
+                  </LI>
+                    
+                  <LI><SPAN>09-28</SPAN><a href="./hbwenjian/sjwenjian/t1010355.html">济管环【2026】87号 济源产城融合示范区生态...</a>
+                  </LI>
+                    
+                  <LI><SPAN>07-20</SPAN><a href="./hbwenjian/sjwenjian/t1005759.html">关于印发第三季度环境监管随机抽查结果的通知</a>
+                  </LI>
+                    
+                  <LI><SPAN>07-14</SPAN><a href="./hbwenjian/sjwenjian/t1005473.html">2026年第二季度双随机检查结果</a>
+                  </LI>
+                    
+                      </ul>
+                      
+                      
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </ul>
+            <ul>
+              <div class="dh3">
+                <div class="l fl"> 
+                   <P><a href="#" target="_blank">在线申报</a></P>
+                  <ul>
+                      <li><a href="https://beian.china-eia.com/" target="_blank">河南省建设项目环境影响登记表备案平台</a> </li>    
+                    <li><a href="http://rr.mee.gov.cn/" target="_blank">全国核技术利用辐射安全申报系统</a> </li>
+                    <li><a href="http://permit.mee.gov.cn/cas/login?service=http%3A%2F%2Fpermit.mee.gov.cn%2FpermitExt%2Foutside%2FLicenseRedirect" target="_blank">国家排污许可公开信息公开系统</a></li>                   
+                  </ul>  
+                </div>
+                <div class="r fl">                  
+                <P><a href="https://www.hnzwfw.gov.cn/portal/department/001003033002020?region=419001000000" target="_blank">办事指南</a></P>
+                  <ul class="clearfix wordList">
+                     <LI><a href="https://www.hnzwfw.gov.cn/portal/department/001003033002020?region=419001000000" target="_blank">行政许可</a></LI> 
+                    <LI><a href="https://www.hnzwfw.gov.cn/portal/department/001003033002020?region=419001000000" target="_blank">行政确认</a></LI> 
+                    <LI><a href="https://www.hnzwfw.gov.cn/portal/department/001003033002020?region=419001000000" target="_blank">行政奖励</a></LI> 
+                    <LI><a href="https://www.hnzwfw.gov.cn/portal/department/001003033002020?region=419001000000" target="_blank">其它权力</a></LI> 
+                  </ul>
+                </div>
+                <div class="m fl clearfix" target="_blank">    
+                  <P> <a href="http://hbj.jiyuan.gov.cn/zmhd/hjwrts/" target="_blank">查办通报</a> </P>
+                   <ul>
+                        
+                  <LI><a href="./zmhd/hjwrts/t1010771.html">2026年9月环境举报热线受理查办情况</a>
+                  </LI>
+                    
+                  <LI><a href="./zmhd/hjwrts/t1010770.html">2026年8月环境举报热线受理查办情况</a>
+                  </LI>
+                    
+                  <LI><a href="./zmhd/hjwrts/t1010407.html">2026年7月环境举报热线受理查办情况</a>
+                  </LI>
+                    
+                  <LI><a href="./zmhd/hjwrts/t1010406.html">2026年6月环境举报热线受理查办情况</a>
+                  </LI>
+                    
+                  <LI><a href="./zmhd/hjwrts/t1010405.html">2026年5月环境举报热线受理查办情况</a>
+                  </LI>
+                    
+                  <LI><a href="./zmhd/hjwrts/t1010404.html">2026年4月环境举报热线受理查办情况</a>
+                  </LI>
+                    
+                  <LI><a href="./zmhd/hjwrts/t1001243.html">2026年3月环境举报热线受理查办情况</a>
+                  </LI>
+                    
+                      </ul>
+                  </div>
+              </div>
+            </ul>
+            <ul>
+              <div class="dh4">
+                <div class="l fl">
+                  <P><a>公众互动</a></P>
+                  <div class="wsdc fl"><a href="http://1.202.247.200/netreport/netreport/index" target="_blank">
+                 
+                    <div>&nbsp;</div>
+                    </a>
+                    <H3><a href="http://1.202.247.200/netreport/netreport/index" target="_blank">网络举报</a></H3>
+                  </div>
+                  <div class="yjzj fl"><a href="http://hbj.jiyuan.gov.cn/zmhd/zjyj/" target="_blank">
+                    <div>&nbsp;</div>
+                    </a>
+                    <H3><a href="http://hbj.jiyuan.gov.cn/zmhd/zjyj/" target="_blank">民意征集</a></H3>
+                  </div>
+                  <div class="zxts fl"><a href="https://weibo.com/jyshjbhj?is_hot=1" target="_blank">
+                    <div>&nbsp;</div>
+                    </a>
+                    <H3><a href="https://weibo.com/jyshjbhj?is_hot=1" target="_blank">环保微博</a></H3>
+                  </div>
+                <div class="tzxx fl"> <a href="https://liuyan.www.gov.cn/2024wwzfgzbgtjy/bmdf.html?q=hen" target="_blank"" target="_blank">                
+                    <div>&nbsp;</div>
+                    </a>
+                    <H3><li><a href="https://liuyan.www.gov.cn/2024wwzfgzbgtjy/bmdf.html?q=hen" target="_blank">@国务院 我来说</a>
+ </H3></div>      
+                  <div class="zxgt fl"><a href="http://1.202.247.200/netreport/netreport/index" target="_blank">
+                    <div>&nbsp;</div>
+                    </a>
+                    <H3><a href="http://1.202.247.200/netreport/netreport/index" target="_blank">生态环境投诉</a></H3>
+                  </div>
+                  <div class="xjfk fl"><a href="http://hbj.jiyuan.gov.cn/kyxz/hbzs/" target="_blank">
+                    <div>&nbsp;</div>
+                    </a>
+                    <H3><a href="http://hbj.jiyuan.gov.cn/kyxz/hbzs/" target="_blank">环保知识</a></H3>
+                  </div>
+                </div>
+                <div class="m fl">
+                  <P><a>新闻聚焦</a></P>
+               
+                <div class=zxftL>
+                    <div> <a href="http://hbj.jiyuan.gov.cn/kyxz/tpxw/t989108.html"><img src="./images/20251110.jpg" width="207" height="110" alt="" /></a> </div>
+                    <ul>
+                      <li>主题：<a href="http://hbj.jiyuan.gov.cn/kyxz/tpxw/t989108.html">济源生态环境局开展移动源执法专项调研 筑牢大气环境质量</a>
+                      <li>时间：<a title=""> 2025-10-27</a>
+					
+                    </ul>
+                  </div>
+                  <div class=zxftL>
+                    <div><a href="http://hbj.jiyuan.gov.cn/kyxz/tpxw/t1002031.html" target="_blank"><img src="./images/20260519.jpg" width="207" height="110" alt="" /></a> </div>
+                    <ul>
+                      <li>主题：<a href="http://hbj.jiyuan.gov.cn/kyxz/tpxw/t1002031.html" target="_blank">济源生态环境局党组书记赵寒冬带队赴山东考察学习污染治理</a>
+                      <li>时间：<a title="#">2026-05-11 </a>
+						  
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="r fl">
+                  <P><a href="http://hbj.jiyuan.gov.cn/zmhd/hjwrts/index.html" target="_blank">环境污染投诉查办通报</a></P>
+                  <ul>
+                        
+                  <LI><a href="./zmhd/hjwrts/t1010771.html">2026年9月环境举报热线受理查办情况</a>  </LI>
+                    
+                  <LI><a href="./zmhd/hjwrts/t1010770.html">2026年8月环境举报热线受理查办情况</a>  </LI>
+                    
+                  <LI><a href="./zmhd/hjwrts/t1010407.html">2026年7月环境举报热线受理查办情况</a>  </LI>
+                    
+                  <LI><a href="./zmhd/hjwrts/t1010406.html">2026年6月环境举报热线受理查办情况</a>  </LI>
+                    
+                  <LI><a href="./zmhd/hjwrts/t1010405.html">2026年5月环境举报热线受理查办情况</a>  </LI>
+                    
+                  <LI><a href="./zmhd/hjwrts/t1010404.html">2026年4月环境举报热线受理查办情况</a>  </LI>
+                    
+                  <LI><a href="./zmhd/hjwrts/t1001243.html">2026年3月环境举报热线受理查办情况</a>  </LI>
+                    
+                      </ul>  
+
+                </div>
+              </div>
+            </ul>
+            <ul>
+              <div class="dh6">
+                <div class="l fl"><!--滑动门开始-->
+                  <div id="dh6SliDoor">
+                    <div id="menu6News">
+                      <div class="inHd">
+                        <ul>
+                          <li class="on"><a href="./kyxz/tzgg/">通知公告</a></li>
+                        </ul>
+                      </div>
+                      <div class="inBd">
+                        <ul>
+                         
+                  <LI><a href="./kyxz/tzgg/t1012063.html">济源11月6日0时启动重污染天气橙色预警</a></LI>
+                
+                  <LI><a href="./kyxz/tzgg/t1011211.html">关于发布济源2026—2027年秋冬季重污染天气工业企业应急减...</a></LI>
+                
+                  <LI><a href="./kyxz/tzgg/t1007696.html">中共济源产城融合示范区生态环境局党组关于巡察整改情况的通报</a></LI>
+                
+                  <LI><a href="./kyxz/tzgg/t1006171.html">济源示范区生态环境局 关于设立黑臭水体举报电话的通告</a></LI>
+                
+                  <LI><a href="./kyxz/tzgg/t1006168.html">关于济源示范区2025年重污染天气重点行业绩效分级B级及以上...</a></LI>
+                
+                  <LI><a href="./kyxz/tzgg/t1005371.html">济源市生态环境局关于济源市太行建材有限公司危险废物 “点...</a></LI>
+                
+                  <LI><a href="./kyxz/tzgg/t1004124.html">重型货车纯电动化更新补助公示</a></LI>
+                
+                        </ul>
+                       </div>
+                    </div>
+                  </div>
+                  <!--滑动门结束--></div>
+                <div class="m fl">
+                  <div>
+                    <P class="clear"><a href="http://sthjt.henan.gov.cn/xxzy/flfg/" target="_blank">法律法规</a></P>
+                    <ul>
+                   <LI><A href="http://sthjt.henan.gov.cn/2018/07-06/1043892.html" target="_blank">专家解读《打赢蓝天保卫战三年行动计划》</A></LI>
+<LI><A href="http://sthjt.henan.gov.cn/2018/07-06/1043892.html" target="_blank">中华人民共和国水污染防治法</A></LI>
+<LI><A href="http://sthjt.henan.gov.cn/2018/02-06/1043833.html" target="_blank">河南省大气污染防治条例</A></LI>
+                    </ul>
+                  </div>
+                  <P class="clear"><a href="http://sthjt.henan.gov.cn/xxzy/hjbz/" target="_blank">环境标准</a></P>
+                  <ul>
+                   <LI><A href="http://sthjt.henan.gov.cn/2018/06-14/1374845.html" target="_blank">餐饮业油烟污染物排放标准</A></LI>
+<LI><A href="http://sthjt.henan.gov.cn/2018/05-25/1374844.html" target="_blank">排污许可证申请与核发技术规范 总则</A></LI>
+<LI><A href="http://sthjt.henan.gov.cn/2017/07-20/1374843.html" target="_blank">排污许可证申请与核发技术规范 水泥工业</A></LI>
+                  </ul>
+                </div>
+                <div class="r fl">
+                 <P><a>媒体聚焦</a></P>
+                  <div class="slidePic">
+                    <div class="inHd">
+                      <ul>
+                        <li>1
+                        <li>2
+                        <li>3 </li>
+                      </ul>
+                    </div>
+                    <div class="inBd">
+                      <ul>
+       <li><a href="https://mp.weixin.qq.com/s/LKHqSwaUH1gOwZeMsdEKCA" target="_blank"><img alt="" src="./images/202503.jpg" /></a>
+       <li><a href="https://mp.weixin.qq.com/s/LKHqSwaUH1gOwZeMsdEKCA" target="_blank"><img alt="" src="./images/202502.jpg" /></a>
+       <li><a href="https://mp.weixin.qq.com/s/LKHqSwaUH1gOwZeMsdEKCA" target="_blank"><img alt="" src="./images/202501.jpg" /></a> </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <script type="text/javascript">
+	  jQuery(".slidePic").slide({ mainCell:".inBd ul",effect:"fold",titCell:".inHd li",autoPlay:true,delayTime:1000,trigger:"click",interTime:5000})
+      </script> 
+                </div>
+              </div>
+            </ul>
+            <ul>
+              <div class="dh7">
+                <div class="l fl">
+                  <P><a>热点专题</a></P>
+                  <ul>
+                    <TABLE borderColor=#000000 cellSpacing=0 cellPadding=2 width="100%" bgColor=#ffffff border=0>
+                        <TR>
+          <TD><li><a><img border='0' WIDTH=266 HEIGHT=75 src='./images/1498740638079382.jpg' /></a></li>
+          <li><a href="http://hbj.jiyuan.gov.cn/wrypc" target="_blank"><img border='0' WIDTH=266 HEIGHT=75 src='./images/1515547301332711.jpg' /></a></li>       
+ <li><a href="http://hbj.jiyuan.gov.cn/hbzt/"  target="_blank"><img border='0' WIDTH=266 HEIGHT=75 src='./images/hjbhdc.jpg' /></a></li>
+     <li><a><img border='0' WIDTH=266 HEIGHT=75 src='./images/1515645618249630.jpg' /></a></li>     
+     <li><a href="http://sthjt.henan.gov.cn/ztzl/lszt/hnssthjwx/" target="_blank"><img border='0' WIDTH=266 HEIGHT=75 src='./images/20200308.jpg' /></a></li>
+     <li><a href="http://1.202.247.200/netreport/netreport/index" target="_blank"><img border='0' WIDTH=266 HEIGHT=75 src='./images/1491992451884626.jpg' /></a></li>
+                            &nbsp;</TD>
+                        </TR>
+                        <TR>
+                          <TD align=right></TD>
+                        </TR>
+                    </TABLE>
+                  </ul>
+                </div>
+                <div class="r fl">
+                  <P><a href="#" target="_blank">历史专题</a></P>
+                  <ul>
+                    <li><a href="http://hbj.jiyuan.gov.cn/sszldc/" target="_blank">省委"三散"污染治理专项督察</a><span>[12-16]</span></li>
+                    <li><a href="http://toupiao.www.gov.cn/100dudian/index.htm" target="_blank">群众办事百项堵点疏解行动</a><span>[08-25]</span></li>
+                    <li><a href="https://beian.china-eia.com/" target="_blank">建设项目环境影响登记表备案系统</a><span>[08-16]</span></li>
+                    <li><a href="http://hbj.jiyuan.gov.cn/lisi/" target="_blank">网站历史资料</a><span>[05-20]</span></li>
+                    <li><a href="http://xxgk.jysbb.gov.cn/index.asp?stype=%E5%B1%80%E5%A7%94&dep=%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83%E5%B1%80&type=%E5%85%A8%E9%83%A8" target="_blank">权力清单和责任清单</a><span>[05-08]</span></li>                    
+                  </ul>
+                </div>
+              </div>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <SCRIPT type=text/javascript>jQuery("#menu6News").slide({mainCell:".inBd",titCell:".inHd li"});jQuery("#hbwjslide").slide({mainCell:".inBd",titCell:".inHd li",effect:"left"});jQuery(".slideBox").slide({returnDefault:true,effect:"fade",easing:"linear",delayTime:1});</SCRIPT> 
+    </div>
+  </div>
+<script src="https://www.hnzwfw.gov.cn/gbkh/lib/tyrk/unified_entrance.js" language="JavaScript"></script>
+</body>
+</html>
+<div id="fixed_b"><a class="fix_news1" href="http://hbj.jiyuan.gov.cn/kyxz/tzgg/t956227.html" target="_blank">征集打着环保幌子搞<br>一刀切问题线索
+     </a><span class="close1">关闭</span>
+        <script type="text/javascript"> $(".close1").click(function () {
+            $("#fixed_b").css("display", "none");
+            $(".close1").height(0);
+        }); </script>
+<div id="fixed_b"><a class="fix_news2" href="http://hbj.jiyuan.gov.cn/kyxz/tzgg/t956227.html" target="_blank">征集打着环保幌子搞<br>一刀切问题线索
+    </a><a class="fix_news2" href="http://125.46.1.154:9002/TableChart.aspx" target="_blank">济源空气质量实时<br>监测数据
+    </a><span class="close2">关闭</span>
+        <script type="text/javascript"> $(".close2").click(function () {
+            $("#fixed_b").css("display", "none");
+            $(".close1").height(1000);
+        }); </script>
+    </div>
+</div>
+  <!--内容开始-->
+  <div id="con">
+    <div id="h_news" class="clearfix">
+      <div class="l fl">
+        <div class="focusBox">
+          <ul style="POSITION: relative" class="pic">
+          
+            <li>
+         <a href="./kyxz/tpxw/t1012529.html" target="_blank">								<img src="./kyxz/tpxw/W020261112309739163584.jpg" title="2026年中原环保世纪行宣传活动走进济源" alt="2026年中原环保世纪行宣传活动走进济源" />
+                </a>
+           </li>	
+         
+            <li>
+         <a href="./kyxz/tpxw/t1011272.html" target="_blank">								<img src="./kyxz/tpxw/W020261027308745030217.jpg" title="济源示范区生态环境局召开固体废物非法倾倒整治及废弃电器电子拆解专项工作座谈会" alt="济源示范区生态环境局召开固体废物非法倾倒..." />
+                </a>
+           </li>	
+         
+            <li>
+         <a href="./kyxz/tpxw/t1010990.html" target="_blank">								<img src="./kyxz/tpxw/W020261020348996456480.jpg" title="岁岁重阳敬桑榆 薪火相传护青绿｜济源生态环境局开展重阳节主题活动" alt="岁岁重阳敬桑榆 薪火相传护青绿｜济源生态环..." />
+                </a>
+           </li>	
+         
+            <li>
+         <a href="./kyxz/tpxw/t1009781.html" target="_blank">								<img src="./kyxz/tpxw/W020260924373013617900.jpg" title="济源生态环境局开展三季度红色根脉主题党日活动" alt="济源生态环境局开展三季度红色根脉主题党日活动" />
+                </a>
+           </li>	
+         
+            <li>
+         <a href="./kyxz/tpxw/t1009780.html" target="_blank">								<img src="./kyxz/tpxw/W020260924370133197704.jpg" title="济源示范区全面启动2025年大气污染物与温室气体融合清单编制工作" alt="济源示范区全面启动2025年大气污染物与温室..." />
+                </a>
+           </li>	
+              
+          </ul>
+          <div class=txt-bg>&nbsp;</div>
+          <div class=txt>
+            <ul>
+            
+             <li>
+           <a href="./kyxz/tpxw/t1012529.html" target="_blank">2026年中原环保世纪行宣传活动走进济源</a>
+            </li>	
+          
+             <li>
+           <a href="./kyxz/tpxw/t1011272.html" target="_blank">济源示范区生态环境局召开固体废物非法倾倒整治及废弃电器电...</a>
+            </li>	
+          
+             <li>
+           <a href="./kyxz/tpxw/t1010990.html" target="_blank">岁岁重阳敬桑榆 薪火相传护青绿｜济源生态环境局开展重阳节主...</a>
+            </li>	
+          
+             <li>
+           <a href="./kyxz/tpxw/t1009781.html" target="_blank">济源生态环境局开展三季度红色根脉主题党日活动</a>
+            </li>	
+          
+             <li>
+           <a href="./kyxz/tpxw/t1009780.html" target="_blank">济源示范区全面启动2025年大气污染物与温室气体融合清单编制工作</a>
+            </li>	
+          
+            </ul>
+          </div>
+          <ul class="num">
+            <li class="on">
+            <li></li>
+            <li></li>
+            <li></li>            
+            <li></li>
+          </ul>
+        </div>
+        <SCRIPT type=text/javascript>                    jQuery(".focusBox").slide({ titCell:".num li", mainCell:".pic",effect:"fold",autoPlay:true,delayTime:1000,trigger:"click",interTime:5000, startFun:function(i){                             jQuery(".focusBox .txt li").eq(i).animate({"bottom":0}).siblings().animate({"bottom":-36});                        }                    });                </SCRIPT></div>
+      <div class="r fr">
+        <div class="slideNews">
+          <div class="hd">
+            <ul>
+              <li><a href="./kyxz/hjyw/">环境要闻</a></li>
+              <li><a href="./kyxz/tzgg/">通知公告</a></li>
+            </ul>
+          </div>
+          <div class="bd">
+            <ul>
+             
+                  <LI><SPAN>2026-11-17</SPAN><a href="./kyxz/hjyw/t1012964.html">济源以法治之力守护绿水青山</a>
+                  </LI>
+             
+                  <LI><SPAN>2026-11-12</SPAN><a href="./kyxz/hjyw/t1012533.html">企业服务日活动 | 济源生态环境局开展监测管理平台专题培训</a>
+                  </LI>
+             
+                  <LI><SPAN>2026-11-06</SPAN><a href="./kyxz/hjyw/t1012532.html">2026年中原环保世纪行宣传活动走进济源</a>
+                  </LI>
+             
+                  <LI><SPAN>2026-11-04</SPAN><a href="./kyxz/hjyw/t1012065.html">王陆进出席全省安全生产和森林防灭火视频会议全省秋冬季...</a>
+                  </LI>
+             
+                  <LI><SPAN>2026-10-27</SPAN><a href="./kyxz/hjyw/t1011273.html">济源示范区生态环境局召开固体废物非法倾倒整治及废弃电...</a>
+                  </LI>
+             
+                  <LI><SPAN>2026-10-20</SPAN><a href="./kyxz/hjyw/t1010991.html">岁岁重阳敬桑榆 薪火相传护青绿｜济源生态环境局开展重阳...</a>
+                  </LI>
+             
+                  <LI><SPAN>2026-10-15</SPAN><a href="./kyxz/hjyw/t1010766.html">生态环境部召开《美丽中国建设“十五五”规划》实施推进...</a>
+                  </LI>
+             
+                  <LI><SPAN>2026-10-13</SPAN><a href="./kyxz/hjyw/t1010765.html">健全现代环境治理体系</a>
+                  </LI>
+             
+                  <LI><SPAN>2026-10-12</SPAN><a href="./kyxz/hjyw/t1010764.html">周祖翼王陆进在南阳调研检查有关工作时强调 扛稳一泓清水...</a>
+                  </LI>
+             
+            </ul>
+            <ul>
+               
+                  <LI><SPAN>2026-11-03</SPAN><a href="./kyxz/tzgg/t1012063.html">济源11月6日0时启动重污染天气橙色预警</a>
+                  </LI>
+             
+                  <LI><SPAN>2026-10-16</SPAN><a href="./kyxz/tzgg/t1011211.html">关于发布济源2026—2027年秋冬季重污染天气工业企业应急...</a>
+                  </LI>
+             
+                  <LI><SPAN>2026-08-13</SPAN><a href="./kyxz/tzgg/t1007696.html">中共济源产城融合示范区生态环境局党组关于巡察整改情况...</a>
+                  </LI>
+             
+                  <LI><SPAN>2026-07-23</SPAN><a href="./kyxz/tzgg/t1006171.html">济源示范区生态环境局 关于设立黑臭水体举报电话的通告</a>
+                  </LI>
+             
+                  <LI><SPAN>2026-07-24</SPAN><a href="./kyxz/tzgg/t1006168.html">关于济源示范区2025年重污染天气重点行业绩效分级B级及以...</a>
+                  </LI>
+             
+                  <LI><SPAN>2026-07-13</SPAN><a href="./kyxz/tzgg/t1005371.html">济源市生态环境局关于济源市太行建材有限公司危险废物 “...</a>
+                  </LI>
+             
+                  <LI><SPAN>2026-06-15</SPAN><a href="./kyxz/tzgg/t1004124.html">重型货车纯电动化更新补助公示</a>
+                  </LI>
+             
+                  <LI><SPAN>2026-06-05</SPAN><a href="./kyxz/tzgg/t1003662.html">济源产城融合示范区2025年生态环境质量状况公报</a>
+                  </LI>
+             
+                  <LI><SPAN>2026-06-05</SPAN><a href="./kyxz/tzgg/t1003644.html">2025年度固体废物污染环境防治信息公告</a>
+                  </LI>
+             
+            </ul>
+          
+          </div>
+        </div>
+        <SCRIPT type=text/javascript>jQuery(".slideNews").slide();</SCRIPT></div>
+    </div>
+    <table border="0" align="center" cellspacing="0">
+    <tr>
+      <td><a href="https://sthjt.henan.gov.cn/zt/2023/369476/index.html" target="_blank"><img src="./images/yhyshj.jpg" alt="" width="580" height="123" border="0" /></a></td>
+      <td><a href="http://hbj.jiyuan.gov.cn/yshj/" target="_blank"><img src="./images/yshj.jpg" alt="" width="525" height="123" border="0" /></a></td>
+    </tr>
+</table>
+<script type="text/javascript">     var tabText = jQuery(".tabCon").html();     jQuery(".tabCon").append(tabText);     jQuery(".tabSlide").slide({mainCell:".inBd ul",autoPlay:true,effect:"topMarquee",vis:8,interTime:50}) </script><script type="text/javascript"> $(".aqiSlide").slide({});</SCRIPT>
+    <div class="addbox" style="padding:9px 9px; padding-bottom:0;">
+      <table border="0" align="center" cellpadding="0" cellspacing="0">
+        <tr>
+          <th scope="col"><a href="https://www.gov.cn/zhuanti/zggcddescqgdbdh/index.htm" target="_blank"><img src="./images/rscqgdb.jpg" width="563" height="128" border="0" /></a></th>
+          <th scope="col"><a href="https://cpc.people.com.cn/GB/67481/461139/index.html" target="_blank"><img src="./images/ddszqh.jpg" width="528" height="128" border="0" /></a></th>
+        </tr>        
+      </table>
+</div>
+    <div id="h_list">
+      <div class="hd big">
+        <ul>
+          <li style="liNE-HEIGHT: 40px; WIDTH: 369px; HEIGHT: 40px" class="tab1 on" target="_self">信息公开 </li>
+          <li style="liNE-HEIGHT: 40px; WIDTH: 369px; HEIGHT: 40px" class="tab2" target="_self">互动交流</li>
+          <li style="liNE-HEIGHT: 40px; WIDTH: 370px; HEIGHT: 40px" class="tab3" target="_self">网上办事</li>
+        </ul>
+      </div>
+      <div class="bd">
+        <ul>
+          <div class="list1 clearfix">
+            <div class="l fl">
+              <P><a href="./14196/" target="_blank">政府信息公开</a></P>
+              <ul>
+<li><a href="./14196/17079/" target="_blank">政策</a></li>
+                <li><a href="./14196/17088/" target="_blank">政府信息公开指南</a></li>
+                <li><a href="./14196/17089/" target="_blank">政府信息公开制度</a></li>
+                <li><a href="./14196/17078/" target="_blank">法定主动公开内容</a></li>
+                <li><a href="http://www.jiyuan.gov.cn/zwgk/ysqgk/index.html" target="_blank">依申请公开</a></li>   
+                
+                <li><a href="./14196/17090/" target="_blank">政府信息公开年报</a></li>
+              </ul>
+            </div>
+            <div class="m fl">
+              <div class="inHd">
+                <ul class="clearfix">
+                  <li class="tab1 on"><a href="http://hbj.jiyuan.gov.cn/dwgongkai/" target="_blank">党务公开</a></li>
+                  <li class="tab3"><a href="http://hbj.jiyuan.gov.cn/rscaiwu/kwgongkai/" target="_blank">财务公开</a></li>
+                </ul>
+              </div>
+              <div class="inBd">
+                <ul>
+                  
+                  <LI><a href="./dwgongkai/t977793.html">济源生态环境局第一党支部召开3月份主题党日暨20...</a>
+                  </LI>
+                
+                  <LI><a href="./dwgongkai/t931903.html">济源生态环境局第一党支部召开专题组织生活会</a>
+                  </LI>
+                
+                  <LI><a href="./dwgongkai/t922597.html">中共济源产城融合示范区生态环境局党组关于巡察...</a>
+                  </LI>
+                
+                  <LI><a href="https://mp.weixin.qq.com/s/Ri8IEOEbBlXgL3Zy2BG4aQ">济源生态环境局第一党支部举办主题教育专题党课</a>
+                  </LI>
+                
+                  <LI><a href="https://mp.weixin.qq.com/s/XTyjF6tefaBIry4Lqt3guQ">济源生态环境局第一党支部开展10月份主题党日活...</a>
+                  </LI>
+                
+                  <LI><a href="https://mp.weixin.qq.com/s/tsd4cIHulc-LXjpkr3UH7w">引领童心向党 擦亮成长底色——一堂入耳入心的思...</a>
+                  </LI>
+                
+                  <LI><a href="https://mp.weixin.qq.com/s/lpzUKz1j844PeAoM6pPSIQ">济源生态环境局第一党支部召开2022年度组织生活...</a>
+                  </LI>
+                
+                  <LI><a href="https://mp.weixin.qq.com/s/QC_YT5LZQFGNGig5zmjq7g">济源生态环境局第一支部召开2月份主题党日活动</a>
+                  </LI>
+                
+                </ul>
+               <ul>
+                 
+                  <LI><a href="./rscaiwu/kwgongkai/t1010563.html">济源市生态环境综合行政执法支队2025年度单位...</a>
+                  </LI>
+                
+                  <LI><a href="./rscaiwu/kwgongkai/t1010562.html">济源产城融合示范区生态环境监测和技术中心202...</a>
+                  </LI>
+                
+                  <LI><a href="./rscaiwu/kwgongkai/t1010561.html">济源产城融合示范区生态环境局（本级）2025年...</a>
+                  </LI>
+                
+                  <LI><a href="./rscaiwu/kwgongkai/t1009899.html">济源产城融合示范区生态环境局2025年度部门决...</a>
+                  </LI>
+                
+                  <LI><a href="./rscaiwu/kwgongkai/t1003779.html">2024—2025年末济源示范区生态环境局新增地方...</a>
+                  </LI>
+                
+                  <LI><a href="./rscaiwu/kwgongkai/t1000953.html">2026年济源产城融合示范区生态环境监测和技术...</a>
+                  </LI>
+                
+                  <LI><a href="./rscaiwu/kwgongkai/t1000951.html">2026年济源市生态环境综合行政执法支队部门预算</a>
+                  </LI>
+                
+                  <LI><a href="./rscaiwu/kwgongkai/t1000950.html">2026年济源产城融合示范区生态环境局（本级）...</a>
+                  </LI>
+                
+                </ul>                
+              </div>
+            </div>
+             <div class="l fl" style="float:right; ">
+              <P><a href="#" target="_blank">公众互动</a></P>             
+              <div class="bsgroup"><a href="http://www.jiyuan.gov.cn/hdjl/bmly/" target="_blank">
+                <div class="bsicon6">网民留言</div>
+                 
+                </a><a style="DISPLAY: none" href="#" target="_blank">
+                <div style="MARGIN-RIGHT: 0px" class="bsicon2">我要投诉</div>
+                </a><a style="FONT-SIZE: 14px" href="http://1.202.247.200/netreport/netreport/index" target="_blank">
+                <div class="bsicon3">生态环境投诉</div>
+                </a><a href="https://weibo.com/jyshjbhj?is_hot=1" target="_blank">
+                <div style="MARGIN-RIGHT: 10px" class=bsicon4>环保微博</div>
+                </a><a href="https://liuyan.www.gov.cn/2024wwzfgzbgtjy/bmdf.html?q=hen" target="_blank">
+                <div class=bsicon1>国务院 我来说</div>
+                </a><a style="FONT-SIZE: 14px" href="http://hbj.jiyuan.gov.cn/kyxz/hbzs/" target="_blank">
+                <div style="MARGIN-RIGHT: 10px" class="bsicon6">环保知识</div>
+                </a><a href="https://mp.weixin.qq.com/s/lHjBzTwy7Ngl-f7MTsfcEQ" target="_blank">
+                <div class="bsicon5" target="_self">在线访谈</div>
+                </a></div> 
+            </div>
+          </div>
+        </ul>
+        <div class=list2>
+          <div class="l fl">
+            <div class="slideNews3">
+              <div class="inHd">
+                <ul>
+                  <li class="on"><a href="http://hbj.jiyuan.gov.cn/zcfg/xzcf/" target="_blank">行政处罚</a></li>
+                  </ul>
+              </div>
+              <div class="inBd">               
+                <ul>
+                  
+                  <LI><a href="./zcfg/xzcf/t1012703.html">河南省生态环境厅关于印发《河南省生态环境行...</a>
+                  </LI>
+                    
+                  <LI><a href="./zcfg/xzcf/t991320.html">2025年生态环境局行政处罚公示情况说明</a>
+                  </LI>
+                    
+                  <LI><a href="./zcfg/xzcf/t991317.html">济源市生态环境局关于印发生态环境违法行为不...</a>
+                  </LI>
+                    
+                  <LI><a href="./zcfg/xzcf/t964888.html">济源市生态环境局关于明确生态环境行政处罚决...</a>
+                  </LI>
+                                       
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="r fl clearfix">
+            <div class="slideNews3">
+              <div class="inHd">
+                <ul>
+                  <div class=fl>  </div>
+                  <li class=on><a href="http://hbj.jiyuan.gov.cn/zmhd/hjwrts/" target="_blank">环境污染投诉查办通报</a></li>
+                </ul>
+                <div class=fl>  </div>
+              </div>
+              <div class="inBd">
+                <ul>
+                  
+                  <LI><a href="./zmhd/hjwrts/t1010771.html">2026年9月环境举报热线受理查办情况</a>
+                  </LI>
+                    
+                  <LI><a href="./zmhd/hjwrts/t1010770.html">2026年8月环境举报热线受理查办情况</a>
+                  </LI>
+                    
+                  <LI><a href="./zmhd/hjwrts/t1010407.html">2026年7月环境举报热线受理查办情况</a>
+                  </LI>
+                    
+                  <LI><a href="./zmhd/hjwrts/t1010406.html">2026年6月环境举报热线受理查办情况</a>
+                  </LI>
+                                       
+                </ul>
+
+                <ul>
+                
+                  <!--<TABLE class="bstable">
+                      <TR>
+                        <TD><ul> 
+                <li><a href="http://www.hnep.gov.cn:8000/REG/" target="_blank">河南省建设项目环境影响登记表备案平台</a> </li>                   
+                <li><a href="https://rm.mee.gov.cn" target="_blank">国家核技术利用辐射安全监管系统</a> </li>
+                <li><a href="http://rr.mee.gov.cn/" target="_blank">全国核技术利用辐射安全申报系统</a> </li>
+                <li><a href="http://permit.mep.gov.cn/permitExt/outside/Publicity?pageno=1" target="_blank">国家排污许可公开信息公开系统</a></li>
+                     </ul>
+                       </TD>
+                      </TR>
+                  </TABLE> -->
+                  
+                </ul>
+              </div>
+            </div>
+          </div>
+          
+          <div class="r fl clearfix">
+            <div class="slideNews3">
+              <div class="inHd">
+                <ul>
+                  <div class=fl>  </div>
+                  <li class=on>征集意见</li>
+                </ul>
+                <div class=fl>  </div>
+              </div>
+              <div class="inBd">               
+                <ul>
+                  
+                  <LI><a href="./zmhd/zjyj/t1012357.html">济源市生态环境局就《关于规范生态环境行政处...</a>
+                  </LI>
+                    
+                  <LI><a href="./zmhd/zjyj/t1006167.html">《济源产城融合示范区生态环境局关于公布规范...</a>
+                  </LI>
+                    
+                  <LI><a href="./zmhd/zjyj/t998209.html">关于征求《济源示范区环境空气质量限期达标规...</a>
+                  </LI>
+                    
+                  <LI><a href="./zmhd/zjyj/t998206.html">关于征求《济源示范区涉颗粒物、锅炉/窑炉和涉...</a>
+                  </LI>
+                                       
+                </ul>
+              </div>
+            </div>
+          </div>
+          
+          
+          
+        </div>
+        
+        
+        </ul>
+        <ul>
+          <div class="list3">
+            <div class="l fl">
+              <P><a href="#" target="_blank">行政许可</a></P>
+             <ul>
+                  <TABLE class="bstable">   
+                      <TR>
+                        <TD colspan=4><ul>
+                 <LI><a href="https://www.hnzwfw.gov.cn/portal/department/001003033002020?region=419001000000" target="_blank">行政许可</a></LI> 
+                 <LI><a href="https://www.hnzwfw.gov.cn/portal/department/001003033002020?region=419001000000" target="_blank">行政确认</a></LI> 
+                 <LI><a href="https://www.hnzwfw.gov.cn/portal/department/001003033002020?region=419001000000" target="_blank">行政奖励</a></LI> 
+                 <LI><a href="https://www.hnzwfw.gov.cn/portal/department/001003033002020?region=419001000000" target="_blank">其它权力</a></LI>             
+                          </ul></TD>
+                      </TR>
+                  </TABLE>
+                </ul>
+            </div>
+            <div class="m fl">
+              <P>  在线申报 </P>
+              <div class="inBd">
+               <ul> 
+                <li><a href="https://beian.china-eia.com" target="_blank">河南省建设项目环境影响登记表备案平台</a> </li>   
+                <li><a href="http://rr.mee.gov.cn/" target="_blank">全国核技术利用辐射安全申报系统</a> </li>
+                <li><a href="http://permit.mee.gov.cn/cas/login?service=http%3A%2F%2Fpermit.mee.gov.cn%2FpermitExt%2Foutside%2FLicenseRedirect" target="_blank">国家排污许可公开信息公开系统</a></li>
+              </ul>
+              </div>
+            </div>
+            <div class="r fl">
+              <P>        </P>
+              <ul>
+              <!--
+              <LI><a href="http://www.hjjc.gov.cn/huanbaorx/show.aspx?sid=4612&id=34" target="_blank">散乱污举报认定结果公开(第三批）</a></LI>
+              <LI><a href="http://www.hjjc.gov.cn/huanbaorx/show.aspx?sid=4608&id=34" target="_blank">散乱污举报认定结果公开(第二批）</a></LI>
+              <LI><a href="http://www.hjjc.gov.cn/huanbaorx/show.aspx?sid=4604&id=34" target="_blank">散乱污举报认定结果公开(第一批）</a></LI>
+              <LI><a href="http://www.hjjc.gov.cn/huanbaorx/show.aspx?sid=4601&id=34" target="_blank">2016—2018年群众投诉奖励情况</a></LI>
+              <LI><a href="http://www.hjjc.gov.cn/huanbaorx/show.aspx?sid=4209&id=34" target="_blank">第16周"12369"环境举报热线受理情况</a></LI>
+              <LI><a href="http://www.hjjc.gov.cn/huanbaorx/show.aspx?sid=4150&id=34" target="_blank">"12369"环保举报元至3月份办理通报</a></LI> 
+              <LI><a href="http://www.hjjc.gov.cn/huanbaorx/show.aspx?sid=4208&id=34" target="_blank">第15周"12369"环境举报热线受理情况</a></LI>
+              -->
+            </div>
+          </div>
+        </ul>
+      </div>
+      <SCRIPT type=text/javascript>   window.onload = function () { jQuery("#h_list .list1 .m").slide({titCell:".inHd li",mainCell:".inBd",effect:"left"});    jQuery("#h_list .list2 .l").slide({titCell:".inHd li",mainCell:".inBd",effect:"left"});jQuery("#h_list .list2 .r").slide({titCell:".inHd li",mainCell:".inBd",effect:"left"});jQuery("#h_list .list3 .m").slide({titCell:".inHd li",mainCell:".inBd",effect:"left"});    jQuery("#h_list").slide({effect:"left"}); }  </SCRIPT> 
+    </div>
+
+  <div class="h_ztzl">
+    <div class="footbanner">
+      <div class="ftbdiv">
+        <ul id="list" style="left: 0px;">         
+          <li> <a target="_blank" href="https://beian.china-eia.com"> <img src="images/3.png" /> </a> </li>  
+           <li> <a target="_blank" href="http://222.143.24.250:8236/NoiseFB/#/index"> <img src="./images/hjzlsys.png" /> </a> </li>     
+         <li> <a> <img src="images/6.png" /> </a> </li> 
+           <li> <a target="_blank" href="http://xxgk.jysbb.gov.cn/?stype=%E5%B1%80%E5%A7%94&dep=%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83%E5%B1%80&type=%E5%85%A8%E9%83%A8"> <img src="images/2.png" /> </a> </li>         
+          <li> <a target="_blank" href="http://1.202.247.200/netreport/netreport/index"> <img src="./images/20240919.png" /> </a> </li>  
+        </ul>
+      </div>
+      <span class="ftprev">&lt;</span> <span class="ftnext">&gt;</span> </div>
+    <div class="h_z_sec clearfix"><a class=h_z_sec_tit>业务信息系统</a>
+      <div class=l><a href="http://222.143.24.250:8215/" target="_blank">河南省排污单位自行监测信息公开</a></div>
+      <div class=m><a href="http://222.143.24.250:8210/" target="_blank">河南省排污单位执法监测信息公开</a></div>
+      <div class=r target="_self"><a href="http://222.143.24.250:8215/" target="_blank">河南省污染源自行监测信息公开</a></div>
+    </div>
+  </div>  </div>
+</div>
+
+<div id=home_web>
+    <div id=Fixed>
+        <ul>
+            <li class="web_position nav_02">
+                <a title=官方微信 class=web_link href="http://hbj.jiyuan.gov.cn/kyxz/t672683.html" target=_self>微 信</a> </li>
+            <li class="web_position nav_03">
+                <a title=官方微博 class=web_link href="http://hbj.jiyuan.gov.cn/kyxz/t672683.html" target=_self>微 博</a> </li>
+            <li class="web_position nav_04">
+                <A title=RSS订阅 class=web_link href="http://hbj.jiyuan.gov.cn/kyxz/t672683.html" target=_self>新媒体</a> </li>
+            <li class="web_position nav_05">
+                <a title=去顶部 class=web_link onclick="window.scroll(0, 0)">去顶部</a>
+            </li>
+        </ul>
+    </div>
+</div>
+<!DOCTYPE html PUBliC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+		<title>-底部调用</title>
+		<meta http-equiv="Content-Type" content="text/html" ; charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE8" />
+		<link rel='stylesheet' href='./images/home.css'>
+		<link rel='stylesheet' href='./images/xiugai.css'>
+</head>
+	<body>
+		<div class="footernavbg">
+			<div class="footernav">
+				<ul class="ftnul">
+					<li class="proFinance">
+						<p>国家环保网站</p>
+						<span>^</span>
+						<div class="dsdiv" >
+							<ul>
+								<li>
+									<a href="http://www.kepuchina.cn/" target="_blank">科普中国</a></li>
+								<li>
+									<a href="http://www.mee.gov.cn/" target="_blank">中国环境保护部</a></li>
+								<li>
+									<a href="http://www.cenews.com.cn/">中国环境网</a></li>
+								<li>
+									<a href="http://www.cnemc.cn/">中国环境监测总站</a></li>
+								<li>
+									<a href="http://www.china-eia.com/">中国环境影响评价网</a></li>
+								<li>
+									<a href="http://www.chinacses.org/">中国环境科学协会</a></li>								
+								<li>
+									<a href="http://www.caepi.org.cn/">中国环保产业协会</a></li>
+								<li>
+									<a href="http://www.acef.com.cn/">中华环保联合会</a></li>
+								<li>
+									<a href="http://www.cfej.net/">中国环境新闻网</a></li>
+								<li>
+									<a href="http://ecpi.ggj.gov.cn/">公共机构节能网</a></li>
+								<li>
+									<a href="http://www.cepf.org.cn/">中华环境保护基金会</a></li>
+							</ul>
+						</div>
+					</li>
+					<li class="proFinance">
+						<p>济源环保网站</p>
+						<span>^</span>
+						<div class="dsdiv" >
+							<ul>
+								<li>	<a href="http://hbj.jiyuan.gov.cn/" target="_blank">济源示范区生态环境局</a></li>								
+							</ul>
+						</div>
+					</li>
+					<li class="proFinance">
+						<p>友情链接</p>
+						<span>^</span>
+						<div class="dsdiv" >
+							<ul>
+								<li>
+									<a href="http://www.zgshfp.com.cn/" target="_blank">中国社会扶贫网</a></li>
+							</ul>
+						</div>
+					</li>
+				</ul>
+			</div>
+			<script type="text/javascript">
+   $(".proFinance").each(function (index) {
+        $(this).mouseenter(function () {
+            $(".proFinance .dsdiv").stop().hide();
+            $(".proFinance").eq(index).children(".dsdiv").stop().show();
+        });
+    });
+    $(".footernav").mouseleave(function () {
+        $(".dsdiv").stop().hide();
+    });
+	
+ var list = document.getElementById("list");
+    var timer;
+    var _imglen = document.getElementById("list").getElementsByTagName('li').length;
+    $(".ftprev").click(function () {
+        clearInterval(timer);
+        animate(245);
+        play();
+    })
+    $(".ftnext").click(function () {
+        clearInterval(timer);
+        animate(-245);
+        play();
+    })
+    $('.ftbdiv').mouseover(function () {
+        clearInterval(timer);
+
+    }).mouseleave(function () {
+        play();
+    })
+    function animate(offset) {
+        var minleft = (_imglen - 4) * 245;
+        var newLeft = parseInt(list.style.left) + offset;
+        if (newLeft < -minleft) {
+            newLeft = 0;
+        } else if (newLeft > 0) {
+            newLeft = -minleft;
+        }
+        list.style.left = newLeft + 'px';
+    }
+    function play() {
+        timer = setInterval(function () {
+            animate(-245);
+        }, 3000);
+    }
+  
+  </script> 
+		</div>
+		<div class="footer">
+			<div class="centW1130 clearfix">
+				<div class="ftcleft fl">
+					<p>主办：济源产城融合示范区生态环境局　 承办：济源产城融合示范区生态环境监测和技术中心&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+						<a href="http://hbj.jiyuan.gov.cn/kyxz/t758292.html" title="举报投诉">举报投诉</a></p>
+					<p>地址：济源市第二行政区5号楼　电话：0391-6633361　传真：0391-6633575　邮箱：jyshbjbgs@126.com</p>
+					<p>
+						<a href="https://beian.miit.gov.cn/">豫ICP备2022021900号-1&nbsp;&nbsp;</a>
+						<a target="_blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=41900102410936">
+							<img src="./images/jygaj.png" width="20" height="20" />&nbsp;豫公网安备 41900102410936号</a>&nbsp;&nbsp;网站标识码：4190010039</p>
+					<p>技术支持：济源光影传媒 &nbsp;&nbsp;
+						<script type="text/javascript" src="//js.users.51.la/21038273.js"></script></p>
+				</div>
+				<div class="dzjgbs">
+					 <span id="_ideConac"><a href="https://bszs.conac.cn/sitename?method=show&id=0A8974E3B0E97462E053022819ACB96A" target="_blank"><img id="imgConac" vspace="0" hspace="0" border="0" src="./images/red.png" data-bd-imgshare-binded="1" /></a></span></div>
+				<div class="ftcright fr">
+					<script id="_jiucuo_" sitecode='4190010039' src='./images/jiucuo.js'></script>
+				</div>
+				<div class="ftcright fr">
+		<a target="_blank" href="https://www.12377.cn/">
+			<img src="./images/P020211214374847105599.jpg" /></a>
+				</div>
+				<div class="ftcright fr">
+					<a target="_blank" href="https://www.henanjubao.com/">
+						<img src="./images/P020211214374787061094.jpg" /></a>
+				</div>
+			</div>
+		</div>
+<script>
+// 适老化以及无障碍
+$(document).ready(function () {
+  var wza = '<div class="wza-box cl">\n' +
+    '  <a id="toolbarSwitch" class="wza" title="无障碍阅读">无障碍阅读</a>' +
+    '  <a onclick="headTool.switchOld()" id="toolbarOldman" class="oldman" title="进入适老模式">进入适老模式</a>\n' +
+    '</div>\n'
+        if ($('#header').length > 0) {
+          $('#header').append(wza)
+        } else if ($('.topbar').length > 0) {
+          $('.topbar').append(wza)
+        }
+  window.headTool = {
+    init:function(){
+      var mode = this.getCookie("mode");
+      if(mode==2){
+        $("#toolbarOldman").text("关闭适老模式")
+        $("body").addClass("oldModel");
+
+      }else{
+        $("#toolbarOldman").text("进入适老模式")
+        $("body").removeClass("oldModel");
+      }
+      return this;
+    },
+    switchOld:function(){
+      var mode = this.getCookie("mode");
+      if(mode==2){
+        this.setCookie("mode",1)
+      }else{
+        this.setCookie("mode",2)
+      }
+      window.location.reload();
+    },
+    getCookie:function(name) {
+      var arr, reg = new RegExp("(^| )" + name + "=([^;]*)(;|$)");
+      if (arr = document.cookie.match(reg)){
+        return unescape(arr[2]);
+      }else{
+        return null;
+      }
+    },
+    setCookie:function(name, value) {
+      var Days = 30;
+      var exp = new Date();
+      exp.setTime(exp.getTime() + Days * 24 * 60 * 60 * 1000);
+      document.cookie = name + "=" + escape(value) + ";path=/;expires=" + exp.toGMTString() ;
+    }
+  }.init();
+  function addScript(){
+    var script = document.createElement('script');
+    script.setAttribute('type','text/javascript');
+    script.setAttribute('src',  "//wza.www.jiyuan.gov.cn/boots/hbj.jiyuan.gov.cn/esdToolsInit.js");
+    script.setAttribute('charset',  "UTF-8");
+    document.getElementsByTagName('head')[0].appendChild(script);
+  }
+  addScript();
+})
+</script>
+	</body>
+</html>
+</body>
+</html>

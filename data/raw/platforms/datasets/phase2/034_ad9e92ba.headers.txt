@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Accept-Ranges: none
+Alt-Svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+Content-Encoding: gzip
+Content-Security-Policy: frame-ancestors *.copernicus.eu *.wedodata.dev  *.wedodata.fr; frame-src *.copernicus.eu *.wedodata.dev *.wedodata.fr; child-src *.copernicus.eu *.wedodata.dev *.wedodata.fr;
+Content-Type: text/html; charset=utf-8
+Date: Wed, 18 Nov 2026 14:54:09 GMT
+Etag: "296ab-oKOmEjyMfEo/klNxAq/+zSM/Xps"
+Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+Vary: Accept-Encoding,Origin
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+X-Powered-By: Express
+X-Xss-Protection: 1; mode=block
+Transfer-Encoding: chunked
+

@@ -1,0 +1,16 @@
+HTTP/1.1 302 Moved Temporarily
+Server: ******
+Date: Wed, 18 Nov 2026 10:07:26 GMT
+Content-Type: text/html
+Content-Length: 4
+Connection: keep-alive
+Location: https://sthj.gansu.gov.cn/
+
+HTTP/1.1 412 Precondition Failed
+Server: ******
+Date: Wed, 18 Nov 2026 10:07:36 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Set-Cookie: 4hP44ZykCTt5O=60AXffQQhBZI70ANvZYh8DRir_rRdk_eSFQO.kOAsrkZCdi712fvlgg9qmConmqaPyD8bFAzykMZ71wfJMctISfG; Path=/; expires=Sat, 15 Nov 2036 10:07:36 GMT; Secure; HttpOnly
+

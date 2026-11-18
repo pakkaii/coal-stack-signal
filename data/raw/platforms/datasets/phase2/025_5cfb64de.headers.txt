@@ -1,0 +1,23 @@
+HTTP/1.1 200 OK
+Date: Wed, 18 Nov 2026 14:36:35 GMT
+Content-Type: text/html; charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Server: cloudflare
+x-powered-by: PHP/8.5.12
+vary: accept, content-type,Accept-Encoding
+x-ua-compatible: IE=edge
+link: <https://energyandcleanair.org/wp-json/>; rel="https://api.w.org/"
+link: <https://energyandcleanair.org/wp-json/wp/v2/pages/3187>; rel="alternate"; title="JSON"; type="application/json"
+link: <https://energyandcleanair.org/?p=3187>; rel=shortlink
+x-litespeed-cache-control: no-cache
+Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+x-turbo-charged-by: LiteSpeed
+server-timing: rt;dur=0.393;desc=Process-Time
+cf-cache-status: DYNAMIC
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=U%2BZfEB2%2FjtfUa5%2FXTcZIwPo0rv5OhBDUGKGNmQJmCvif6hJSqtCcH5id4xnW6CwEoy4ixpMUDNjUA5m6oPhPw%2B1k87bEcWhVaXAekJW6z4q7fNYi0MjcwdEA%2BUuNimC%2BeTKm7fXxwvM%3D"}]}
+Content-Encoding: zstd
+CF-RAY: a5c7b5487d1064ca-SIN
+alt-svc: h3=":443"; ma=86400
+

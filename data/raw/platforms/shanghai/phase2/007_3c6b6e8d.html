@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<title>企业环境信息依法披露系统（上海）</title>
+	<!--自定义样式-->
+	<link rel="stylesheet" href="/plugins/bootstarp/bootstrap-3.3.7/css/bootstrap_website_old.min.css" />
+	<link href="css/main.css" rel="stylesheet">
+	<script src="/plugins/js/jquery-3.3.1.min.js"></script>
+	<script src="/plugins/bootstarp/bootstrap-paginator/bootstrap-paginator.min.js"></script>
+</head>
+
+<body>
+<div class="content-main search-list">
+	<div class="search">
+		<form name="form1" method="post" action="company_search_list.jsp">
+			<div class="input-with-select el-input"><input name="searchName" id="searchName" value="石洞口" type="text" autocomplete="off" placeholder="请输入企业名称、统一社会信用代码查询" class="el-input-inner"></div>
+			<input type="hidden" name="district" id="district" value="">
+			<input type="hidden" name="currentPage" id="currentPage">
+		</form>
+		<button type="button" class="el-button" onclick="query()"><i><img src="images/search-icon.png" style="width:16px;"/></i></button>
+	</div>
+	<div class="inquire">
+		<div class="tab_title">
+    		<div class="checked"><span>区域查询</span><div class="tab_title_border"></div></div>
+    	</div>
+    	<div class="cityList">
+			<a style="padding: 0 2px;" class="city active" onclick="districtQuery('');">全部</a>
+			
+			<a style="padding: 0 2px;" class="city " onclick="districtQuery('黄浦区');">黄浦区</a>
+			
+			<a style="padding: 0 2px;" class="city " onclick="districtQuery('徐汇区');">徐汇区</a>
+			
+			<a style="padding: 0 2px;" class="city " onclick="districtQuery('长宁区');">长宁区</a>
+			
+			<a style="padding: 0 2px;" class="city " onclick="districtQuery('静安区');">静安区</a>
+			
+			<a style="padding: 0 2px;" class="city " onclick="districtQuery('普陀区');">普陀区</a>
+			
+			<a style="padding: 0 2px;" class="city " onclick="districtQuery('虹口区');">虹口区</a>
+			
+			<a style="padding: 0 2px;" class="city " onclick="districtQuery('杨浦区');">杨浦区</a>
+			
+			<a style="padding: 0 2px;" class="city " onclick="districtQuery('闵行区');">闵行区</a>
+			
+			<a style="padding: 0 2px;" class="city " onclick="districtQuery('宝山区');">宝山区</a>
+			
+			<a style="padding: 0 2px;" class="city " onclick="districtQuery('嘉定区');">嘉定区</a>
+			
+			<a style="padding: 0 2px;" class="city " onclick="districtQuery('浦东新区');">浦东新区</a>
+			
+			<a style="padding: 0 2px;" class="city " onclick="districtQuery('金山区');">金山区</a>
+			
+			<a style="padding: 0 2px;" class="city " onclick="districtQuery('松江区');">松江区</a>
+			
+			<a style="padding: 0 2px;" class="city " onclick="districtQuery('青浦区');">青浦区</a>
+			
+			<a style="padding: 0 2px;" class="city " onclick="districtQuery('奉贤区');">奉贤区</a>
+			
+			<a style="padding: 0 2px;" class="city " onclick="districtQuery('崇明区');">崇明区</a>
+			
+			<a style="padding: 0 2px;" class="city " onclick="districtQuery('保税区');">保税区</a>
+			
+			<a style="padding: 0 2px;" class="city " onclick="districtQuery('临港新片区');">临港新片区</a>
+			
+			<a style="padding: 0 2px;" class="city " onclick="districtQuery('上海化学工业区');">上海化学工业区</a>
+			
+		</div>
+    </div>
+    <div class="data">
+    	<div class="data_item">
+			
+        	<div class="item" onclick="chooseQy('20260009')"><div class="top"><h3><font></font>华能国际电力股份有限公司上海石洞口第二电厂</h3></div><div class="middle"><div><img src="images/list-icon01.png" alt=""><span>统一社会信用代码：</span><span>91310000X07283576F</span></div><div><img src="images/list-icon02.png" alt=""><span>法人：</span><span>周立仁 </span></div><div><img src="images/list-icon03.png" alt=""><span >披露年度：</span><span>2026</span></div></div><div class="bottom"><span >注册地址：</span><span>盛石路350号</span></div></div>
+			
+        	<div class="item" onclick="chooseQy('20260010')"><div class="top"><h3><font></font>华能国际电力股份有限公司上海石洞口第一电厂</h3></div><div class="middle"><div><img src="images/list-icon01.png" alt=""><span>统一社会信用代码：</span><span>91310000660722180A</span></div><div><img src="images/list-icon02.png" alt=""><span>法人：</span><span>朱平 </span></div><div><img src="images/list-icon03.png" alt=""><span >披露年度：</span><span>2026</span></div></div><div class="bottom"><span >注册地址：</span><span>盛石路270号</span></div></div>
+			
+        	<div class="item" onclick="chooseQy('20260011')"><div class="top"><h3><font></font>华能上海石洞口发电有限责任公司</h3></div><div class="middle"><div><img src="images/list-icon01.png" alt=""><span>统一社会信用代码：</span><span>913101136778617501</span></div><div><img src="images/list-icon02.png" alt=""><span>法人：</span><span>张克鼎 </span></div><div><img src="images/list-icon03.png" alt=""><span >披露年度：</span><span>2026</span></div></div><div class="bottom"><span >注册地址：</span><span>盛石路350号</span></div></div>
+			
+        	<div class="item" onclick="chooseQy('20260022')"><div class="top"><h3><font></font>上海城投污水处理有限公司石洞口污水处理厂</h3></div><div class="middle"><div><img src="images/list-icon01.png" alt=""><span>统一社会信用代码：</span><span>91310113687318137K</span></div><div><img src="images/list-icon02.png" alt=""><span>法人：</span><span>康磊 </span></div><div><img src="images/list-icon03.png" alt=""><span >披露年度：</span><span>2026</span></div></div><div class="bottom"><span >注册地址：</span><span>煤水路200号</span></div></div>
+			
+        	<div class="item" onclick="chooseQy('20250010')"><div class="top"><h3><font></font>华能国际电力股份有限公司上海石洞口第二电厂</h3></div><div class="middle"><div><img src="images/list-icon01.png" alt=""><span>统一社会信用代码：</span><span>91310000X07283576F</span></div><div><img src="images/list-icon02.png" alt=""><span>法人：</span><span>周立仁 </span></div><div><img src="images/list-icon03.png" alt=""><span >披露年度：</span><span>2025</span></div></div><div class="bottom"><span >注册地址：</span><span>上海市宝山区盛石路350号</span></div></div>
+			
+        	<div class="item" onclick="chooseQy('20250011')"><div class="top"><h3><font></font>华能国际电力股份有限公司上海石洞口第一电厂</h3></div><div class="middle"><div><img src="images/list-icon01.png" alt=""><span>统一社会信用代码：</span><span>91310000660722180A</span></div><div><img src="images/list-icon02.png" alt=""><span>法人：</span><span>朱平 </span></div><div><img src="images/list-icon03.png" alt=""><span >披露年度：</span><span>2025</span></div></div><div class="bottom"><span >注册地址：</span><span>上海市宝山区盛石路270号</span></div></div>
+			
+        	<div class="item" onclick="chooseQy('20250012')"><div class="top"><h3><font></font>华能上海石洞口发电有限责任公司</h3></div><div class="middle"><div><img src="images/list-icon01.png" alt=""><span>统一社会信用代码：</span><span>913101136778617501</span></div><div><img src="images/list-icon02.png" alt=""><span>法人：</span><span>张克鼎 </span></div><div><img src="images/list-icon03.png" alt=""><span >披露年度：</span><span>2025</span></div></div><div class="bottom"><span >注册地址：</span><span>上海市宝山区盛石路350号</span></div></div>
+			
+        	<div class="item" onclick="chooseQy('20250022')"><div class="top"><h3><font></font>上海城投污水处理有限公司石洞口污水处理厂</h3></div><div class="middle"><div><img src="images/list-icon01.png" alt=""><span>统一社会信用代码：</span><span>91310113687318137K</span></div><div><img src="images/list-icon02.png" alt=""><span>法人：</span><span>康磊 </span></div><div><img src="images/list-icon03.png" alt=""><span >披露年度：</span><span>2025</span></div></div><div class="bottom"><span >注册地址：</span><span>上海市宝山区煤水路200号</span></div></div>
+			
+        	<div class="item" onclick="chooseQy('20240011')"><div class="top"><h3><font></font>华能国际电力股份有限公司上海石洞口第二电厂</h3></div><div class="middle"><div><img src="images/list-icon01.png" alt=""><span>统一社会信用代码：</span><span>91310000X07283576F</span></div><div><img src="images/list-icon02.png" alt=""><span>法人：</span><span>周立仁 </span></div><div><img src="images/list-icon03.png" alt=""><span >披露年度：</span><span>2024</span></div></div><div class="bottom"><span >注册地址：</span><span>上海市宝山区盛石路350号</span></div></div>
+			
+        	<div class="item" onclick="chooseQy('20240012')"><div class="top"><h3><font></font>华能国际电力股份有限公司上海石洞口第一电厂</h3></div><div class="middle"><div><img src="images/list-icon01.png" alt=""><span>统一社会信用代码：</span><span>91310000660722180A</span></div><div><img src="images/list-icon02.png" alt=""><span>法人：</span><span>朱平 </span></div><div><img src="images/list-icon03.png" alt=""><span >披露年度：</span><span>2024</span></div></div><div class="bottom"><span >注册地址：</span><span>上海市宝山区盛石路270号</span></div></div>
+			
+        </div>
+		
+		<div class="page-con">
+			显示第1到第10条记录，总共21条记录<div id="page" class="page"></div>
+		</div>
+		
+    </div>
+</div>
+<iframe src="footer.jsp" style="margin-top: -20px" class="footer-iframe" scrolling="no"></iframe>
+<form name="form2" method="post">
+	<input name="enterId" id="enterId" type="hidden">
+</form>
+</body>
+<script language="javascript">
+$(document).ready(function (){
+	
+	var options={
+		bootstrapMajorVersion:1,//版本
+		currentPage:1,//当前页数
+		numberOfPages:8,//最多显示Page页
+		totalPages:3,//所有数据可以显示的页数
+		pageUrl: function(type, page, current){
+			if (page==current) {
+				return "javascript:void(0)";
+			} else {
+				return "javascript:queryPage("+page+")";
+			}
+		}
+
+	}
+	$("#page").bootstrapPaginator(options);
+	
+	iframeHeight();
+});
+function iframeHeight(){
+	var ifm = parent.document.getElementById("mainFrame");
+	ifm.height = $(document.body).height()+40;
+}
+function queryPage(page){
+	$('#currentPage').val(page);
+	form1.submit();
+}
+function query(){
+	if($('#searchName').val().trim()==''){
+		alert('请输入企业名称、统一社会信用代码查询');
+		$('#searchName').focus();
+		return;
+	}else{
+		parent.$('#yzhurl').val('company_search_list.jsp');
+		parent.$('#searchName').val($('#searchName').val().trim());
+		//parent.$('#yz').css('display','block');
+		parent.query();
+	}
+}
+function districtQuery(district){
+	$('#searchName').val('');
+	$('#district').val(district);
+	form1.submit();
+}
+function chooseQy(enterId){
+	form2.action="company_info.jsp";
+	$('#enterId').val(enterId);
+	form2.submit();
+}
+</script>
+</html>

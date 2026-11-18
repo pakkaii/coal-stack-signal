@@ -1,0 +1,433 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+	<meta name="renderer" content="webkit">
+	<title>江苏省公共数据开放网站</title>
+	<script src="../../js/boot/deploy-config.js"></script>
+	<script>
+		document.write('<script src="../../js/boot/boot.min.js?' + Math.random() + '"></scr' + 'ipt>');
+	</script>
+	<script>
+		ResBoot.output([
+			// './css/common.css',
+			'js/widgets/pagination/mricode.pagination.css',
+			 'js/widgets/chosen/chosen.css', 
+			 './js/share/css/share.css',
+			 './css/resourcelist.css',
+		]);
+	</script>
+</head>
+
+<body>
+	<!-- 通用头部 -->
+	<script src="../js/jquery.min.js"></script>
+	<script src="//www.jszwfw.gov.cn/script/12/2009091019557133.js"></script>
+
+	<!-- 头 -->
+	<div id="header" class="header index"></div>
+	<!-- 主体 -->
+	<div class="main-box container clearfix">
+		<!-- 左侧下拉 -->
+		<div class="content-l select-list l" id="content-l">
+			<ul class="clearfix">
+				<li class="select-item l">
+					<span class="select-name dept" data-field="registDepartGuid" data-name="部门">省级部门</span>
+				</li>
+				<li class="select-item l hidden">
+					<span class="select-name city" data-field="cityData" data-name="设区市">设区市</span>
+				</li>
+			</ul>
+			<div class="result-list" id="result-list">
+				<div class="tab-bd active">
+					<div class="search-box">
+						<input id="dept-input" class="left-input key-input" placeholder="关键字" autocomplete="off">
+						<a id="dept-input-icon" class="left-search-btn search-btn" href="javascript:;"></a>
+					</div>
+					<div class="result-box condition-type1-item js-field" data-field="registDepartGuid">
+						<span class="all-dept result-count" id="all-dept">全部数据(<span class="count"></span>)</span>
+						<ul class="dropdown-list dep-list" id="dep">
+						</ul>
+					</div>
+				</div>
+				<div class="tab-bd hidden">
+					<div class="search-box">
+						<input id="city-input" class="left-input key-input" placeholder="关键字" autocomplete="off">
+						<a id="city-input-icon" class="left-search-btn search-btn" href="javascript:;"></a>
+					</div>
+					<div class="result-box condition-type1-item js-field" data-field="city">
+						<span class="all-city result-count" id="all-city">全部数据(<span class="count"></span>)</span>
+						<!-- <span class="all-city result-count" id="all-city">全部数据(<span>1167+</span>)</span> -->
+						<ul class="dropdown-list city-list" id="city">
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- 右侧 -->
+		<div class="content-r r">
+			<!-- 筛选条件 -->
+			<div class="condition" id="condition">
+				<div class="clearfix">
+					<ul class="condition-type1 clearfix">
+						<li class="condition-type1-item js-field" data-field="resourceSubject" data-name="领域">
+							<div class="condition-content hide clearfix">
+								<span class="condition-type1-name">所属主题：</span>
+								<ul class="clearfix condition-type1-sec" id="subject"></ul>
+								<a class="arrow-btn l" href="javascript:;"></a>
+							</div>
+						</li>
+						<!--<li class="condition-type1-item js-field" data-field="registDepartGuid" data-name="部门">-->
+						<!--<div class="condition-content clearfix">-->
+						<!--<span class="condition-type1-name">所属部门：</span>-->
+						<!--<ul class="clearfix condition-type1-sec" id="dep"></ul>-->
+						<!--						<div class="conditiontab" id="dep-content">-->
+						<!--							<ul class="conditiontab-hd clearfix">-->
+						<!--								<li class="l active" data-type="0">所有部门</li>-->
+						<!-- <li class="l" data-type="1">国家部门</li> -->
+						<!--								<li class="l" data-type="2">省级部门</li>-->
+						<!--								<li class="l" data-type="3">设区市</li>-->
+						<!--							</ul>-->
+						<!--							<ul class="clearfix condition-type1-sec" id="dep"></ul>-->
+						<!--						</div>-->
+						<!--</div>-->
+						<!--</li>-->
+
+						<li class="condition-type1-item js-field" data-field="resourceIndustry" data-name="行业">
+							<div class="condition-content hide clearfix">
+								<span class="condition-type1-name">所属行业：</span>
+								<ul class="clearfix condition-type1-sec" id="industry"></ul>
+								<a class="arrow-btn l" href="javascript:;"></a>
+							</div>
+						</li>
+						<li class="condition-type1-item js-field hidden" data-field="resourceScene" data-name="场景">
+							<div class="condition-content hide clearfix">
+								<span class="condition-type1-name">所属场景：</span>
+								<ul class="clearfix condition-type1-sec" id="scene"></ul>
+								<a class="arrow-btn l" href="javascript:;"></a>
+							</div>
+						</li>
+						<!-- <div class="condition-type1-item condition-type3 clearfix">
+							<div class="condition-content clearfix">
+								<span class="condition-type1-name">资源格式：</span>
+								<ul class="l condition-type3-list clearfix js-list js-field" data-field="resourceFormat"
+									data-name="资源格式">
+									<li class="l condition-type3-item" data-type="CSV">CSV</li>
+									<li class="l condition-type3-item" data-type="XLSX">XLSX</li>
+									<li class="l condition-type3-item" data-type="XLS">XLS</li>
+									<li class="l condition-type3-item" data-type="JSON">JSON</li>
+									<li class="l condition-type3-item" data-type="XML">XML</li>
+								</ul>
+							</div>
+						</div> -->
+						<div class="condition-type2 condition-type1-item">
+							<div class="condition-content clearfix">
+								<span class="condition-type1-name l">资源类型：</span>
+								<ul class="l condition-type2-list clearfix js-list js-field condition-type1-sec" data-field="resourcesType" id="resourcesType"
+									data-name="资源类型">
+									<li class="no-limit active l type-no-limit" data-type=""><span class="name">不限</span></li>
+									<li class="condition-type1-sec-item l " data-type="3"><span class="name type-name" data-title="数据集">数据集</span></li>
+									<li class="condition-type1-sec-item l " data-type="4"><span class="name type-name" data-title="接口">接口</span></li>
+								</ul>
+							</div>
+						</div>
+						<li class="condition-type1-item js-field" data-field="openType" data-name="开放类型">
+							<div class="condition-content clearfix">
+								<span class="condition-type1-name">开放类型：</span>
+								<ul class="clearfix condition-type1-sec" id="opentype"></ul>
+							</div>
+						</li>
+						<li class="condition-type1-item clearfix">
+							<div class="condition-content clearfix">
+								<span class="condition-type1-name">筛选条件：</span>
+								<div class="clearfix condition-type1-sec">
+									<ul class="list-options clearfix" id="selected-options">
+										<a id="clear-options" class="clear-options l hidden"
+											href="javascript:;">清除筛选条件</a>
+									</ul>
+									<!-- <a id="clear-options" class="clear-options l hidden" href="javascript:;">清除筛选条件</a> -->
+								</div>
+							</div>
+
+						</li>
+					</ul>
+
+				</div>
+			</div>
+			<!-- 内容 -->
+			<div class="main mt20 tab">
+				<div class="main-head">
+
+						<div class="main-head-content">
+						<div class="total-search-content">
+						<div class="total-wrap clearfix">
+							<span>总计</span>
+							<span class="total">0</span>
+							<span>类资源</span>
+						</div>
+						<div class="search-container">
+							<input id="resourcename" class="key-input" placeholder="请输入资源名称">
+							<a id="search-bar-icon" class="search-btn" href="javascript:;"></a>
+						</div>
+						<a href="javascript:;" id="download-catalog" class="downfile">
+							<i class="ico"></i>
+							<span class="info">目录下载</span>
+						</a>
+						</div>
+						<!-- 切换显示方式 -->
+						<!-- <ul class="l show-type clearfix">
+							<li class="l card" title="卡片"></li>
+							<li class="l list" title="列表"></li>
+						</ul> -->
+						<div class="sort-options" id="sort-select">
+							<span class="sort-option desc" data-field="openlastsyncdate">资源更新日期</span>
+							<span class="sort-option hidden" data-field="registDate">更新日期</span>
+							<span class="sort-option" data-field="downloadCnt">下载量</span>
+							<span class="sort-option" data-field="openvisitCnt">浏览量</span>
+							<span class="sort-option" data-field="resultScore">按评分</span>
+							<span class="sort-option" data-field="collectcnt">收藏量</span>
+						</div>
+					</div>
+					
+				</div>
+				<div class="bdl">
+					<ul class="resource-list clearfix" id="resource-list"></ul>
+					<!-- <ul class="resource-list clearfix resource-list2" id="resource-list2">
+					</ul> -->
+					<div class="resource-list clearfix hidden" style="padding: 20px 15px;">
+						<table class="index-tbl">
+							<thead>
+								<th style="text-align: center; padding: 0;" width="80">序号</th>
+								<th>资源名称</th>
+								<th width="180">提供部门</th>
+								<th width="130">开放方式</th>
+								<th width="130">发布日期</th>
+								<th width="130">更新日期</th>
+								<th style="text-align: center; padding: 0;" width="80">查看</th>
+							</thead>
+							<tbody id="resource-list2"></tbody>
+						</table>
+					</div>
+				</div>
+				<!-- 了解更多 -->
+				<div class="know-more hidden" id="know-more">
+					<p class="know-more-text">了解更多</p>
+					<ul class="know-list clearfix" id="know-list">
+					</ul>
+				</div>
+				<!-- 设市区底部跳转链接 -->
+				<div class="city-more hidden" id="city-more">
+				</div>
+				<!-- 分页 -->
+				<div class="pagination" id="pager"></div>
+			</div>
+		</div>
+		<div class="tooltip" id="tooltip"></div>
+	</div>
+
+	<!-- 尾 -->
+	 <div id="footer" class="footer"></div>
+	<div id="fixed" class="fixed"></div>
+	<!-- 通用底部 -->
+	<script src="//www.jszwfw.gov.cn/script/12/2009091010398361.js"></script>
+
+	<!-- 了解更多模板 -->
+	<script type="text/html" id="know-tmpl">
+		{{#listData}}
+		<li class="know-item">
+			<a class="know-link" data-type="{{name}}" href="{{href}}" target="_blank">{{name}}</a>						
+		</li>
+		{{/listData}}
+	</script>
+
+
+	<!-- 设市区底部更多模板 -->
+	<script type="text/html" id="city-more-tmpl">
+		{{#listData}}
+		<a class="city-link" data-type="{{name}}" href="{{href}}" target="_blank">点击查看更多{{name}}公共数据开放平台数据</a>
+		{{/listData}}
+	</script>
+
+
+	<!-- 条件模板 -->
+	<script type="text/html" id="condition-tmpl">
+		{{#listData}}
+		<li class="condition-type1-sec-item l {{#active}}active{{/active}}" data-guid="{{itemvalue}}">
+			<a href="javascript:;" data-title="{{itemtext}}（{{itemtotal}}）"><span
+					class="name">{{itemtext}}</span>({{itemtotal}})</a>
+		</li>
+		{{/listData}}
+	</script>
+
+	<!-- 部门模板 -->
+	<script type="text/html" id="dep-tmpl">
+		{{#listData}}
+		<li class="condition-type1-sec-item menu-item {{#active}}active{{/active}}" data-guid="{{ouGuid}}">
+			<a href="javascript:;" title="{{name}}（{{resourceCount}}）"><span
+					class="name">{{name}}</span>（{{resourceCount}}）</a>
+		</li>
+		{{/listData}}
+	</script>
+
+	<!-- 地市模板 -->
+	<script type="text/html" id="city-tmpl">
+		{{#listData}}
+		<li class="condition-type1-sec-item menu-item {{#active}}active{{/active}}" data-guid="{{ouGuid}}">
+			<!-- <a href="javascript:;" title="{{name}}（{{resourceCount}}）">
+				<span class="name">{{name}}</span>（{{resourceCount}}+）</a> -->
+			<a href="javascript:;" title="{{name}}{{#totalCount}}（{{totalCount}}+）{{/totalCount}}">
+				<span class="name">{{name}}</span>{{#totalCount}}（{{totalCount}}+）{{/totalCount}}</a>
+		</li>
+		{{/listData}}
+	</script>
+
+	<!-- 搜索结果模板 -->
+	<script type="text/html" id="result-tmpl">
+		{{#listData}}
+		<li class="resource-item">
+			<a class="resource-item-link" href="../resource/resource_detail.html?rowguid={{rowGuid}}" data-guid="{{rowGuid}}"
+				target="_blank">
+				<div class="clearfix">
+					<h3 class="resource-item-head l {{#hot}}hot{{/hot}}"><span class="resource-name" title="{{resourceName}}">{{resourceName}}</span></h3>
+					<object class="operate-wrap r clearfix">
+                    	<!--<a class="resource-operation l share share-btn" href="javascript:;">分享</a>-->
+						<!--<a class="resource-operation l feedback needlogin" id="feedback-btn" href="correct.html?rowguid={{rowGuid}}">异议</a>-->
+					</object>
+				</div>
+				<div class="resource-item-body">
+					<div class="resource-item-middle">
+						<p class="label">资源描述:<span class="value describe" title="{{describe}}">{{describe}}</span></p>
+						<div class="resource-info clearfix">
+							<span class="l label">所属主题:<span class="value domain" title="{{domain}}">{{domain}}</span></span>
+							<span class="l label">来源部门:<span class="value dept"
+									title="{{provideDepartName}}">{{provideDepartName}}</span></span>
+							<span class="l label">开放类型:<span class="value share">{{shareType}}</span></span>
+							<!-- <span class="l {{^ifShowTime}}hidden {{/ifShowTime}} label">发布日期:<span class="value register">{{registDate}}</span></span> -->
+							<span class="l label">资源更新日期:<span class="value register">{{updateDate}}</span></span>
+							<span class="l hidden label">更新日期:<span class="value updata">{{registDate}}</span></span>
+						</div>
+						<div class="row2 clearfix">
+							<div class="l clearfix">
+								<span class="label l">数据格式:</span>
+								<ul class="resource-item-tag l clearfix">
+									<!-- {{#tag}}
+									<li class="l">{{name}}</li>
+									{{/tag}} -->
+									<li class="l {{#CSV}}active{{/CSV}}">CSV</li>
+									<li class="l {{#XLSX}}active{{/XLSX}}">XLSX</li>
+									<li class="l {{#XLS}}active{{/XLS}}">XLS</li>
+									<li class="l {{#JSON}}active{{/JSON}}">JSON</li>
+									<li class="l {{#XML}}active{{/XML}}">XML</li>
+									<li class="l {{#OTHER}}active{{/OTHER}}">其他</li>
+									<li class="l {{#API}}active{{/API}}">API</li>
+								</ul>
+							</div>
+							<span class="l label">评分:<span class="value score {{star}}"></span></span>
+							<span class="l label">下载量:<span class="value download">{{downloadCnt}}</span></span>
+							<span class="l label">浏览量:<span class="value visit">{{vistCnt}}</span></span>
+							<!-- {{#showScore}}<span class="r downloads">评分：{{resultScore}}&nbsp;分</span>{{/showScore}} -->
+						</div>
+						<div class="row3 clearfix">
+							<span class="l label">收藏量:<span class="value">{{collectCnt}}</span></span>
+						</div>
+					</div>
+				</div>
+			</a>			
+		</li>
+		{{/listData}}
+	</script>
+
+	<script type="text/html" id="result2-tmpl">
+		{{#listData}}
+		<tr class="resourceName" data-guid="{{rowGuid}}">
+			<td style="text-align:center;padding:0;">{{index}}</td>
+			<td title="{{resourceName}}"><a href="../resource/resource_detail.html?rowguid={{rowGuid}}"
+					target="_blank">{{resourceName}}</a></td>
+			<td>{{provideDepartName}}</td>
+			<td>{{shareType}}</td>
+			<td>{{registDate}}</td>
+			<td>{{updateDate}}</td>
+			<td style="text-align:center;padding:0;"><a href="../resource/resource_detail.html?rowguid={{rowGuid}}"
+					data-guid="{{rowGuid}}"
+					style="display:inline-block;background: url('css/images/search-service.png') no-repeat center;width:30px;height:30px;margin-top:5px;"
+					target="_blank"></a></td>
+		</tr>
+		<tr class="resourceDescribe hidden" id="{{rowGuid}}">
+			<td colspan="7">
+				<div>
+					<div class="resource-item-middle">
+						<p class="describe" title="{{describe}}" style="text-indent: 3em;">
+							<span>{{describe}}</span>
+						</p>
+					</div>
+					<div class="resource-item-bottom clearfix">
+						{{#type}}
+						<i class="resource-item-type l {{resourceTypeClass}}"></i>
+						{{/type}}
+						<ul class="resource-item-tag l clearfix">
+							{{#tag}}
+							<li class="l">{{name}}</li>
+							{{/tag}}
+						</ul>
+						<div class="clearfix r" style="font-size:14px;">
+							<a class="l app-btn collect {{#isCollect}}collected{{/isCollect}}" href="javascript:;"
+								data-guid="{{rowGuid}}" target="_blank"></a>
+							<span class="l downloads">下载量：{{downloadCnt}}</span>
+							<span class="l downloads">浏览量：{{vistCnt}}</span>
+							<span class="l downloads">收藏量：{{collectCnt}}</span>
+							{{#showScore}}<span class="r downloads">评分：{{resultScore}}&nbsp;分</span>{{/showScore}}
+							<!-- <span class="r score">
+                               	<span class="score-value">{{resultScore}}</span>分
+                            </span> -->
+						</div>
+					</div>
+				</div>
+			</td>
+		</tr>
+		{{/listData}}
+	</script>
+
+	<!-- 配置放于最前 -->
+	<script>
+		Config.ajaxUrls.mock = {
+			getResourceList: Config.mockUrl + 'dataOpen/getResourceList', // 获取资源列表
+			getResourceCount: Config.mockUrl + 'dataOpen/getResourceCount', // 获取领域、开放类型
+			getProvideDep: Config.mockUrl + 'dataOpen/getProvideDepartment', // 获取部门
+			getCityItemsData: Config.mockUrl + 'dataOpen/getCityItemsData', // 获取地市
+			getOpenType: Config.mockUrl + 'dataOpen/getOpenType', // 获取开放类型
+			collectResource: Config.mockUrl + 'dataOpen/collectResource', // 收藏资源
+		};
+
+		// 取消注释走真实接口
+		Config.ajaxUrls.real = {
+			getResourceList: Config.realUrl + 'dataOpen/getResourceList', // 获取资源列表
+			getResourceCount: Config.realUrl + 'dataOpen/getResourceCount', // 获取领域、开放类型
+			getProvideDep: Config.realUrl + 'dataOpen/getProvideDepartment', // 获取部门
+			getCityItemsData: Config.realUrl + 'dataOpen/getCityItemsData', // 获取地市
+			getOpenType: Config.realUrl + 'dataOpen/getOpenType', // 获取开放类型
+			collectResource: Config.realUrl + 'dataOpen/collectResource', //收藏资源
+			getEasyOpenBasicInfoExcel: Config.realUrl + 'dataOpen/getEasyOpenBasicInfoExcel', // 目录下载
+		};
+	</script>
+
+	<!-- 输出公共资源 -->
+	<script>
+		ResBoot.output(Config.resExport.js);
+	</script>
+
+	<!-- 加载页面自身所需资源 -->
+	<script>
+		ResBoot.output([
+			'js/widgets/pagination/mricode.pagination.js',
+			'./js/share/js/share.js',
+			'js/widgets/jquery.ellipsis.min.js',
+			'js/widgets/chosen/chosen.jquery.min.js',
+			'js/widgets/jquery-tab.js',
+			'./js/resourcelist.js'
+		]);
+	</script>
+</body>
+
+</html>

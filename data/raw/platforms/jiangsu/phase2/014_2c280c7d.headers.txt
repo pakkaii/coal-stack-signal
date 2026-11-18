@@ -1,0 +1,12 @@
+HTTP/1.1 200 OK
+Server: nginx
+Date: Wed, 18 Nov 2026 10:09:44 GMT
+Content-Type: application/javascript; charset=utf-8
+Transfer-Encoding: chunked
+Last-Modified: Wed, 04 Nov 2026 07:39:04 GMT
+ETag: W/"6aeae118-1d741"
+Access-Control-Allow-Headers: *
+Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS
+Access-Control-Allow-Credentials: true
+Content-Encoding: gzip
+

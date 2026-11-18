@@ -1,0 +1,8 @@
+HTTP/1.1 200 
+Server: ************
+Date: Wed, 18 Nov 2026 10:11:06 GMT
+Content-Type: text/plain;charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Content-Encoding: gzip
+

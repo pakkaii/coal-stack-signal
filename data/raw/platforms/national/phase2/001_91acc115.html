@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="renderer" content="webkit">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+
+<head>
+    <style type="text/css">
+        @font-face {
+            font-family: pmzdbtt;
+            src: url('/font/pmzdbtt.ttf');
+        }
+    </style>
+</head>
+
+<link rel="shortcut icon" href="/agile/base/image/computer.png" type="image/x-icon">
+<link rel="stylesheet" href="/layui/css/layui.css" media="all" />
+<link rel="stylesheet" href="/font-awesome/css/font-awesome.min.css" media="all">
+
+<script type="text/javascript">
+    var baseServerUrl = "/";
+</script>
+<script type="text/javascript" src="/jquery/jquery-3.7.1.min.js"></script>
+<script type="text/javascript" src="/static/js/common/jquery-migrate.js?v=1.09"></script>
+<script type="text/javascript" src="/jquery/jquery.easyui.min.js"></script>
+<script type="text/javascript" src="/jquery/jquery.form.js"></script>
+<script type="text/javascript" src="/crypto-js/crypto-js.js?v=1.09"></script>
+
+<script type="text/javascript" src="/layui/layui.js"></script>
+
+<script type="text/javascript" src="/agile/base/js/base.js?v=1.09"></script>
+<script type="text/javascript" src="/agile/system/library/utils.js?v=1.09"></script><head>
+    <meta charset="UTF-8">
+    <title>全国污染源监测数据管理与共享系统</title>
+    <link rel="stylesheet" href="/static/css/login.css" media="all">
+</head>
+<style type="text/css">
+
+</style>
+<body>
+<div style="height: 100%;width: 100%" class="layui-fluid">
+    <div style="width: 100%;" class="layui-row">
+        <div class="login-hb-title-layout">
+            <div class="login-hb-title">全国污染源监测数据管理与共享系统</div>
+        </div>
+    </div>
+
+    <div style="width: 100%;text-align: center" class="layui-row">
+        <div class="login-hb-bg" style="width: 100%;">
+        </div>
+        <div class="login-hb-body-layout">
+            <div class="login-hb-main" id="login">
+                <header class="layui-elip login-title">欢迎登录</header>
+                <form class="layui-form" id="loginform" style="margin-top: 40px;width: 330px;margin: 0 auto;" method="post">
+                    <!-- 第一栏：用户名/手机号 -->
+                    <div class="login-hb-main-input-layout">
+                        <div style="display: inline-block;min-height: 40px;">
+                            <i class="fa fa-user login-icon fa-2x"></i>
+                        </div>
+                        <div style="display: inline-block">
+                            <input id="username" name="username" lay-verify="required" placeholder="请输入用户名/手机号"
+                                   type="text" class="login-hb-main-input" autocomplete="off">
+                        </div>
+                    </div>
+
+                    <!-- 密码栏（默认显示） -->
+                    <div class="login-hb-main-input-layout" id="passwordBlock">
+                        <div style="display: inline-block;min-height: 40px">
+                            <i class="fa fa-lock login-icon fa-2x"></i>
+                        </div>
+                        <div style="display: inline-block">
+                            <input id="password" name="password" placeholder="请输入密码"
+                                   type="password" class="login-hb-main-input">
+                        </div>
+                    </div>
+
+                    <!-- 图形验证码栏（默认显示） -->
+                    <div class="login-hb-main-input-layout" id="captchaBlock" style="margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                        <input id="securityCode" name="securityCode" placeholder="请输入验证码"
+                               type="text" autocomplete="off" style="width: 150px; flex-shrink: 0;" class="layui-input login-hb-main-input">
+                        <img id="verifyCodeImage" style="cursor: pointer; height: 38px; flex-shrink: 0;" alt="验证码"
+                             onclick="this.src='/system/general/kaptcha?d='+new Date()*1"
+                             src="/system/general/kaptcha">
+                    </div>
+
+                    <!-- 手机号+短信验证码（手机号失效时显示，默认隐藏）-->
+                    <div id="smsBlock" style="display:none;">
+                        <!-- 手机号输入行 -->
+                        <div class="login-hb-main-input-layout" style="margin-top: 10px;">
+                            <div style="display: inline-block;min-height: 40px;">
+                                <i class="fa fa-mobile login-icon fa-2x"></i>
+                            </div>
+                            <div style="display: inline-block">
+                                <input id="phoneVerifyInput" placeholder="请输入手机号"
+                                       type="text" maxlength="11" class="login-hb-main-input" autocomplete="off">
+                            </div>
+                        </div>
+                        <!-- 短信验证码行 -->
+                        <div class="login-hb-main-input-layout" style="margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                            <input id="smsCode" name="code" placeholder="请输入短信验证码"
+                                   type="text" autocomplete="off" style="width: 150px; flex-shrink: 0;" class="layui-input login-hb-main-input">
+                            <button type="button" id="sendSmsBtn" class="layui-btn" style="flex-shrink: 0; height: 38px; line-height: 38px; padding: 0 12px; font-size: 13px;">获取验证码</button>
+                        </div>
+                    </div>
+
+                    <!-- 弹出框收集的信息存入隐藏字段 -->
+                    <input type="hidden" id="hiddenPhone" name="phone">
+
+                    <!-- 登录按钮（默认显示） -->
+                    <div class="layui-input-inline login-btn" id="loginBtnBlock" style="margin-top: 30px">
+                        <button lay-submit lay-filter="login" class="layui-btn login-hb-main-btn">登录</button>
+                    </div>
+
+                    <!-- 隐藏字段 -->
+                    <input id="loginType" name="loginType" type="hidden" value="4">
+                    <input id="ReturnURL" name="ReturnURL" type="hidden">
+                </form>
+                <footer class="login-footer">
+                   <!-- <a id="registerBtn" style="cursor: pointer;text-decoration:underline;margin-right: 10px">服务机构注册</a>-->
+                </footer>
+            </div>
+        </div>
+    </div>
+    <div style="width: 100%;" class="layui-row">
+        <div class="login-hb-copyright-layout">
+            <div class="copyright-text">技术支持：中国环境监测总站 Copyright@ 2010 CNEMC 京ICP 备05007617号</div>
+        </div>
+    </div>
+</div>
+</body>
+
+<script type="text/javascript">
+    var ReturnURL = "";
+    var currentLoginType = 4; // 默认用户名+密码+图形验证码
+
+    layui.use(['layer', 'form'], function () {
+        var form = layui.form;
+        var layer = layui.layer;
+        form.render();
+
+        if (self != top) {
+            layer.confirm("您的登陆已超时，请重新登陆！", {
+                btn: ['确定', '取消']
+            }, function () {
+                top.location.href = baseServerUrl + "hb/login";
+            }, function () {
+                top.location.href = baseServerUrl + "hb/login";
+            });
+        }
+
+        // 根据 loginType 控制表单展示
+        function applyLoginType(type) {
+            currentLoginType = type;
+            $('#loginType').val(type);
+
+            if (type === 1 || type === 3) {
+                // 手机号失效/需补全 → 显示短信验证码区，隐藏图形验证码
+                $('#captchaBlock').hide();
+                $('#securityCode').val('');
+                $('#smsBlock').show();
+            } else {
+                // type 4：用户名/手机号+密码+图形验证码
+                $('#smsBlock').hide();
+                $('#captchaBlock').show();
+            }
+        }
+
+        // 手机号中间四位脱敏：138****5678
+        function maskPhone(phone) {
+            if (!/^\d{11}$/.test(phone)) {
+                return phone;
+            }
+            return phone.replace(/^(\d{3})\d{4}(\d{4})$/, '$1****$2');
+        }
+
+        // 短信验证模式下的手机号回显：
+        // 库中存在手机号 → 脱敏回显并锁定输入（发短信时用真实号码）
+        // 库中无手机号 → 留空，由用户输入
+        function setupSmsPhoneEcho(realPhone) {
+            if (/^\d{11}$/.test(realPhone)) {
+                $('#phoneVerifyInput').val(maskPhone(realPhone)).prop('readonly', true);
+                $('#phoneVerifyInput').attr('placeholder', '');
+            } else {
+                $('#phoneVerifyInput').val('').prop('readonly', false);
+                $('#phoneVerifyInput').attr('placeholder', '请输入手机号');
+            }
+        }
+
+        // 刷新图形验证码
+        function refreshCaptcha() {
+            $('#verifyCodeImage').attr('src', baseServerUrl + 'system/general/kaptcha?d=' + new Date() * 1);
+        }
+
+        // 实际发送短信
+        function doSendSms(phone) {
+            var btn = $('#sendSmsBtn');
+            btn.prop('disabled', true).text('发送中...');
+            $.post(baseServerUrl + 'hb/sendSms', { phones: phone }, function (data) {
+                if (data && data.body && data.body.resultCode === '0') {
+                    layer.msg('短信已发送', { icon: 1 });
+                    var count = 120;
+                    var timer = setInterval(function () {
+                        count--;
+                        btn.text(count + 's后重发');
+                        if (count <= 0) {
+                            clearInterval(timer);
+                            btn.prop('disabled', false).text('获取验证码');
+                        }
+                    }, 1000);
+                } else {
+                    layer.msg(data.body.resultContent || '发送失败', { icon: 5 });
+                    btn.prop('disabled', false).text('获取验证码');
+                }
+            }).fail(function () {
+                layer.msg('网络错误', { icon: 5 });
+                btn.prop('disabled', false).text('获取验证码');
+            });
+        }
+
+        // 发送短信按钮：先弹图形验证码弹层
+        $('#sendSmsBtn').on('click', function () {
+            var dbPhone = $.trim($('#hiddenPhone').val());
+            var inputPhone = $.trim($('#phoneVerifyInput').val());
+
+            // 确定发短信的手机号：
+            // 1) 库中存在真实号码（410/411 脱敏回显场景）→ 始终发给真实号码，不校验输入框内容
+            // 2) 库中无号码 → 使用用户输入，并同步到隐藏域供提交时使用
+            var targetPhone = '';
+            if (/^\d{11}$/.test(dbPhone)) {
+                targetPhone = dbPhone;
+            } else {
+                if (!inputPhone) {
+                    layer.msg('请输入手机号', { icon: 5 });
+                    return;
+                }
+                if (!/^\d{11}$/.test(inputPhone)) {
+                    layer.msg('请输入正确的11位手机号', { icon: 5 });
+                    return;
+                }
+                targetPhone = inputPhone;
+                $('#hiddenPhone').val(targetPhone);
+            }
+            // 校验账号和密码是否已输入
+            var usernameVal = $.trim($('#username').val());
+            var passwordVal = $.trim($('#password').val());
+            if (!usernameVal) {
+                layer.msg('请输入账号', { icon: 5 });
+                return;
+            }
+            if (!passwordVal) {
+                layer.msg('请输入密码', { icon: 5 });
+                return;
+            }
+            // 弹出图形验证码弹层
+            var captchaSrc = baseServerUrl + 'hb/smsCaptcha?d=' + new Date() * 1;
+            layer.open({
+                type: 1,
+                title: '请完成安全验证',
+                area: ['300px', 'auto'],
+                content: '<div style="padding:20px 20px 10px; text-align:center;">'
+                    + '<div style="margin-bottom:12px; font-size:13px; color:#666;">请输入图形验证码后发送短信</div>'
+                    + '<div style="display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:16px;">'
+                    + '<input id="smsCaptchaInput" type="text" maxlength="6" autocomplete="off" placeholder="请输入验证码"'
+                    + ' style="width:120px; height:36px; border:1px solid #ccc; border-radius:4px; padding:0 8px; font-size:14px;">'
+                    + '<img id="smsCaptchaImg" src="' + captchaSrc + '" style="height:36px; cursor:pointer; border-radius:4px;"'
+                    + ' onclick="this.src=\'' + baseServerUrl + 'hb/smsCaptcha?d=\'+new Date()*1" title="点击刷新">'
+                    + '</div>'
+                    + '</div>',
+                btn: ['确认发送', '取消'],
+                yes: function (index) {
+                    var captchaVal = $.trim($('#smsCaptchaInput').val());
+                    if (!captchaVal) {
+                        layer.msg('请输入图形验证码', { icon: 5 });
+                        return;
+                    }
+                    $.post(baseServerUrl + 'hb/checkSmsCaptcha', { code: captchaVal }, function (res) {
+                        if (res && res.body && res.body.resultCode === '0') {
+                            layer.close(index);
+                            doSendSms(targetPhone);
+                        } else {
+                            layer.msg(res.body.resultContent || '验证码错误，请重试', { icon: 5 });
+                            $('#smsCaptchaImg').attr('src', baseServerUrl + 'hb/smsCaptcha?d=' + new Date() * 1);
+                            $('#smsCaptchaInput').val('').focus();
+                        }
+                    }).fail(function () {
+                        layer.msg('网络错误', { icon: 5 });
+                    });
+                },
+                cancel: function () { return true; }
+            });
+        });
+
+        // 登录提交
+        form.on('submit(login)', function () {
+            var type = currentLoginType;
+
+            // type 3 (手机号失效) 时校验短信验证码相关信息
+            if (type === 3) {
+                var phone = $.trim($('#hiddenPhone').val());
+                if (!phone) {
+                    // 兜底：隐藏域为空时取输入框手机号（库中无手机号场景）
+                    phone = $.trim($('#phoneVerifyInput').val());
+                    if (/^\d{11}$/.test(phone)) {
+                        $('#hiddenPhone').val(phone);
+                    }
+                }
+                if (!phone) {
+                    layer.msg('手机号信息缺失', { icon: 5 });
+                    return false;
+                }
+                var smsCodeVal = $.trim($('#smsCode').val());
+                if (!smsCodeVal) {
+                    layer.msg('请输入短信验证码', { icon: 5 });
+                    return false;
+                }
+            }
+
+            // 加密密码
+            if ($('#password').val()) {
+                $('#password').val($.encrypt($('#password').val().trim()));
+            }
+            $('#username').val($('#username').val().trim());
+            $('#ReturnURL').val(ReturnURL);
+
+            $.post(baseServerUrl + 'hb/doLogin', $('#loginform').serializeArray(), function (data, status) {
+                if (status === 'success') {
+                    if (data.body.resultCode === '0') {
+                        ReturnURL = data.body.entity.returnURL;
+                        if (ReturnURL) {
+                            window.location.href = ReturnURL;
+                        } else {
+                            window.location.href = baseServerUrl + 'hb/home';
+                        }
+                    }
+                    else if (data.body.resultCode === '409') {
+                        // 手机号不存在，跳转到信息补全页面
+                        var userType = data.body.resultContent || '';
+                        window.location.href = baseServerUrl + 'hb/phoneComplete?userType=' + userType;
+                    } else if (data.body.resultCode === '410') {
+                        // 手机号已失效，切换到短信验证模式
+                        var expiredPhone = data.body.resultContent || '';
+                        $('#hiddenPhone').val(expiredPhone);   // 真实号码：发短信/提交都用它
+                        refreshCaptcha();
+                        $('#password').val('');
+                        $('#securityCode').val('');
+                        applyLoginType(3);
+                        setupSmsPhoneEcho(expiredPhone);
+                        layer.msg('手机号已失效，请进行短信验证', { icon: 0, time: 3000 });
+                    } else if (data.body.resultCode === '411') {
+                        // IP变更，需要短信验证
+                        var ipPhone = data.body.resultContent || '';
+                        $('#hiddenPhone').val(ipPhone);   // 真实号码：发短信/提交都用它
+                        refreshCaptcha();
+                        $('#password').val('');
+                        $('#securityCode').val('');
+                        applyLoginType(3);
+                        setupSmsPhoneEcho(ipPhone);
+                        layer.msg('检测到登录环境变更，请进行短信验证', { icon: 0, time: 3000 });
+                    } else if (data.body.resultCode === '406') {
+                        window.location.href = baseServerUrl + 'hb/password';
+                    } else if (data.body.resultCode === '407') {
+                        window.location.href = baseServerUrl + 'hb/passwordExpire';
+                    } else {
+                        refreshCaptcha();
+                        $('#password').val('');
+                        $('#securityCode').val('');
+                        layer.msg(data.body.resultContent, { icon: 5 });
+                    }
+                } else {
+                    refreshCaptcha();
+                    $('#password').val('');
+                    $('#securityCode').val('');
+                    layer.msg('网络错误', { icon: 5 });
+                }
+            }).fail(function (e) {
+                refreshCaptcha();
+                $('#password').val('');
+                $('#securityCode').val('');
+                layer.msg('网络错误' + e.status, { icon: 5 });
+            });
+            return false;
+        });
+
+    });
+</script>
+</html>

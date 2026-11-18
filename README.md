@@ -4,7 +4,7 @@ Tests whether hourly stack-monitoring data from Chinese coal plants can estimate
 output of China Resources Power (836.HK) and Huaneng Power International (902.HK / 600011.SS)
 before the companies publish it.
 
-Status: Phases 0 and 1 done; Phase 2 (source check) done, awaiting review. See ASSUMPTIONS.md for open choices.
+Status: Phases 0 to 2 done; Phase 3 test week (one plant) done, awaiting review. See ASSUMPTIONS.md for open choices.
 
 ## Folder layout
 
@@ -37,6 +37,9 @@ python3 src/build_plants.py             # writes plants.csv and data/reference/p
 python3 src/probe.py -h                 # Phase 2 onward: the only way requests are sent (one at a time, 2-5 s pause, saved, never repeated)
 python3 src/phase2_overview.py          # prints the saved Phase 2 test records
 python3 src/build_platform_check.py     # writes data/reference/platform_check.csv and charts/phase2_platform_check.png
+python3 src/collect_gansu.py --from 2026-10-25 --to 2026-10-31   # Phase 3: hourly readings, Huaneng Pingliang; skips what is saved
+python3 src/build_readings.py           # writes readings.csv from the saved pages
+python3 src/chart_test_week.py 2026-10-25 2026-10-31             # charts/phase3_test_week_pingliang.png
 ```
 
 ## Measured run times
@@ -50,3 +53,6 @@ python3 src/build_platform_check.py     # writes data/reference/platform_check.c
 | build_plants.py | 0 | about 5 s |
 | Phase 2 source check (probe.py) | 464 | about 1 h 25 min of requests over two sittings on 18 Nov 2026 |
 | build_platform_check.py | 0 | about 2 s |
+| collect_gansu.py, test week, first run | 3 | 40 s |
+| collect_gansu.py, test week, second run | 0 | under 1 s (no rows added) |
+| build_readings.py | 0 | under 1 s |

@@ -203,3 +203,50 @@ that loaded. A platform could exist that was not found.
 
 **A34. Raw responses in git (part of A11).** The Phase 2 responses are 31 MB and are committed.
 Cookies and the queue's lock files are not.
+
+## Phase 3 test (19 Nov 2026) — one week, one plant
+
+**A35. Scope after the Phase 2 stop.** You chose Gansu only. Gansu holds one target plant, Huaneng
+Pingliang 华能平凉 (2,520 MW, six stacks), so the "two plants for one week" test was run on one plant:
+25 to 31 October 2026. The test target is Huaneng's coal-fired electricity sold in Gansu, which
+the company reports each quarter (29.69 hundred million kWh in Q1 2026, a training quarter).
+Hunan is not collected (A26). Points 2 to 4 of the Phase 2 stop were not answered: the paid
+archive has not been looked into, work continues without parallel assistants, and the four
+decisions carried forward in HANDOFF.md are still treated as standing.
+
+**A36. How a month is requested.** One visit to the plant's public "automatic monitoring data" tab
+gives a per-visit token; each further request returns up to 1,000 rows of one calendar month,
+newest first. The tab visit is repeated once per run and carries no data. Four pages already
+saved during Phase 2 are reused rather than fetched again.
+
+**A37. Hours with no row — OPEN, matters for Phase 4.**
+In the test week stacks 5 and 6 have no rows at all for 72 and 48 hours, then rows marked 机组启动
+(unit starting up). Stack 4 was shut down in the same week and its hours are published, with
+flow near zero and the remark 机组停运 (unit shut down). So an hour with no row is sometimes an
+outage and sometimes may be a reporting gap, and the platform does not say which. The brief's rule
+(a day counts with 20 valid hours; nothing filled in) would drop outage days instead of counting
+them as zero output, which would overstate the plant's activity. Assumed until you decide: Phase 4
+reports both versions, missing hours left out and missing hours counted as zero when they sit
+between a shut-down and a start-up remark.
+
+**A38. Flow unit and basis — OPEN.** The rows give flow without a unit and without saying whether
+it is dry and at standard conditions. By size it is cubic metres per hour (about 1.0 to 1.7
+million for a running unit). Which stack belongs to which generating unit is not stated either;
+stacks 5 and 6 carry the tighter NOx limit (100 mg/m3), which fits the two newer 600 MW units.
+The plant's monitoring plan, listed on the same site, should settle both; it will be read during
+the full collection.
+
+**A39. Limits shown are the national standard, not the permit.** The platform lists SO2 200, NOx
+200 or 100 and particulate 30 mg/m3. Start-up and shut-down hours are flagged as over the limit
+(45 stack-hours in the test week) because the oxygen correction inflates readings when the stack
+is nearly all air; these are not real pollution events and Phase 4 will keep them apart.
+
+**A40. Size of the full collection, and git (closes A11) — OPEN.**
+36 months (November 2023 to October 2026) is about 460 requests, about 2 hours 15 minutes at the
+observed 11 to 16 seconds per page plus the pause, and about 260 MB of raw responses.
+Assumed: raw responses stay on disk and out of git; the list of what was fetched (manifest),
+readings.csv and the code are committed. Gansu has data back to January 2019; going beyond 36
+months would add training quarters but is outside the brief, so it is not done unless you ask.
+
+**A41. Publication delay.** The whole test week was published on 4 November 2026, four days after
+the month ended. Phase 6 must count an estimate as available only from the publication date.

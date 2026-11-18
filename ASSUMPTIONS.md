@@ -250,3 +250,36 @@ months would add training quarters but is outside the brief, so it is not done u
 
 **A41. Publication delay.** The whole test week was published on 4 November 2026, four days after
 the month ended. Phase 6 must count an estimate as available only from the publication date.
+
+## Phase 3 full collection (19 Nov 2026) — stopped by a verification code
+
+**A42. The Gansu site asked for a CAPTCHA and collection stopped.**
+The run started at 00:52 on 19 November and worked backwards from October 2026. After 69 pages
+(71 requests including the test week, about 16 minutes), the next request, March 2026 page 5, was
+answered {"result":false,"msg":"验证码不能为空！"} ("verification code must not be empty"). The collector
+saved that answer, recorded the site in logs/stops/ and exited. Nothing was done to get past it and
+the site has not been contacted since. Whether the demand is tied to the number of requests, to
+the visit, or to the time of day is not known, because finding out means contacting the site again.
+
+**A43. What was saved.** Complete months: April to October 2026 (seven months). Partial: 22 to 31
+March 2026, and one page each from November 2023, 2024 and 2025 (kept from Phase 2).
+readings.csv has 24,248 stack-hours. Raw pages are on disk under data/raw/platforms/gansu/hourly/
+(38 MB, not in git); data/raw/platforms/gansu/hourly/manifest.jsonl lists each page fetched.
+A second run over the saved months sends no request and adds no row.
+
+**A44. Consequence for the test — OPEN, your decision.**
+The saved months are exactly Huaneng's two hold-out quarters (Q2 and Q3 2026) plus October. There
+is no complete quarter before April 2026, so no rule can be built from earlier data and Phase 5
+cannot be done as the brief describes. Next sources in the brief's order: IPE (sign-in wall, A31)
+and research datasets (no free one covers the period; the Qingyue Data archive is paid, A31).
+
+**A45. Data-quality points seen in the seven months (for Phase 4 if it goes ahead).**
+The plant published 30% to 99% of possible stack-hours per month. From 21 to 30 September 2026 no
+stack has any row, although the plant was running the day before and the day after: a reporting
+gap, not an outage, and it falls in the last ten days of a hold-out quarter. One flow cell reads
+未知类型 ("unknown type"); 12 oxygen cells and a few pollutant cells are empty. Remarks seen:
+机组启动 (unit starting up, 490 stack-hours), 机组停运 (unit shut down, 114), 机组大修后试验/实验 (tests
+after a unit overhaul, 35).
+
+**A46. Monitoring plan not read.** The plan that should state the flow unit and which stack is
+which unit (A38) is on the same site, so it could not be read after the stop. A38 stays open.

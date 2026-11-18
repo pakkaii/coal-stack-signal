@@ -234,6 +234,13 @@ def main():
                                headers=["X-Requested-With: XMLHttpRequest", f"Referer: {page}"], save_stem=stem,
                                note=f"{plant['plant_en']} waste gas, {y}-{m:02d}, page {pg} of {ROWS} rows")
                 sent += 1
+                if r["status"] == 0 and r["error"]:
+                    # the connection failed before any answer (for example a timeout): one more try, then give up
+                    say(f"  network error on {y}-{m:02d} page {pg} ({r['error'][:80]}); trying once more")
+                    r, data = send(f"{BASE}publishZXJGlist.action?ID={ent}&csrfToken={token}", body=body,
+                                   headers=["X-Requested-With: XMLHttpRequest", f"Referer: {page}"], save_stem=stem,
+                                   note=f"{plant['plant_en']} waste gas, {y}-{m:02d}, page {pg} (second try after a network error)")
+                    sent += 1
                 info = {}
                 try:
                     info = describe(r["saved_as"]) if r["saved_as"] else {}
@@ -263,7 +270,8 @@ def main():
             say(f"{y}-{m:02d} page {pg}/{max(1, math.ceil((total or 0) / ROWS))}: {rec['n_rows']} rows, "
                 f"{rec['first_ts']} .. {rec['last_ts']}  (total {total}; {origin})")
             last_page = pg >= math.ceil((total or 0) / ROWS)
-            reached = rec["first_ts"] is not None and rec["first_ts"] <= want_from
+            # strictly earlier: the first wanted hour can be split across two pages
+            reached = rec["first_ts"] is not None and rec["first_ts"] < want_from
             if last_page or reached or rec["n_rows"] == 0:
                 break
             if rec["last_ts"] and rec["last_ts"] < want_from:

@@ -4,7 +4,7 @@ Tests whether hourly stack-monitoring data from Chinese coal plants can estimate
 output of China Resources Power (836.HK) and Huaneng Power International (902.HK / 600011.SS)
 before the companies publish it.
 
-Status: Phases 0 to 2 done; Phase 3 test week (one plant) done, awaiting review. See ASSUMPTIONS.md for open choices.
+Status: Phases 0 to 2 done; Phase 3 collection stopped on 19 Nov 2026 when the Gansu site asked for a verification code (seven months saved). Awaiting a decision. See ASSUMPTIONS.md for open choices.
 
 ## Folder layout
 
@@ -56,3 +56,6 @@ python3 src/chart_test_week.py 2026-10-25 2026-10-31             # charts/phase3
 | collect_gansu.py, test week, first run | 3 | 40 s |
 | collect_gansu.py, test week, second run | 0 | under 1 s (no rows added) |
 | build_readings.py | 0 | under 1 s |
+| collect_gansu.py, 36-month run (stopped by a verification code at page 70) | 69 | 16 min 28 s |
+| collect_gansu.py over the saved months, second run | 0 | under 1 s (no rows added) |
+| build_readings.py, 75 saved pages | 0 | about 3 s |

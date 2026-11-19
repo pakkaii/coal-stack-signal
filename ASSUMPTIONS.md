@@ -580,3 +580,67 @@ times come from data/reference/releases.csv (Phase 1) and were not re-checked; t
 the next day's date, which is the company's usual dating. (4) The Q3 release file is still named
 902_2026Q3_electricity_sold_UNREAD.pdf although it has now been read. (5) Whether the
 platform's upload time is the first upload or the latest revision is not known.
+
+**A85. Exploratory step after the hold-out, at the owner's request (19 November 2026).** This is
+not a test. 2026 Q2 and Q3 had been seen when it was done, rules.md is unchanged and the Phase 6
+verdict stands. src/explore_variants.py tries a fixed list of seven other ways to use the same
+stack readings, each aimed at one suspected cause of the misses. All are fitted on the nine
+training quarters only. Back-test error (leave-one-out), then the error in 2026 Q2 and Q3:
+- frozen rule: 2.3%; -10.1%, -5.8%
+- each stack scaled to its own full-load level in the quarter, weighted by unit MW
+  ("load per stack"): 2.6%; -3.6%, -1.2%
+- separate coefficients for 330 MW and 600 MW stacks: 2.6%; -6.9%, -5.0%
+- running hours only, flow size ignored: 9.4%; -2.8%, -7.2%
+- coefficient from the previous four quarters: 3.2% (5 quarters); -9.8%, -2.9%
+- separate coefficient for heating quarters: 2.6%; -10.5%, -6.2%
+- flow also corrected for temperature and moisture: 2.1%; -10.3%, -7.5%
+- last year's figure x change in the index: 3.3% (5 quarters); -13.6%, -6.3%
+- simple forecasts: -7.4%, -25.2% and -2.0%, -19.2%
+The settings of "load per stack" (98th percentile of the stack's running hours in the calendar
+quarter, cap 1.05, 200 running hours needed) were written before any result and run once; the
+script was not committed beforehand, so this cannot be shown from the repository.
+
+**A86. What the exploratory step says about the causes.** Supported: meter level changes. Sold
+per index-day moves opposite to the stacks' full-load readings (correlation -0.77 in training),
+and once each stack is scaled to its own level the hold-out quarters fall back inside the
+training range (+1.3 and +0.4 standard deviations, against +4.6 and +2.5 for the frozen rule).
+Partly supported, for Q2 only: unit mix (the 600 MW stacks carried 60% of the gas in 2026 Q2,
+36 to 46% in training); it explains about 3 of the 10 points. Not supported: heat supply,
+measurement basis, a slow drift of the ratio (the change is a jump). A reviewer found the Q2
+improvement comes mostly from the two 600 MW stacks (5 and 6), not from stacks 3, 4 and 6 that
+A63 suspected. The coefficient has a physical reading: the feature is in GWh, and 0.0084 means
+electricity sold = 84% of (rated MW x estimated load x hours), against about 93% for a perfect
+measure.
+
+**A87. Why "load per stack" is a candidate and not a result.** (1) It was picked by the hold-out.
+On the training quarters it is no better than the frozen rule (2.6% against 2.3%), so training
+evidence alone would not have chosen it; across variants the back-test error does not predict the
+hold-out error. Its 2.4% hold-out average is a best-of-seven number, not an expected error.
+(2) It still fails the project's own test: 2026 Q2 at -3.6% loses to the better simple forecast
+(-2.0%). A reviewer ran 312 combinations of its settings: none beats both simple forecasts in
+both quarters (Q2 error is -10.1% to -2.3%, always negative); all 312 have a smaller hold-out
+error than the frozen rule (1.6 to 7.4%, median 3.3%). So the result is not an accident of the
+settings, and the claim that survives is "smaller error than the frozen rule", not "passes".
+(3) What matters is structure: the level must be re-estimated close in time (a fixed level gives
+-9.6%, -4.4%, the frozen rule again), units must be weighted by MW (equal weights: -14.6% in Q2),
+and all six stacks used (stacks 1, 2, 5: +11% in Q3). Cap and minimum hours change nothing.
+(4) It cannot tell a meter that reads lower from a unit that never reached full load in the
+quarter. In a quarter of deep part-load running the estimate would be too high. (5) Its own
+ratio drifts upward through training; fitted only on earlier quarters it was too low in seven
+quarters of seven (-0.7 to -3.8%). (6) Q3 is still the impaired quarter: with the two fills
+fixed in rules.md its Q3 error is -3.0% and -5.3%, not -1.2%. (7) One level per quarter does not
+handle a meter step inside a quarter (stack 4 stepped during 2026 Q2).
+What it does better beyond the two quarters: with the season removed its correlation with
+electricity sold is 0.89 on training (frozen index 0.69), and it got the direction of the
+year-on-year change right in 5 of 5 training quarters (frozen index 3 of 5), 7 of 7 with the
+hold-out. A version with a trailing 90-day level, usable before the quarter ends, does as well
+(2.5%; -3.5%, -0.4%).
+
+**A88. Next clean test.** Nothing is frozen yet for a second rule; that is the owner's decision.
+The next unseen figure is 2026 Q4, which Huaneng should release in mid-January 2027; it needs
+the November and December 2026 readings, which only the owner can collect (A56). A reviewer's
+estimate of what would count as evidence: a method with no skill wins "beats both" in 4 quarters
+of 4 about 6% of the time, so at least four or five clean quarters are needed. How this step was
+checked: three offline reviewers (code audit with an independent re-implementation that matched
+every figure and found no look-ahead; a 312-setting stress test; a statistician). Labels
+corrected after review: the load feature is in GWh, not "MW-days".

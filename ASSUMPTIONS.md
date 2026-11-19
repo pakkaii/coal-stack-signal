@@ -457,3 +457,15 @@ shut-down hours count as zero. The brief-as-written version (`as_written`) stays
 index file as a comparison. (2) The meter level steps (A63) are not corrected: Phase 5 builds the
 rule on the index as it stands and also shows it without stacks 3, 4 and 6. The owner first wrote
 "1a and 1b" and then confirmed the meaning as 1a and 2a.
+
+**A71. Monitoring plans read (closes A46; A38 partly).** The owner downloaded three versions of the
+plant's self-monitoring plan 自行监测方案 from the Gansu site (created 28 Oct 2020, 18 Dec 2024 and
+16 Jan 2026); they are in data/raw/platforms/gansu/monitoring_plan/ with the text I extracted.
+What they settle: the NOx limit is 200 mg/m3 for units 1 to 4 and 100 for units 5 and 6, which
+confirms that monitoring points 5 and 6 are the two 600 MW units. Flue gas velocity is measured by
+Pitot tube pressure difference 皮托管压差法 (2025 plan); the plant runs a comparison test on the
+automatic monitors every quarter. All units discharge through a 240 m chimney, which fits points 5
+and 6 seeing each other's gas (A68). What they do not say: whether the published flow is standard
+dry, its unit, any meter model, or any meter replacement or re-setting date. So the level steps
+(A63) stay unexplained. My reading, not evidence: Pitot-type meters are re-set after comparison
+tests, which would produce steps like these; the quarterly test reports, if published, would show it.

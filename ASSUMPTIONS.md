@@ -517,3 +517,66 @@ was moved from data/raw/hkex/ to data/raw/hkex/holdout_unread/ without being ope
 did not exist under that name in the repository listing, so it was created; this settles the
 stale path noted in A77. That release was seen once during the search in Phase 1 (A5); no rule
 exists for China Resources Power, so it plays no part in the Phase 6 test.
+
+**A80. Phase 6 result: the rule failed 2026 Q2 and passed 2026 Q3 (19 November 2026).** Opened
+after rules.md was committed (a46fe96). Huaneng's coal-fired electricity sold in Gansu 甘肃,
+100 million kWh:
+- 2026 Q2: published 18.85 (released 15 July, 15 days after the period end). Index rule 16.95,
+  error -10.1%. Same quarter last year 17.46 (-7.4%). Last year x last quarter's growth 18.48
+  (-2.0%). The index lost to both, and by the wording in rules.md a miss of 10% counts against
+  the rule. The index fell 6.8% on a year earlier while the company's figure rose 8.0%.
+- 2026 Q3: published 27.76, up 33.6% on a year earlier (released 14 October, 14 days after the
+  period end). Index rule 26.16, error -5.8%. Simple forecasts 20.77 (-25.2%) and 22.42
+  (-19.2%). The index won by a wide margin. The jump I expected to be a data fault (A76) was real.
+- Sample size: two quarters, one plant, one company, one province. One win and one loss.
+By the rule's own test ("useful only if it beats both") it is not confirmed.
+
+**A81. What the two quarters show beyond win and loss.** (a) The coefficient 0.4095 was too low
+in both quarters. Sold divided by index-days was 0.393 to 0.419 in the nine training quarters and
+0.455 and 0.435 in the hold-out; the rule's error has moved one way since 2025 Q1 (+4.4, +4.5,
++0.7, -1.8, -2.6, -10.1, -5.8%). The "about ±5%" expectation in rules.md was too optimistic:
+hold-out errors average 8%, against 2.3% in the back-test. The cause is not known. Candidates
+that a reviewer looked at, none tested: meter level changes (A63), a larger share of output from
+the two 600 MW units in Q2 (59% of gas volume against 35 to 46% in training), a change in
+electricity per unit of gas. (b) The Q3 error of -5.8% flatters the rule. The ten missing days
+were filled with the quarter's mean (index 0.69), but the days either side were lower (0.57
+before, 0.28 after), so the fill pushed the estimate up and offset part of the low coefficient.
+The two alternatives fixed in advance give -7.6% and -9.8%. All three still beat the simple
+forecasts by 9 points or more, so the Q3 win does not depend on the fill. (c) The three-stack
+check was worse in Q2 (-13.5%) and off the other way in Q3 (+10.0%). Nothing was changed after
+the figures were seen.
+
+**A82. Timing in the hold-out.** 2026 Q2: the whole quarter was on the platform on 13 July, 2.1
+days before the release, and the estimate from rows published by the day before the release is
+the same 16.95. 2026 Q3: the quarter was never complete on the platform (rows stop at 20
+September; the upload was on 23 September), so there is no lead in the sense used for training.
+The estimate available the day before the release is the same 26.16, and it was in fact
+available from 23 September, a week before the quarter ended, at the price of ten missing days.
+
+**A83. Revenue.** No revenue for Huaneng's coal plants in Gansu is published in any quarterly
+document, so there is no published figure to test against. The reference used is published
+volume x the company-wide average settlement tariff in the quarter's own release, which is a
+year-to-date average for all fuels and provinces. Estimated revenue = estimated volume x the
+tariff in the previous release (rules.md). Q2: RMB 781 million against 873 million, error -10.5%
+= volume -10.1% and price -0.5%. Q3: RMB 1,211 million against 1,298 million, error -6.7% =
+volume -5.8% and price -1.0%. Added after the rule was frozen, as extra information only: with a
+quarter-only tariff worked back from the year-to-date figures (465.39 and 475.75 RMB/MWh, not
+published) the price errors are -1.0% and -2.7%. Nearly all the revenue error is volume error;
+the price side is not a real test, because the tariff is not Gansu coal's.
+
+**A84. How Phase 6 was run and checked; weak points in the audit trail.** src/run_holdout_test.py
+refuses to run unless rules.md is committed, and stops unless it reproduces the four frozen
+estimates from the readings before it opens a release. Three offline reviewers: a second reader
+re-read both releases and matched every figure; an auditor confirmed rules.md, the index code
+and readings.csv were unchanged since the proposal, and recomputed every error; a statistician
+supplied A81. Weak points they found, recorded as they are: (1) the test script was not
+committed before the hold-out was opened, and I edited it after figures had been read: once to
+fix the tariff reader, which crashed on the first-half release, and once after review to stop
+reporting a "21.3 day lead" for Q3 and to write the flags into the output file. No value that
+decides the result changed; all of them are in the committed rules.md. (2) The Q3 alternatives
+25.66 and 25.04 are typed in from rules.md; no script produces them. The auditor's own
+recomputation gives 25.66 and 25.03 to 25.07, so the reported -9.8% could be -9.7%. (3) Release
+times come from data/reference/releases.csv (Phase 1) and were not re-checked; the PDFs carry
+the next day's date, which is the company's usual dating. (4) The Q3 release file is still named
+902_2026Q3_electricity_sold_UNREAD.pdf although it has now been read. (5) Whether the
+platform's upload time is the first upload or the latest revision is not known.

@@ -1,0 +1,5 @@
+﻿quarter,estimated_volume_100m_kwh,tariff_used_rmb_per_mwh,tariff_used_covers,estimated_revenue_rmb_million,published_volume_100m_kwh,reference_tariff_rmb_per_mwh,reference_tariff_is,reference_revenue_rmb_million,revenue_error_pct,volume_error_pct,price_error_pct
+2026 Q2,16.95,460.73,first quarter of 2026,781,18.85,463.02,tariff printed in the quarter's own release (first half of 2026),873,-10.5,-10.1,-0.5
+2026 Q2,16.95,460.73,first quarter of 2026,781,18.85,465.39,quarter-only tariff worked back from the year-to-date figures,877,-11.0,-10.1,-1.0
+2026 Q3,26.16,463.02,first half of 2026,1211,27.76,467.63,tariff printed in the quarter's own release (first three quarters of 2026),1298,-6.7,-5.8,-1.0
+2026 Q3,26.16,463.02,first half of 2026,1211,27.76,475.75,quarter-only tariff worked back from the year-to-date figures,1321,-8.3,-5.8,-2.7

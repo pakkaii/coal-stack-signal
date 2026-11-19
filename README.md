@@ -4,7 +4,7 @@ Tests whether hourly stack-monitoring data from Chinese coal plants can estimate
 output of China Resources Power (836.HK) and Huaneng Power International (902.HK / 600011.SS)
 before the companies publish it.
 
-Status: Phases 0 to 5 done for one plant, Huaneng Pingliang (Gansu). Phase 5: rules.md proposes estimate = 0.4095 x index-days for Huaneng's coal-fired electricity sold in Gansu; on nine training quarters the error is 2.3% against 7.7% and 7.2% for two simple forecasts, but most of the fit is seasonal and it holds for one index version only (A75). The hold-out quarters (2026 Q2, Q3) are not opened. Open: meter level steps (A63), copied rows (A62). See ASSUMPTIONS.md.
+Status: Phases 0 to 6 done for one plant, Huaneng Pingliang (Gansu). rules.md fixes estimate = 0.4095 x index-days for Huaneng's coal-fired electricity sold in Gansu (back-test error 2.3% on nine training quarters). Phase 6 hold-out test (`python src/run_holdout_test.py`, then `python src/chart_holdout.py`; about 2 minutes): 2026 Q2 missed by 10.1% and lost to both simple forecasts; 2026 Q3 missed by 5.8% and beat both (25.2% and 19.2%). One win, one loss, two quarters: not confirmed. See ASSUMPTIONS.md A80 to A84. Phase 7 (report.md) not started.
 
 ## Folder layout
 

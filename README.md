@@ -4,12 +4,66 @@ Tests whether hourly stack-monitoring data from Chinese coal plants can estimate
 output of China Resources Power (836.HK) and Huaneng Power International (902.HK / 600011.SS)
 before the companies publish it.
 
-Status: all seven phases done for one plant, Huaneng Pingliang (Gansu). Read report.md first. rules.md fixes estimate = 0.4095 x index-days for Huaneng's coal-fired electricity sold in Gansu (back-test error 2.3% on nine training quarters). Hold-out test (`python src/run_holdout_test.py`, then `python src/chart_holdout.py`; about 2 minutes): 2026 Q2 missed by 10.1% and lost to both simple forecasts; 2026 Q3 missed by 5.8% and beat both (25.2% and 19.2%). One win, one loss: not confirmed. Exploratory comparison of seven variants after the test (`python src/explore_variants.py`, `python src/chart_variants.py`; about 2 minutes). A second rule is frozen in rules2.md for 2026 Q4 onward (rebuild readings.csv after collecting new months, then `python src/rule2_estimate.py 2026-12-31`; about 2 minutes). See ASSUMPTIONS.md A80 to A90.
+**Status (19 November 2026): all seven phases done. Result: not confirmed.** The full write-up is
+[report.md](report.md); every choice and gap is numbered in [ASSUMPTIONS.md](ASSUMPTIONS.md).
+
+## Findings
+
+**1. Only one plant could be tested.** Of 23 provincial monitoring platforms, 4 loaded from Singapore
+and only Gansu 甘肃 gave usable hourly history. That is one plant: Huaneng's Pingliang 华能平凉 power
+station, 2.8% of Huaneng's coal capacity and none of China Resources Power's. The test target is
+Huaneng's coal-fired electricity sold in Gansu, which this one plant fully explains.
+
+![Which provincial platforms loaded](charts/phase2_platform_check.png)
+
+**2. The readings needed heavy cleaning.** 36 months were collected (November 2023 to October 2026):
+129,413 stack-hours, 82% of those possible. The platform publishes nothing while a unit is shut down,
+so gaps mostly mean "off" and are counted as zero. The flow meters also change level over time, which
+turned out to matter most.
+
+![Monthly plant index](charts/phase4_plant_index_pingliang.png)
+
+**3. The rule fitted the past well, mostly because of the season.** The rule fixed in
+[rules.md](rules.md) is estimate = 0.4095 x index-days. On nine training quarters its error was 2.3%,
+against 7.7% and 7.2% for two simple forecasts. But winter is high and spring is low in both series:
+with the season removed, the correlation fell from 0.993 to 0.69.
+
+![Back-test on training quarters](charts/phase5_rule_backtest.png)
+
+**4. On unseen quarters it lost one and won one.** The estimates were committed before the published
+figures were opened. Figures are in 100 million kWh; percentages are errors.
+
+| | 2026 Q2 | 2026 Q3 |
+|---|---|---|
+| Published by Huaneng | 18.85 | 27.76 |
+| Index rule | 16.95 (-10.1%) | 26.16 (-5.8%) |
+| Same quarter last year | 17.46 (-7.4%) | 20.77 (-25.2%) |
+| Last year x last quarter's growth | 18.48 (-2.0%) | 22.42 (-19.2%) |
+| Index beat both simple forecasts? | No | Yes |
+
+The Q3 win was large: output rose 33.6% on a year earlier, the index estimated a 26% rise, and neither
+simple forecast could see it. But Q3 was missing ten days of readings, and two quarters from one plant
+cannot show the index is useful or useless.
+
+![Hold-out test](charts/phase6_holdout_test.png)
+
+**5. The likely cause of the miss is the flow meters, and a second rule is waiting for a clean test.**
+After the test, seven other methods were tried on the same readings. Scaling each stack to its own
+full-load level cuts the errors to -3.6% and -1.2%. This is not a test, because the method was chosen
+with those two quarters already seen, and it still loses 2026 Q2 to the better simple forecast. It is
+frozen in [rules2.md](rules2.md) and will be tested on 2026 Q4, which Huaneng should publish in
+mid-January 2027.
+
+![Variants compared after the test](charts/exploratory_variants.png)
+
+**6. The lead time is thin.** The plant uploads readings in batches, a median of 11 days late, and
+Huaneng publishes its volume about two weeks after the quarter ends. In the one hold-out quarter where
+the full quarter reached the platform first, it did so 2.1 days before the release.
 
 ## Folder layout
 
 ```
-README.md  ASSUMPTIONS.md  rules.md (Phase 5)  report.md (Phase 7)
+README.md  ASSUMPTIONS.md  rules.md (Phase 5)  rules2.md (second rule, untested)  report.md (Phase 7)
 plants.csv            Phase 1: one row per consolidated coal plant
 readings.csv          Phase 3: hourly stack readings
 src/                  one script per step, run in order
@@ -47,6 +101,11 @@ python3 src/chart_plant_index.py         # charts/phase4_plant_index_pingliang.p
 python3 src/build_company_figures.py     # Phase 5: Huaneng Gansu coal sales, training quarters only (downloads missing releases)
 python3 src/build_rule.py                # Phase 5: quarterly index and back-test of the rule
 python3 src/chart_rule.py                # charts/phase5_rule_backtest.png
+python3 src/run_holdout_test.py          # Phase 6: hold-out test; refuses to run unless rules.md is committed
+python3 src/chart_holdout.py             # charts/phase6_holdout_test.png
+python3 src/explore_variants.py          # exploratory, after the test: seven other methods compared
+python3 src/chart_variants.py            # charts/exploratory_variants.png
+python3 src/rule2_estimate.py 2026-12-31 # second rule (rules2.md); run after collecting new months and rebuilding readings.csv
 python3 src/page_text.py <saved .html>   # prints the readable text of a saved page; sends nothing
 ```
 
@@ -75,3 +134,6 @@ python3 src/page_text.py <saved .html>   # prints the readable text of a saved p
 | chart_plant_index.py | 0 | about 3 s |
 | build_company_figures.py, first run | 7 | about 1 min |
 | build_rule.py | 0 | about 12 s |
+| run_holdout_test.py, first run | 1 | about 2 min |
+| explore_variants.py | 0 | about 2 min |
+| rule2_estimate.py | 0 | about 2 min |

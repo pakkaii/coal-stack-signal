@@ -1,0 +1,18 @@
+HTTP/1.1 200 
+Server: trp/1.13.6.2[f7c2ed4:1029:3f0a7ab:1032:20220223]
+Date: Thu, 19 Nov 2026 14:57:12 GMT
+Transfer-Encoding: chunked
+Connection: keep-alive
+Set-Cookie: JSESSIONID=332FCF27470EA7A819AE1041B42EC437;path=/qygkzxjc;HttpOnly; HttpOnly; secure
+Cache-Control: no-cache
+Pragma: no-cache
+Expires: Wed, 31 Dec 1969 23:59:59 GMT
+P3P: CP="IDC DSP COR CURa ADMa OUR IND PHY ONL COM STA"
+ContentType: text/json
+X-XSS-Protection: 1; mode=block
+Strict-Transport-Security: max-age=63072000; includeSubdomains; preload
+Referrer-Policy: origin
+X-Permitted-Cross-Domain-Policies: master-only
+X-Download-Options: noopen
+Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+

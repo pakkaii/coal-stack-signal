@@ -677,3 +677,44 @@ missing weak points were added. Not corrected, noted here: A61 says the as-writt
 value in 11 months, the monthly file shows 12; A5 and A79 place the one viewing of the China
 Resources Power October release in Phase 0 and Phase 1 respectively (A5 is the original note).
 The brief's "one chart of each company's index" is met for Huaneng in Gansu only.
+
+## After the report: other plants (19 November 2026)
+
+**A91. Hunan 湖南: decoding accepted by the owner, then the site asked for a CAPTCHA (closes A26).**
+The owner said to go ahead with Hunan, which settles A26: saved responses are decoded offline with
+the key the site's own public script carries. A one-week test (25 to 31 October 2026, the twelve
+target boilers, 84 requests planned) was started through the usual queue, one request every 2 to 5
+seconds. After 31 data pages the 32nd was answered {"msg":"访问频次异常","code":1220} ("abnormal
+access frequency"), which is the site's signal to show a click-CAPTCHA. The collector saved the
+answer, marked hunan.jointsky.com in logs/stops/ and exited. Nothing was retried. The full
+collection would need about 17,000 such requests, so Hunan cannot be collected within the
+project's rules; slowing down or spreading requests to stay under the check would be working
+around it (the same reasoning as A56). Saved: 31 boiler-days, 744 boiler-hours
+(data/readings/readings_hunan.csv). What the sample shows: the site publishes no flow, but mass
+emitted / concentration gives the same hourly volume from SO2, NOx and dust (median spread 0.0%
+on running boilers), so the derived flow is sound where a boiler is running.
+
+**A92. Hubei 湖北: forward collection started.** src/collect_others.py hubei asks the public map
+page for each target stack's latest daily mean: 21 air monitoring points at five plants (Huaneng
+Yangluo 阳逻, Jingmen 荆门, Yingcheng 应城; China Resources Power Puqi 蒲圻 and Yichang 宜昌), 21
+requests, about 90 seconds. First pull: 19 points answered with data dated 18 November 2026, two
+(a duplicate Puqi unit 6 record and an offline Yingcheng inlet) with none. The site gives flow,
+oxygen, temperature, moisture and velocity as daily means, with no history, so a day not
+collected is lost. China Resources Xiantao 仙桃 is not on the page. Points include some that
+are not chimneys (inlets, a "TEST" record is skipped); which to use is a cleaning decision for
+later.
+
+**A93. Shanghai 上海: forward collection is possible but thin.** One request returns one plant
+and one hour. First pull, 17 November 2026: 72 requests (three plant entries x 24 hours), about 6
+minutes, 334 rows. Two limits found: (1) each hour carries only a few of the items, so in 24
+hours the load rate 负荷率 appears in 1 to 6 hours per outlet and the standard flow 标态风量 in 1
+to 5; (2) only one unit per plant entry has a chimney-side outlet listed (Second plant unit 1,
+No.1 plant unit 6, Shidongkou Power Generation unit 4), so at most three of the site's units
+are seen. The site does publish load rate and active power 有功功率 directly, which no other
+source does. Assumed: worth collecting daily for now because it costs little; whether a few
+samples a day for three units can make an index is unknown until some weeks exist.
+
+**A94. Not yet scheduled.** The Hubei and Shanghai pulls were each run once by hand. A daily
+schedule on the owner's machine has not been set up; it changes the machine's settings and
+needs the owner's say-so. Raw responses for the three sources are small (about 3 MB) and are
+committed.

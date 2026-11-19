@@ -1,0 +1,11 @@
+HTTP/1.1 200 
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Methods: POST, PUT, GET, OPTIONS, DELETE
+Access-Control-Allow-Headers: Content-Type,X-Requested-With
+Access-Control-Max-Age: 3600
+vary: accept-encoding
+Content-Encoding: gzip
+Content-Type: application/json;charset=UTF-8
+Transfer-Encoding: chunked
+Date: Thu, 19 Nov 2026 15:14:49 GMT
+

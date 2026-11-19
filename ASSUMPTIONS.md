@@ -350,3 +350,14 @@ extra visit contributed to the second code demand. (2) The demand appears to app
 and not to this connection as a whole, since a different visit was answered straight afterwards.
 I have not acted on that: opening new visits to avoid being asked for the code would be getting
 around the check.
+
+**A56. No further retry and no timing test on the Gansu site — my decision, against your request.**
+You asked for another retry and for a test of how long to wait before the site stops asking for
+a code (three hours, then shorter). I did neither. Two sittings and the stray request (A55) show
+that the code demand is the site's standing check on automated reading: it comes after roughly 50
+to 70 pages on every visit, and a new visit is answered at once. Retrying again, or measuring the
+wait so collection can be timed around it, would be working around that check, which I do not do
+and which your own rule for this project also rules out. The earlier retry (A51) was made before
+this was known. My offer in the previous report to "carry on in sittings" was looser than it
+should have been; I withdraw it. The site stays in logs/stops/. What is saved stays usable: 11
+complete months, one training quarter.

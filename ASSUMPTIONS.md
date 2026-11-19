@@ -361,3 +361,11 @@ and which your own rule for this project also rules out. The earlier retry (A51)
 this was known. My offer in the previous report to "carry on in sittings" was looser than it
 should have been; I withdraw it. The site stays in logs/stops/. What is saved stays usable: 11
 complete months, one training quarter.
+
+**A57. Third sitting, run by you (19 Nov 2026, 13:13 to 13:31).** You lifted the stop marker and
+ran the collector yourself; I sent nothing. It saved 62 pages (58,640 platform rows) in 18 minutes,
+from November 2025 back to the second page of May 2025, then the site asked for a code at May 2025
+page 3 and the collector stopped and re-marked the site. Saved now: June 2025 to October 2026
+complete (17 months), 60,615 stack-hours in readings.csv. Complete training quarters for Huaneng:
+Q3 2025, Q4 2025 and Q1 2026. Sittings so far ended after 69, 52 and 62 pages. About 200 pages
+remain for the 36-month window (my estimate from the average month).

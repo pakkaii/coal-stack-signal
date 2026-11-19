@@ -4,7 +4,7 @@ Tests whether hourly stack-monitoring data from Chinese coal plants can estimate
 output of China Resources Power (836.HK) and Huaneng Power International (902.HK / 600011.SS)
 before the companies publish it.
 
-Status: Phases 0 to 2 done; Phase 3 collection is partial. The Gansu site asked for a verification code twice on 19 Nov 2026 (after 69 and then 52 pages); December 2025 to October 2026 is saved for Huaneng Pingliang (11 months, one training quarter). The paid archive (Qingyue Data) was checked from its public pages: cheap, covers Gansu, flow probably not included (A47-A49). Awaiting a decision. See ASSUMPTIONS.md for open choices.
+Status: Phases 0 to 2 done; Phase 3 collection is partial. The Gansu site asks for a verification code after 50 to 70 pages per visit; June 2025 to October 2026 is saved for Huaneng Pingliang (17 months, three training quarters) after three sittings, the third run by the owner (A51-A57). The paid archive (Qingyue Data) was checked from its public pages: cheap, covers Gansu, flow probably not included (A47-A49). See ASSUMPTIONS.md for open choices.
 
 ## Folder layout
 

@@ -14,6 +14,7 @@ Everything below is fixed. Nothing is fitted when this runs.
 
   python src/rule2_estimate.py                 # all quarters in the collected window
   python src/rule2_estimate.py 2026-12-31      # extend the window to this date once new months are collected
+  python src/rule2_estimate.py 2026-10-31 2019-01-01   # also start the window earlier (backward test)
 """
 import collections
 import datetime
@@ -36,10 +37,12 @@ MIN_COUNTED_DAYS = 78
 TRAINING_SCALE = {"1": 1376317.377, "2": 1360250.083, "3": 1409806.590, "4": 1404015.849, "5": 2183749.174, "6": 2728775.761}
 
 
-def features(window_end=None):
+def features(window_end=None, window_start=None):
     """{quarter: {"days", "counted", "load_gwh", "load_gwh_trailing"}}"""
     if window_end:
         bp.WINDOW_END = datetime.datetime.combine(window_end, datetime.time(23))
+    if window_start:                                   # for the backward test on 2019 to 2023 (rules2_backtest.md)
+        bp.WINDOW_START = datetime.datetime.combine(window_start, datetime.time(0))
     by, _ = bp.load()
     hours = [bp.WINDOW_START + i * bp.H for i in range(int((bp.WINDOW_END - bp.WINDOW_START) / bp.H) + 1)]
     cells = bp.classify(by, hours)
@@ -96,7 +99,8 @@ def features(window_end=None):
 def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     end = datetime.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else None
-    f, scales = features(end)
+    start = datetime.date.fromisoformat(sys.argv[2]) if len(sys.argv) > 2 else None
+    f, scales = features(end, start)
     print("training scales:", {k: round(v, 1) for k, v in scales.items()})
     print(f"{'quarter':8s} {'counted':>9s} {'load-GWh':>9s} {'estimate':>9s} {'trailing-90 check':>18s}")
     for q in sorted(f):

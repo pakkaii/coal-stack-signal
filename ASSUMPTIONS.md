@@ -743,3 +743,17 @@ province totals, 2017 to 2020), Carbon Monitor (country or province), Li et al. 
 figures are the national total shared out by capacity). Company releases for 2014 to 2017 were
 not looked up, since the data side fails first. Not checked: whether any of these papers' authors
 would share raw hourly data on request.
+
+**A97. Backward test of the second rule on 2019 to 2023 (set up 19 November 2026).** The owner
+chose to extend the Pingliang history back to January 2019, the earliest the Gansu platform
+offers. The test rules are fixed in rules2_backtest.md, committed before any of those readings
+exist. Done so far: one request to the Hong Kong exchange for Huaneng's announcement list for
+December 2018 to October 2023 (data/raw/hkex/titles_902_2018_2023.json), and 20 releases
+downloaded to sources/company_filings/huaneng_backtest_unread/ (January 2019 to October 2023).
+Each was checked by a script that masks every digit: all 20 print a "Coal-fired" row under "Gansu
+Province". No figure was read. Format notes for later: 2019 and 2020 releases print power
+generation and electricity sold side by side; most are in billion kWh, the January 2022 and
+January 2023 ones in 100 million kWh. src/rule2_estimate.py gained an optional start date for
+its window; with the window opened to 2019 and no new readings, every existing quarter's
+estimate is unchanged. Collection is the owner's to run, as before (A56): I do not contact the
+Gansu site. About 58 months remain, which at the earlier pace is roughly 600 to 650 pages.

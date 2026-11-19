@@ -1,0 +1,356 @@
+Hong Kong Exchanges and Clearing Limited and The Stock Exchange of Hong
+Kong Limited take no responsibility for the contents of this announcement, make no
+representation as to its accuracy or completeness and expressly disclaim any liability
+whatsoever for any loss however arising from or reliance upon the whole or any part of
+the contents of this announcement.
+
+              ANNOUNCEMENT ON ELECTRICITY SOLD IN
+                          THE FIRST QUARTER OF 2025
+
+This announcement is made pursuant to Rule 13.10B of the Rules Governing the
+Listing of Securities on The Stock Exchange of Hong Kong Limited.
+According to the preliminary statistics of Huaneng Power International, Inc. (the
+"Company"), the total electricity sold by the Company's operating power plants
+within China on a consolidated basis amounted to 106.633 billion kWh in the first
+quarter of 2025, representing a year-on-year decrease of 5.66%. For the first quarter of
+2025, the average on-grid electricity settlement price of the Company's power plants
+within China amounted to RMB488.19 per MWh, representing a decrease of 1.96%
+over the same period last year. The proportion of electricity sold through market-based
+transactions in the first quarter of 2025 reached 84.85%, representing a decrease of 1.75
+percentage points over the same period last year.
+In the first quarter, the Company continued to push forward its green and low-carbon
+transformation, with the continued growth in installed wind and photovoltaic power
+capacity, resulting in a year-on-year increase in new energy power generation.
+However, due to factors such as a loose supply-demand balance, a nationwide increase
+in new energy installed capacity, and a decline in the Company's share of installed
+coal-fired capacity, the utilisation hours of the Company's coal-fired units further
+decreased. As a result, coal-fired power generation declined year-on-year, leading to
+an overall decrease in the Company's total power generation.
+
+                                                         ­1­
+The on-grid electricity output of the Company's power plants in different regions
+within the PRC (measured in 100 million kWh) was as follows:
+
+                                 Electricity sold
+
+                                 January to Year-on-Year
+
+Types of generation/Region       March 2025        Change
+Coal-fired
+Combined cycle                   829.37            -10.11%
+Wind-power
+PV                               76.01             6.24%
+Hydro-power
+Biomass power                    109.12            8.81%
+Heilongjiang Province
+Coal-fired                       48.71             51.21%
+Wind-power
+PV                               1.02              -44.21%
+Biomass power
+Jilin Province                   2.11              15.99%
+Coal-fired
+Wind-power                       32.22             1.73%
+Hydro-power
+PV                               24.76             4.62%
+Biomass power
+Liaoning Province                6.39              -4.72%
+Coal-fired
+Wind-power                       0.60              -21.17%
+Hydro-power
+PV                               0.47              -12.97%
+Inner Mongolia
+Wind-power                       32.41             12.07%
+PV
+Hebei Province                   18.27             0.77%
+
+Coal-fired                       12.36             27.76%
+Wind-power
+PV                               0.06              9.18%
+
+                                 0.98              55.28%
+
+                                 0.74              72.94%
+
+                                 46.23             6.69%
+
+                                 36.74             3.71%
+
+                                 8.89              20.74%
+
+                                 0.05              525.47%
+
+                                 0.55              3.57%
+
+                                 1.84              -10.85%
+
+                                 1.80              -13.17%
+
+                                 0.05              {
+
+                                 37.34             8.13%
+
+                                 28.41             -1.89%
+                                  2.18             54.32%
+                                  6.75             62.14%
+
+                            ­2­
+                                 Electricity sold
+
+                                 January to Year-on-Year
+
+Types of generation/Region       March 2025        Change
+Gansu Province
+Coal-fired                       32.70             -2.81%
+Wind-power
+Ningxia                          28.05             -3.97%
+PV
+Beijing                          4.66              4.77%
+Coal-fired
+Combined cycle                   0.04              9.70%
+Tianjin
+Coal-fired                       0.04              9.70%
+Combined cycle
+Wind-power                       21.61             -3.23%
+PV
+Shanxi Province                  0.52              -54.25%
+Coal-fired
+Combined cycle                   21.10             -0.52%
+Wind-power
+PV                               13.71             -11.72%
+Shandong Province
+Coal-fired                       11.56             -3.43%
+Wind-power
+PV                               1.80              -48.42%
+Biomass power
+Henan Province                   0.23              {
+Coal-fired
+Combined cycle                   0.12              87.31%
+Wind-power
+PV                               29.37             0.74%
+Jiangsu Province
+Coal-fired                       11.21             -15.35%
+Combined cycle
+Wind-power                       11.37             4.88%
+PV
+                                 2.14              14.28%
+
+                                 4.66              45.25%
+
+                                 166.32            -16.38%
+
+                                 148.40            -19.32%
+
+                                 10.83             6.87%
+
+                                 6.18              55.89%
+
+                                 0.90              5.63%
+
+                                 57.43             -5.89%
+
+                                 44.52             -11.24%
+
+                                 0.32              58.37%
+
+                                 10.82             13.89%
+
+                                 1.77              52.22%
+
+                                 92.89             -18.58%
+
+                                 61.03             -25.48%
+
+                                 14.34             9.48%
+
+                                 12.37             -21.33%
+
+                                 5.16              52.46%
+
+                            ­3­
+                                 Electricity sold
+
+                                 January to Year-on-Year
+
+Types of generation/Region       March 2025        Change
+Shanghai
+Coal-fired                       54.41             -3.72%
+Combined cycle
+PV                               51.71             -5.52%
+Chongqing
+Coal-fired                       2.52              48.75%
+Combined cycle
+Wind-power                       0.18              113.04%
+PV
+Zhejiang Province                42.00             5.19%
+Coal-fired
+Combined cycle                   32.21             -1.85%
+Wind-power
+PV                               8.86              49.03%
+Hubei Province
+Coal-fired                       0.89              -21.70%
+Wind-power
+Hydro-power                      0.04              39.21%
+PV
+Hunan Province                   82.92             6.52%
+Coal-fired
+Wind-power                       68.54             0.25%
+Hydro-power
+PV                               3.35              115.38%
+Jiangxi Province
+Coal-fired                       10.05             40.99%
+Wind-power
+PV                               0.99              23.23%
+Anhui Province
+Coal-fired                       36.64             -12.35%
+Wind-power
+Hydro-power                      31.01             -15.78%
+PV
+                                 1.70              -5.24%
+
+                                 0.22              -57.94%
+
+                                 3.71              38.98%
+
+                                 23.12             -1.80%
+
+                                 19.51             2.16%
+
+                                 2.16              -27.77%
+
+                                 0.45              -51.90%
+
+                                 0.99              94.46%
+
+                                 72.17             -4.24%
+
+                                 64.54             -7.64%
+
+                                 2.51              -3.84%
+
+                                 5.12              78.12%
+
+                                 24.87             21.12%
+
+                                 16.16             8.80%
+
+                                 3.88              37.04%
+
+                                 0                 -100%
+
+                                 4.83              81.15%
+
+                            ­4­
+                                 Electricity sold
+
+                                 January to Year-on-Year
+
+Types of generation/Region       March 2025        Change
+Fujian Province
+Coal-fired                       30.15             -23.78%
+PV
+Guangdong Province               29.26             -24.89%
+Coal-fired
+Combined cycle                   0.89              48.51%
+Wind-power
+PV                               62.53             2.07%
+Guangxi
+Combined cycle                   48.64             -0.89%
+Wind-power
+PV                               6.93              -9.84%
+Yunnan Province
+Coal-fired                       6.15              48.19%
+Wind-power
+Hydro-power                      0.80              137.02%
+PV
+Guizhou Province                 2.99              2.74%
+Wind-power
+PV                               0.82              27.91%
+Hainan Province
+Coal-fired                       1.82              -14.92%
+Combined cycle
+Wind-power                       0.35              166.00%
+Hydro-power
+PV                               37.28             -14.48%
+Total
+                                 31.89             -15.01%
+
+                                 4.40              -20.69%
+
+                                 0                 {
+
+                                 0.99              90.35%
+
+                                 2.54              -16.35%
+
+                                 0.49              -37.54%
+
+                                 2.05              -8.93%
+
+                                 30.59             4.69%
+
+                                 22.41             -1.71%
+
+                                 4.60              -11.20%
+
+                                 2.40              793.55%
+
+                                 0.25              87.44%
+
+                                 0.94              10.75%
+
+                                 1,066.33          -5.66%
+
+For the first quarter of 2025, Tuas Power Limited in Singapore, a wholly-owned
+subsidiary of the Company, contributed to 18.7% of the total power generation in
+Singapore market, representing a decrease of 3 percentage points compared to the same
+period last year.
+
+                            ­5­
+In the first quarter of 2025, the Company's newly commissioned capacity was as
+follows:
+
+Type of generating units                                                    (in MW)
+
+                                                                       Controllable
+                                                                            installed
+                                                                            capacity
+
+Thermal-power                                                           1,233.2
+Wind-power                                                                 903.7
+PV
+                                                                       1,531.66
+
+Total                                                                  3,668.56
+
+In addition, the capacity of some of the Company's units was adjusted. As a result, as
+of 31 March 2025, the Company's controllable installed power generation capacity
+amounted to 148,673 MW.
+
+                                                      By Order of the Board
+                                             Huaneng Power International, Inc.
+
+                                                        Huang Chaoquan
+                                                       Company Secretary
+
+As of the date of the announcement, the directors of the Company are:
+
+Wang Kui (Executive Director)                Xia Qing
+Wang Zhijie (Executive Director)               (Independent Non-executive Director)
+Huang Lixin (Executive Director)
+Du Daming (Non-executive Director)           He Qiang
+Zhou Yi (Non-executive Director)               (Independent Non-executive Director)
+Li Lailong (Non-executive Director)
+Cao Xin (Non-executive Director)             Zhang Liying
+Li Haifeng (Non-executive Director)            (Independent Non-executive Director)
+Ding Xuchun (Non-executive Director)
+Wang Jianfeng (Non-executive Director)       Zhang Shouwen
+                                               (Independent Non-executive Director)
+
+                                             Dang Ying
+                                               (Independent Non-executive Director)
+
+Beijing, the PRC
+17 April 2025
+
+                                        ­6­
+

@@ -436,7 +436,7 @@ moisture changes the monthly index by 0.005 on average, 0.019 at most.
 the hold-out quarters do not set the scale. A day needs all six stacks usable in at least 20 hours.
 
 **A67. Hold-out quarter Q3 2026 is missing its last ten days.** No stack has a row for 21 to 30
-September 2026 and units were probably shutting down then, so the quarter's index (82 of 92 days)
+September 2026 and units were probably shutting down then, so the quarter's index (79 of 92 days counted; three other days are also left out)
 is likely too high, by something like 4%. rules.md must say how such a quarter is handled.
 
 **A68. Smaller points.** Stacks 5 and 6 see each other's gas when one is off (zero flow, zero dust,
@@ -475,3 +475,37 @@ versions created on 3 and 23 December 2025. Compared line by line with the 16 Ja
 they differ only in waste-water items (whether pH, ammonia, chemical oxygen demand and suspended
 solids are measured automatically or by hand) and the date. Nothing on flue gas flow, the stacks
 or the meters differs. All seven plans on the site have now been read.
+
+## Phase 5 (19 Nov 2026) — rule for Huaneng in Gansu
+
+**A73. Scope of the rule.** One plant was collected, so the only testable target is Huaneng's
+coal-fired electricity sold in Gansu, by quarter. There is no rule for Huaneng in total, for other
+provinces or for China Resources Power, and no with/without-heat comparison.
+
+**A74. Company figures.** Ten electricity-sold releases for 2023 Q4 to 2026 Q1 were read from
+hkexnews.hk (seven downloaded on 19 November, one request at a time). The hold-out releases (first
+half and first three quarters of 2026) were not downloaded or opened; the script refuses them.
+pdftotext scrambles these tables, so values are read by position on the page; a reviewer re-read
+all ten and matched every figure. Prior-year quarters for 2023 are worked back from the printed
+year-on-year change (rounding of about 0.01).
+
+**A75. The proposed rule and its weak points.** See rules.md. Estimate = 0.4095 x index-days.
+Back-test 2.3% mean error against 7.7% and 7.2% for the two simple forecasts (2.8% against 5.1% and
+6.3% on the last five quarters). Weak points, all stated in rules.md: most of the fit is the season;
+the result holds only for all six stacks with shut-downs as zero; the rules for awkward quarters
+were written with the hold-out quarters' index (not their company figures) visible; the lead over
+the company's release is a few days at best.
+
+**A76. 2026 Q3 looks wrong before it is opened.** The frozen estimate, 26.16, is 26% above 2025 Q3,
+larger than any change in the record, and the three-stack check gives 30.53. I expect this quarter
+to miss unless output really jumped. It stays in the test as written.
+
+**A77. Housekeeping found by the reviewers — OPEN.** data/raw/hkex/2026111601199.txt is the China
+Resources Power October 2026 release already seen in Phase 0 (A5); it sits in an ordinary folder
+and should be moved to the hold-out folder before any China Resources Power work. A5 mentions a
+folder data/raw/hkex/holdout_unread/ that a reviewer could not find. I have not opened either.
+
+**A78. How Phase 5 was checked.** Three offline reviewers: one re-read the ten releases and
+reproduced every back-test number; one audited for hold-out leakage (none found) and measured the
+publication lead; one tested how much of the fit is season and how robust the rule is. Their
+points are written into rules.md.

@@ -1,0 +1,338 @@
+Hong Kong Exchanges and Clearing Limited and The Stock Exchange of Hong Kong Limited take no
+responsibility for the contents of this announcement, make no representation as to its accuracy or
+completeness and expressly disclaim any liability whatsoever for any loss however arising from or
+reliance upon the whole or any part of the contents of this announcement.
+
+                                                    (Stock Code: 902)
+
+                    ANNOUNCEMENT ON ELECTRICITY SOLD IN
+                                THE FIRST QUARTER OF 2024
+
+This announcement is made pursuant to Rule 13.10B of the Rules Governing the Listing of Securities
+on The Stock Exchange of Hong Kong Limited.
+According to the preliminary findings of Huaneng Power International, Inc. (the "Company"), for the
+first quarter of 2024, the Company's total electricity sold by power plants within China on a
+consolidated basis amounted to 113.036 billion KWh, representing an increase of 5.63% over the
+same period last year. For the first quarter of 2024, the Company's average on-grid electricity
+settlement price by its power plants within China amounted to RMB497.97 per MWh, representing a
+decrease of 3.99% over the same period last year. The ratio of Company's market-based electricity
+sold in the first quarter of 2024 reached 86.60%, representing a decrease of 0.18 percentage points
+over the same period last year.
+The main reasons for the increase in the electricity sold by the Company in the first quarter were that
+(a) in the first quarter of 2024, the electricity consumption nationwide maintained steady growth,
+prompting the electricity generation volume to increase year-on-year; (b) during the heating season,
+the Company's coal-fired plant operated at a higher capacity load, and the power generation of the
+coal-fired plant grew year-on-year; and (c) the Company continued to push forward the green and
+low-carbon transformation, and the installed capacity of new energy increased more year-on-year, and
+the new energy power generation grew rapidly year-on-year.
+
+                                                                          -1-
+The Company's domestic on-grid electricity (in 100 million of kilowatt-hours) sold in the first quarter
+of 2024, by regions, is presented in the table below:
+
+                                 Electricity sold
+
+Types of generation/Region  January to March 2024 Year-on-Year Change
+Coal-fired
+Combined cycle                   922.67            3.05%
+Wind-power
+PV                               71.54             -1.73%
+Hydro-power
+Biomass power                    100.28            24.08%
+Heilongjiang Province
+Coal-fired                       32.22             73.73%
+Wind-power
+PV                               1.83              186.40%
+Biomass power
+Jilin Province                   1.82              -6.15%
+Coal-fired
+Wind-power                       31.68             2.71%
+Hydro-power
+PV                               23.67             -4.62%
+Biomass power
+Liaoning Province                6.71              31.15%
+Coal-fired
+Wind-power                       0.76              9.49%
+Hydro-power
+PV                               0.54              147.91%
+Inner Mongolia
+Wind-power                       28.92             -5.64%
+Hebei Province
+Coal-fired                       18.13             -4.87%
+Wind-power
+PV                               9.67              -4.18%
+Gansu Province
+Coal-fired                       0.06              376.42%
+Wind-power
+                                 0.63              1.88%
+
+                                 0.43              -50.36%
+
+                                 43.33             4.48%
+
+                                 35.42             -1.42%
+
+                                 7.37              44.99%
+
+                                 0.01              -9.43%
+
+                                 0.53              19.27%
+
+                                 2.07              -5.16%
+
+                                 2.07              -5.16%
+
+                                 34.53             23.45%
+
+                                 28.96             19.49%
+
+                                 1.41              -24.58%
+
+                                 4.16              123.31%
+
+                                 33.65             -9.26%
+
+                                 29.20             -8.45%
+
+                                 4.45              -14.26%
+
+                            -2-
+                                 Electricity sold
+
+Types of generation/Region  January to March 2024 Year-on-Year Change
+Ningxia
+PV                               0.04              -11.14%
+Beijing
+Coal-fired                       0.04              -11.14%
+Combined cycle
+Tianjin                          22.33             -9.82%
+Coal-fired
+Combined cycle                   1.13              -72.23%
+PV
+Shanxi Province                  21.21             2.42%
+Coal-fired
+Combined cycle                   15.53             3.07%
+Wind-power
+PV                               11.98             7.14%
+Shandong Province
+Coal-fired                       3.50              -9.56%
+Wind-power
+PV                               0.06              120.61%
+Biomass power
+Henan Province                   29.16             1.15%
+Coal-fired
+Combined cycle                   13.24             1.49%
+Wind-power
+PV                               10.84             -6.10%
+Jiangsu Province
+Coal-fired                       1.87              -8.18%
+Combined cycle
+Wind-power                       3.21              45.91%
+PV
+Shanghai                         198.90            -1.39%
+Coal-fired
+Combined cycle                   183.95            -3.94%
+PV
+                                 10.14             51.92%
+
+                                 3.97              47.81%
+
+                                 0.85              -0.55%
+
+                                 61.02             6.68%
+
+                                 50.16             9.83%
+
+                                 0.20              -3.39%
+
+                                 9.50              -2.84%
+
+                                 1.16              -24.72%
+
+                                 114.09            22.72%
+
+                                 81.89             26.05%
+
+                                 13.10             -4.44%
+
+                                 15.72             21.59%
+
+                                 3.38              148.04%
+
+                                 56.51             21.16%
+
+                                 54.73             22.13%
+
+                                 1.69              1.81%
+
+                                 0.08              -47.82%
+
+                            -3-
+                                 Electricity sold
+
+Types of generation/Region  January to March 2024 Year-on-Year Change
+Chongqing
+Coal-fired                       39.93             -7.75%
+Combined cycle
+Wind-power                       32.82             -7.14%
+PV
+Zhejiang Province                5.95              -15.24%
+Coal-fired
+Combined cycle                   1.13              23.03%
+Wind-power
+PV                               0.03              ----
+Hubei Province
+Coal-fired                       77.85             3.01%
+Wind-power
+Hydro-power                      68.36             1.02%
+PV
+Hunan Province                   1.55              -16.53%
+Coal-fired
+Wind-power                       7.13              28.85%
+Hydro-power
+PV                               0.80              56.91%
+Jiangxi Province
+Coal-fired                       41.80             -13.53%
+Wind-power
+PV                               36.83             -18.26%
+Anhui Province
+Coal-fired                       1.79              -3.39%
+Wind-power
+Hydro-power                      0.51              132.97%
+PV
+Fujian Province                  2.67              119.26%
+Coal-fired
+PV                               23.55             -16.75%
+Guangdong Province
+Coal-fired                       19.10             -24.88%
+
+                                 2.99              38.69%
+
+                                 0.94              197.38%
+
+                                 0.51              33.56%
+
+                                 75.36             7.67%
+
+                                 69.88             5.72%
+
+                                 2.61              12.49%
+
+                                 2.88              82.25%
+
+                                 20.53             8.91%
+
+                                 14.85             2.03%
+
+                                 2.83              -7.70%
+
+                                 0.18              1,157.56%
+
+                                 2.67              119.96%
+
+                                 39.56             35.76%
+
+                                 38.96             34.81%
+
+                                 0.60              150.21%
+
+                                 61.26             -1.93%
+
+                                 49.08             -9.55%
+
+                            -4-
+                                 Electricity sold
+
+Types of generation/Region  January to March 2024 Year-on-Year Change
+Combined cycle
+Wind-power                       7.69              -4.37%
+PV
+Guangxi                          4.15              ----
+Combined cycle
+Wind-power                       0.34              112.31%
+PV
+Yunnan Province                  2.91              24.42%
+Coal-fired
+Wind-power                       0.64              -2.37%
+Hydro-power
+PV                               2.14              27.04%
+Guizhou Province
+Wind-power                       0.13              88,998.11%
+PV
+Hainan Province                  43.59             60.97%
+Coal-fired
+Combined cycle                   37.53             46.57%
+Wind-power
+Hydro-power                      5.55              275.09%
+PV
+Total                            ----              ----
+
+                                 0.52              ----
+
+                                 3.04              60.90%
+
+                                 0.79              41.11%
+
+                                 2.25              69.21%
+
+                                 29.22             14.90%
+
+                                 22.80             7.31%
+
+                                 5.18              46.32%
+
+                                 0.27              -11.32%
+
+                                 0.13              92.47%
+
+                                 0.85              204.02%
+
+                                 1,130.36          5.63%
+
+For the first quarter of 2024, Tuas Power Limited in Singapore, a wholly-owned subsidiary of the
+Company, contributed to 20.8% of the power generation volume in Singapore market, basically
+remained unchanged compared to the same period of last year.
+
+In the first quarter of 2024, the Company's newly added capacity is as follows:
+
+                            -5-
+Type                                                                      (in MW)
+
+Wind-power                                                             Controlled
+PV                                                                     generation
+
+Total                                                                     capacity
+
+                                                                            869.05
+                                                                              736.8
+
+                                                                          1,605.85
+
+In the first quarter of 2024, the No. 3 power generation unit with a capacity of 140 MW of Huaneng
+Linyi Power Generation Limited Company was shut down. As of 31 March 2024, the Company had a
+controlled installed generation capacity of 137,121 MW.
+
+                                                     By Order of the Board
+                                             Huaneng Power International, Inc.
+
+                                                        Huang Chaoquan
+                                                        Company Secretary
+
+As of the date of the announcement, the directors of the Company are:
+
+Wang Kui (Executive Director)           Xia Qing (Independent Non-executive Director)
+Wang Zhijie (Executive Director)        He Qiang (Independent Non-executive Director)
+Huang Lixin (Executive Director)        Zhang Liying (Independent Non-executive Director)
+Du Daming (Non-executive Director)      Zhang Shouwen (Independent Non-executive Director)
+Zhou Yi (Non-executive Director)        Dang Ying (Independent Non-executive Director)
+Li Lailong (Non-executive Director)
+Cao Xin (Non-executive Director)
+Li Haifeng (Non-executive Director)
+Ding Xuchun (Non-executive Director)
+Wang Jianfeng (Non-executive Director)
+
+Beijing, the PRC
+16 April 2024
+
+                                        -6-
+

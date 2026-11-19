@@ -4,7 +4,7 @@ Tests whether hourly stack-monitoring data from Chinese coal plants can estimate
 output of China Resources Power (836.HK) and Huaneng Power International (902.HK / 600011.SS)
 before the companies publish it.
 
-Status: Phases 0 to 4 done for one plant, Huaneng Pingliang (Gansu), November 2023 to October 2026. Phase 4: the plant index counts shut-down hours as zero (1,021 of 1,096 days usable, 3 sparse months); the brief's rule as written leaves 31 of 36 months sparse (A61). Open: flow meters change level on three stacks (A63); copied rows on the platform are left out (A62). Collection took six sittings because the Gansu site asks for a verification code (A51-A58). See ASSUMPTIONS.md for open choices.
+Status: Phases 0 to 5 done for one plant, Huaneng Pingliang (Gansu). Phase 5: rules.md proposes estimate = 0.4095 x index-days for Huaneng's coal-fired electricity sold in Gansu; on nine training quarters the error is 2.3% against 7.7% and 7.2% for two simple forecasts, but most of the fit is seasonal and it holds for one index version only (A75). The hold-out quarters (2026 Q2, Q3) are not opened. Open: meter level steps (A63), copied rows (A62). See ASSUMPTIONS.md.
 
 ## Folder layout
 
@@ -44,6 +44,9 @@ python3 src/chart_test_week.py 2026-10-25 2026-10-31             # charts/phase3
 python3 src/chart_collected.py           # charts/phase3_collected_pingliang.png (complete months only)
 python3 src/build_plant_index.py         # Phase 4: flags, daily and monthly plant index in data/index/
 python3 src/chart_plant_index.py         # charts/phase4_plant_index_pingliang.png
+python3 src/build_company_figures.py     # Phase 5: Huaneng Gansu coal sales, training quarters only (downloads missing releases)
+python3 src/build_rule.py                # Phase 5: quarterly index and back-test of the rule
+python3 src/chart_rule.py                # charts/phase5_rule_backtest.png
 python3 src/page_text.py <saved .html>   # prints the readable text of a saved page; sends nothing
 ```
 
@@ -70,3 +73,5 @@ python3 src/page_text.py <saved .html>   # prints the readable text of a saved p
 | chart_collected.py | 0 | about 3 s |
 | build_plant_index.py, 36 months, one plant | 0 | about 5 s |
 | chart_plant_index.py | 0 | about 3 s |
+| build_company_figures.py, first run | 7 | about 1 min |
+| build_rule.py | 0 | about 12 s |

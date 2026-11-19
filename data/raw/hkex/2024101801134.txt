@@ -1,0 +1,357 @@
+Hong Kong Exchanges and Clearing Limited and The Stock Exchange of Hong Kong Limited take no
+responsibility for the contents of this announcement, make no representation as to its accuracy or
+completeness and expressly disclaim any liability whatsoever for any loss howsoever arising from or
+in reliance upon the whole or any part of the contents of this announcement.
+
+                                                    (Stock Code: 902)
+
+                ANNOUNCEMENT ON ELECTRICITY SOLD IN THE
+                             FIRST THREE QUARTERS OF 2024
+
+This announcement is made pursuant to Rule 13.10B of the Rules Governing the Listing of Securities
+on The Stock Exchange of Hong Kong Limited.
+
+According to the preliminary statistics of Huaneng Power International, Inc. (the "Company"), in the
+third quarter of 2024, the electricity sold by the Company's operating power plants in China, on
+consolidated basis, amounted to 130.562 billion kWh, representing an increase of 3.43% compared to
+the same period last year. For the first three quarters of 2024, the electricity sold by the Company's
+operating power plants in China, on consolidated basis, reached a total of 341.240 billion kWh,
+representing an increase of 1.14% over the same period last year. The average on-grid electricity
+settlement price for the Company's operating power plants in China for the first three quarters of
+2024 was RMB496.27 per MWh, representing a decrease of 2.63% over the same period last year.
+For the first three quarters of 2024, the Company's market based electricity sold ratio was 87.06%,
+representing a decrease of 1.47 percentage points over the same period last year.
+
+The increase in the Company's power generation was mainly attributable to the followings:
+
+During the peak summer period, the demand for electricity increased year-on-year and the supply of
+electricity was tight during certain periods in some regions. The Company's thermal power generation
+units played a fundamental guarantee role, resulting in a slight year-on-year increase in thermal power
+generation in the third quarter, which contributed to a slower rate of decline in cumulative thermal
+power generation. As the Company had been promoting green and low-carbon transformation, during
+the first three quarters, the installed capacity of wind power and photovoltaic power continued to
+grow, and new energy electricity volume increased rapidly year-on-year, which contributed to the
+year-on-year increase of the overall on-grid electricity sold by the Company during the first three
+quarters.
+
+                                                                          -1-
+The electricity sold (in 100 million kWh) of the Company, by regions, are listed below:
+
+                                                  Electricity sold
+
+Types of                           July to   Year-on-Year   January to        Year-on-Year
+generation/Region      September 2024                                                 Change
+Coal-fired                                        Change September 2024                -2.09%
+Combined cycle                   1,077.04                                               0.82%
+Wind-power                           88.03        -0.29%            2,781.04          16.12%
+PV                                   79.51                                            72.92%
+Hydro-power                          56.85        8.69%             211.37            34.19%
+Biomass power                          3.16                                          -26.98%
+Heilongjiang Province                  1.03       25.65%            268.30             -2.53%
+Coal-fired                           36.00                                             -3.99%
+Wind-power                           31.03        71.06%            138.84              6.09%
+PV                                     4.41                                            -7.12%
+Biomass power                          0.56       12.64%            8.16             -28.95%
+Jilin Province                        ----                                             -6.64%
+Coal-fired                           31.17        -45.19%           4.70               -6.38%
+Wind-power                           22.41                                             -4.91%
+Hydro-power                            7.51       -6.52%            95.28             40.85%
+PV                                     0.38                                            -0.03%
+Biomass power                          0.64       -3.94%            73.83            -50.53%
+Liaoning Province                      0.22                                             1.45%
+Coal-fired                           48.18        -15.73%           18.57              -1.71%
+Wind-power                           42.65                                            24.93%
+Hydro-power                            4.83       -22.71%           2.12              31.35%
+PV                                     0.10                                             6.16%
+Inner Mongolia                         0.60       -100.00%          0.76             -13.15%
+Wind-power                             1.11                                          -13.46%
+PV                                     1.09       -0.11%            86.78                 ----
+Hebei Province                         0.02                                           10.39%
+Coal-fired                           36.14        2.81%             55.06               2.68%
+Wind-power                           28.91                                           -24.52%
+PV                                     0.72       -6.20%            28.02             94.99%
+Gansu Province                         6.51                                          -11.57%
+Coal-fired                           28.79        52.03%            0.69             -10.90%
+Wind-power                           22.76                                           -14.22%
+                                       6.03       8.27%             1.87
+
+                                                  -59.65%           1.14
+
+                                                  3.32%             123.52
+
+                                                  0.80%             104.30
+
+                                                  32.76%            17.24
+
+                                                  79.52%            0.15
+
+                                                  -4.36%            1.84
+
+                                                  -28.18%           5.17
+
+                                                  -29.21%           5.15
+
+                                                  ----              0.02
+
+                                                  5.81%             100.01
+
+                                                  -2.90%            79.28
+
+                                                  -22.75%           3.39
+
+                                                  88.85%            17.34
+
+                                                  -11.05%           86.90
+
+                                                  -9.01%            69.86
+
+                                                  -17.97%           17.04
+
+                                             -2-
+                                              Electricity sold
+
+Types of                       July to   Year-on-Year  January to       Year-on-Year
+generation/Region  September 2024                                               Change
+Ningxia                                       Change September 2024               0.02%
+PV                                 0.06                                           0.02%
+Beijing                            0.06       -8.47%            0.17             -4.61%
+Coal-fired                       19.50                                         -72.23%
+Combined cycle                    ----        -8.47%            0.17              0.24%
+Tianjin                          19.50                                           -3.30%
+Coal-fired                       15.66        -1.58%            57.80          -11.66%
+Combined cycle                   11.69                                          42.71%
+PV                                 3.86       ----              1.13            56.50%
+Shanxi Province                    0.11                                         10.36%
+Coal-fired                       19.59        -1.58%            56.67             7.37%
+Combined cycle                   13.42                                           -9.91%
+Wind-power                         0.38       -5.32%            43.29          -11.38%
+PV                                 1.00                                         74.72%
+Shandong Province                  4.79       -18.72%           33.51            -1.55%
+Coal-fired                      236.64                                           -3.92%
+Wind-power                      222.41        86.95%            9.49            43.22%
+PV                                 6.49                                         55.69%
+Biomass power                      6.94       22.18%            0.29             -8.45%
+Henan Province                     0.81                                           5.47%
+Coal-fired                       71.37        -12.03%           71.63             5.38%
+Combined cycle                   60.02                                           -3.98%
+Wind-power                         0.94       -24.03%           42.83             5.69%
+PV                                 8.34                                           9.59%
+Jiangsu Province                   2.07       -54.15%           11.38             5.41%
+Coal-fired                      132.70                                            2.90%
+Combined cycle                   96.73        -5.97%            4.34              0.55%
+Wind-power                       18.99                                            7.68%
+PV                               11.79        76.93%            13.08          127.89%
+Shanghai                           5.18                                           5.75%
+Coal-fired                       68.56        -1.85%            610.58            3.66%
+Combined cycle                   57.22                                          31.97%
+PV                               11.12        -3.97%            565.56          41.05%
+                                   0.23
+                                              71.60%            24.43
+
+                                              49.40%            17.79
+
+                                              -24.97%           2.79
+
+                                              3.20%             187.01
+
+                                              -1.27%            152.50
+
+                                              3.58%             1.41
+
+                                              46.48%            27.67
+
+                                              17.48%            5.44
+
+                                              8.28%             343.69
+
+                                              4.07%             250.10
+
+                                              5.73%             42.32
+
+                                              28.44%            37.63
+
+                                              110.99%           13.64
+
+                                              16.77%            163.16
+
+                                              10.35%            148.23
+
+                                              65.05%            14.44
+
+                                              76.92%            0.50
+
+                                         -3-
+                                               Electricity sold
+
+Types of                        July to   Year-on-Year  January to       Year-on-Year
+generation/Region   September 2024                                               Change
+Chongqing                                      Change September 2024               3.62%
+Coal-fired                        48.11                                            4.45%
+Combined cycle                    36.02        32.61%            116.93           -2.69%
+Wind-power                        10.32                                          14.39%
+PV                                             31.45%            92.98          669.31%
+Zhejiang Province                   1.67                                           7.17%
+Coal-fired                          0.09       33.15%            19.70             2.32%
+Combined cycle                   107.87                                          18.29%
+Wind-power                        92.21        51.28%            4.09            69.53%
+PV                                  4.51                                         55.95%
+Hubei Province                      9.76       414.06%           0.17             -4.60%
+Coal-fired                          1.39                                        -10.97%
+Wind-power                        45.08        13.82%            264.03           -0.49%
+Hydro-power                       36.05                                         -12.13%
+PV                                  2.36       7.59%             228.15          96.77%
+Hunan Province                      0.60                                        -18.16%
+Coal-fired                          6.08       41.09%            8.02           -24.06%
+Wind-power                        28.15                                            6.57%
+Hydro-power                       23.67        95.61%            24.59           42.55%
+PV                                  2.08                                         38.22%
+Jiangxi Province                    0.90       58.35%            3.28              0.14%
+Coal-fired                          1.50                                          -3.29%
+Wind-power                        90.42        0.52%             119.22            0.68%
+PV                                80.68                                          97.90%
+Anhui Province                      2.29       -7.07%            98.20           14.08%
+Coal-fired                          7.45                                           5.03%
+Wind-power                        25.48        54.51%            5.46             -1.52%
+Hydro-power                       17.06                                          63.63%
+PV                                  2.99       -49.68%           2.02            96.99%
+Fujian Province                     0.51                                         13.13%
+Coal-fired                          4.91       81.70%            13.53           12.33%
+PV                                60.57                                          82.25%
+Guangdong Province                59.34        -2.75%            65.11            -5.55%
+                                    1.23
+                                  85.52        -6.90%            52.31
+
+                                               15.85%            6.88
+
+                                               34.64%            2.96
+
+                                               41.48%            2.95
+
+                                               4.87%             223.24
+
+                                               0.21%             201.22
+
+                                               -2.95%            7.65
+
+                                               122.88%           14.37
+
+                                               21.50%            67.05
+
+                                               9.71%             46.01
+
+                                               40.84%            8.22
+
+                                               6.99%             1.05
+
+                                               74.58%            11.76
+
+                                               12.06%            141.20
+
+                                               11.15%            138.59
+
+                                               84.87%            2.61
+
+                                               -1.75%            216.13
+
+                                          -4-
+                                              Electricity sold
+
+Types of                       July to   Year-on-Year  January to         Year-on-Year
+generation/Region  September 2024                                                 Change
+Coal-fired                                    Change September 2024                -9.45%
+Combined cycle                   72.32                                           -15.69%
+Wind-power                       10.02        -3.31%            177.67                ----
+PV                                                                                85.58%
+Guangxi                            2.24       -15.16%           26.66               5.28%
+Combined cycle                     0.94                                            -7.46%
+Wind-power                         2.50       ----              9.99               -3.56%
+PV                                 0.90
+Yunnan Province                    1.23       112.42%           1.81          56678.55%
+Coal-fired                         0.37                                             1.80%
+Wind-power                       24.89        4.27%             8.04               -6.11%
+Hydro-power                      22.21
+PV                                 2.26       -7.08%            2.32             194.20%
+Guizhou Province                   0.09                                               ----
+Wind-power                         0.33       -14.22%           4.95
+PV                                 3.81                                           54.05%
+Hainan Province                    0.39       ----              0.77              42.74%
+Coal-fired                         3.41                                           11.08%
+Combined cycle                   37.73        -14.66%           104.39            50.96%
+Wind-power                       28.21
+Hydro-power                        7.48       -19.78%           91.98               0.04%
+PV                               0.004                                             -3.96%
+Total                              0.58       111.28%           10.96               4.18%
+                                   1.46                                          -32.66%
+                             1,305.62         ----              0.13             154.26%
+                                                                                 119.23%
+                                              -19.18%           1.32               1.14%
+
+                                              47.69%            10.19
+
+                                              11.68%            1.63
+
+                                              53.37%            8.56
+
+                                              -6.60%            101.86
+
+                                              -7.22%            77.74
+
+                                              -16.32%           18.96
+
+                                              -94.64%           0.39
+
+                                              254.16%           1.15
+
+                                              80.29%            3.62
+
+                                              3.43%             3,412.40
+
+For the third quarter of 2024, Tuas Power Limited in Singapore, a wholly-owned subsidiary of the
+Company, contributed to 18.6% of the power generation volume in Singapore market, representing a
+decrease of 0.7 percentage points compared to the same period of last year.
+
+For the first three quarters of 2024, the accumulated power generation of Tuas Power Limited in
+Singapore accounted for a market share of 19.6%, representing a decrease of 1.2 percentage points
+compared to the same period last year.
+
+                                         -5-
+In the third quarter of 2024, the new generation units put into operation were as follows:
+
+                                                                       (Unit: MW)
+
+                         Controlled installed capacity Controlled installed capacity
+
+Type of Generation Unit                 (July to September)            (January to September)
+
+Thermal                                               ­                                            58
+Wind-power                                      413.0                                       1,467.45
+PV                                           1,763.39                                       3,753.13
+Total                                        2,176.39                                       5,278.58
+
+In addition, the capacity of some of the Company's units was adjusted. In summary, as of 30
+September 2024, the Company had a controlled installed capacity of 140,711 MW.
+
+                                                     By Order of the Board
+                                             Huaneng Power International, Inc.
+
+                                                        Huang Chaoquan
+                                                        Company Secretary
+
+As of the date of the announcement, the directors of the Company are:
+
+Wang Kui (Executive Director)           Xia Qing (Independent Non-executive Director)
+Wang Zhijie (Executive Director)        He Qiang (Independent Non-executive Director)
+Huang Lixin (Executive Director)        Zhang Liying (Independent Non-executive Director)
+Du Daming (Non-executive Director)      Zhang Shouwen (Independent Non-executive Director)
+Zhou Yi (Non-executive Director)        Dang Ying (Independent Non-executive Director)
+Li Lailong (Non-executive Director)
+Cao Xin (Non-executive Director)
+Li Haifeng (Non-executive Director)
+Ding Xuchun (Non-executive Director)
+Wang Jianfeng (Non-executive Director)
+
+Beijing, the PRC
+19 October 2024
+
+                                        -6-
+

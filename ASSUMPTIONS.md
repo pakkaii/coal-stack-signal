@@ -723,3 +723,23 @@ committed.
 and no back-fill was run. The collector (src/collect_others.py), the one day of saved responses
 for each and the tables in data/readings/ stay in the repository so the work can be picked up
 again. Neither host is marked stopped, since neither showed a wall.
+
+**A96. Published research datasets cannot give a proof of concept (checked 19 November 2026).**
+The owner asked whether older published datasets could be used to test the correlation on past
+years. Checked offline against the files saved in Phase 2, plus three new web searches (leads
+only). Only one public dataset names individual power plants: CEAP (China Emissions Accounts for
+Power Plants, Tang et al. 2020, figshare, free). It holds one row per plant per year for 2014 to
+2017: capacity and yearly SO2, NOx and dust emitted. About 2,100 coal plants a year; by name,
+63 to 69 Huaneng coal plants (about 86 to 90 GW, the whole Huaneng group, not only the listed
+company) and 31 to 32 China Resources plants (28 to 32 GW). Three reasons it cannot test the idea:
+(1) yearly totals give four points per company, and the 2017 plant list and capacities are
+identical to 2016 (the paper says 2017 activity was projected from provincial trends), so three
+real years; (2) it holds emissions, not gas flow or load, and emissions fell because of clean-up
+equipment, not output: Huaneng-named coal plants' SO2 went from 168,124 tonnes in 2014 to 40,653
+in 2017 on flat capacity; (3) the emissions were themselves calculated from coal-use statistics
+and a theoretical gas volume, so they are not an independent measurement of activity. The other
+datasets are coarser still: CIED (industry, monthly, 2015 to 2018, no power plants), MEIC (daily,
+province totals, 2017 to 2020), Carbon Monitor (country or province), Li et al. 2026 (plant
+figures are the national total shared out by capacity). Company releases for 2014 to 2017 were
+not looked up, since the data side fails first. Not checked: whether any of these papers' authors
+would share raw hourly data on request.

@@ -4,7 +4,7 @@ Tests whether hourly stack-monitoring data from Chinese coal plants can estimate
 output of China Resources Power (836.HK) and Huaneng Power International (902.HK / 600011.SS)
 before the companies publish it.
 
-Status: Phases 0 to 2 done; Phase 3 collection is complete for Huaneng Pingliang: November 2023 to October 2026 (36 months, 405 pages, 129,413 stack-hours, 82% of possible; nine training quarters). The Gansu site asks for a verification code after 50 to 76 pages per visit, so it took six sittings, the last four run by the owner (A51-A58). One impossible flow value is kept as published and left out of the chart (A59). The paid archive (Qingyue Data) was checked from its public pages: cheap, covers Gansu, flow probably not included (A47-A49). See ASSUMPTIONS.md for open choices.
+Status: Phases 0 to 4 done for one plant, Huaneng Pingliang (Gansu), November 2023 to October 2026. Phase 4: the plant index counts shut-down hours as zero (1,021 of 1,096 days usable, 3 sparse months); the brief's rule as written leaves 31 of 36 months sparse (A61). Open: flow meters change level on three stacks (A63); copied rows on the platform are left out (A62). Collection took six sittings because the Gansu site asks for a verification code (A51-A58). See ASSUMPTIONS.md for open choices.
 
 ## Folder layout
 
@@ -42,6 +42,8 @@ python3 src/collect_gansu.py --from 2026-10-25 --to 2026-10-31   # Phase 3: hour
 python3 src/build_readings.py           # writes readings.csv from the saved pages
 python3 src/chart_test_week.py 2026-10-25 2026-10-31             # charts/phase3_test_week_pingliang.png
 python3 src/chart_collected.py           # charts/phase3_collected_pingliang.png (complete months only)
+python3 src/build_plant_index.py         # Phase 4: flags, daily and monthly plant index in data/index/
+python3 src/chart_plant_index.py         # charts/phase4_plant_index_pingliang.png
 python3 src/page_text.py <saved .html>   # prints the readable text of a saved page; sends nothing
 ```
 
@@ -66,3 +68,5 @@ python3 src/page_text.py <saved .html>   # prints the readable text of a saved p
 | collect_gansu.py, retry (stopped by a verification code at November 2025 page 6) | 55 | about 8 min |
 | build_readings.py, 127 saved pages | 0 | about 5 s |
 | chart_collected.py | 0 | about 3 s |
+| build_plant_index.py, 36 months, one plant | 0 | about 5 s |
+| chart_plant_index.py | 0 | about 3 s |

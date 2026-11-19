@@ -390,3 +390,64 @@ leaves out any hourly flow above 10 million from its volume panel and says so un
 choice of 10 million is a drawing rule only; how to treat such values in the index is a Phase 4
 cleaning rule and is not decided. 1,127 stack-hours publish a flow of exactly zero and 315 have
 no usable flow figure; also for Phase 4.
+
+## Phase 4 (19 Nov 2026) — cleaning and plant index, Huaneng Pingliang
+
+**A60. Reference oxygen: 6%.** GB 13223-2011 (Emission standard of air pollutants for thermal power
+plants 火电厂大气污染物排放标准), Table 4, gives 6% for coal-fired boilers; official text at
+https://permit.mee.gov.cn/permitExt/images/20161123122226213.pdf (found by search; I did not download
+it). The platform's own corrected concentrations match 6% in about 99% of 379,000 comparisons.
+Hourly value used: published flow x (21 - oxygen) / 15. Dropping the correction would raise the
+monthly index by 0.05 on average (up to 0.11), so it matters, as the brief said.
+
+**A61. The brief's rule as written does not work here — OPEN, your decision (replaces A37).**
+When a unit is off the plant usually publishes no rows for whole days. Taken literally ("keep
+flagged rows out"), a day counts only when all six stacks report, which gives 362 of 1,096 days, 31
+of 36 months sparse and no value at all in 11 months, three of them hold-out months. Assumed: the
+main index (`outage_zero`) counts an hour as zero when there is a sign of a shut-down or start-up
+beside or inside the run of hours without flow (low flow, oxygen of 17% or more, or a remark). It
+gives 1,021 days and 3 sparse months (September and December 2024, September 2026). About 28,700
+stack-hours are counted as zero this way; 3,174 unexplained ones are left out. Both versions are in
+the files. This is wider than the wording I gave in A37 (remarks on both sides), which would have
+kept only about 8,600 of those hours.
+
+**A62. Copied rows on the platform.** 2,510 stack-hours repeat the same stack's flow and oxygen from
+1 to 8 days earlier, and 861 show another stack's flow. They are separate rows on the platform, not
+a collection fault. They are flagged and left out; keeping them would move a month by 0.02 at most.
+On 22 days in December 2024 enough stacks are copies that the month is sparse.
+
+**A63. Flow meters change level — OPEN, the most serious finding.** The full-load reading of stacks
+3, 4 and 6 steps by 11% to 31% on particular dates and does not step back (stack 6 rose about 45%
+from mid-2024; stacks 3, 4 and 6 all step in mid-October 2025). The data cannot say whether a meter
+was re-set or the unit ran differently. If these are meter changes, single months move by up to
+about 10% and some year-on-year changes change sign. Nothing is corrected. This weakens the rule
+"compare a plant with its own history" and Phase 5 must test the index against it.
+
+**A64. Capacity cap.** Stack-to-unit mapping is assumed (points 1-4 = 330 MW, 5-6 = 600 MW; fits the
+NOx limits and flow sizes, not confirmed, A38). Cap = full-load dry gas at 6% oxygen from heat
+input (9.5 MJ/kWh, US EPA Method 19 factor for bituminous coal, from memory, not re-checked) times
+2: 2.15 and 3.92 million m3/h. It removes gross errors only: 22 stack-hours. A margin of 1.6 would
+flag 122 hours and move a month by 0.016 at most.
+
+**A65. Flow basis (A38 stays open, but it barely matters).** Applying the published temperature and
+moisture changes the monthly index by 0.005 on average, 0.019 at most.
+
+**A66. Scale.** The 98th percentile of daily volume is taken over days up to 31 March 2026 only, so
+the hold-out quarters do not set the scale. A day needs all six stacks usable in at least 20 hours.
+
+**A67. Hold-out quarter Q3 2026 is missing its last ten days.** No stack has a row for 21 to 30
+September 2026 and units were probably shutting down then, so the quarter's index (82 of 92 days)
+is likely too high, by something like 4%. rules.md must say how such a quarter is handled.
+
+**A68. Smaller points.** Stacks 5 and 6 see each other's gas when one is off (zero flow, zero dust,
+ordinary oxygen); treated as shut-down. One outage run (September 2024, stack 2) is classed using
+rows published after the month ended; no hold-out quarter is affected. Rows are published 4 to 30
+days after the hour (median, by month), which Phase 6 must use for timing. 1,452 of 1,456
+over-limit flags fall in start-up or shut-down hours (A39). Oxygen disagrees with the platform's own
+corrected values on a few days (under 1% effect) and is not flagged. Empty-oxygen hours are left
+out rather than using uncorrected flow (166 hours).
+
+**A69. How Phase 4 was checked.** Five independent reviewers ran offline on the saved files: one
+rebuilt the index from the written rules alone and matched every day and month; the others found
+A62, A63, A67 and the points in A68. Copies and one remark word were then fixed and the files
+rebuilt; that final version was not re-reviewed.

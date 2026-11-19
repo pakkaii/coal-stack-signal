@@ -18,7 +18,7 @@ cd "C:\Users\kaiji\Desktop\Fun Projects\Gas and Coal Indicator\coal-stack-signal
 **1a. Run a sitting.**
 
 ```powershell
-cd "C:SERSKAIJIDESKTOPFUN PROJECTSGAS AND COAL INDICATORAL-STACK-SIGNAL"; python src/collect_gansu.py --from 2019-01-01 --to 2023-10-31 --max-requests 100
+cd "C:\Users\kaiji\Desktop\Fun Projects\Gas and Coal Indicator\coal-stack-signal"; python src/collect_gansu.py --from 2019-01-01 --to 2023-10-31 --max-requests 100
 ```
 
 It saves each page as it arrives and stops by itself when the site asks for a verification code.
@@ -26,14 +26,14 @@ It saves each page as it arrives and stops by itself when the site asks for a ve
 **1b. Before each later sitting, move the stop marker aside,** then run 1a again.
 
 ```powershell
-cd "C:SERSKAIJIDESKTOPFUN PROJECTSGAS AND COAL INDICATORAL-STACK-SIGNAL"; Move-Item logs\stops\zwfw.sthj.gansu.gov.cn.txt ("logs\stops_lifted\zwfw.sthj.gansu.gov.cn." + (Get-Date -Format "yyyyMMddTHHmmss") + ".txt")
+cd "C:\Users\kaiji\Desktop\Fun Projects\Gas and Coal Indicator\coal-stack-signal"; Move-Item logs\stops\zwfw.sthj.gansu.gov.cn.txt ("logs\stops_lifted\zwfw.sthj.gansu.gov.cn." + (Get-Date -Format "yyyyMMddTHHmmss") + ".txt")
 ```
 
 **1c. Check progress** (sends nothing to the site). It shows 405 before the first sitting and should end
 near 1,000 to 1,050.
 
 ```powershell
-cd "C:SERSKAIJIDESKTOPFUN PROJECTSGAS AND COAL INDICATORAL-STACK-SIGNAL"; (Get-Content data\raw\platforms\gansu\hourly\manifest.jsonl | Measure-Object -Line).Lines
+cd "C:\Users\kaiji\Desktop\Fun Projects\Gas and Coal Indicator\coal-stack-signal"; (Get-Content data\raw\platforms\gansu\hourly\manifest.jsonl | Measure-Object -Line).Lines
 ```
 
 **Finished** when a sitting ends without a verification-code message and says there is nothing left to fetch.
@@ -43,7 +43,7 @@ cd "C:SERSKAIJIDESKTOPFUN PROJECTSGAS AND COAL INDICATORAL-STACK-SIGNAL"; (Get-
 Do this after any sitting. Change `D:\backup` to a USB stick or cloud-drive folder.
 
 ```powershell
-cd "C:SERSKAIJIDESKTOPFUN PROJECTSGAS AND COAL INDICATORAL-STACK-SIGNAL"; robocopy data\raw\platforms\gansu\hourly "D:\backup\gansu_hourly" /E
+cd "C:\Users\kaiji\Desktop\Fun Projects\Gas and Coal Indicator\coal-stack-signal"; robocopy data\raw\platforms\gansu\hourly "D:\backup\gansu_hourly" /E
 ```
 
 ## 3. Rebuild the readings table
@@ -51,7 +51,7 @@ cd "C:SERSKAIJIDESKTOPFUN PROJECTSGAS AND COAL INDICATORAL-STACK-SIGNAL"; roboc
 Reads every saved page, old and new, and writes `readings.csv` again from scratch. Sends nothing.
 
 ```powershell
-cd "C:SERSKAIJIDESKTOPFUN PROJECTSGAS AND COAL INDICATORAL-STACK-SIGNAL"; python src/build_readings.py
+cd "C:\Users\kaiji\Desktop\Fun Projects\Gas and Coal Indicator\coal-stack-signal"; python src/build_readings.py
 ```
 
 ## 4. Compute the estimates and save them to a file
@@ -59,13 +59,13 @@ cd "C:SERSKAIJIDESKTOPFUN PROJECTSGAS AND COAL INDICATORAL-STACK-SIGNAL"; pytho
 Runs the frozen second rule over 2019 to 2026. Takes a few minutes. Sends nothing.
 
 ```powershell
-cd "C:SERSKAIJIDESKTOPFUN PROJECTSGAS AND COAL INDICATORAL-STACK-SIGNAL"; python src/rule2_estimate.py 2026-10-31 2019-01-01 | Out-File -Encoding utf8 data\index\rules2_backtest_estimates.txt
+cd "C:\Users\kaiji\Desktop\Fun Projects\Gas and Coal Indicator\coal-stack-signal"; python src/rule2_estimate.py 2026-10-31 2019-01-01 | Out-File -Encoding utf8 data\index\rules2_backtest_estimates.txt
 ```
 
 Look at the result:
 
 ```powershell
-cd "C:SERSKAIJIDESKTOPFUN PROJECTSGAS AND COAL INDICATORAL-STACK-SIGNAL"; Get-Content data\index\rules2_backtest_estimates.txt
+cd "C:\Users\kaiji\Desktop\Fun Projects\Gas and Coal Indicator\coal-stack-signal"; Get-Content data\index\rules2_backtest_estimates.txt
 ```
 
 ## 5. Commit the estimates BEFORE any company figure is opened
@@ -74,11 +74,11 @@ This order is the point of the test (rules2_backtest.md). Do not open anything i
 `sources\company_filings\huaneng_backtest_unread\` before this commit.
 
 ```powershell
-cd "C:SERSKAIJIDESKTOPFUN PROJECTSGAS AND COAL INDICATORAL-STACK-SIGNAL"; git add readings.csv data\index\rules2_backtest_estimates.txt data\raw\platforms\gansu\hourly\manifest.jsonl logs
+cd "C:\Users\kaiji\Desktop\Fun Projects\Gas and Coal Indicator\coal-stack-signal"; git add readings.csv data\index\rules2_backtest_estimates.txt data\raw\platforms\gansu\hourly\manifest.jsonl logs
 ```
 
 ```powershell
-cd "C:SERSKAIJIDESKTOPFUN PROJECTSGAS AND COAL INDICATORAL-STACK-SIGNAL"; git commit -m "Backward test: readings for 2019-2023 collected and estimates frozen"
+cd "C:\Users\kaiji\Desktop\Fun Projects\Gas and Coal Indicator\coal-stack-signal"; git commit -m "Backward test: readings for 2019-2023 collected and estimates frozen"
 ```
 
 ## 6. Read the company figures and score the test
@@ -90,7 +90,7 @@ fixes. Ask Claude to continue from here, or read the figures by hand from the PD
 ## 7. Push to GitHub (optional, any time after a commit)
 
 ```powershell
-cd "C:SERSKAIJIDESKTOPFUN PROJECTSGAS AND COAL INDICATORAL-STACK-SIGNAL"; git push origin main
+cd "C:\Users\kaiji\Desktop\Fun Projects\Gas and Coal Indicator\coal-stack-signal"; git push origin main
 ```
 
 ## If the PC crashes or a window is closed
@@ -103,7 +103,7 @@ cd "C:SERSKAIJIDESKTOPFUN PROJECTSGAS AND COAL INDICATORAL-STACK-SIGNAL"; git p
 - **Not sure where things stand:** run 1c for the page count, and this to see what git has not saved:
 
 ```powershell
-cd "C:SERSKAIJIDESKTOPFUN PROJECTSGAS AND COAL INDICATORAL-STACK-SIGNAL"; git status --short
+cd "C:\Users\kaiji\Desktop\Fun Projects\Gas and Coal Indicator\coal-stack-signal"; git status --short
 ```
 
 - **Steps 3 and 4 can always be run again.** They rebuild from the saved pages and give the same result.

@@ -469,3 +469,9 @@ and 6 seeing each other's gas (A68). What they do not say: whether the published
 dry, its unit, any meter model, or any meter replacement or re-setting date. So the level steps
 (A63) stay unexplained. My reading, not evidence: Pitot-type meters are re-set after comparison
 tests, which would produce steps like these; the quarterly test reports, if published, would show it.
+
+**A72. The four December 2025 plan versions add nothing.** The owner also downloaded the four
+versions created on 3 and 23 December 2025. Compared line by line with the 16 January 2026 plan,
+they differ only in waste-water items (whether pH, ammonia, chemical oxygen demand and suspended
+solids are measured automatically or by hand) and the date. Nothing on flue gas flow, the stacks
+or the meters differs. All seven plans on the site have now been read.

@@ -644,3 +644,36 @@ of 4 about 6% of the time, so at least four or five clean quarters are needed. H
 checked: three offline reviewers (code audit with an independent re-implementation that matched
 every figure and found no look-ahead; a 312-setting stress test; a statistician). Labels
 corrected after review: the load feature is in GWh, not "MW-days".
+
+**A89. Second rule frozen, then amended once the same day (19 November 2026; replaces the first
+sentence of A88).** On the owner's instruction the "load per stack" method was frozen as
+rules2.md for quarters from 2026 Q4 onward (commit 6407c56), with src/rule2_estimate.py. Choices
+made at the freeze: the settings exactly as first run in the exploratory step (98th percentile,
+calendar quarter, cap 1.05, 200 running hours, running = above 20% of each stack's fixed
+training scale, now written into the script as constants); the coefficient 0.008398 from the
+nine training quarters, not refitted on 2026 Q2 and Q3; a trailing 90-day version as a side
+check with a 5% flag; the awkward-quarter rules of rules.md. An independent check of the frozen
+file then found points two people could read differently, and one error of mine, so rules2.md
+was amended once, before any November or December 2026 reading or any 2026 Q4 figure existed:
+(1) the judging standard said "four clean quarters with at most one loss" beside a 6% chance
+figure that is true only for four wins of four (three of four happens by chance 31% of the
+time); it is now four of four, or six of seven. (2) The estimate that is judged is now stated:
+the one from rows on the platform the day before the release, committed before the release is
+opened. (3) "Clean quarter" is defined; impaired quarters count neither way. (4) The two fills
+and the trailing 90-day level are spelled out. (5) Three figures corrected: side check 2026 Q2
+-3.4% (was -3.5%); "too low by 0.7 to 4.9%" (was 3.8%, also wrong in A87); the side check's
+back-test is now leave-one-out like the rule's (2.5%, worst 6.5%). The formula and coefficient
+did not change. Known gap: the script computes the formula, the side check and the 78-day
+minimum only; the fills, the as-of estimate and the simple forecasts are worked out beside it
+at test time.
+
+**A90. Phase 7: report.md and how it was checked.** Two offline reviewers checked the report: one
+verified every number against the data files (no wrong headline number), one checked it against
+the brief and for overstatement. Corrected after their review: the index fell 6.7% in 2026 Q2,
+not 6.8% (A80 carries the same rounding slip); one row in ten is uploaded more than 24 days
+late, not 25; the owner ran the last four of six collection sittings, not all six; three
+sentences that read as if the second rule or the meter explanation were proven were reworded;
+missing weak points were added. Not corrected, noted here: A61 says the as-written index has no
+value in 11 months, the monthly file shows 12; A5 and A79 place the one viewing of the China
+Resources Power October release in Phase 0 and Phase 1 respectively (A5 is the original note).
+The brief's "one chart of each company's index" is met for Huaneng in Gansu only.

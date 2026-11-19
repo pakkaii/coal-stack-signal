@@ -4,7 +4,8 @@
 Top panel: flue gas volume published per day (sum over stacks and hours, as published, unit unconfirmed).
 Bottom panel: how many stack-hours the plant published per day (six stacks x 24 hours = 144 possible).
 Nothing is filled in: a day with no rows shows as zero published hours and no volume.
-Only months whose every page has been saved are drawn.
+Only months whose every page has been saved are drawn. Flow values above FLOW_CAP are left out of the top panel
+and listed on the console; readings.csv keeps them as published.
 
   python src/chart_collected.py            # writes charts/phase3_collected_pingliang.png
 """
@@ -20,6 +21,7 @@ import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FLOW_CAP = 1e7   # m3 per hour for one stack; the largest ordinary reading is about 3.2 million
 SURFACE, INK, INK2, GRID, BLUE, GRAY = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df", "#2a78d6", "#b9b8b2"
 
 
@@ -35,12 +37,15 @@ def main():
     vol = collections.Counter()
     hrs = collections.Counter()
     stacks = set()
+    dropped = []
     for r in csv.DictReader(open(os.path.join(ROOT, "readings.csv"), encoding="utf-8-sig")):
         d = r["timestamp_china"][:10]
         hrs[d] += 1
         stacks.add(r["stack_id"])
         f = num(r["flue_gas_flow"])
-        if f is not None:
+        if f is not None and f > FLOW_CAP:   # an impossible value as published; kept in readings.csv, not drawn
+            dropped.append((r["timestamp_china"], r["stack_id"], f))
+        elif f is not None:
             vol[d] += f
     # the longest run of months without a gap, ending at the newest day (single stray pages are left out)
     # only months whose every page is saved (per the manifest), so an uncollected stretch is not drawn as a gap
@@ -93,12 +98,18 @@ def main():
     a2.set_xlim(days[0], days[-1])
     fig.suptitle(f"Huaneng Pingliang 华能平凉: what was collected, {d0:%d %b %Y} to {d1:%d %b %Y}",
                  x=0.06, ha="left", fontsize=12, color=INK, fontweight="bold")
-    fig.text(0.06, 0.015, "Source: Gansu public monitoring platform, hourly rows as published. Days with no rows show "
+    fig.text(0.06, 0.042, "Source: Gansu public monitoring platform, hourly rows as published. Days with no rows show "
              "zero published hours; nothing is filled in. Complete months only.", fontsize=8.5, color=INK2)
-    fig.subplots_adjust(left=0.06, right=0.985, top=0.87, bottom=0.11)
+    if dropped:
+        fig.text(0.06, 0.012, f"{len(dropped)} impossible hourly flow reading(s) above {FLOW_CAP / 1e6:.0f} million m³ left out "
+                 "of the top panel: " + "; ".join(f"{t}, stack {s.split(':')[-1]}" for t, s, _ in dropped[:3]) + ".",
+                 fontsize=8.5, color=INK2)
+    fig.subplots_adjust(left=0.06, right=0.985, top=0.87, bottom=0.135)
     out = os.path.join(ROOT, "charts", "phase3_collected_pingliang.png")
     fig.savefig(out, facecolor=SURFACE)
     print("wrote", os.path.relpath(out, ROOT), f"({first} .. {last}, {len(days)} days, {len(stacks)} stacks)")
+    for d in dropped:
+        print("  left out of the volume panel:", d)
 
 
 if __name__ == "__main__":

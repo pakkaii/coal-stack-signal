@@ -369,3 +369,24 @@ page 3 and the collector stopped and re-marked the site. Saved now: June 2025 to
 complete (17 months), 60,615 stack-hours in readings.csv. Complete training quarters for Huaneng:
 Q3 2025, Q4 2025 and Q1 2026. Sittings so far ended after 69, 52 and 62 pages. About 200 pages
 remain for the 36-month window (my estimate from the average month).
+
+**A58. Sittings four to six, run by you (19 Nov 2026): the 36-month window is complete.** You
+lifted the stop marker and ran the collector three more times; I sent nothing. 15:25 to 15:37:
+69 pages (May 2025 back to November 2024 page 4), then a code demand. 16:27 to 16:44: 71 pages
+(to May 2024 page 7), then a code demand. 17:18 to 17:33: 76 pages (to November 2023 page 13),
+which finished the list with no code demand. Together 216 pages, 206,346 platform rows. Saved
+now: every page of November 2023 to October 2026 (36 months, 405 pages, 388,186 platform rows),
+giving 129,413 stack-hours in readings.csv, 82% of the 157,824 possible (six stacks x 24 hours x
+1,096 days). Complete training quarters for Huaneng: Q1 2024 to Q1 2026 (nine), plus November and
+December 2023; the two hold-out quarters and October 2026 are also saved. Monthly share of
+possible stack-hours published runs from 53% (September 2026) to 100% (December 2024 and 2025);
+it dips to 59-69% every April to June, which Phase 4 has to explain (A37). No stop marker is in
+place for the Gansu site now; nothing is left to fetch for this plant and window.
+
+**A59. One impossible flow value, kept in readings.csv and left out of the chart.** Stack 2 on
+2024-04-07 00:00 is published with a flue gas flow of about 8.9 x 10^21, against an ordinary
+maximum near 3.2 million. readings.csv keeps it exactly as published. src/chart_collected.py
+leaves out any hourly flow above 10 million from its volume panel and says so under the chart. My
+choice of 10 million is a drawing rule only; how to treat such values in the index is a Phase 4
+cleaning rule and is not decided. 1,127 stack-hours publish a flow of exactly zero and 315 have
+no usable flow figure; also for Phase 4.

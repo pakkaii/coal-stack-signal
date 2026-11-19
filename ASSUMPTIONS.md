@@ -718,3 +718,8 @@ samples a day for three units can make an index is unknown until some weeks exis
 schedule on the owner's machine has not been set up; it changes the machine's settings and
 needs the owner's say-so. Raw responses for the three sources are small (about 3 MB) and are
 committed.
+
+**A95. Hubei and Shanghai shelved (owner's decision, 19 November 2026).** No schedule was set up
+and no back-fill was run. The collector (src/collect_others.py), the one day of saved responses
+for each and the tables in data/readings/ stay in the repository so the work can be picked up
+again. Neither host is marked stopped, since neither showed a wall.

@@ -1,7 +1,8 @@
 # rules.md — the forecasting rule, fixed before the hold-out is opened
 
-Status: PROPOSED on 19 November 2026, waiting for the owner's approval. Once approved and committed,
-nothing in this file changes after the hold-out figures are loaded.
+Status: APPROVED by the owner on 19 November 2026, as proposed the same day, with no change to the rule,
+the frozen estimates or the judging criteria. Nothing in this file changes after this commit. No hold-out
+figure had been loaded when it was approved.
 
 ## What is estimated
 

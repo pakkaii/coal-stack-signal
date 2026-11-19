@@ -509,3 +509,11 @@ folder data/raw/hkex/holdout_unread/ that a reviewer could not find. I have not 
 reproduced every back-test number; one audited for hold-out leakage (none found) and measured the
 publication lead; one tested how much of the fit is season and how robust the rule is. Their
 points are written into rules.md.
+
+**A79. rules.md approved; the October release moved (19 November 2026).** The owner approved
+rules.md as proposed. Its status line now says so; nothing else in it changed. On the owner's
+instruction the China Resources Power 华润电力 October 2026 release text (2026111601199.txt, A77)
+was moved from data/raw/hkex/ to data/raw/hkex/holdout_unread/ without being opened. The folder
+did not exist under that name in the repository listing, so it was created; this settles the
+stale path noted in A77. That release was seen once during the search in Phase 1 (A5); no rule
+exists for China Resources Power, so it plays no part in the Phase 6 test.

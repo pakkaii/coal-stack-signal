@@ -452,9 +452,8 @@ rebuilt the index from the written rules alone and matched every day and month; 
 A62, A63, A67 and the points in A68. Copies and one remark word were then fixed and the files
 rebuilt; that final version was not re-reviewed.
 
-**A70. Owner's decision on A61 (19 Nov 2026).** The main index is `outage_zero`: shut-down hours
-count as zero. The brief-as-written version (`as_written`) is kept beside it in every index file
-and will be reported alongside in later phases, as a comparison and not as the basis of the rule.
-The owner's reply read "option 1a, and also option 1b"; I have taken "1b" to mean the
-brief-as-written version of the same question. The choice for the meter level steps (A63) is
-still open until the owner confirms it.
+**A70. Owner's decisions on A61 and A63 (19 Nov 2026).** (1) The main index is `outage_zero`:
+shut-down hours count as zero. The brief-as-written version (`as_written`) stays beside it in every
+index file as a comparison. (2) The meter level steps (A63) are not corrected: Phase 5 builds the
+rule on the index as it stands and also shows it without stacks 3, 4 and 6. The owner first wrote
+"1a and 1b" and then confirmed the meaning as 1a and 2a.

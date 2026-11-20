@@ -23,10 +23,11 @@ cd "C:\Users\kaiji\Desktop\Fun Projects\Gas and Coal Indicator\coal-stack-signal
 
 It saves each page as it arrives and stops by itself when the site asks for a verification code.
 
-**1b. Before each later sitting, move the stop marker aside,** then run 1a again.
+**1b. Before each later sitting, move the stop marker aside if there is one,** then run 1a again.
+It is safe to run when there is no marker: it then just says so.
 
 ```powershell
-cd "C:\Users\kaiji\Desktop\Fun Projects\Gas and Coal Indicator\coal-stack-signal"; Move-Item logs\stops\zwfw.sthj.gansu.gov.cn.txt ("logs\stops_lifted\zwfw.sthj.gansu.gov.cn." + (Get-Date -Format "yyyyMMddTHHmmss") + ".txt")
+cd "C:\Users\kaiji\Desktop\Fun Projects\Gas and Coal Indicator\coal-stack-signal"; if (Test-Path logs\stops\zwfw.sthj.gansu.gov.cn.txt) { Move-Item logs\stops\zwfw.sthj.gansu.gov.cn.txt ("logs\stops_lifted\zwfw.sthj.gansu.gov.cn." + (Get-Date -Format "yyyyMMddTHHmmss") + ".txt"); "Stop marker moved." } else { "No stop marker: run step 1a." }
 ```
 
 **1c. Check progress** (sends nothing to the site). It shows 405 before the first sitting and should end

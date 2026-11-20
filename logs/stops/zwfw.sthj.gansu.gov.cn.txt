@@ -1,0 +1,1 @@
+2026-11-20T11:00:48+08:00 | gansu_collect | data query answered HTTP 200 msg '验证码不能为空！'; saved data/raw/platforms/gansu/hourly/247112131330120/2022-06/page_013.json

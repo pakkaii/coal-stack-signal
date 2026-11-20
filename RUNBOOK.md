@@ -41,10 +41,12 @@ cd "C:\Users\kaiji\Desktop\Fun Projects\Gas and Coal Indicator\coal-stack-signal
 
 ## 2. Back up the raw pages (they are not in git)
 
-Do this after any sitting. Change `D:\backup` to a USB stick or cloud-drive folder.
+Do this after any sitting. It copies the pages into `data\backup\gansu_hourly` inside the project folder
+(left out of git, like the pages themselves). Only new or changed pages are copied, so it is quick after
+the first time.
 
 ```powershell
-cd "C:\Users\kaiji\Desktop\Fun Projects\Gas and Coal Indicator\coal-stack-signal"; robocopy data\raw\platforms\gansu\hourly "D:\backup\gansu_hourly" /E
+cd "C:\Users\kaiji\Desktop\Fun Projects\Gas and Coal Indicator\coal-stack-signal"; robocopy data\raw\platforms\gansu\hourly data\backup\gansu_hourly /E
 ```
 
 ## 3. Rebuild the readings table

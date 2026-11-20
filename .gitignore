@@ -12,3 +12,5 @@ logs/probe.lock/
 logs/probe_last.txt
 # Phase 3 raw hourly pages: about 210 MB, kept on disk only; the manifest lists every page fetched
 data/raw/platforms/gansu/hourly/*/
+# copy of the raw hourly pages (about 530 MB), kept on disk only; RUNBOOK step 2
+data/backup/

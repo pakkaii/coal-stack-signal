@@ -4,8 +4,10 @@ Tests whether hourly stack-monitoring data from Chinese coal plants can estimate
 output of China Resources Power (836.HK) and Huaneng Power International (902.HK / 600011.SS)
 before the companies publish it.
 
-**Status (19 November 2026): all seven phases done. Result: not confirmed.** The full write-up is
+**Status (21 November 2026): all seven phases done. Result: not confirmed.** The full write-up is
 [report.md](report.md); every choice and gap is numbered in [ASSUMPTIONS.md](ASSUMPTIONS.md).
+**Since then, the second rule passed a backward test on 2019 to 2023, only just** (finding 7,
+[rules2_backtest_result.md](rules2_backtest_result.md)). The forward test on 2026 Q4 is still to come.
 
 ## Findings
 
@@ -59,6 +61,19 @@ mid-January 2027.
 **6. The lead time is thin.** The plant uploads readings in batches, a median of 11 days late, and
 Huaneng publishes its volume about two weeks after the quarter ends. In the one hold-out quarter where
 the full quarter reached the platform first, it did so 2.1 days before the release.
+
+**7. Run backwards over 2019 to 2023, the second rule passed, but only just.** The Gansu platform
+holds Pingliang's readings back to January 2019, which the second rule had never seen. The estimates
+for all 20 quarters were committed before any of Huaneng's releases for those years was opened. The
+rule won 15 of the 20, exactly the "supported" line fixed in advance (three in four; about a 2%
+chance with no skill). Its average error was 3.2%, against 15.7% and 26.5% for the two simple
+forecasts. It followed the big swings (down 36% in 2019 Q2, up 92% in 2020 Q2, up 57% in 2021 Q3)
+and lost mostly in flat quarters. On the 15 quarters never read before, it won 11, just under the
+line. In 8 of the 20 quarters the readings reached the platform after the release, so the method
+would have given no estimate in time. It is still one plant, and the forward test on 2026 Q4 is the
+one that matters.
+
+![Backward test](charts/rules2_backtest.png)
 
 ## Folder layout
 

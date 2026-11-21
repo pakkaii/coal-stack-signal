@@ -1,0 +1,27 @@
+quarter,status,actual,yoy_pct,rule,rule_err,rule_beats_both,rule_win,rule_yoy,trailing,trailing_err,trailing_beats_both,trailing_win,asof,asof_err,asof_beats_both,asof_win,same_last_year,same_last_year_err,growth_carried,growth_carried_err,unseen
+2019 Q1,clean,32.130,0.820,32.400,0.840,False,False,,32.600,1.463,False,False,,,,,31.869,-0.813,34.960,8.808,True
+2019 Q2,clean,13.120,-35.810,13.860,5.640,True,True,,13.980,6.555,True,True,13.860,5.640,True,True,20.439,55.788,20.607,57.065,True
+2019 Q3,clean,15.200,-6.540,14.880,-2.105,True,True,,14.770,-2.829,True,True,14.880,-2.105,True,True,16.264,6.998,10.440,-31.318,True
+2019 Q4,clean,28.140,16.500,27.370,-2.736,True,True,,27.490,-2.310,True,True,27.370,-2.736,True,True,24.155,-14.163,22.575,-19.777,True
+2020 Q1,clean,32.590,1.430,31.540,-3.222,False,False,-2.654,31.710,-2.700,False,False,,,,,32.131,-1.410,37.432,14.858,True
+2020 Q2,clean,25.160,91.830,22.490,-10.612,True,False,62.266,22.620,-10.095,True,False,,,,,13.116,-47.871,13.303,-47.125,True
+2020 Q3,clean,14.830,-2.470,15.050,1.483,True,True,1.142,15.160,2.225,True,True,,,,,15.206,2.533,29.169,96.688,True
+2020 Q4,clean,29.410,4.520,27.060,-7.990,False,False,-1.133,29.050,-1.224,True,True,27.060,-7.990,False,False,28.138,-4.325,27.443,-6.688,True
+2021 Q1,clean,37.540,15.180,37.470,-0.186,True,True,18.802,36.850,-1.838,True,True,37.470,-0.186,True,True,32.592,-13.179,34.066,-9.255,True
+2021 Q2,clean,25.850,2.720,25.800,-0.193,True,True,14.718,25.730,-0.464,True,True,,,,,25.165,-2.648,28.986,12.130,True
+2021 Q3,clean,23.350,57.490,22.480,-3.726,True,True,49.369,22.630,-3.084,True,True,22.480,-3.726,True,True,14.826,-36.504,15.230,-34.777,True
+2021 Q4,clean,32.380,10.110,30.650,-5.343,True,True,13.267,31.210,-3.613,True,True,,,,,29.407,-9.182,46.313,43.030,True
+2022 Q1,clean,32.440,-13.590,33.470,3.175,True,True,-10.675,32.450,0.031,True,True,33.470,3.175,True,True,37.542,15.727,41.337,27.427,True
+2022 Q2,clean,28.040,8.480,27.110,-3.317,True,True,5.078,27.660,-1.355,True,True,27.110,-3.317,True,True,25.848,-7.817,22.335,-20.345,True
+2022 Q3,clean,30.510,30.680,30.180,-1.082,True,True,34.253,29.150,-4.458,True,True,,,,,23.347,-23.477,25.327,-16.988,True
+2022 Q4,clean,30.720,-5.130,31.020,0.977,True,True,1.207,31.040,1.042,True,True,30.990,0.879,True,True,32.381,5.407,42.316,37.746,False
+2023 Q1,clean,31.900,-1.660,30.330,-4.922,False,False,-9.382,30.090,-5.674,False,False,30.330,-4.922,False,False,32.438,1.688,30.774,-3.529,False
+2023 Q2,clean,21.490,-23.360,20.380,-5.165,True,True,-24.825,20.900,-2.745,True,True,20.380,-5.165,True,True,28.040,30.480,27.575,28.314,False
+2023 Q3,clean,25.020,-18.010,25.290,1.079,True,True,-16.203,23.420,-6.395,True,True,25.290,1.079,True,True,30.516,21.966,23.387,-6.525,False
+2023 Q4,clean,27.490,-10.500,27.680,0.691,True,True,-10.767,29.570,7.566,True,True,,,,,30.715,11.732,25.183,-8.391,False
+
+set,quarters,wins_beat_both,share,chance_p,verdict,beats_both_ignoring_10pct_rule,mae_rule,mae_same_last_year,mae_growth_carried,bias_rule,misses_10pct_or_more,yoy_same_direction,yoy_correlation,level_correlation
+"Headline: calendar-quarter rule, all clean quarters 2019 Q1 to 2023 Q4",20,15,0.7500,0.0207,supported,16,3.2243,15.6854,26.5392,-1.8357,1,12 of 16,0.9616,0.9883
+Side check: trailing 90-day level,20,16,0.8000,0.0059,supported,17,3.3833,15.6854,26.5392,-1.4951,1,14 of 16,0.9707,0.9879
+"Headline rule, the 15 quarters never read before (2019 Q1 to 2022 Q3)",15,11,0.7333,0.0592,between: neither supported nor rejected,12,3.4435,16.1622,29.7519,-1.9582,1,8 of 11,0.9601,0.9895
+As of the day before the release (quarters clean by then),12,10,0.8333,0.0193,supported,10,3.4101,17.8368,23.5638,-1.6145,0,3 of 4,0.9365,0.9905

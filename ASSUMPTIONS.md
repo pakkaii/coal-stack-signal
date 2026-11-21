@@ -781,3 +781,26 @@ clean. It is not the test, because the platform's publishing delay in 2019 to 20
 question from whether the rule tracks output. Also reported beside the main measure: the same scores
 on the 15 quarters 2019 Q1 to 2022 Q3, whose figures have never been read (2022 Q4 to 2023 Q4 were
 seen in Phase 5).
+
+**A99. Backward test scored (21 November 2026); corrections and reading choices made after opening.**
+The releases were opened only after commit 45d7674. src/score_backtest.py reads the Gansu
+coal-fired row by word position (pdfplumber), checks each table's layout, unit and value range, and
+stops if any check fails. Two independent re-readings, one from text positions and one from page
+images, agreed with all 20 figures. The year-on-year changes chain consistently across all 17 links
+(within 0.04%), so no figure was restated. 2023 Q4 comes from the Phase 5 table. Results are in
+rules2_backtest_result.md. Choices and corrections made after the releases were opened, none of
+which changes any estimate:
+(1) The win count applies rules2.md's rule that a miss of 10% or more is a loss. rules2_backtest.md's
+judging section does not repeat it, but it says the rule is applied "exactly" as rules2.md. A
+reviewer pointed this out after a first run that counted 16 wins. The stricter count, 15 of 20, is
+the headline; 16 is reported beside it. Both are "supported", the first exactly at the line.
+(2) A98 says 8 quarters were not estimable as of the day before the release and 11 were clean.
+The frozen file has 7 not estimable, 1 impaired (2022 Q3) and 12 clean; A98 miscounted. The
+as-of figures use the 12. 2022 Q4 is among them, though 144 of its 11,736 stack-rows (22 December
+2022) arrived after the cutoff. Its estimate is from the rows there by then (30.99 against 31.02),
+but no lead is claimed for it.
+(3) The parser's first unit check looked for the unit anywhere on the table page and failed for
+January 2022, whose unit is stated on the page before. It now reads the bracketed unit in the
+sentence that introduces the table, e.g. "(in 100 million kWh)". The figures did not change.
+(4) "The rule's year-on-year change" (rules2_backtest.md) is read as the rule's estimate against its
+own estimate a year earlier, so it exists from 2020 Q1 (16 quarters).

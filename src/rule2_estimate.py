@@ -86,11 +86,14 @@ def features(window_end=None, window_start=None):
             if usable[t]:
                 day[t.date()].append(sum(mw[s] * min(base[s][t] / lev(s, t), LOAD_CAP) for s in stacks) / 1000.0)
         acc = collections.defaultdict(list)
+        daily = collections.defaultdict(dict)              # counted days only; for the impaired-quarter checks
         for d, v in day.items():
             if len(v) >= bp.MIN_VALID_HOURS:
                 acc[br.qname(d)].append(sum(v) / len(v) * 24)
+                daily[br.qname(d)][d] = sum(v) / len(v) * 24
         for q, v in acc.items():
             o = out.setdefault(q, {"days": br.quarter_days(q)})
+            o[key + "_daily"] = daily[q]
             o["counted"] = len(v)
             o[key] = sum(v) / len(v) * br.quarter_days(q)
     return out, {s.split(":")[1]: scales[s] for s in stacks}

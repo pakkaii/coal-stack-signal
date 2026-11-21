@@ -757,3 +757,27 @@ January 2023 ones in 100 million kWh. src/rule2_estimate.py gained an optional s
 its window; with the window opened to 2019 and no new readings, every existing quarter's
 estimate is unchanged. Collection is the owner's to run, as before (A56): I do not contact the
 Gansu site. About 58 months remain, which at the earlier pace is roughly 600 to 650 pages.
+
+**A98. Backward test: stack side frozen before any release is opened (21 November 2026).** The owner
+finished collecting January 2019 to October 2026 (1,047 pages, every month complete) and rebuilt
+readings.csv. The estimates file the owner wrote in step 4 had been made from a readings table that did
+not yet hold most of January 2019 (2019 Q1 counted 41 days). It was made again from the full table
+(2019 Q1: 84 days, 32.40; 2019 Q2 side check 13.93 to 13.98; nothing else changed). Neither version
+had seen a company figure. src/backtest_freeze.py then fixes every number that comes from the stack
+readings, in data/index/rules2_backtest_frozen.csv: the headline estimate and side check (checked
+against the estimates file), each quarter's status, the impaired-quarter alternatives, and the
+estimate from the rows published by the day before each release (rules2.md point 6, using each row's
+published_at time). src/rule2_estimate.py gained only an extra output (the daily values); its printed
+numbers are unchanged. Two reviewers checked the script before it was committed. They found that the
+"whole quarter on the platform" flag looked only at the last hour, that the as-of estimate had no
+impaired check, and that the impaired alternatives filled other missing days with the wrong mean.
+All three were fixed before the commit.
+Result, before any figure is read: all 20 quarters are clean on the full readings (longest gap 4 days,
+2023 Q4). As of the day before the release, 8 quarters were not estimable (the platform published
+2019 to 2021 rows in batches weeks later), 2022 Q3 was impaired, and 11 were clean.
+Fixed now, before opening: **the judged estimate is the headline from the full readings**, as
+rules2_backtest.md names it. The as-of estimate is reported beside it for the 11 quarters where it is
+clean. It is not the test, because the platform's publishing delay in 2019 to 2021 is a separate
+question from whether the rule tracks output. Also reported beside the main measure: the same scores
+on the 15 quarters 2019 Q1 to 2022 Q3, whose figures have never been read (2022 Q4 to 2023 Q4 were
+seen in Phase 5).

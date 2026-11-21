@@ -86,8 +86,8 @@ cd "C:\Users\kaiji\Desktop\Fun Projects\Gas and Coal Indicator\coal-stack-signal
 
 ## 6. Read the company figures and score the test
 
-Done on 21 November 2026; the result is in rules2_backtest_result.md. To run it again (the first
-script refuses nothing, the second refuses to run unless the frozen estimates are committed):
+Done on 21 November 2026; the result is in rules2_backtest_result.md. To run it again (the scoring
+script refuses to run unless the frozen estimates are committed):
 
 ```powershell
 cd "C:\Users\kaiji\Desktop\Fun Projects\Gas and Coal Indicator\coal-stack-signal"; python src/backtest_freeze.py; python src/score_backtest.py; python src/chart_backtest.py

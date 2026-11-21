@@ -14,3 +14,7 @@ logs/probe_last.txt
 data/raw/platforms/gansu/hourly/*/
 # copy of the raw hourly pages (about 530 MB), kept on disk only; RUNBOOK step 2
 data/backup/
+# plain readings table (146 MB, over GitHub's limit); git keeps readings.csv.gz, see src/readings_file.py
+readings.csv
+readings.csv.tmp
+readings.csv.gz.tmp

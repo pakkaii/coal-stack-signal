@@ -783,7 +783,7 @@ on the 15 quarters 2019 Q1 to 2022 Q3, whose figures have never been read (2022 
 seen in Phase 5).
 
 **A99. Backward test scored (21 November 2026); corrections and reading choices made after opening.**
-The releases were opened only after commit 45d7674. src/score_backtest.py reads the Gansu
+The releases were opened only after commit 4c7a05f (numbered 45d7674 before A100). src/score_backtest.py reads the Gansu
 coal-fired row by word position (pdfplumber), checks each table's layout, unit and value range, and
 stops if any check fails. Two independent re-readings, one from text positions and one from page
 images, agreed with all 20 figures. The year-on-year changes chain consistently across all 17 links
@@ -804,3 +804,16 @@ January 2022, whose unit is stated on the page before. It now reads the brackete
 sentence that introduces the table, e.g. "(in 100 million kWh)". The figures did not change.
 (4) "The rule's year-on-year change" (rules2_backtest.md) is read as the rule's estimate against its
 own estimate a year earlier, so it exists from 2020 Q1 (16 quarters).
+
+**A100. readings.csv is kept in git compressed (21 November 2026).** With 2019 to 2026 in it,
+readings.csv grew to 146 MB, and GitHub refuses files over 100 MB, so the push was refused and
+nothing was uploaded. git now keeps readings.csv.gz (13.8 MB). The plain file stays on disk,
+ignored by git, and src/readings_file.py unpacks it whenever it is missing or older than the
+archive. build_readings.py writes both. The four commits not yet pushed were rewritten so that
+they hold readings.csv.gz in place of readings.csv. Nothing else in them changed, and their dates
+and order are kept. Old and new numbers: 45d7674 is now 4c7a05f (estimates frozen), f801421 is
+3555cdd (scored), 1cb6153 is 956f33f, and ba61870 is d30082a. The two references to 45d7674 (A99,
+rules2_backtest_result.md) were updated. The originals stay on the local branch
+backup/before-compress. Checked: the unpacked file is byte-for-byte the plain file, and
+`python src/rule2_estimate.py 2026-10-31 2019-01-01` run from the archive alone prints the
+committed estimates exactly.

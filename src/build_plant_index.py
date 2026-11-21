@@ -67,6 +67,9 @@ import datetime
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import readings_file  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "index")
 H = datetime.timedelta(hours=1)
@@ -157,7 +160,7 @@ def stuck_hours(series, field):
 def load():
     by = collections.defaultdict(dict)
     meta = {}
-    with open(os.path.join(ROOT, "readings.csv"), encoding="utf-8-sig", newline="") as f:
+    with open(readings_file.path(), encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
             if not r["stack_id"].startswith(PLANT + ":"):
                 continue

@@ -8,6 +8,9 @@ import datetime
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import readings_file  # noqa: E402
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.dates as mdates
@@ -20,7 +23,7 @@ REMARK_EN = {"机组停运": "unit shut down", "机组启动": "unit starting up
 
 def main():
     d0, d1 = sys.argv[1], sys.argv[2]
-    rows = [r for r in csv.DictReader(open(os.path.join(ROOT, "readings.csv"), encoding="utf-8-sig"))
+    rows = [r for r in csv.DictReader(open(readings_file.path(), encoding="utf-8-sig"))
             if d0 <= r["timestamp_china"][:10] <= d1]
     stacks = sorted({r["stack_id"] for r in rows})
     t0 = datetime.datetime.fromisoformat(d0)

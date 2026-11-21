@@ -15,6 +15,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import readings_file  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
 from collect_gansu import MANIFEST, PLANTS, BASE  # noqa: E402
@@ -88,7 +91,8 @@ def main():
             h["raw_files"] = " ".join(sorted(h["raw_files"]))
             w.writerow(h)
     ts = sorted(k[2] for k in hours)
-    print(f"wrote readings.csv: {len(hours)} stack-hours from {len(seen_ids)} platform rows in {len(pages)} saved pages")
+    readings_file.write_gz(out)                    # the copy kept in git (readings.csv itself is over GitHub's limit)
+    print(f"wrote readings.csv and readings.csv.gz: {len(hours)} stack-hours from {len(seen_ids)} platform rows in {len(pages)} saved pages")
     print(f"  period {ts[0]} .. {ts[-1]}; duplicate rows skipped {dup}; unrecognised pollutant rows {unknown}; "
           f"stack-hours whose rows disagree on flow or oxygen {disagree}")
 

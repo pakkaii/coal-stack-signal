@@ -1,2 +1,3 @@
 # raw platform responses are kept byte for byte: no line-ending conversion
 data/raw/platforms/** -text
+*.gz binary

@@ -77,7 +77,7 @@ This order is the point of the test (rules2_backtest.md). Do not open anything i
 `sources\company_filings\huaneng_backtest_unread\` before this commit.
 
 ```powershell
-cd "C:\Users\kaiji\Desktop\Fun Projects\Gas and Coal Indicator\coal-stack-signal"; git add readings.csv data\index\rules2_backtest_estimates.txt data\raw\platforms\gansu\hourly\manifest.jsonl logs
+cd "C:\Users\kaiji\Desktop\Fun Projects\Gas and Coal Indicator\coal-stack-signal"; git add readings.csv.gz data\index\rules2_backtest_estimates.txt data\raw\platforms\gansu\hourly\manifest.jsonl logs
 ```
 
 ```powershell

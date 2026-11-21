@@ -2,7 +2,7 @@
 
 Scored on 21 November 2026 under the protocol in [rules2_backtest.md](rules2_backtest.md), which was
 committed before any 2019 to 2023 reading existed. Every number that comes from the stack readings was
-committed in data/index/rules2_backtest_frozen.csv (commit 45d7674) before any release was opened
+committed in data/index/rules2_backtest_frozen.csv (commit 4c7a05f; see A100) before any release was opened
 (ASSUMPTIONS.md A98). Gaps and corrections are in A99.
 
 ## Verdict: supported, but only just

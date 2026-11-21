@@ -15,6 +15,9 @@ import datetime
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import readings_file  # noqa: E402
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.dates as mdates
@@ -38,7 +41,7 @@ def main():
     hrs = collections.Counter()
     stacks = set()
     dropped = []
-    for r in csv.DictReader(open(os.path.join(ROOT, "readings.csv"), encoding="utf-8-sig")):
+    for r in csv.DictReader(open(readings_file.path(), encoding="utf-8-sig")):
         d = r["timestamp_china"][:10]
         hrs[d] += 1
         stacks.add(r["stack_id"])

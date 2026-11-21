@@ -131,6 +131,57 @@ quarters the readings arrived after the release.
    needs more platforms that publish hourly history and can be reached, which so far has been the
    hardest part.
 
+## Possible improvements
+
+Ideas for anyone with more time, money or access. None has been tried. Costs are given only where
+this project saw a price.
+
+**With more time (free)**
+
+- **Keep the forward record going.** One quarter at a time, each estimate committed before the release.
+  Four to eight forward quarters would say far more than any backward test.
+- **Collect continuously instead of in catch-up sittings.** A small daily run would pick up each batch
+  of readings as soon as it is posted, and would show exactly how late the platform runs.
+- **Mark meter changes automatically.** The meters on stacks 3, 4 and 6 stepped by 11% to 31% and never
+  stepped back (A63). A check that flags a lasting step on the day it happens would warn before it
+  spoils a quarter, instead of the quarterly level quietly absorbing it.
+- **Add an official monthly benchmark.** If China's statistics bureau publishes thermal generation by
+  province each month (not yet checked), it could serve as a third simple forecast, and its first two
+  months as an early read on the quarter.
+- **Report a range, not a point.** The errors in the backward test give a natural band (about ±5% in
+  most quarters). A range would show when an estimate is too uncertain to act on.
+
+**With a budget**
+
+- **Buy archive data.** Qingyue Data 青悦数据 sells an archive of the provincial platforms' hourly
+  records. For Pingliang, 2024 to early 2026, a rough estimate was 100 to 140 yuan (not a quote, A47).
+  Its published record layout shows no gas-flow field, so the first step is the unsent enquiry asking
+  whether flow is kept (A48). If it is, the archive could cover more provinces without any scraping.
+- **Partner with someone based in mainland China.** 14 of 23 platforms did not load from abroad. A
+  researcher or data firm working there, with proper access, could reach them. This project did not
+  try any way round the block (A31).
+- **Ask the data holders directly.** IPE (the Institute of Public and Environmental Affairs, which runs
+  the Blue Map 蔚蓝地图 app) and the national platform hold the same records. A paid data service or a
+  research agreement might give clean, complete history. Terms and cost are unknown.
+- **Commercial plant data.** Data vendors sell unit-level generation and coal-burn estimates for
+  Chinese plants. Useful mainly as a check on whether stack data adds anything they don't already have.
+  Prices not checked.
+
+**Changes to the method**
+
+- **Cover the company, not one plant.** Huaneng's figure covers plants in many provinces. A useful
+  company-level estimate needs a sample of plants that matches its mix of provinces and unit sizes,
+  with each plant scaled to its province's published figure.
+- **Use satellite data as a second signal.** Free satellite measurements of nitrogen dioxide over
+  large plants (Sentinel-5P) are coarse and affected by weather and clean-up equipment, but they don't
+  depend on any website.
+- **Combine signals instead of choosing one.** The stack rule did best in quarters with big swings and
+  worst in flat ones, where last year's figure was already close. A blend that leans on the stack
+  readings when they show a large change might beat both.
+- **Model each unit, not each stack.** Fitting each unit's flow to its own output, with its heat rate
+  and season, would cope better with part-load running, which the current rule cannot tell from a
+  meter reading low.
+
 ## How the tests were kept honest
 
 - Each rule was written down and committed before the figures it was tested on were opened (rules.md,

@@ -86,9 +86,12 @@ cd "C:\Users\kaiji\Desktop\Fun Projects\Gas and Coal Indicator\coal-stack-signal
 
 ## 6. Read the company figures and score the test
 
-There is no script for this step yet. Claude writes it after step 5: it reads the Gansu coal-fired row
-from the 20 releases, works out the two simple forecasts and scores each quarter as rules2_backtest.md
-fixes. Ask Claude to continue from here, or read the figures by hand from the PDFs.
+Done on 21 November 2026; the result is in rules2_backtest_result.md. To run it again (the first
+script refuses nothing, the second refuses to run unless the frozen estimates are committed):
+
+```powershell
+cd "C:\Users\kaiji\Desktop\Fun Projects\Gas and Coal Indicator\coal-stack-signal"; python src/backtest_freeze.py; python src/score_backtest.py; python src/chart_backtest.py
+```
 
 ## 7. Push to GitHub (optional, any time after a commit)
 
